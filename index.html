@@ -169,6 +169,10 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
  .sum4b b{font-size:22px}
 }
 @media(min-width:1300px){.cols{grid-template-columns:1fr 1fr 1fr}.cols>.card[style*="1/-1"]{grid-column:1/-1}}
+.stick{position:sticky;top:0;z-index:7;background:var(--plum)}
+.hero.heroTop{border-radius:0;padding-bottom:14px}
+.hero.heroBody{padding-top:2px!important}
+.stick .tbar{padding-bottom:16px}
 .sum4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .sum4 button{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;display:block;width:100%}
 .sum4 button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
@@ -187,15 +191,19 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 </style>
 </head>
 <body>
+<div class="stick">
 <div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><button id="tsWx" aria-label="Moti"></button></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga dhe <span>kredia</span></h1><p>Paga bruto ↔ neto sipas ligjit në Kosovë, dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarF" hidden><h1>Rryma dhe <span>uji</span></h1><p>Sa del fatura sipas tarifave zyrtare të ZRRE-së dhe ARRU-së.</p></header>
 <header class="tbar" id="tbarV" hidden><h1>Vetura <span>ime</span></h1><p>Çmimet e karburantit dhe sa të kushton vetura në muaj.</p></header>
 <header class="tbar" id="tbarN" hidden><h1>Monedhat dhe <span>njësitë</span></h1><p>Valutat, ari e argjendi dhe çdo njësi matëse.</p></header>
-<header class="hero" id="pgB">
+<header class="hero heroTop" id="pgB">
   <div class="top"><h1>Buxheti <span>Im</span></h1>
     <div class="month"><button id="prev" aria-label="Periudha e kaluar">‹</button><b id="mlab">…</b><button id="next" aria-label="Periudha tjetër">›</button></div></div>
   <div class="per" role="tablist" aria-label="Periudha"><button data-v="d">Ditore</button><button data-v="w">Javore</button><button data-v="m" class="on">Mujore</button><button data-v="y">Vjetore</button></div>
+</header>
+</div>
+<header class="hero heroBody" id="pgB2">
   <div class="hgrid">
     <button id="figBtn" class="pig" aria-label="Ndrysho figurën e kursimeve" style="padding:0;min-height:0"><svg viewBox="0 0 240 190" id="figSvg" role="img" aria-label="Figura që mbushet me kursime" style="width:100%;display:block"></svg></button>
     <div>
@@ -1061,7 +1069,7 @@ $("w1").onclick=()=>$("openPlan").click();$("w2").onclick=()=>$("add").click();$
 $("gtxt").onclick=()=>$("openGoal").click();
 
 let tab="B";function showTab(t){tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
-  $("pgB").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";
+  $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 try{const t=localStorage.getItem("bx_tab");if(["K","N","F","V"].includes(t))showTab(t)}catch(e){}
