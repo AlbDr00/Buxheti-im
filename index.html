@@ -318,20 +318,22 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
         <button class="btn" id="sUse">Shtoje si pagë mujore te buxheti</button></div>
     </section>
     <section class="card" style="grid-column:1/-1" id="trustCard">
-      <h2>👴 Trusti – sa do të kesh në pension</h2><p class="sub">Kursimet pensionale (5% ti + 5% punëdhënësi) deri në moshën 65 vjeç.</p>
+      <h2>👴 Trusti – sa do të kesh në pension</h2><p class="sub">Mjafton mosha jote. Paga merret vetë nga «Çdo muaj» te Buxheti.</p>
       <div class="loan"><div class="lf">
-        <div class="uin"><div><label for="tAge">Mosha jote</label><input class="fld" id="tAge" inputmode="numeric" placeholder="p.sh. 35"></div><div><label for="tRet">Pension në moshën</label><input class="fld" id="tRet" inputmode="numeric" placeholder="65"></div></div>
-        <label for="tG">Paga bruto tani (€ në muaj)</label><input class="fld" id="tG" inputmode="decimal" placeholder="p.sh. 800"><p class="ufrom" id="tGsrc" style="margin:2px 0 6px"></p>
-        <label for="tB">Sa ke tani te Trusti (€) <small>– e sheh te trusti.org</small></label><input class="fld" id="tB" inputmode="decimal" placeholder="0">
-        <div class="uin"><div><label for="tX">Kontribut shtesë (%)</label><input class="fld" id="tX" inputmode="decimal" placeholder="0"></div><div><label for="tR">Kthimi vjetor (%)</label><input class="fld" id="tR" inputmode="decimal" placeholder="4"></div></div>
-        <label for="tGr">Rritja e pagës në vit (%)</label><input class="fld" id="tGr" inputmode="decimal" placeholder="2">
+        <div class="uin"><div><label for="tAge">Mosha jote</label><input class="fld" id="tAge" inputmode="numeric" placeholder="p.sh. 35"></div><div><label for="tG">Paga bruto (€/muaj)</label><input class="fld" id="tG" inputmode="decimal" placeholder="p.sh. 800"></div></div>
+        <p class="ufrom" id="tGsrc" style="margin:2px 0 6px"></p>
+        <details class="am"><summary>Më shumë opsione (jo të detyrueshme)</summary>
+          <label for="tB">Sa ke tani te Trusti (€) <small>– e sheh te trusti.org</small></label><input class="fld" id="tB" inputmode="decimal" placeholder="0">
+          <div class="uin"><div><label for="tRet">Pension në moshën</label><input class="fld" id="tRet" inputmode="numeric" placeholder="65"></div><div><label for="tX">Kontribut vullnetar (%)</label><input class="fld" id="tX" inputmode="decimal" placeholder="0"></div></div>
+          <div class="uin"><div><label for="tR">Kthimi në vit (%)</label><input class="fld" id="tR" inputmode="decimal" placeholder="3"></div><div><label for="tGr">Rritja e pagës (%/vit)</label><input class="fld" id="tGr" inputmode="decimal" placeholder="0"></div></div>
+        </details>
       </div>
-      <div class="lres"><div class="lab">Në pension do të kesh rreth</div><div class="big" id="tTot">–</div>
-        <div class="lrow"><span>Kontributet e tua dhe të punëdhënësit</span><b id="tC">–</b></div>
-        <div class="lrow"><span>Fitimi nga investimet</span><b id="tI">–</b></div>
-        <div class="lrow" style="border-top:1px solid #ffffff30;margin-top:4px;padding-top:6px"><span>Afërsisht në muaj (për 15 vjet)</span><b id="tM">–</b></div>
-        <div class="lrow"><span>Kontributi mujor tani</span><b id="tCm">–</b></div></div></div>
-      <p class="note">Vlerësim i përafërt, jo premtim. Kthimi i Trustit ndryshon nga viti në vit. Përveç kësaj, mund të përfitosh edhe pensionin bazë shtetëror.</p>
+      <div class="lres"><div class="lab" id="tLab">Në pension do të kesh rreth</div><div class="big" id="tTot">–</div>
+        <div class="lrow"><span>Kjo të jep afërsisht</span><b id="tM">–</b></div>
+        <div class="lrow" style="border-top:1px solid #ffffff30;margin-top:4px;padding-top:6px"><span>Çdo muaj paguhet në Trust</span><b id="tCm">–</b></div>
+        <div class="lrow"><span>Gjithsej do të paguhet deri në pension</span><b id="tC">–</b></div>
+        <div class="lrow"><span>Fitimi që të shton Trusti</span><b id="tI">–</b></div></div></div>
+      <p class="note">Çdo muaj shkon në Trust 10% e pagës bruto: 5% nga ti dhe 5% nga punëdhënësi. Për fitimin e Trustit merret 3% në vit, që është afërsisht mesatarja që nga viti 2002: një aksion i Trustit është rritur nga 1 € në rreth 1,99 €. Vitet e fundit kanë qenë më të mira, rreth +9% në vit. Ky është vetëm vlerësim, jo premtim.</p>
     </section>
     <section class="card" style="grid-column:1/-1" id="depCard">
       <h2>🏦 Kalkulatori i depozitës / kursimit</h2><p class="sub">Sa fiton nëse i lë paret në bankë me interes, ose kursen çdo muaj.</p>
@@ -1428,18 +1430,18 @@ function heatInit(){const H=Object.assign({},HEAT0,S.heatP||{});$("hPrices").inn
 $("hA").addEventListener("input",heatCalc);$("hI").addEventListener("change",heatCalc);
 $("hPrices").addEventListener("input",e=>{const k=e.target.dataset.hp;if(!k)return;const v=num(e.target.value);if(v>0){S.heatP=S.heatP||{};S.heatP[k]=v;heatCalc()}});
 // ===== Trusti =====
-function trustCalc(){const age=num($("tAge").value),ret=num($("tRet").value)||65,g=num($("tG").value)||0,b=num($("tB").value)||0,x=num($("tX").value)||0,r=($("tR").value===""?4:num($("tR").value))/100,gr=($("tGr").value===""?2:num($("tGr").value))/100;
-  if(!(age>0&&ret>age&&(g>0||b>0))){["tTot","tC","tI","tM","tCm"].forEach(k=>$(k).textContent="–");return}
+function trustCalc(){const age=num($("tAge").value),ret=num($("tRet").value)||65,g=num($("tG").value)||0,b=num($("tB").value)||0,x=num($("tX").value)||0,r=($("tR").value===""?3:num($("tR").value))/100,gr=($("tGr").value===""?0:num($("tGr").value))/100;
+  $("tLab").textContent=`Në moshën ${ret} vjeç do të kesh rreth`;if(!(age>0&&ret>age&&(g>0||b>0))){["tTot","tC","tI","tM","tCm"].forEach(k=>$(k).textContent="–");$("tM").textContent=age>0?"Shkruaj pagën":"Shkruaj moshën";return}
   const rate=(10+x)/100;let bal=b,contrib=0,pay=g;const months=Math.round((ret-age)*12);
   for(let m=1;m<=months;m++){const c=pay*rate;bal=bal*(1+r/12)+c;contrib+=c;if(m%12===0)pay*=1+gr}
-  $("tTot").textContent=e2(Math.round(bal));$("tC").textContent=e2(Math.round(contrib+b));$("tI").textContent=e2(Math.round(bal-contrib-b));$("tM").textContent=e2(Math.round(bal/180));$("tCm").textContent=e2(g*rate);
+  $("tTot").textContent=e2(Math.round(bal));$("tC").textContent=e2(Math.round(contrib+b));$("tI").textContent=e2(Math.round(bal-contrib-b));$("tM").textContent=e2(Math.round(bal/180))+" në muaj për 15 vjet";$("tCm").textContent=e2(g*rate);
   S.trust={gm:!!(S.trust&&S.trust.gm),a:$("tAge").value,r:$("tRet").value,g:$("tG").value,b:$("tB").value,x:$("tX").value,rr:$("tR").value,gr:$("tGr").value};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 function salPay(){const sl=S.sal||{};const v=num(sl.a);if(v>0){const sec=sl.e==="s";const r=sl.m==="n"?n2g(v,sec):g2n(v,sec);return{g:r.g,src:"kalkulatori i pagës më lart"}}
   const net=(S.rec||[]).filter(r=>r.type==="in"&&r.cat==="paga").reduce((a,r)=>a+(+r.amt||0),0);if(net>0)return{g:n2g(net,false).g,src:"paga neto "+e2(net)+" te «Çdo muaj»"};return null}
 function trustSync(force){const p=salPay(),t=S.trust||{};const g=p?String(Math.round(p.g*100)/100).replace(".",","):"";
   if(p&&(force||!t.gm||$("tG").value==="")){$("tG").value=g;S.trust=Object.assign(t,{gm:false})}
   const man=S.trust&&S.trust.gm&&p&&$("tG").value!==g;
-  $("tGsrc").innerHTML=p?(man?`E ndryshuar me dorë. <button id="tGlink" style="color:var(--pinkd);font-weight:800;min-height:30px">Përdor pagën (${esc(e2(p.g))} bruto)</button>`:`🔗 E lidhur me pagën: ${esc(p.src)}`):"Shkruaje këtu, ose plotëso kalkulatorin e pagës më lart dhe lidhet vetë.";
+  $("tGsrc").innerHTML=p?(man?`E ndryshuar me dorë. <button id="tGlink" style="color:var(--pinkd);font-weight:800;min-height:30px">Përdor pagën (${esc(e2(p.g))} bruto)</button>`:`🔗 Merret vetë nga ${esc(p.src)}`):"Shkruaje pagën bruto – ose shtoje pagën te Buxheti → «Çdo muaj» dhe lidhet vetë.";
   trustCalc()}
 function trustInit(){const t=S.trust||{};$("tAge").value=t.a||"";$("tRet").value=t.r||"";$("tG").value=t.g||"";$("tB").value=t.b||"";$("tX").value=t.x||"";$("tR").value=t.rr||"";$("tGr").value=t.gr||"";trustSync()}
 ["tAge","tRet","tB","tX","tR","tGr"].forEach(k=>$(k).addEventListener("input",trustCalc));
@@ -1525,7 +1527,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202611302156";
+<script>const APP_VER="202611302158";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
