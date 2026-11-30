@@ -45,7 +45,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd36e);border-radius:99px;transition:width .6s}
 main{padding:0 max(5vw,16px);max-width:1100px;margin:0 auto}
 .cols{display:grid;gap:18px;margin-top:20px}
-@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}.hgrid{grid-template-columns:260px 1fr}}
+@media(min-width:640px){.cols{grid-template-columns:1fr 1fr}}@media(min-width:900px){.hgrid{grid-template-columns:260px 1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
 .card h2{font-size:22px;margin-bottom:4px}
 .sub{color:var(--mute);font-size:14px;margin:0 0 10px}
@@ -149,7 +149,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .sum4b{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
 .sum4b small{display:block;color:var(--mute);font-size:12px;font-weight:700}.sum4b b{display:block;font-family:"Baloo 2";font-size:clamp(17px,5vw,22px)}.sum4b em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
 .stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.stats4 div{background:#ffffff14;border-radius:12px;padding:6px}.stats4 small{display:block;font-size:11px;color:#e9d7e4}.stats4 b{font-size:13px;white-space:nowrap}
-@media(max-width:380px){.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:370px){.seg button{font-size:13px;padding-left:4px;padding-right:4px}.fld{font-size:15px}}@media(max-width:380px){.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tstrip{background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 0}
 .tstrip .dt{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tstrip .dt b{font-family:"Baloo 2";font-size:22px}.tstrip .dt span{font-size:12px;color:#e9d7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tsWx{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:999px;padding:0 14px 0 10px;color:#fff;min-height:44px;max-width:60%}
@@ -480,11 +480,32 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
     </section>
     <section class="card" style="grid-column:1/-1">
       <h2>Mbushjet e mia</h2><p class="sub">Për mesataren më të saktë: kur mbush rezervuarin plot, shkruaj litrat dhe km që ke bërë që nga mbushja e kaluar (te kilometrazhi ditor).</p>
-      <div class="lf"><div class="uin"><div><label for="fL">Litra</label><input class="fld" id="fL" inputmode="decimal" placeholder="p.sh. 42"></div><div><label for="fK">Km nga mbushja e kaluar</label><input class="fld" id="fK" inputmode="decimal" placeholder="p.sh. 710"></div></div>
+      <div class="lf"><div class="uin"><div><label for="fL">Litra</label><input class="fld" id="fL" inputmode="decimal" placeholder="p.sh. 42"></div><div><label for="fK">Km nga mbushja e kaluar <small>– ose km totale poshtë</small></label><input class="fld" id="fK" inputmode="decimal" placeholder="p.sh. 710"></div></div>
+      <div class="uin"><div><label for="fO">Km totale <small>– opsionale</small></label><input class="fld" id="fO" inputmode="numeric" placeholder="kilometrazhi"></div><div><label for="fD">Data</label><input class="fld" id="fD" type="date"></div></div>
       <label for="fE">Paguar (€) <small>– opsionale, shtohet te shpenzimet</small></label><input class="fld" id="fE" inputmode="decimal" placeholder="p.sh. 70"></div>
       <button class="btn p" id="fAdd" style="width:100%;margin-top:12px">Ruaj mbushjen</button>
       <p class="ufrom" id="fAvg" style="color:var(--ink);font-size:17px"></p><div id="fList"></div>
     </section>
+    <section class="card" style="grid-column:1/-1" id="vehCard">
+      <h2>🔧 Kilometrazhi, servisi, sigurimi, regjistrimi</h2><p class="sub" id="vehSub">Shkruaji njëherë, aplikacioni të tregon kur të vjen radha.</p>
+      <div id="vehAlert"></div>
+      <div class="lf">
+        <div class="uin"><div><label for="vOdo">Km totale tani (kilometrazhi)</label><input class="fld" id="vOdo" inputmode="numeric" placeholder="p.sh. 185000"></div><div><label for="vKw">Fuqia e motorit (kW)</label><input class="fld" id="vKw" inputmode="numeric" placeholder="p.sh. 77"></div></div>
+        <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">🛠 Servisi</p>
+        <div class="uin"><div><label for="vSD">Data e servisit të fundit</label><input class="fld" id="vSD" type="date"></div><div><label for="vSK">Km në servisin e fundit</label><input class="fld" id="vSK" inputmode="numeric" placeholder="p.sh. 175000"></div></div>
+        <div class="uin"><div><label for="vSI">Servis çdo (km)</label><input class="fld" id="vSI" inputmode="numeric" placeholder="15000"></div><div><label for="vSP">Kushtoi (€)</label><input class="fld" id="vSP" inputmode="decimal" placeholder="opsionale"></div></div>
+        <p class="ufrom" id="vSvc" style="color:var(--ink)"></p>
+        <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">🛡 Sigurimi (TPL)</p>
+        <div class="uin"><div><label for="vID">E bëre më</label><input class="fld" id="vID" type="date"></div><div><label for="vIP">Pagove (€)</label><input class="fld" id="vIP" inputmode="decimal" placeholder="opsionale"></div></div>
+        <p class="ufrom" id="vIns" style="color:var(--ink)"></p>
+        <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">📄 Regjistrimi</p>
+        <div class="uin"><div><label for="vRD">E regjistrove më</label><input class="fld" id="vRD" type="date"></div><div><label for="vRP">Pagove (€)</label><input class="fld" id="vRP" inputmode="decimal" placeholder="opsionale"></div></div>
+        <p class="ufrom" id="vReg" style="color:var(--ink)"></p>
+      </div>
+      <div class="links"><button id="vCal">📅 Afatet në kalendar</button></div>
+      <p class="note">Çmimet e sigurimit dhe regjistrimit janë të përafërta, sipas fuqisë së motorit. Sigurimi TPL kushton rreth 80–300 € në vit. Te regjistrimi hyjnë taksa rrugore (30–150 €), kontrolli teknik (25–40 €) dhe sigurimi. Shuma e saktë del te kompania e sigurimit dhe te qendra e regjistrimit. Kur e shkruan sa pagove, ajo shumë hyn te «Sa të kushton vetura».</p>
+    </section>
+
     <section class="card">
       <h2>Të dhënat e veturës</h2><p class="sub">Shkruaj shpenzimet e veturës tënde.</p>
       <div class="lf">
@@ -1117,7 +1138,7 @@ function carCalc(){const c=car(),pr=fuelP(c.f);const kmM=c.per==="d"?c.km*30.44:
   const qk=num($("qKm").value);if(qk>0){const L=qk*CV.v/100;$("qL").textContent=L.toLocaleString("de-DE",{maximumFractionDigits:1})+" litra";$("qLab").textContent=`Për ${nfmt(qk)} km harxhon rreth`;$("qCost").textContent=`Kushton rreth ${e2(L*pr)} (${FN[c.f].toLowerCase()} ${e2(pr)}/l)`}else{$("qL").textContent="–";$("qLab").textContent="Litra të harxhuara";$("qCost").textContent=""}
   const m=CARS[+c.mi]||CARS[0];$("qSrc").textContent=`Vetura: ${m[0]} ${m[1]} · ${CV.v.toLocaleString("de-DE",{maximumFractionDigits:1})} l/100 km, ${CV.src}.`;
   const F=(S.fills||[]);const FL=F.filter(f=>f.l>0&&f.km>0);$("fAvg").textContent=FL.length?`Mesatarja jote reale: ${(FL.reduce((s,f)=>s+f.l,0)/FL.reduce((s,f)=>s+f.km,0)*100).toLocaleString("de-DE",{maximumFractionDigits:2})} l/100 km`:"Ende pa mbushje.";
-  $("fList").innerHTML=F.slice().reverse().slice(0,8).map(f=>`<div class="tx"><span class="dot" style="background:var(--gold)"></span><div><div class="t">${esc(nfmt(f.l))} l për ${esc(nfmt(f.km))} km</div><div class="d">${esc(fmtD(new Date(f.d+"T00:00")))} · ${esc((f.l/f.km*100).toLocaleString("de-DE",{maximumFractionDigits:1}))} l/100 km</div></div><span class="v">${f.e?esc(e2(f.e)):""}</span><button class="x" data-fdel="${esc(f.id)}" aria-label="Fshi">×</button></div>`).join("");
+  $("fList").innerHTML=F.slice().reverse().slice(0,8).map(f=>`<div class="tx"><span class="dot" style="background:var(--gold)"></span><div><div class="t">${esc(nfmt(f.l))} l për ${esc(nfmt(f.km))} km</div><div class="d">${esc(fmtD(new Date(f.d+"T00:00")))} · ${esc((f.l/f.km*100).toLocaleString("de-DE",{maximumFractionDigits:1}))} l/100 km${f.odo?" · te "+esc(nfmt(f.odo))+" km":""}</div></div><span class="v">${f.e?esc(e2(f.e)):""}</span><button class="x" data-fdel="${esc(f.id)}" aria-label="Fshi">×</button></div>`).join("");
   document.querySelectorAll("#cMode button").forEach(b=>b.classList.toggle("on",b.dataset.m===c.mode));$("cManW").hidden=c.mode!=="man";
   return totM}
 function carModels(){const c=car();const brands=[...new Set(CARS.map(x=>x[0]))];const cb=(CARS[+c.mi]||CARS[0])[0];
@@ -1134,9 +1155,12 @@ $("cBr").addEventListener("change",()=>{const i=CARS.findIndex(x=>x[0]===$("cBr"
 $("cMo").addEventListener("change",()=>{const i=+$("cMo").value;S.car=Object.assign(car(),{mi:i,mk:mkOf(i),f:CARS[i][2],price:""});persist();carInit()});
 $("cRoad").addEventListener("change",carSave);
 $("cMode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;if(b.dataset.m==="log"&&!(S.fills||[]).length){toast("Shto së pari një mbushje më poshtë")}S.car=Object.assign(car(),{mode:b.dataset.m});persist();carCalc();if(b.dataset.m==="man")$("cC").focus()});
-$("fAdd").onclick=()=>{const l=num($("fL").value),k=num($("fK").value),e=num($("fE").value);if(!(l>0&&k>0)){toast("Shkruaj litrat dhe kilometrat");return}
-  const id=Date.now().toString(36);(S.fills=S.fills||[]).push({id,d:ds(today),l,km:k,e:e>0?e:0});
-  if(e>0)S.tx.push({id:id+"c",d:ds(today),type:"out",cat:"transport",amt:Math.round(e*100)/100,note:`Karburant ${nfmt(l)} l`});
+$("fAdd").onclick=()=>{const l=num($("fL").value),o=Math.round(num($("fO").value))||0,e=num($("fE").value),fd=$("fD").value||ds(today);let k=num($("fK").value);
+  const lastO=Math.max(0,...(S.fills||[]).map(f=>f.odo||0));if(!(k>0)&&o>0&&lastO>0&&o>lastO)k=o-lastO;
+  if(!(l>0&&k>0)){toast(o>0&&!lastO?"Herën e parë shkruaj edhe km nga mbushja e kaluar":"Shkruaj litrat dhe kilometrat");return}
+  const id=Date.now().toString(36);(S.fills=S.fills||[]).push({id,d:fd,l,km:k,e:e>0?e:0,odo:o||undefined});
+  if(o>0){S.veh=S.veh||{};if(!(num(S.veh.odo)>=o)){S.veh.odo=String(o);$("vOdo").value=S.veh.odo;vehCalc()}}
+  if(e>0)S.tx.push({id:id+"c",d:fd,type:"out",cat:"transport",amt:Math.round(e*100)/100,note:`Karburant ${nfmt(l)} l`});$("fO").value="";$("fD").value=ds(today);
   S.car=Object.assign(car(),{mode:"log"});persist();render();$("fL").value=$("fK").value=$("fE").value="";carCalc();toast(`Mbushja u ruajt: ${(l/k*100).toLocaleString("de-DE",{maximumFractionDigits:1})} l/100 km`)};
 $("fList").addEventListener("click",e=>{const b=e.target.closest("[data-fdel]");if(!b)return;const old=(S.fills||[]).slice();S.fills=S.fills.filter(f=>f.id!==b.dataset.fdel);persist();carCalc();toast("U fshi",()=>{S.fills=old;persist();carCalc()})});
 ["cF","cPerSel"].forEach(k=>$(k).addEventListener("change",()=>{if(k==="cF"){$("cPr").value="";$("cPr").placeholder=String(FUEL0.p[$("cF").value]).replace(".",",")}carSave()}));
@@ -1464,7 +1488,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){salInit();shRender();evRender();heatInit();trustInit();remInit();histInit()}
+function moreInit(){salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1507,6 +1531,29 @@ function histInit(){HC.forEach(c=>{const sec=hSec(c);if(!sec||sec.querySelector(
    s.addEventListener("click",e=>{const o=e.target.closest("[data-hopen]"),x=e.target.closest("[data-hdel]");if(o){const h=S.hist.find(z=>z.id===o.dataset.hopen);if(h)hOpen(h)}if(x){const old=S.hist.slice();S.hist=S.hist.filter(z=>z.id!==x.dataset.hdel);persist();hRender();toast("U fshi",()=>{S.hist=old;persist();hRender()})}})});
   hRender();["K","F","V","N"].forEach(calcClear)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hsave]");if(b)hSave(b.dataset.hsave)});
+// ===== Vetura: kilometrazhi, servisi, sigurimi, regjistrimi =====
+var VF=["vOdo","vKw","vSD","vSK","vSI","vSP","vID","vIP","vRD","vRP"];
+function vD(s){return s?new Date(s+"T00:00"):null}
+function vPlusY(s){const d=vD(s);if(!d)return null;d.setFullYear(d.getFullYear()+1);return d}
+function vDays(d){return Math.round((d-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5)}
+function vLeft(d){const n=vDays(d);return n<0?`<b style="color:var(--red)">ka skaduar para ${-n} ditësh</b>`:n===0?`<b style="color:var(--red)">skadon sot</b>`:n<=30?`<b style="color:#c98a10">edhe ${n} ditë</b>`:`edhe ${n} ditë`}
+function vEst(kw){const k=Math.min(150,Math.max(40,kw||0)),f=(k-40)/110;return{tpl:Math.round(80+f*220),road:Math.round(30+f*120)}}
+function vehCalc(){const V=S.veh||{};const odo=num(V.odo),kw=num(V.kw),sk=num(V.sk),si=num(V.si)||15000;const al=[];
+  if(odo>0&&sk>0){const nx=sk+si,left=nx-odo;$("vSvc").innerHTML=`Servisi i ardhshëm te <b>${nfmt(Math.round(nx))} km</b> · ${left<=0?`<b style="color:var(--red)">ka kaluar ${nfmt(-left)} km</b>`:left<=1000?`<b style="color:#c98a10">edhe ${nfmt(left)} km</b>`:`edhe ${nfmt(left)} km`}${V.sd?` · i fundit më ${fmtD(vD(V.sd))}`:""}`;if(left<=1000)al.push(left<=0?"Servisi ka kaluar":"Servisi për "+nfmt(left)+" km")}
+  else $("vSvc").textContent=sk>0?"Shkruaj km totale tani, që të dihet kur vjen servisi.":"Shkruaj km në servisin e fundit.";
+  const e=kw>0?vEst(kw):null,ie=vPlusY(V.id),re=vPlusY(V.rd);
+  $("vIns").innerHTML=(ie?`Skadon më <b>${fmtD(ie)}</b> · ${vLeft(ie)}`:"Shkruaj datën kur e bëre sigurimin.")+(e?`<br><small>Për ${kw} kW kushton rreth <b>${e.tpl} €</b> në vit (përafërsisht)</small>`:"<br><small>Shkruaj kW (në librezë, rubrika P.2) për ta parë çmimin e përafërt.</small>");
+  $("vReg").innerHTML=(re?`Skadon më <b>${fmtD(re)}</b> · ${vLeft(re)}`:"Shkruaj datën kur e regjistrove veturën.")+(e?`<br><small>Për ${kw} kW: taksa rrugore rreth ${e.road} € + kontrolli teknik 25–40 € = <b>${e.road+25}–${e.road+40} €</b>. Bashkë me sigurimin: rreth <b>${e.road+25+e.tpl}–${e.road+40+e.tpl} €</b>.</small>`:"");
+  if(ie&&vDays(ie)<=30)al.push("Sigurimi "+(vDays(ie)<0?"ka skaduar":"skadon për "+vDays(ie)+" ditë"));if(re&&vDays(re)<=30)al.push("Regjistrimi "+(vDays(re)<0?"ka skaduar":"skadon për "+vDays(re)+" ditë"));
+  $("vehAlert").innerHTML=al.length?`<div class="ufrom" style="background:#fff3d6;color:#7a4b00;border-radius:12px;padding:10px 12px;font-weight:800;margin:6px 0">⚠️ ${esc(al.join(" · "))}</div>`:""}
+function vehSave(){const V=S.veh||{};const m={vOdo:"odo",vKw:"kw",vSD:"sd",vSK:"sk",vSI:"si",vSP:"sp",vID:"id",vIP:"ip",vRD:"rd",vRP:"rp"};VF.forEach(k=>V[m[k]]=$(k).value);S.veh=V;
+  const ip=num(V.ip),rp=num(V.rp);if(ip>0&&$("cIns").value!==V.ip){$("cIns").value=V.ip;$("cIns").dispatchEvent(new Event("input",{bubbles:true}))}if(rp>0&&$("cReg").value!==V.rp){$("cReg").value=V.rp;$("cReg").dispatchEvent(new Event("input",{bubbles:true}))}
+  persist();vehCalc()}
+function vehInit(){const V=S.veh||{};const m={vOdo:"odo",vKw:"kw",vSD:"sd",vSK:"sk",vSI:"si",vSP:"sp",vID:"id",vIP:"ip",vRD:"rd",vRP:"rp"};VF.forEach(k=>$(k).value=V[m[k]]||"");vehCalc()}
+VF.forEach(k=>{$(k).addEventListener("change",vehSave);$(k).addEventListener("input",()=>{if($(k).type!=="date")vehSave()})});
+$("vCal").onclick=()=>{const V=S.veh||{},ev=[];const ie=vPlusY(V.id),re=vPlusY(V.rd);if(ie)ev.push(icsEv({uid:"veh-ins",date:ie,title:"Sigurimi i veturës skadon",desc:"Kujtesë nga Buxheti Im."}));if(re)ev.push(icsEv({uid:"veh-reg",date:re,title:"Regjistrimi i veturës skadon",desc:"Kujtesë nga Buxheti Im."}));
+  if(V.sd&&!(num(V.odo)>0)){}const sd=vD(V.sd);if(sd){const n=new Date(sd);n.setFullYear(n.getFullYear()+1);if(n>today)ev.push(icsEv({uid:"veh-svc",date:n,title:"Servisi i veturës (një vit nga i fundit)",desc:"Kontrollo edhe km: servis çdo "+(num(V.si)||15000)+" km."}))}
+  if(!ev.length){toast("Shkruaj së pari datat e sigurimit ose regjistrimit");return}icsSave("vetura-afatet.ics",ev)};
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -1528,7 +1575,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202611302207";
+<script>const APP_VER="202611302319";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
