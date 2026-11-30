@@ -1089,6 +1089,12 @@ $("store").textContent="Të dhënat ruhen në këtë pajisje.";
 }
 
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
+<script>const APP_VER="202611302057";
+if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
+async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
+  if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
+    try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
+    const t=document.getElementById("ttxt"),b=document.getElementById("toast");if(t&&b){t.textContent="Version i ri – po rifreskohet…";b.classList.add("on")}setTimeout(()=>location.reload(),900)}}catch(e){}}
+addEventListener("load",()=>setTimeout(checkVer,1500));document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkVer()});addEventListener("focus",checkVer);</script>
 </body>
 </html>
