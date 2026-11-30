@@ -392,7 +392,8 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
     <section class="card" style="grid-column:1/-1">
       <h2>📅 Afatet e pagesave</h2><p class="sub" id="dueSub">Faturat dhe këstet që duhen paguar çdo muaj.</p>
       <div id="dueList"></div>
-      <div class="links"><button id="dueAdd">+ Shto afat pagese</button></div>
+      <div class="links"><button id="dueAdd">+ Shto afat pagese</button><button id="dueCalAll">📅 Të gjitha në kalendar</button></div>
+      <p class="note" style="margin-top:6px">Me «📅 kalendar» telefoni të njofton një ditë para dhe në ditën e pagesës, edhe kur aplikacioni është i mbyllur.</p>
     </section>
     <section class="card">
       <h2>🎯 Synimet e kursimit</h2><p class="sub" id="glSub">Kurse për disa gjëra njëherësh.</p>
@@ -617,7 +618,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
   <div class="uin"><div><label for="dA">Shuma e zakonshme (€)</label><input class="fld" id="dA" inputmode="decimal" placeholder="p.sh. 45"></div><div><label for="dD">Dita e muajit</label><input class="fld" id="dD" inputmode="numeric" placeholder="1–31"></div></div>
   <label for="dC">Kategoria</label><select class="fld" id="dC"></select></div>
   <div class="row"><button class="btn g" data-close>Anulo</button><button class="btn p" id="dSave">Ruaj</button></div>
-  <div class="links"><button id="dDel" hidden style="color:var(--red)">Fshi këtë afat</button></div>
+  <div class="links"><button id="dCal" hidden>📅 Shto në kalendarin e telefonit</button><button id="dDel" hidden style="color:var(--red)">Fshi këtë afat</button></div>
 </div></div>
 <div class="sheet" id="sh-debt" role="dialog" aria-modal="true" aria-labelledby="debth"><div class="pane">
   <h2 id="debth">Borxh / hua</h2>
@@ -1258,13 +1259,13 @@ function dueRender(){const D=S.dues||[];const y=today.getFullYear(),m=today.getM
   $("dueList").innerHTML=rows.map(({d,dd,left,paid})=>{const c=catOf("out",d.cat);const st=paid?`<span style="color:var(--ok);font-weight:800">✔ E paguar ${esc(eur(paid.amt))}</span>`:left<0?`<span style="color:var(--red);font-weight:800">Ka skaduar para ${-left} ditësh</span>`:left===0?`<span style="color:var(--red);font-weight:800">Skadon sot</span>`:left<=3?`<span style="color:#c98a10;font-weight:800">Skadon për ${left} ditë</span>`:`<span>Më ${dd.getDate()} ${MONTHS[m].slice(0,3)} · për ${left} ditë</span>`;
     return `<div class="tx"><span class="dot" style="background:${c[2]}"></span><button class="nm" data-dedit="${esc(d.id)}" style="text-align:left;min-height:40px"><div class="t">${esc(d.name)}</div><div class="d">${st}</div></button><span class="v">${esc(eur(d.amt||0))}</span>${paid?`<button class="x" data-dun="${esc(d.id)}" aria-label="Anulo pagesën" style="font-size:16px">↺</button>`:`<button class="btn p" data-dpay="${esc(d.id)}" style="min-height:36px;padding:0 12px;font-size:14px">Paguaj</button>`}</div>`}).join("")||`<p class="empty">Shto faturat që i paguan çdo muaj – aplikacioni të tregon çka ka mbetur pa paguar dhe kur skadon.</p>`;
   const soon=unpaid.filter(r=>r.left<=3);const b=$("dueRemind");if(b){b.hidden=!soon.length;if(soon.length)$("dueRemTxt").textContent=soon.map(r=>`${r.d.name} (${r.left<0?"ka skaduar":r.left===0?"sot":"për "+r.left+" ditë"})`).join(" · ")}}
-$("dueAdd").onclick=()=>{dueEdit=null;$("dN").value="";$("dA").value="";$("dD").value="";$("dC").value="fatura";$("dDel").hidden=true;$("dueh").textContent="Afat i ri pagese";open("sh-due")};
+$("dueAdd").onclick=()=>{dueEdit=null;$("dN").value="";$("dA").value="";$("dD").value="";$("dC").value="fatura";$("dDel").hidden=true;$("dCal").hidden=true;$("dueh").textContent="Afat i ri pagese";open("sh-due")};
 $("dSave").onclick=()=>{const n=$("dN").value.trim(),a=num($("dA").value),d=Math.round(num($("dD").value));if(!n){toast("Shkruaj emrin");return}if(!(d>=1&&d<=31)){toast("Dita duhet të jetë 1–31");return}
   S.dues=S.dues||[];if(dueEdit){Object.assign(S.dues.find(x=>x.id===dueEdit),{name:n,amt:a>0?a:0,day:d,cat:$("dC").value})}else S.dues.push({id:"d"+Date.now().toString(36),name:n,amt:a>0?a:0,day:d,cat:$("dC").value});
   persist();closeAll();dueRender();toast("U ruajt")};
 $("dDel").onclick=()=>{const old=(S.dues||[]).slice();S.dues=S.dues.filter(x=>x.id!==dueEdit);persist();closeAll();dueRender();toast("U fshi",()=>{S.dues=old;persist();dueRender()})};
 $("dueList").addEventListener("click",e=>{const ed=e.target.closest("[data-dedit]"),py=e.target.closest("[data-dpay]"),un=e.target.closest("[data-dun]");const k=ymOf(today);
-  if(ed){const d=S.dues.find(x=>x.id===ed.dataset.dedit);dueEdit=d.id;$("dN").value=d.name;$("dA").value=d.amt?String(d.amt).replace(".",","):"";$("dD").value=d.day;$("dC").value=d.cat;$("dDel").hidden=false;$("dueh").textContent="Ndrysho afatin";open("sh-due")}
+  if(ed){const d=S.dues.find(x=>x.id===ed.dataset.dedit);dueEdit=d.id;$("dN").value=d.name;$("dA").value=d.amt?String(d.amt).replace(".",","):"";$("dD").value=d.day;$("dC").value=d.cat;$("dDel").hidden=false;$("dCal").hidden=false;$("dueh").textContent="Ndrysho afatin";open("sh-due")}
   if(py){const d=S.dues.find(x=>x.id===py.dataset.dpay);askAmt(`Paguaj: ${d.name}`,"Shkruaj shumën që pagove (mund të ndryshojë nga muaji në muaj).",d.amt,"Shëno edhe te shpenzimet e buxhetit",(v,bud)=>{
       S.duePaid=S.duePaid||{};S.duePaid[k]=S.duePaid[k]||{};let tid="";if(bud){tid="p"+Date.now().toString(36);S.tx.push({id:tid,d:ds(today),type:"out",cat:d.cat,amt:v,note:d.name})}
       S.duePaid[k][d.id]={amt:v,d:ds(today),tid};persist();render();dueRender();toast(`${d.name}: e paguar`)})}
@@ -1280,7 +1281,7 @@ function dbtRender(){const B=S.debts||[];const open_=B.filter(b=>!b.closed);cons
     return `<div class="cat" style="opacity:${b.closed?.55:1}"><span class="dot" style="background:${b.dir==="out"?"var(--ok)":"var(--red)"}"></span><span class="nm">${b.dir==="out"?"→ ":"← "}${esc(b.name)}${b.note?` <small style="color:var(--mute);font-weight:600">· ${esc(b.note)}</small>`:""}</span><span class="am">${esc(eur(left))} <small>/ ${esc(eur(b.amt))}</small></span>
       <span class="tr"><i style="width:${pc}%;background:${b.dir==="out"?"var(--ok)":"var(--red)"}"></i></span>
       <span style="grid-column:2/4;font-size:13px;color:var(--mute)">${b.dir==="out"?"I dhashë":"Më dha"} · ${dueT}</span>
-      <span style="grid-column:2/4" class="links">${b.closed?`<button data-breopen="${esc(b.id)}">Rihape</button>`:`<button data-bpay="${esc(b.id)}">${b.dir==="out"?"Më ktheu pjesë":"Ktheva pjesë"}</button><button data-bclose="${esc(b.id)}">U shlye krejt</button>`}<button data-bdel="${esc(b.id)}" style="color:var(--mute)">Fshi</button></span></div>`}).join("")||`<p class="empty">Asnjë borxh. Shëno kujt i ke dhënë para ose kush të ka dhënë – që të mos harrohet.</p>`;
+      <span style="grid-column:2/4" class="links">${b.closed?`<button data-breopen="${esc(b.id)}">Rihape</button>`:`<button data-bpay="${esc(b.id)}">${b.dir==="out"?"Më ktheu pjesë":"Ktheva pjesë"}</button><button data-bclose="${esc(b.id)}">U shlye krejt</button>${b.due?`<button data-bcal="${esc(b.id)}">📅 Kalendar</button>`:""}`}<button data-bdel="${esc(b.id)}" style="color:var(--mute)">Fshi</button></span></div>`}).join("")||`<p class="empty">Asnjë borxh. Shëno kujt i ke dhënë para ose kush të ka dhënë – që të mos harrohet.</p>`;
   $("dbtShowClosed").textContent=showClosed?"Fshih të mbyllurat":`Shfaq të mbyllurat (${B.filter(b=>b.closed).length})`}
 $("bDir").addEventListener("click",e=>{const b=e.target.closest("[data-bd]");if(!b)return;bDirSel=b.dataset.bd;document.querySelectorAll("#bDir button").forEach(x=>x.classList.toggle("on",x===b))});
 $("dbtAdd").onclick=()=>{["bN","bA","bDue","bNote"].forEach(k=>$(k).value="");open("sh-debt")};
@@ -1290,6 +1291,7 @@ $("dbtShowClosed").onclick=()=>{showClosed=!showClosed;dbtRender()};
 $("dbtList").addEventListener("click",e=>{const g=a=>e.target.closest(`[${a}]`);const find=id=>S.debts.find(x=>x.id===id);let b;
   if(b=g("data-bpay")){const d=find(b.dataset.bpay);askAmt(d.dir==="out"?`${d.name} më ktheu`:`I ktheva ${d.name}`,`Mbetet: ${eur(dbtLeft(d))}`,"",null,v=>{d.paid.push({d:ds(today),amt:Math.min(v,dbtLeft(d))});if(dbtLeft(d)<=0.004)d.closed=true;persist();dbtRender();toast(d.closed?"Borxhi u shlye 🎉":"U shënua")})}
   if(b=g("data-bclose")){const d=find(b.dataset.bclose);const old=JSON.stringify(d);const l=dbtLeft(d);if(l>0)d.paid.push({d:ds(today),amt:l});d.closed=true;persist();dbtRender();toast("Borxhi u shlye 🎉",()=>{Object.assign(d,JSON.parse(old));persist();dbtRender()})}
+  if(b=g("data-bcal")){const d=find(b.dataset.bcal);calDebt(d)}
   if(b=g("data-breopen")){const d=find(b.dataset.breopen);d.closed=false;persist();dbtRender()}
   if(b=g("data-bdel")){const old=S.debts.slice();S.debts=S.debts.filter(x=>x.id!==b.dataset.bdel);persist();dbtRender();toast("U fshi",()=>{S.debts=old;persist();dbtRender()})}});
 // --- goals
@@ -1461,6 +1463,23 @@ $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",r
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
 function moreInit(){salInit();shRender();evRender();heatInit();trustInit();remInit()}
 
+// ===== Kalendari (.ics) =====
+function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+function icsD(d){return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`}
+function icsEv({uid,date,title,desc,rrule}){const n=new Date(date);n.setDate(n.getDate()+1);const st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  return ["BEGIN:VEVENT","UID:"+uid+"@buxheti-im","DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+icsD(date),"DTEND;VALUE=DATE:"+icsD(n),rrule?"RRULE:"+rrule:"","SUMMARY:"+icsEsc(title),desc?"DESCRIPTION:"+icsEsc(desc):"","TRANSP:TRANSPARENT",
+   "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(title+" – nesër"),"TRIGGER:-PT15H","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(title+" – sot"),"TRIGGER:PT9H","END:VALARM","END:VEVENT"].filter(Boolean).join("\r\n")}
+function icsSave(name,evs){const txt=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Buxheti Im//SQ","CALSCALE:GREGORIAN","METHOD:PUBLISH",...evs,"END:VCALENDAR"].join("\r\n");
+  const blob=new Blob([txt],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob);const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios&&(navigator.standalone||matchMedia("(display-mode: standalone)").matches)){window.open(url,"_blank")}else{const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+  setTimeout(()=>URL.revokeObjectURL(url),60000);toast("Hape dhe zgjidh «Shto në kalendar»")}
+function dueEv(d){const t=new Date(today.getFullYear(),today.getMonth(),today.getDate());let x=dueDate(d,t.getFullYear(),t.getMonth());if(x<t)x=dueDate(d,t.getFullYear(),t.getMonth()+1);
+  return icsEv({uid:"due-"+d.id,date:x,title:`Pagesa: ${d.name}${d.amt?" ("+eur(d.amt)+")":""}`,desc:"Kujtesë nga Buxheti Im. Shëno pagesën te aplikacioni kur ta paguash.",rrule:d.day>28?"FREQ=MONTHLY;BYMONTHDAY=-1":"FREQ=MONTHLY;BYMONTHDAY="+d.day})}
+function fname(n){return(n||"kujtese").normalize("NFD").replace(/[^\w]+/g,"-").replace(/^-|-$/g,"").toLowerCase().slice(0,30)||"kujtese"}
+$("dCal").onclick=()=>{const d=(S.dues||[]).find(x=>x.id===dueEdit);if(d)icsSave("pagesa-"+fname(d.name)+".ics",[dueEv(d)])};
+$("dueCalAll").onclick=()=>{const D=S.dues||[];if(!D.length){toast("Shto së pari afatet e pagesave");return}icsSave("afatet-e-pagesave.ics",D.map(dueEv))};
+function calDebt(b){const left=dbtLeft(b);const title=b.dir==="out"?`${b.name} duhet të ta kthejë borxhin (${eur(left)})`:`Kthe borxhin te ${b.name} (${eur(left)})`;
+  icsSave("borxhi-"+fname(b.name)+".ics",[icsEv({uid:"debt-"+b.id,date:new Date(b.due+"T00:00"),title,desc:"Kujtesë nga Buxheti Im."+(b.note?" "+b.note:"")})])}
 let tab="B";function showTab(t){tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -1482,7 +1501,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202611302144";
+<script>const APP_VER="202611302147";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
