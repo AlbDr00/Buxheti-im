@@ -1063,7 +1063,12 @@ $("wxGeo").onclick=()=>{if(!navigator.geolocation){toast("Vendndodhja nuk mbësh
   navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},()=>toast("Vendndodhja nuk u lejua – zgjidh qytetin nga lista"),{timeout:8000})};
 $("wxRef").onclick=()=>wxLoad(true);
 clockTick();setInterval(clockTick,15000);wxShow();
-if(!wxCity()&&navigator.geolocation){try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},()=>{},{timeout:6000})}catch(e){}}else wxLoad(false);
+{let asked=null;try{asked=localStorage.getItem("bx_geoAsked")}catch(e){}
+  const def=()=>{if(!wxCity())wxSet({n:"Prishtinë",la:42.6629,lo:21.1655})};
+  if(wxCity())wxLoad(false);
+  else if(!asked&&navigator.geolocation){try{localStorage.setItem("bx_geoAsked","1")}catch(e){}
+    try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},def,{timeout:8000,maximumAge:864e5})}catch(e){def()}}
+  else def()}
 setInterval(()=>wxLoad(false),30*60e3);
 
 
@@ -1108,7 +1113,7 @@ $("store").textContent="Të dhënat ruhen në këtë pajisje.";
 }
 
 </script>
-<script>const APP_VER="202611302111";
+<script>const APP_VER="202611302126";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
