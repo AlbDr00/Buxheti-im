@@ -131,7 +131,7 @@ main{padding:0 max(5vw,16px);max-width:1100px;margin:0 auto}
 details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;color:var(--pinkd);min-height:44px;display:flex;align-items:center}
 .amt2{width:100%;border-collapse:collapse;font-size:14px}.amt2 th,.amt2 td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.amt2 th:first-child,.amt2 td:first-child{text-align:left}
 .amt2 th{color:var(--mute);font-weight:700;font-size:13px}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:6}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:6}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mute);min-height:52px;justify-content:center;border-radius:12px}
 .tabs button.on{color:var(--ink);background:var(--bg)}.tabs svg{width:22px;height:22px}
 .tabs button.on svg{color:var(--pinkd)}
@@ -173,6 +173,10 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .hero.heroTop{border-radius:0;padding-bottom:14px}
 .hero.heroBody{padding-top:2px!important}
 .stick .tbar{padding-bottom:16px}
+.glgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.glc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:8px}
+.glc .bar{height:8px;margin-top:4px}
+@media(max-width:420px){.tabs button{font-size:11px}.tabs svg{width:20px;height:20px}}
 .sum4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .sum4 button{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;display:block;width:100%}
 .sum4 button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
@@ -193,7 +197,8 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 <body>
 <div class="stick">
 <div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><button id="tsWx" aria-label="Moti"></button></div>
-<header class="tbar" id="tbarK" hidden><h1>Paga dhe <span>kredia</span></h1><p>Paga bruto ↔ neto sipas ligjit në Kosovë, dhe kësti i kredisë.</p></header>
+<header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>depozita</span></h1><p>Paga bruto ↔ neto sipas ligjit në Kosovë, kësti i kredisë dhe interesi në bankë.</p></header>
+<header class="tbar" id="tbarP" hidden><h1>Plane dhe <span>afate</span></h1><p>Pagesat e muajit, synimet e kursimit dhe borxhet.</p></header>
 <header class="tbar" id="tbarF" hidden><h1>Rryma dhe <span>uji</span></h1><p>Sa del fatura sipas tarifave zyrtare të ZRRE-së dhe ARRU-së.</p></header>
 <header class="tbar" id="tbarV" hidden><h1>Vetura <span>ime</span></h1><p>Çmimet e karburantit dhe sa të kushton vetura në muaj.</p></header>
 <header class="tbar" id="tbarN" hidden><h1>Monedhat dhe <span>njësitë</span></h1><p>Valutat, ari e argjendi dhe çdo njësi matëse.</p></header>
@@ -217,6 +222,10 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 
 <main id="pgBm">
   <div class="cols">
+    <section class="card" id="dueRemind" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
+      <h2>📅 Pagesa që skadojnë</h2><p class="sub" id="dueRemTxt" style="font-size:15px;color:var(--ink)"></p>
+      <div class="links"><button id="dueRemGo">Shiko afatet →</button></div>
+    </section>
     <section class="card" id="bkRemind" style="grid-column:1/-1;border:2px solid var(--pinkd)" hidden>
       <h2>🛟 Ruaj kopjen e të dhënave</h2>
       <p class="sub" id="bkRemTxt" style="font-size:15px;color:var(--ink)"></p>
@@ -224,6 +233,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
     </section>
     <section class="card" id="welcome" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
       <h2>Mirë se erdhe në Buxheti Im 👋</h2>
+      <p class="sub" style="font-size:15px;color:var(--ink)">🔒 <b>Të dhënat e tua mbeten vetëm në këtë telefon.</b> Nuk ka llogari, nuk ka server – askush, as ne, nuk i sheh shifrat e tua.</p>
       <p class="sub" style="font-size:15px;color:var(--ink)">Fillo me tre hapa të thjeshtë:</p>
       <div class="links" style="flex-direction:column;align-items:stretch;gap:4px;text-align:left">
         <button id="w1" style="text-align:left">1. Vendos planin mujor (sa mendon të shpenzosh)</button>
@@ -259,12 +269,24 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <h2>Lëvizjet</h2>
       <p class="sub" id="txsub">Të gjitha hyrjet dhe daljet</p>
       <div id="txs"></div>
-      <div class="links"><button id="copyCsv">Kopjo si tabelë (Excel)</button><button id="clearSample" hidden>Fshi shembujt</button><button id="openReset">Rifillo buxhetin</button></div>
-      <p class="note" id="store">Të dhënat ruhen…</p>
+      <div class="links"><button id="repPdf">📄 Raporti i muajit (PDF)</button><button id="repCsv">📊 Excel (CSV)</button><button id="copyCsv">Kopjo si tabelë</button><button id="clearSample" hidden>Fshi shembujt</button><button id="openReset">Rifillo buxhetin</button></div>
+      <p class="note" id="store">🔒 Të dhënat ruhen vetëm në këtë pajisje – askush tjetër nuk i sheh.</p>
     </section>
     <section class="card">
       <h2>🔁 Çdo muaj</h2><p class="sub" id="recSub"></p>
       <div id="recList"></div>
+    </section>
+    <section class="card" id="privCard">
+      <h2>🔒 Privatësia jote</h2>
+      <p style="margin:6px 0 10px"><b>Të dhënat e tua financiare janë vetëm të tuat.</b> Gjithçka që shkruan – paga, shpenzimet, borxhet, kursimet – ruhet vetëm në këtë pajisje. Nuk dërgohet askund dhe askush nuk mund ta shohë, as ne që e kemi bërë aplikacionin.</p>
+      <ul style="margin:0;padding-left:20px;line-height:1.6;font-size:15px">
+        <li>Pa llogari, pa email, pa fjalëkalim.</li>
+        <li>Pa reklama dhe pa ndjekje (tracking).</li>
+        <li>Kopjen rezervë e ruan vetë ti, ku të duash.</li>
+        <li>Te interneti lidhet vetëm për: <b>motin</b> (qyteti yt), <b>kursin e valutave</b> dhe <b>çmimin e arit</b> – pa asnjë të dhënë tënde personale.</li>
+        <li><b>Mendimi</b> që na dërgon vjen te ne vetëm nëse e shkruan dhe e dërgon vetë.</li>
+      </ul>
+      <div class="links"><a href="privatesia.html" style="color:var(--pinkd);font-weight:800;padding:10px 4px;display:inline-block">Lexo politikën e plotë të privatësisë →</a></div>
     </section>
     <section class="card" id="fbCard">
       <h2>💬 Na thuaj mendimin</h2><p class="sub">Çka të pëlqen, çka mungon, apo ndonjë gabim që e ke vërejtur? Çdo mendim na ndihmon ta bëjmë aplikacionin më të mirë.</p>
@@ -295,6 +317,31 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <div class="lres" style="margin-top:12px"><div class="lab" id="sLab">Paga neto (në dorë)</div><div class="big" id="sNet">–</div><div id="sRows" style="margin-top:8px"></div>
         <button class="btn" id="sUse">Shtoje si pagë mujore te buxheti</button></div>
     </section>
+    <section class="card" style="grid-column:1/-1" id="depCard">
+      <h2>🏦 Kalkulatori i depozitës / kursimit</h2><p class="sub">Sa fiton nëse i lë paret në bankë me interes, ose kursen çdo muaj.</p>
+      <div class="loan">
+        <div class="lf">
+          <label for="pP">Shuma fillestare (€)</label><input class="fld" id="pP" inputmode="decimal" placeholder="p.sh. 5000">
+          <label for="pM">Shtesa çdo muaj (€) <small>– opsionale</small></label><input class="fld" id="pM" inputmode="decimal" placeholder="0">
+          <label for="pR">Norma e interesit vjetore (%)</label><input class="fld" id="pR" inputmode="decimal" placeholder="p.sh. 3,5">
+          <label for="pN">Afati (muaj)</label><input class="fld" id="pN" inputmode="numeric" placeholder="p.sh. 24">
+          <div class="lchips" id="pNc"></div>
+          <label for="pT">Tatimi në interes (%) <small>– kontrollo me bankën</small></label><input class="fld" id="pT" inputmode="decimal" placeholder="10">
+          <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="pC" checked style="width:22px;height:22px"> Interesi shtohet çdo muaj (kapitalizim)</label>
+        </div>
+        <div class="lres">
+          <div class="lab">Në fund do të kesh</div><div class="big" id="pTot">–</div>
+          <div class="lsplit"><i id="pbA" style="background:#7bc47f"></i><i id="pbI" style="background:var(--gold)"></i></div>
+          <div class="lrow"><span><span class="dot" style="background:#7bc47f;display:inline-block;margin-right:6px"></span>Paret e tua</span><b id="pDep">–</b></div>
+          <div class="lrow"><span><span class="dot" style="background:var(--gold);display:inline-block;margin-right:6px"></span>Interesi neto</span><b id="pInt">–</b></div>
+          <div class="lrow"><span>Interesi bruto</span><b id="pGross">–</b></div>
+          <div class="lrow"><span>Tatimi në interes</span><b id="pTax">–</b></div>
+          <div class="lrow" style="border-top:1px solid #ffffff30;margin-top:4px;padding-top:6px"><span>Fitimi mesatar në muaj</span><b id="pPerM">–</b></div>
+        </div>
+      </div>
+      <details class="am"><summary>Sipas viteve</summary><div class="scroll"><table class="amt2" id="pTab"></table></div></details>
+      <p class="note">Llogaritje e përafërt. Normat dhe tatimi ndryshojnë sipas bankës dhe llojit të depozitës.</p>
+    </section>
     <section class="card" style="grid-column:1/-1" id="loanCard">
       <h2>Kalkulatori i kredisë</h2><p class="sub">Sa del kësti mujor dhe sa paguan gjithsej me kamatë.</p>
       <div class="loan">
@@ -323,6 +370,24 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <details class="am"><summary>Plani i pagesës muaj pas muaji</summary><div class="scroll" style="max-height:420px;overflow:auto"><table class="amt2" id="lTabM"></table></div></details>
       <details class="am"><summary>Përmbledhje sipas viteve</summary><div class="scroll"><table class="amt2" id="lTab"></table></div></details>
       <p class="note">Llogaritja është për këste të barabarta (si zakonisht në banka). Shuma e saktë mund të ndryshojë pak sipas bankës.</p>
+    </section>
+</div></main>
+<main id="pgP" hidden><div class="cols">
+    <section class="card" style="grid-column:1/-1">
+      <h2>📅 Afatet e pagesave</h2><p class="sub" id="dueSub">Faturat dhe këstet që duhen paguar çdo muaj.</p>
+      <div id="dueList"></div>
+      <div class="links"><button id="dueAdd">+ Shto afat pagese</button></div>
+    </section>
+    <section class="card">
+      <h2>🎯 Synimet e kursimit</h2><p class="sub" id="glSub">Kurse për disa gjëra njëherësh.</p>
+      <div id="glList" class="glgrid"></div>
+      <div class="links"><button id="glAdd">+ Shto synim</button></div>
+    </section>
+    <section class="card">
+      <h2>🤝 Borxhet dhe huatë</h2>
+      <div class="stats" id="dbtSum" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      <div id="dbtList" style="margin-top:6px"></div>
+      <div class="links"><button id="dbtAdd">+ Shto borxh / hua</button><button id="dbtShowClosed">Shfaq të mbyllurat</button></div>
     </section>
 </div></main>
 <main id="pgF" hidden><div class="cols">
@@ -440,6 +505,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 <button class="fab" id="add">+ Shto</button>
 <nav class="tabs" aria-label="Seksionet">
   <button data-tab="B" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3"/><circle cx="16" cy="13" r="1.5"/></svg>Buxheti</button>
+  <button data-tab="P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>Plane</button>
   <button data-tab="K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>Paga</button>
   <button data-tab="F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Faturat</button>
   <button data-tab="V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M5 12h14"/></svg>Vetura</button>
@@ -498,6 +564,36 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
   <div class="row"><button class="btn g" id="wxGeo">📍 Vendndodhja ime</button><button class="btn g" id="wxRef">↻ Rifresko</button></div>
   <p class="note" id="wxInfo"></p>
   <div class="row"><button class="btn p" data-close>Mbyll</button></div>
+</div></div>
+<div class="sheet" id="sh-due" role="dialog" aria-modal="true" aria-labelledby="dueh"><div class="pane">
+  <h2 id="dueh">Afat pagese</h2><p class="sub">P.sh. rryma më 15, interneti më 1, kësti më 20.</p>
+  <div class="lf"><label for="dN">Emri</label><input class="fld" id="dN" maxlength="40" placeholder="p.sh. Rryma (KESCO)">
+  <div class="uin"><div><label for="dA">Shuma e zakonshme (€)</label><input class="fld" id="dA" inputmode="decimal" placeholder="p.sh. 45"></div><div><label for="dD">Dita e muajit</label><input class="fld" id="dD" inputmode="numeric" placeholder="1–31"></div></div>
+  <label for="dC">Kategoria</label><select class="fld" id="dC"></select></div>
+  <div class="row"><button class="btn g" data-close>Anulo</button><button class="btn p" id="dSave">Ruaj</button></div>
+  <div class="links"><button id="dDel" hidden style="color:var(--red)">Fshi këtë afat</button></div>
+</div></div>
+<div class="sheet" id="sh-debt" role="dialog" aria-modal="true" aria-labelledby="debth"><div class="pane">
+  <h2 id="debth">Borxh / hua</h2>
+  <div class="seg" id="bDir"><button data-bd="out" class="on">I dhashë dikujt</button><button data-bd="in">Më dha dikush</button></div>
+  <div class="lf"><label for="bN">Personi</label><input class="fld" id="bN" maxlength="40" placeholder="p.sh. Arbeni">
+  <div class="uin"><div><label for="bA">Shuma (€)</label><input class="fld" id="bA" inputmode="decimal" placeholder="p.sh. 200"></div><div><label for="bDue">Afati i kthimit</label><input class="fld" id="bDue" type="date"></div></div>
+  <label for="bNote">Shënim (opsionale)</label><input class="fld" id="bNote" maxlength="60" placeholder="p.sh. për veturën"></div>
+  <div class="row"><button class="btn g" data-close>Anulo</button><button class="btn p" id="bSave">Ruaj</button></div>
+</div></div>
+<div class="sheet" id="sh-goal2" role="dialog" aria-modal="true" aria-labelledby="g2h"><div class="pane">
+  <h2 id="g2h">Synim i ri kursimi</h2>
+  <div class="lf"><label for="gN">Për çka kursen?</label><input class="fld" id="gN" maxlength="40" placeholder="p.sh. Pushimet në verë">
+  <div class="uin"><div><label for="gT">Sa të duhen (€)</label><input class="fld" id="gT" inputmode="decimal" placeholder="p.sh. 1500"></div><div><label for="gD">Deri kur</label><input class="fld" id="gD" type="date"></div></div>
+  <label>Figura</label><div class="figs" id="gFigs"></div></div>
+  <div class="row"><button class="btn g" data-close>Anulo</button><button class="btn p" id="gSave">Ruaj</button></div>
+  <div class="links"><button id="gDel" hidden style="color:var(--red)">Fshi këtë synim</button></div>
+</div></div>
+<div class="sheet" id="sh-amt" role="dialog" aria-modal="true" aria-labelledby="amth"><div class="pane">
+  <h2 id="amth">Shuma</h2><p class="sub" id="amtSub"></p>
+  <input class="amt" id="amtIn" inputmode="decimal" aria-label="Shuma në euro">
+  <label id="amtBudL" style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700"><input type="checkbox" id="amtBud" checked style="width:22px;height:22px"> <span id="amtBudT">Shëno edhe te shpenzimet e buxhetit</span></label>
+  <div class="row"><button class="btn g" data-close>Anulo</button><button class="btn p" id="amtOk">Ruaj</button></div>
 </div></div>
 <div class="toast" id="toast"><span id="ttxt"></span><button id="undo" hidden>Kthe</button></div>
 
@@ -1092,28 +1188,147 @@ function welcome(){$("welcome").hidden=!!(S.tx.length||Object.values(S.plans).so
 $("w1").onclick=()=>$("openPlan").click();$("w2").onclick=()=>$("add").click();$("w3").onclick=()=>$("openGoal").click();
 $("gtxt").onclick=()=>$("openGoal").click();
 
+// ===== Plane: afatet, borxhet, synimet; depozita; raporti =====
+const ymOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+let amtCb=null;
+function askAmt(title,sub,def,budLabel,cb){$("amth").textContent=title;$("amtSub").textContent=sub||"";$("amtIn").value=def?String(def).replace(".",","):"";$("amtBudL").hidden=!budLabel;if(budLabel){$("amtBudT").textContent=budLabel;$("amtBud").checked=true}amtCb=cb;open("sh-amt");setTimeout(()=>{$("amtIn").focus();$("amtIn").select()},80)}
+$("amtOk").onclick=()=>{const v=num($("amtIn").value);if(!(v>0)){toast("Shkruaj një shumë");return}closeAll();const cb=amtCb;amtCb=null;if(cb)cb(Math.round(v*100)/100,!$("amtBudL").hidden&&$("amtBud").checked)};
+// --- dues
+let dueEdit=null;
+function dueDate(d,y,m){const x=new Date(y,m,1);x.setDate(Math.min(d.day,dim(x)));return x}
+function dueRender(){const D=S.dues||[];const y=today.getFullYear(),m=today.getMonth(),k=ymOf(today);const P=(S.duePaid||{})[k]||{};
+  const rows=D.map(d=>{const dd=dueDate(d,y,m),left=Math.round((dd-today)/864e5),paid=P[d.id];return{d,dd,left,paid}}).sort((a,b)=>(!!a.paid-!!b.paid)||(a.dd-b.dd));
+  const unpaid=rows.filter(r=>!r.paid),rest=unpaid.reduce((s,r)=>s+(r.d.amt||0),0);
+  $("dueSub").textContent=D.length?`${MONTHS[m]}: ${rows.length-unpaid.length} nga ${rows.length} të paguara · mbeten ${eur(rest)}`:"Faturat dhe këstet që duhen paguar çdo muaj.";
+  $("dueList").innerHTML=rows.map(({d,dd,left,paid})=>{const c=catOf("out",d.cat);const st=paid?`<span style="color:var(--ok);font-weight:800">✔ E paguar ${esc(eur(paid.amt))}</span>`:left<0?`<span style="color:var(--red);font-weight:800">Ka skaduar para ${-left} ditësh</span>`:left===0?`<span style="color:var(--red);font-weight:800">Skadon sot</span>`:left<=3?`<span style="color:#c98a10;font-weight:800">Skadon për ${left} ditë</span>`:`<span>Më ${dd.getDate()} ${MONTHS[m].slice(0,3)} · për ${left} ditë</span>`;
+    return `<div class="tx"><span class="dot" style="background:${c[2]}"></span><button class="nm" data-dedit="${esc(d.id)}" style="text-align:left;min-height:40px"><div class="t">${esc(d.name)}</div><div class="d">${st}</div></button><span class="v">${esc(eur(d.amt||0))}</span>${paid?`<button class="x" data-dun="${esc(d.id)}" aria-label="Anulo pagesën" style="font-size:16px">↺</button>`:`<button class="btn p" data-dpay="${esc(d.id)}" style="min-height:36px;padding:0 12px;font-size:14px">Paguaj</button>`}</div>`}).join("")||`<p class="empty">Shto faturat që i paguan çdo muaj – aplikacioni të tregon çka ka mbetur pa paguar dhe kur skadon.</p>`;
+  const soon=unpaid.filter(r=>r.left<=3);const b=$("dueRemind");if(b){b.hidden=!soon.length;if(soon.length)$("dueRemTxt").textContent=soon.map(r=>`${r.d.name} (${r.left<0?"ka skaduar":r.left===0?"sot":"për "+r.left+" ditë"})`).join(" · ")}}
+$("dueAdd").onclick=()=>{dueEdit=null;$("dN").value="";$("dA").value="";$("dD").value="";$("dC").value="fatura";$("dDel").hidden=true;$("dueh").textContent="Afat i ri pagese";open("sh-due")};
+$("dSave").onclick=()=>{const n=$("dN").value.trim(),a=num($("dA").value),d=Math.round(num($("dD").value));if(!n){toast("Shkruaj emrin");return}if(!(d>=1&&d<=31)){toast("Dita duhet të jetë 1–31");return}
+  S.dues=S.dues||[];if(dueEdit){Object.assign(S.dues.find(x=>x.id===dueEdit),{name:n,amt:a>0?a:0,day:d,cat:$("dC").value})}else S.dues.push({id:"d"+Date.now().toString(36),name:n,amt:a>0?a:0,day:d,cat:$("dC").value});
+  persist();closeAll();dueRender();toast("U ruajt")};
+$("dDel").onclick=()=>{const old=(S.dues||[]).slice();S.dues=S.dues.filter(x=>x.id!==dueEdit);persist();closeAll();dueRender();toast("U fshi",()=>{S.dues=old;persist();dueRender()})};
+$("dueList").addEventListener("click",e=>{const ed=e.target.closest("[data-dedit]"),py=e.target.closest("[data-dpay]"),un=e.target.closest("[data-dun]");const k=ymOf(today);
+  if(ed){const d=S.dues.find(x=>x.id===ed.dataset.dedit);dueEdit=d.id;$("dN").value=d.name;$("dA").value=d.amt?String(d.amt).replace(".",","):"";$("dD").value=d.day;$("dC").value=d.cat;$("dDel").hidden=false;$("dueh").textContent="Ndrysho afatin";open("sh-due")}
+  if(py){const d=S.dues.find(x=>x.id===py.dataset.dpay);askAmt(`Paguaj: ${d.name}`,"Shkruaj shumën që pagove (mund të ndryshojë nga muaji në muaj).",d.amt,"Shëno edhe te shpenzimet e buxhetit",(v,bud)=>{
+      S.duePaid=S.duePaid||{};S.duePaid[k]=S.duePaid[k]||{};let tid="";if(bud){tid="p"+Date.now().toString(36);S.tx.push({id:tid,d:ds(today),type:"out",cat:d.cat,amt:v,note:d.name})}
+      S.duePaid[k][d.id]={amt:v,d:ds(today),tid};persist();render();dueRender();toast(`${d.name}: e paguar`)})}
+  if(un){const p=S.duePaid[k][un.dataset.dun];if(p&&p.tid)S.tx=S.tx.filter(t=>t.id!==p.tid);delete S.duePaid[k][un.dataset.dun];persist();render();dueRender();toast("Pagesa u anulua")}});
+// --- debts
+let bDirSel="out",showClosed=false;
+const dbtLeft=b=>Math.max(0,b.amt-(b.paid||[]).reduce((s,p)=>s+p.amt,0));
+function dbtRender(){const B=S.debts||[];const open_=B.filter(b=>!b.closed);const owedToMe=open_.filter(b=>b.dir==="out").reduce((s,b)=>s+dbtLeft(b),0),iOwe=open_.filter(b=>b.dir==="in").reduce((s,b)=>s+dbtLeft(b),0);
+  $("dbtSum").innerHTML=`<div><small>Të tjerët të kanë borxh</small><b style="color:var(--ok)">${esc(eur(owedToMe))}</b></div><div><small>Ti ke borxh</small><b style="color:var(--red)">${esc(eur(iOwe))}</b></div>`;
+  const L=B.filter(b=>showClosed||!b.closed).sort((a,b)=>(a.closed-b.closed)||((a.due||"9")>(b.due||"9")?1:-1));
+  $("dbtList").innerHTML=L.map(b=>{const left=dbtLeft(b),pd=b.amt-left,pc=b.amt?pd/b.amt*100:0;const dl=b.due?Math.round((new Date(b.due+"T00:00")-today)/864e5):null;
+    const dueT=b.closed?"✔ E mbyllur":b.due?(dl<0?`<span style="color:var(--red);font-weight:800">Afati kaloi para ${-dl} ditësh</span>`:`Afati: ${esc(fmtD(new Date(b.due+"T00:00")))}${dl<=7?` · <b>për ${dl} ditë</b>`:""}`):"Pa afat";
+    return `<div class="cat" style="opacity:${b.closed?.55:1}"><span class="dot" style="background:${b.dir==="out"?"var(--ok)":"var(--red)"}"></span><span class="nm">${b.dir==="out"?"→ ":"← "}${esc(b.name)}${b.note?` <small style="color:var(--mute);font-weight:600">· ${esc(b.note)}</small>`:""}</span><span class="am">${esc(eur(left))} <small>/ ${esc(eur(b.amt))}</small></span>
+      <span class="tr"><i style="width:${pc}%;background:${b.dir==="out"?"var(--ok)":"var(--red)"}"></i></span>
+      <span style="grid-column:2/4;font-size:13px;color:var(--mute)">${b.dir==="out"?"I dhashë":"Më dha"} · ${dueT}</span>
+      <span style="grid-column:2/4" class="links">${b.closed?`<button data-breopen="${esc(b.id)}">Rihape</button>`:`<button data-bpay="${esc(b.id)}">${b.dir==="out"?"Më ktheu pjesë":"Ktheva pjesë"}</button><button data-bclose="${esc(b.id)}">U shlye krejt</button>`}<button data-bdel="${esc(b.id)}" style="color:var(--mute)">Fshi</button></span></div>`}).join("")||`<p class="empty">Asnjë borxh. Shëno kujt i ke dhënë para ose kush të ka dhënë – që të mos harrohet.</p>`;
+  $("dbtShowClosed").textContent=showClosed?"Fshih të mbyllurat":`Shfaq të mbyllurat (${B.filter(b=>b.closed).length})`}
+$("bDir").addEventListener("click",e=>{const b=e.target.closest("[data-bd]");if(!b)return;bDirSel=b.dataset.bd;document.querySelectorAll("#bDir button").forEach(x=>x.classList.toggle("on",x===b))});
+$("dbtAdd").onclick=()=>{["bN","bA","bDue","bNote"].forEach(k=>$(k).value="");open("sh-debt")};
+$("bSave").onclick=()=>{const n=$("bN").value.trim(),a=num($("bA").value);if(!n||!(a>0)){toast("Shkruaj personin dhe shumën");return}
+  (S.debts=S.debts||[]).push({id:"b"+Date.now().toString(36),dir:bDirSel,name:n,amt:Math.round(a*100)/100,due:$("bDue").value||"",note:$("bNote").value.trim(),d:ds(today),paid:[],closed:false});persist();closeAll();dbtRender();toast("U ruajt")};
+$("dbtShowClosed").onclick=()=>{showClosed=!showClosed;dbtRender()};
+$("dbtList").addEventListener("click",e=>{const g=a=>e.target.closest(`[${a}]`);const find=id=>S.debts.find(x=>x.id===id);let b;
+  if(b=g("data-bpay")){const d=find(b.dataset.bpay);askAmt(d.dir==="out"?`${d.name} më ktheu`:`I ktheva ${d.name}`,`Mbetet: ${eur(dbtLeft(d))}`,"",null,v=>{d.paid.push({d:ds(today),amt:Math.min(v,dbtLeft(d))});if(dbtLeft(d)<=0.004)d.closed=true;persist();dbtRender();toast(d.closed?"Borxhi u shlye 🎉":"U shënua")})}
+  if(b=g("data-bclose")){const d=find(b.dataset.bclose);const old=JSON.stringify(d);const l=dbtLeft(d);if(l>0)d.paid.push({d:ds(today),amt:l});d.closed=true;persist();dbtRender();toast("Borxhi u shlye 🎉",()=>{Object.assign(d,JSON.parse(old));persist();dbtRender()})}
+  if(b=g("data-breopen")){const d=find(b.dataset.breopen);d.closed=false;persist();dbtRender()}
+  if(b=g("data-bdel")){const old=S.debts.slice();S.debts=S.debts.filter(x=>x.id!==b.dataset.bdel);persist();dbtRender();toast("U fshi",()=>{S.debts=old;persist();dbtRender()})}});
+// --- goals
+let glEdit=null,glFig="jar";
+const glSaved=g=>(g.saved||[]).reduce((s,x)=>s+x.amt,0);
+function glRender(){const G=S.goals||[];const tot=G.reduce((s,g)=>s+glSaved(g),0),tg=G.reduce((s,g)=>s+g.target,0);
+  $("glSub").textContent=G.length?`Gjithsej: ${eur(tot)} nga ${eur(tg)}`:"Kurse për disa gjëra njëherësh.";
+  $("glList").innerHTML=G.map((g,i)=>{const s=glSaved(g),p=g.target?Math.min(1,s/g.target):0;let per="";if(g.dl&&s<g.target){const ml=Math.max(1,Math.round((new Date(g.dl+"T00:00")-today)/(864e5*30.44)));per=`${eur(Math.ceil((g.target-s)/ml))} në muaj deri më ${fmtD(new Date(g.dl+"T00:00"))}`}else if(s>=g.target)per="🎉 E arrite!";
+    return `<div class="glc"><button data-gedit="${esc(g.id)}" aria-label="Ndrysho" style="padding:0;min-height:0;width:100%;background:var(--plum);border-radius:14px"><svg viewBox="0 0 240 190" style="width:100%;display:block">${fig(g.fig||"jar",p,"g"+i)}</svg></button>
+      <b style="display:block;margin-top:6px">${esc(g.name)}</b><small style="color:var(--mute)">${esc(eur(s))} nga ${esc(eur(g.target))} · ${Math.round(p*100)}%</small>
+      <div class="bar" style="background:var(--line)"><i style="width:${p*100}%"></i></div><small style="display:block;color:var(--mute);min-height:18px">${esc(per)}</small>
+      <button class="btn p" data-gadd="${esc(g.id)}" style="width:100%;min-height:38px;margin-top:6px;font-size:14px">+ Shto para</button></div>`}).join("")||`<p class="empty" style="grid-column:1/-1">P.sh. pushime, veturë, shtëpi, shkolla e fëmijëve – secili me figurën e vet.</p>`}
+function glFigs(){$("gFigs").innerHTML=FIGS.map(([k,n],i)=>`<button data-gf="${k}" class="${glFig===k?"on":""}" aria-label="${esc(n)}"><svg viewBox="0 0 240 190">${fig(k,.6,"gf"+i)}</svg><small>${esc(n)}</small></button>`).join("")}
+$("gFigs").addEventListener("click",e=>{const b=e.target.closest("[data-gf]");if(b){glFig=b.dataset.gf;glFigs()}});
+$("glAdd").onclick=()=>{glEdit=null;glFig="jar";["gN","gT","gD"].forEach(k=>$(k).value="");$("gDel").hidden=true;$("g2h").textContent="Synim i ri kursimi";glFigs();open("sh-goal2")};
+$("gSave").onclick=()=>{const n=$("gN").value.trim(),t=num($("gT").value);if(!n||!(t>0)){toast("Shkruaj emrin dhe shumën");return}S.goals=S.goals||[];
+  if(glEdit)Object.assign(S.goals.find(g=>g.id===glEdit),{name:n,target:t,dl:$("gD").value||"",fig:glFig});else S.goals.push({id:"g"+Date.now().toString(36),name:n,target:t,dl:$("gD").value||"",fig:glFig,saved:[]});
+  persist();closeAll();glRender();toast("U ruajt")};
+$("gDel").onclick=()=>{const old=S.goals.slice();S.goals=S.goals.filter(g=>g.id!==glEdit);persist();closeAll();glRender();toast("U fshi",()=>{S.goals=old;persist();glRender()})};
+$("glList").addEventListener("click",e=>{const ed=e.target.closest("[data-gedit]"),ad=e.target.closest("[data-gadd]");
+  if(ed){const g=S.goals.find(x=>x.id===ed.dataset.gedit);glEdit=g.id;glFig=g.fig||"jar";$("gN").value=g.name;$("gT").value=String(g.target).replace(".",",");$("gD").value=g.dl||"";$("gDel").hidden=false;$("g2h").textContent="Ndrysho synimin";glFigs();open("sh-goal2")}
+  if(ad){const g=S.goals.find(x=>x.id===ad.dataset.gadd);askAmt(`Shto para: ${g.name}`,`Ke ${eur(glSaved(g))} nga ${eur(g.target)}. Për të hequr para, shkruaj shumë me minus te «Ndrysho».`,"","Shëno edhe si «Kursimet» te buxheti",(v,bud)=>{
+      g.saved.push({d:ds(today),amt:v});if(bud)S.tx.push({id:"k"+Date.now().toString(36),d:ds(today),type:"out",cat:"kursim",amt:v,note:"Për: "+g.name});persist();render();glRender();
+      if(glSaved(g)>=g.target)toast(`🎉 E arrite synimin «${g.name}»!`);else toast("U shtua")})}});
+// --- deposit
+function depCalc(){const P=Math.max(0,num($("pP").value)||0),M=Math.max(0,num($("pM").value)||0),R=Math.max(0,num($("pR").value)||0)/100,N=Math.round(num($("pN").value)||0),T=$("pT").value===""?10:Math.max(0,num($("pT").value)||0),comp=$("pC").checked;
+  $("pNc").innerHTML=[6,12,24,36,60].map(m=>`<button data-pn="${m}" class="${m===N?"on":""}">${m%12?m+" muaj":(m/12)+(m===12?" vit":" vjet")}</button>`).join("");
+  if(!(N>0)||!(P>0||M>0)){["pTot","pDep","pInt","pGross","pTax","pPerM"].forEach(k=>$(k).textContent="–");$("pTab").innerHTML="";$("pbA").style.width="0";$("pbI").style.width="0";return}
+  let bal=P,dep=P,gross=0,simpleBase=0;const rows=[];let yd=0,yi=0;
+  for(let k=1;k<=N;k++){const i=comp?bal*R/12:0;if(!comp)simpleBase+=bal*R/12;bal+=i*(comp?1-T/100:1)*(comp?1:0);gross+=comp?i:0;bal+=M;dep+=M;yd+=M;yi+=comp?i*(1-T/100):0;if(k%12===0||k===N){rows.push([Math.ceil(k/12),dep,bal]);yd=0;yi=0}}
+  if(!comp){gross=simpleBase;bal=dep+gross*(1-T/100);rows[rows.length-1][2]=bal}
+  const tax=gross*T/100,net=gross-tax;
+  $("pTot").textContent=e2(dep+net);$("pDep").textContent=e2(dep);$("pInt").textContent=e2(net);$("pGross").textContent=e2(gross);$("pTax").textContent=e2(tax);$("pPerM").textContent=e2(net/N);
+  const tt=dep+net;$("pbA").style.width=(tt?dep/tt*100:0)+"%";$("pbI").style.width=(tt?net/tt*100:0)+"%";
+  $("pTab").innerHTML=`<thead><tr><th>Viti</th><th>Paret e tua</th><th>Gjendja</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(e2(r[1]))}</td><td>${esc(e2(r[2]))}</td></tr>`).join("")+`</tbody>`;
+  S.dep={P:$("pP").value,M:$("pM").value,R:$("pR").value,N:$("pN").value,T:$("pT").value,C:comp};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+["pP","pM","pR","pN","pT"].forEach(k=>$(k).addEventListener("input",depCalc));$("pC").addEventListener("change",depCalc);
+$("pNc").addEventListener("click",e=>{const b=e.target.closest("[data-pn]");if(b){$("pN").value=b.dataset.pn;depCalc()}});
+function depInit(){const d=S.dep||{};$("pP").value=d.P||"";$("pM").value=d.M||"";$("pR").value=d.R||"";$("pN").value=d.N||"";$("pT").value=d.T||"";$("pC").checked=d.C!==false;depCalc()}
+// --- monthly report
+function repData(){const[a,b]=range("m",ref);const tx=txIn(a,b);const s=sums(tx);const pa=new Date(a.getFullYear(),a.getMonth()-1,1);const[pa1,pb1]=range("m",pa);const ps=sums(txIn(pa1,pb1));
+  const cats=CATS.map(c=>({c,v:tx.filter(t=>t.type==="out"&&t.cat===c[0]).reduce((x,t)=>x+t.amt,0),pl:S.plans[c[0]]||0,pv:txIn(pa1,pb1).filter(t=>t.type==="out"&&t.cat===c[0]).reduce((x,t)=>x+t.amt,0)})).filter(r=>r.v||r.pl||r.pv);
+  return{a,tx:tx.slice().sort((x,y)=>x.d.localeCompare(y.d)),s,ps,cats,label:MONTHS[a.getMonth()]+" "+a.getFullYear(),plabel:MONTHS[pa.getMonth()]}}
+function repPdf(){const R=repData();const pages=[];let ops=[],y=50;const plum=[0.165,0.106,0.18],mute=[0.48,0.42,0.5],gold=[0.95,0.69,0.2],pinkL=[0.99,0.95,0.96],green=[0.25,0.6,0.42],red=[0.85,0.27,0.23];
+  const txt=(v,x,yy,o={})=>{const s2=o.s||10;ops.push({t:"text",v,x:o.a==="r"?x-tw(v,s2):x,y:yy,s:s2,b:o.b,c:o.c})};const np=()=>{pages.push(ops);ops=[];y=50};
+  ops.push({t:"rect",x:0,y:0,w:595.28,h:8,c:gold});txt("Raporti mujor – "+R.label,40,y+10,{s:22,b:1,c:plum});y+=30;txt("Buxheti Im · krijuar më "+fmtD(today),40,y,{s:9,c:mute});y+=20;
+  const bal=R.s.i-R.s.o-R.s.s,rate=R.s.i?(R.s.s+bal)/R.s.i:0;
+  const boxes=[["Të ardhura",fmtE(R.s.i),green],["Shpenzime",fmtE(R.s.o),red],["Kursime",fmtE(R.s.s),gold],["Mbetja",fmtE(bal),plum]];
+  boxes.forEach((b,i)=>{const x=40+i*130;ops.push({t:"rect",x,y,w:122,h:54,c:pinkL});txt(b[0],x+10,y+18,{s:9,c:mute});txt(b[1],x+10,y+40,{s:14,b:1,c:b[2]})});y+=70;
+  txt(`Norma e kursimit: ${Math.round(rate*100)}%   ·   Krahasuar me ${R.plabel}: të ardhura ${(R.s.i-R.ps.i>=0?"+":"")+fmtE(R.s.i-R.ps.i)}, shpenzime ${(R.s.o-R.ps.o>=0?"+":"")+fmtE(R.s.o-R.ps.o)}`,40,y,{s:9,c:mute});y+=24;
+  txt("Shpenzimet sipas kategorive",40,y,{s:13,b:1,c:plum});y+=10;ops.push({t:"rect",x:40,y,w:515,h:20,c:plum});
+  [["Kategoria",48,"l"],["Shpenzuar",300,"r"],["Plani",380,"r"],[R.plabel,460,"r"],["Diferenca",549,"r"]].forEach(h=>txt(h[0],h[1],y+14,{s:9,b:1,c:[1,1,1],a:h[2]}));y+=20;
+  const mx=Math.max(1,...R.cats.map(r=>r.v));
+  R.cats.forEach((r,i)=>{if(i%2)ops.push({t:"rect",x:40,y,w:515,h:18,c:[0.985,0.97,0.975]});ops.push({t:"rect",x:160,y:y+5,w:90*r.v/mx,h:8,c:r.pl&&r.v>r.pl?red:gold});
+    txt(r.c[1],48,y+13,{s:9});txt(fmtE(r.v),300,y+13,{s:9,a:"r",b:1});txt(r.pl?fmtE(r.pl):"–",380,y+13,{s:9,a:"r"});txt(fmtE(r.pv),460,y+13,{s:9,a:"r"});txt(r.pl?fmtE(r.pl-r.v):"–",549,y+13,{s:9,a:"r",c:r.pl&&r.v>r.pl?red:[0.16,0.1,0.18]});y+=18});
+  y+=20;if(y>760)np();txt("Të gjitha lëvizjet e muajit",40,y,{s:13,b:1,c:plum});y+=10;
+  const head=()=>{ops.push({t:"rect",x:40,y,w:515,h:20,c:plum});[["Data",48,"l"],["Përshkrimi",110,"l"],["Kategoria",330,"l"],["Shuma",549,"r"]].forEach(h=>txt(h[0],h[1],y+14,{s:9,b:1,c:[1,1,1],a:h[2]}));y+=20};head();
+  R.tx.forEach((t,i)=>{if(y>800){np();head()}if(i%2)ops.push({t:"rect",x:40,y,w:515,h:17,c:[0.985,0.97,0.975]});const c=catOf(t.type,t.cat);
+    txt(fmtD(new Date(t.d+"T00:00")),48,y+12,{s:9});txt(String(t.note||c[1]).slice(0,42),110,y+12,{s:9});txt(c[1].slice(0,30),330,y+12,{s:9,c:mute});txt((t.type==="in"?"+":"-")+fmtE(t.amt),549,y+12,{s:9,a:"r",b:1,c:t.type==="in"?green:[0.16,0.1,0.18]});y+=17});
+  if(!R.tx.length){txt("Asnjë lëvizje këtë muaj.",48,y+14,{s:10,c:mute})}
+  pages.push(ops);pages.forEach((p,i)=>p.push({t:"text",v:`Faqe ${i+1} nga ${pages.length}`,x:555-tw(`Faqe ${i+1} nga ${pages.length}`,8),y:825,s:8,c:mute}));return makePdf(pages)}
+async function saveFile(name,data,type){let dl=null;try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:new Blob([data],{type})});toast("U ruajt");return}catch(e){toast(e&&e.code==="declined"?"U anulua":"Ruajtja nuk u lejua këtu");return}}
+  try{const f=new File([data],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("U ruajt")}catch(e){toast("Ruajtja nuk u lejua")}}
+$("repPdf").onclick=()=>{const R=repData();saveFile(`Raporti-${R.label.replace(" ","-")}.pdf`,repPdf(),"application/pdf")};
+$("repCsv").onclick=()=>{const R=repData();const rows=[["Data","Lloji","Kategoria","Shuma","Shënim"]].concat(R.tx.map(t=>[fmtD(new Date(t.d+"T00:00")),t.type==="in"?"Të ardhura":"Shpenzim",catOf(t.type,t.cat)[1],String(t.amt).replace(".",","),(t.note||"").replace(/;/g,",")]));
+  rows.push([]);rows.push(["","","Të ardhura",String(R.s.i).replace(".",","),""]);rows.push(["","","Shpenzime",String(R.s.o).replace(".",","),""]);rows.push(["","","Kursime",String(R.s.s).replace(".",","),""]);
+  saveFile(`Buxheti-${R.label.replace(" ","-")}.csv`,"﻿"+rows.map(r=>r.join(";")).join("\r\n"),"text/csv")};
+$("dueRemGo").onclick=()=>showTab("P");
+function planeInit(){$("dC").innerHTML=CATS.map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join("");dueRender();dbtRender();glRender();depInit()}
+
 let tab="B";function showTab(t){tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
-  $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";
+  $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-try{const t=localStorage.getItem("bx_tab");if(["K","N","F","V"].includes(t))showTab(t)}catch(e){}
+try{const t=localStorage.getItem("bx_tab");if(["K","N","F","V","P"].includes(t))showTab(t)}catch(e){}
 document.addEventListener("focusin",e=>{const t=e.target;if(t.tagName==="INPUT"&&(t.inputMode==="decimal"||t.inputMode==="numeric")&&t.value){setTimeout(()=>{try{t.select();t.setSelectionRange(0,t.value.length)}catch(_){}},0)}});
 document.addEventListener("mouseup",e=>{const t=e.target;if(t.tagName==="INPUT"&&(t.inputMode==="decimal"||t.inputMode==="numeric")&&t.dataset.sel!=="1"){t.dataset.sel="1";e.preventDefault()}},true);
 document.addEventListener("focusout",e=>{if(e.target.dataset)delete e.target.dataset.sel});
 $("copyCsv").onclick=async()=>{const rows=[["Data","Lloji","Kategoria","Shuma","Shënim"]].concat(S.tx.slice().sort((x,y)=>x.d.localeCompare(y.d)).map(t=>[t.d,t.type==="in"?"Të ardhura":"Shpenzim",catOf(t.type,t.cat)[1],String(t.amt).replace(".",","),t.note||""]));
   try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));toast("U kopjua – ngjite në Excel")}catch(e){toast("Kopjimi nuk u lejua këtu")}};
-genRec();render();bkInfo();welcome();bkRemind();askPersist();
-$("store").textContent="Të dhënat ruhen në këtë pajisje.";
+genRec();render();bkInfo();welcome();bkRemind();askPersist();planeInit();
+$("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – askush tjetër nuk i sheh.";
 (async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use("db"),u=await claude.use("user");if(!d||!u)return;
   const id=await u.id();if(!id)return;docRef=d.collection("data/users/"+id).doc("kumbara");
   const snap=await docRef.get();const val=snap&&(typeof snap.data==="function"?snap.data():snap);
-  if(val&&val.json){S=Object.assign({},DEF,JSON.parse(val.json));migrate();genRec();render();loanInit();try{billsInit();carInit();recRender();bkInfo()}catch(e){}}else persist();
+  if(val&&val.json){S=Object.assign({},DEF,JSON.parse(val.json));migrate();genRec();render();loanInit();try{billsInit();carInit();recRender();bkInfo();planeInit()}catch(e){}}else persist();
   $("store").textContent="Të dhënat ruhen në llogarinë tënde – i sheh edhe nga pajisje të tjera.";
 }catch(e){}})();
 }
 
 </script>
-<script>const APP_VER="202611302126";
+<script>const APP_VER="202611302131";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
