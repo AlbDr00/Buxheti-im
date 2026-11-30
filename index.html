@@ -1067,16 +1067,21 @@ if(!wxCity()&&navigator.geolocation){try{navigator.geolocation.getCurrentPositio
 setInterval(()=>wxLoad(false),30*60e3);
 
 
-const FB_EMAIL="";
+const FB_KEY="";
 let fbStar=0,fbT="";
 function fbRender(){$("fbStars").innerHTML=[1,2,3,4,5].map(n=>`<button data-st="${n}" aria-label="${n} yje" class="${n<=fbStar?"on":""}" style="font-size:20px;padding:0 10px">${n<=fbStar?"★":"☆"}</button>`).join("");document.querySelectorAll("#fbType button").forEach(b=>b.classList.toggle("on",b.dataset.ft===fbT))}
 $("fbStars").addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(b){fbStar=+b.dataset.st;fbRender()}});
 $("fbType").addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(b){fbT=b.dataset.ft;fbRender()}});
-$("fbSend").onclick=()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){toast("Shkruaj diçka ose jep yje");$("fbText").focus();return}
+$("fbSend").onclick=async()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){toast("Shkruaj diçka ose jep yje");$("fbText").focus();return}
   const ua=navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac/);const body=`Vlerësimi: ${fbStar?("★".repeat(fbStar)+" ("+fbStar+"/5)"):"-"}\nLloji: ${fbT||"-"}\n\n${t}\n\n${$("fbName").value.trim()?"Nga: "+$("fbName").value.trim()+"\n":""}Pajisja: ${ua?ua[0]:"-"} · ${ds(today)}`;
-  if(!FB_EMAIL){toast("Dërgimi ende nuk është aktivizuar");return}
-  location.href=`mailto:${FB_EMAIL}?subject=${encodeURIComponent("Mendim për Buxheti Im"+(fbT?" – "+fbT:""))}&body=${encodeURIComponent(body)}`;
-  $("fbNote").textContent="Po hapet emaili me mendimin tënd – shtyp «Dërgo» atje. Faleminderit! 🙏";$("fbText").value="";fbStar=0;fbT="";fbRender()};
+  if(!FB_KEY){toast("Dërgimi ende nuk është aktivizuar");return}
+  const btn=$("fbSend");btn.disabled=true;btn.textContent="Po dërgohet…";
+  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:FB_KEY,subject:"Mendim për Buxheti Im"+(fbT?" – "+fbT:"")+(fbStar?" ("+fbStar+"★)":""),from_name:"Buxheti Im",message:body,botcheck:""})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
+    $("fbNote").textContent="✔ U dërgua. Faleminderit për mendimin! 🙏";$("fbText").value="";$("fbName").value="";fbStar=0;fbT="";fbRender();toast("Mendimi u dërgua")}
+  catch(e){$("fbNote").textContent="Nuk u dërgua – kontrollo internetin dhe provo përsëri.";toast("Nuk u dërgua")}
+  btn.disabled=false;btn.textContent="Dërgo mendimin"};
 fbRender();
 function welcome(){$("welcome").hidden=!!(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)}
 $("w1").onclick=()=>$("openPlan").click();$("w2").onclick=()=>$("add").click();$("w3").onclick=()=>$("openGoal").click();
@@ -1103,7 +1108,7 @@ $("store").textContent="Të dhënat ruhen në këtë pajisje.";
 }
 
 </script>
-<script>const APP_VER="202611302104";
+<script>const APP_VER="202611302107";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
