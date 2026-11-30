@@ -321,7 +321,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <h2>👴 Trusti – sa do të kesh në pension</h2><p class="sub">Kursimet pensionale (5% ti + 5% punëdhënësi) deri në moshën 65 vjeç.</p>
       <div class="loan"><div class="lf">
         <div class="uin"><div><label for="tAge">Mosha jote</label><input class="fld" id="tAge" inputmode="numeric" placeholder="p.sh. 35"></div><div><label for="tRet">Pension në moshën</label><input class="fld" id="tRet" inputmode="numeric" placeholder="65"></div></div>
-        <label for="tG">Paga bruto tani (€ në muaj)</label><input class="fld" id="tG" inputmode="decimal" placeholder="p.sh. 800">
+        <label for="tG">Paga bruto tani (€ në muaj)</label><input class="fld" id="tG" inputmode="decimal" placeholder="p.sh. 800"><p class="ufrom" id="tGsrc" style="margin:2px 0 6px"></p>
         <label for="tB">Sa ke tani te Trusti (€) <small>– e sheh te trusti.org</small></label><input class="fld" id="tB" inputmode="decimal" placeholder="0">
         <div class="uin"><div><label for="tX">Kontribut shtesë (%)</label><input class="fld" id="tX" inputmode="decimal" placeholder="0"></div><div><label for="tR">Kthimi vjetor (%)</label><input class="fld" id="tR" inputmode="decimal" placeholder="4"></div></div>
         <label for="tGr">Rritja e pagës në vit (%)</label><input class="fld" id="tGr" inputmode="decimal" placeholder="2">
@@ -1150,7 +1150,7 @@ function genRec(){const R=S.rec||[];if(!R.length)return 0;let n=0;const tY=today
         if(dd<=today){S.tx.push({id:r.id+"-"+k,d:ds(dd),type:r.type,cat:r.cat,amt:r.amt,note:r.note,rid:r.id});r.done.push(k);n++}}
       m++;if(m>11){m=0;y++}}});
   if(n)persist();return n}
-function recRender(){const R=S.rec||[];$("recList").innerHTML=R.map(r=>{const c=catOf(r.type,r.cat);return `<div class="tx"><span class="dot" style="background:${c[2]}"></span><div><div class="t">${esc(r.note||c[1])}</div><div class="d">Çdo muaj më ${r.day} · ${esc(c[1])}</div></div><span class="v ${r.type==="in"?"in":""}">${r.type==="in"?"+":"−"}${esc(eur(r.amt))}</span><button class="x" data-rdel="${esc(r.id)}" aria-label="Ndalo">×</button></div>`}).join("")||`<p class="empty">Asnjë. Kur shton një lëvizje, aktivizo «Përsërite çdo muaj».</p>`;
+function recRender(){if(typeof trustSync==="function")setTimeout(trustSync);const R=S.rec||[];$("recList").innerHTML=R.map(r=>{const c=catOf(r.type,r.cat);return `<div class="tx"><span class="dot" style="background:${c[2]}"></span><div><div class="t">${esc(r.note||c[1])}</div><div class="d">Çdo muaj më ${r.day} · ${esc(c[1])}</div></div><span class="v ${r.type==="in"?"in":""}">${r.type==="in"?"+":"−"}${esc(eur(r.amt))}</span><button class="x" data-rdel="${esc(r.id)}" aria-label="Ndalo">×</button></div>`}).join("")||`<p class="empty">Asnjë. Kur shton një lëvizje, aktivizo «Përsërite çdo muaj».</p>`;
   const sIn=R.filter(r=>r.type==="in").reduce((s,r)=>s+r.amt,0),sOut=R.filter(r=>r.type==="out").reduce((s,r)=>s+r.amt,0);$("recSub").textContent=R.length?`Çdo muaj: +${eur(sIn)} të ardhura, −${eur(sOut)} shpenzime – shtohen vetë.`:"Paga, qiraja, interneti… shtohen vetë çdo muaj."}
 $("recList").addEventListener("click",e=>{const b=e.target.closest("[data-rdel]");if(!b)return;const old=(S.rec||[]).slice();S.rec=S.rec.filter(r=>r.id!==b.dataset.rdel);persist();recRender();toast("U ndal përsëritja (lëvizjet e kaluara mbeten)",()=>{S.rec=old;persist();recRender()})});
 function addRec(type,cat,amt,note,d){const id="r"+Date.now().toString(36)+Math.floor(Math.random()*999);(S.rec=S.rec||[]).push({id,type,cat,amt,note,day:+d.slice(8,10),start:ym(d),done:[ym(d)]});return id}
@@ -1186,8 +1186,9 @@ function salCalc(){const v=num($("sAmt").value),sec=$("sEmp").value==="s";if(!(v
    r.rows.map(x=>`<div class="lrow"><span><small style="opacity:.8">Tatimi ${esc(x[0])}</small></span><b>−${esc(e2(x[2]))}</b></div>`).join("")+
    `<div class="lrow" style="border-top:1px solid #ffffff30;padding-top:6px"><span>Paga neto</span><b>${esc(e2(r.net))}</b></div><div class="lrow"><span><small style="opacity:.8">Trusti – pjesa e punëdhënësit 5%</small></span><b>${esc(e2(r.emp))}</b></div><div class="lrow"><span>Kostoja e punëdhënësit</span><b>${esc(e2(r.cost))}</b></div>`;
   return r}
-$("sMode").addEventListener("click",e=>{const b=e.target.closest("[data-sm]");if(!b)return;salMode=b.dataset.sm;document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x===b));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";salCalc()});
-$("sAmt").addEventListener("input",salCalc);$("sEmp").addEventListener("change",salCalc);
+function salSave(){try{S.sal={m:salMode,a:$("sAmt").value,e:$("sEmp").value};localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}if(typeof trustSync==="function")trustSync()}
+$("sMode").addEventListener("click",e=>{const b=e.target.closest("[data-sm]");if(!b)return;salMode=b.dataset.sm;document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x===b));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";salCalc();salSave()});
+$("sAmt").addEventListener("input",()=>{salCalc();salSave()});$("sEmp").addEventListener("change",()=>{salCalc();salSave()});
 $("sUse").onclick=()=>{const r=salCalc();if(!r){toast("Shkruaj pagën");return}const d=ds(today);const id=addRec("in","paga",Math.round(r.net*100)/100,"Paga neto",d);S.tx.push({id:id+"-"+ym(d),d,type:"in",cat:"paga",amt:Math.round(r.net*100)/100,note:"Paga neto",rid:id});persist();render();recRender();toast(`Paga ${e2(r.net)} u shtua – përsëritet çdo muaj`)};
 
 const CITIES=[["Prishtinë",42.6629,21.1655],["Ferizaj",42.3702,21.1553],["Prizren",42.2139,20.7397],["Pejë",42.6593,20.2887],["Gjakovë",42.3803,20.4308],["Gjilan",42.4635,21.4694],["Mitrovicë",42.8914,20.866],["Podujevë",42.9106,21.1939],["Vushtrri",42.8231,20.9675],["Suharekë",42.3586,20.825],["Rahovec",42.3994,20.6547],["Drenas",42.6253,20.8936],["Lipjan",42.5217,21.1259],["Malishevë",42.4828,20.7458],["Kamenicë",42.5781,21.5803],["Viti",42.3214,21.3581],["Deçan",42.5402,20.2879],["Istog",42.7808,20.4875],["Klinë",42.6203,20.5778],["Skenderaj",42.7467,20.7886],["Kaçanik",42.2319,21.2594],["Shtime",42.4331,21.0397],["Dragash",42.0625,20.6533],["Fushë Kosovë",42.6378,21.0961],["Obiliq",42.6869,21.0703],["Hani i Elezit",42.15,21.2967],["Graçanicë",42.6,21.19],["Shtërpcë",42.24,21.03],["Tiranë",41.3275,19.8187],["Shkup",41.9981,21.4254],["Zürich",47.3769,8.5417],["München",48.1351,11.582],["Wien",48.2082,16.3738],["Stuttgart",48.7758,9.1829]];
@@ -1430,9 +1431,18 @@ function trustCalc(){const age=num($("tAge").value),ret=num($("tRet").value)||65
   const rate=(10+x)/100;let bal=b,contrib=0,pay=g;const months=Math.round((ret-age)*12);
   for(let m=1;m<=months;m++){const c=pay*rate;bal=bal*(1+r/12)+c;contrib+=c;if(m%12===0)pay*=1+gr}
   $("tTot").textContent=e2(Math.round(bal));$("tC").textContent=e2(Math.round(contrib+b));$("tI").textContent=e2(Math.round(bal-contrib-b));$("tM").textContent=e2(Math.round(bal/180));$("tCm").textContent=e2(g*rate);
-  S.trust={a:$("tAge").value,r:$("tRet").value,g:$("tG").value,b:$("tB").value,x:$("tX").value,rr:$("tR").value,gr:$("tGr").value};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
-function trustInit(){const t=S.trust||{};$("tAge").value=t.a||"";$("tRet").value=t.r||"";$("tG").value=t.g||"";$("tB").value=t.b||"";$("tX").value=t.x||"";$("tR").value=t.rr||"";$("tGr").value=t.gr||"";trustCalc()}
-["tAge","tRet","tG","tB","tX","tR","tGr"].forEach(k=>$(k).addEventListener("input",trustCalc));
+  S.trust={gm:!!(S.trust&&S.trust.gm),a:$("tAge").value,r:$("tRet").value,g:$("tG").value,b:$("tB").value,x:$("tX").value,rr:$("tR").value,gr:$("tGr").value};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+function salPay(){const sl=S.sal||{};const v=num(sl.a);if(v>0){const sec=sl.e==="s";const r=sl.m==="n"?n2g(v,sec):g2n(v,sec);return{g:r.g,src:"kalkulatori i pagës më lart"}}
+  const net=(S.rec||[]).filter(r=>r.type==="in"&&r.cat==="paga").reduce((a,r)=>a+(+r.amt||0),0);if(net>0)return{g:n2g(net,false).g,src:"paga neto "+e2(net)+" te «Çdo muaj»"};return null}
+function trustSync(force){const p=salPay(),t=S.trust||{};const g=p?String(Math.round(p.g*100)/100).replace(".",","):"";
+  if(p&&(force||!t.gm||$("tG").value==="")){$("tG").value=g;S.trust=Object.assign(t,{gm:false})}
+  const man=S.trust&&S.trust.gm&&p&&$("tG").value!==g;
+  $("tGsrc").innerHTML=p?(man?`E ndryshuar me dorë. <button id="tGlink" style="color:var(--pinkd);font-weight:800;min-height:30px">Përdor pagën (${esc(e2(p.g))} bruto)</button>`:`🔗 E lidhur me pagën: ${esc(p.src)}`):"Shkruaje këtu, ose plotëso kalkulatorin e pagës më lart dhe lidhet vetë.";
+  trustCalc()}
+function trustInit(){const t=S.trust||{};$("tAge").value=t.a||"";$("tRet").value=t.r||"";$("tG").value=t.g||"";$("tB").value=t.b||"";$("tX").value=t.x||"";$("tR").value=t.rr||"";$("tGr").value=t.gr||"";trustSync()}
+["tAge","tRet","tB","tX","tR","tGr"].forEach(k=>$(k).addEventListener("input",trustCalc));
+$("tG").addEventListener("input",()=>{S.trust=S.trust||{};S.trust.gm=$("tG").value!=="";trustCalc();trustSync()});
+$("tGsrc").addEventListener("click",e=>{if(e.target.id==="tGlink"){S.trust.gm=false;trustSync(true)}});
 // ===== Diaspora =====
 const REM0=[{n:"Western Union",fee:"",rate:""},{n:"Wise",fee:"",rate:""},{n:"Banka (SEPA)",fee:"",rate:""}];
 function remRender(){const R=S.rem&&S.rem.offers?S.rem.offers:REM0;const c=$("rC").value||"EUR",a=num($("rA").value);const RT=fxR().r;const mid=c==="EUR"?1:1/RT[c];
@@ -1448,7 +1458,8 @@ $("rA").addEventListener("input",()=>{remSave();remRender()});$("rC").addEventLi
 $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.rem.offers;let k;if((k=t.dataset.rn)!==undefined)R[+k].n=t.value;if((k=t.dataset.rf)!==undefined)R[+k].fee=t.value;if((k=t.dataset.rr)!==undefined)R[+k].rate=t.value;persist();remRender()});
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",rate:""});persist();remRender()};
-function moreInit(){shRender();evRender();heatInit();trustInit();remInit()}
+function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
+function moreInit(){salInit();shRender();evRender();heatInit();trustInit();remInit()}
 
 let tab="B";function showTab(t){tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
@@ -1471,7 +1482,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202611302140";
+<script>const APP_VER="202611302144";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
