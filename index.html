@@ -204,11 +204,20 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <div class="mini"><div><span class="lab">Të ardhura</span><b id="inc">0 €</b></div><div><span class="lab">Shpenzime</span><b id="exp">0 €</b></div></div>
     </div>
   </div>
-  <div class="goal"><span id="gtxt">Synimi vjetor</span><div class="bar"><i id="gbar" style="width:0"></i></div></div>
+  <div class="goal"><button id="gtxt" style="color:inherit;font:inherit;padding:0;min-height:0;text-align:left">Synimi vjetor</button><div class="bar"><i id="gbar" style="width:0"></i></div></div>
 </header>
 
 <main id="pgBm">
   <div class="cols">
+    <section class="card" id="welcome" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
+      <h2>Mirë se erdhe në Buxheti Im 👋</h2>
+      <p class="sub" style="font-size:15px;color:var(--ink)">Fillo me tre hapa të thjeshtë:</p>
+      <div class="links" style="flex-direction:column;align-items:stretch;gap:4px;text-align:left">
+        <button id="w1" style="text-align:left">1. Vendos planin mujor (sa mendon të shpenzosh)</button>
+        <button id="w2" style="text-align:left">2. Shto pagën dhe shpenzimet e para</button>
+        <button id="w3" style="text-align:left">3. Vendos synimin e kursimit për këtë vit</button>
+      </div>
+    </section>
     <section class="card" style="grid-column:1/-1">
       <h2>Shpenzimet deri tani</h2><p class="sub">Çdo shpenzim i ditës shtohet vetë te java, muaji dhe viti. Prek një kuti për ta parë.</p>
       <div class="sum4" id="sum4"></div>
@@ -243,6 +252,15 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
     <section class="card">
       <h2>🔁 Çdo muaj</h2><p class="sub" id="recSub"></p>
       <div id="recList"></div>
+    </section>
+    <section class="card" id="fbCard">
+      <h2>💬 Na thuaj mendimin</h2><p class="sub">Çka të pëlqen, çka mungon, apo ndonjë gabim që e ke vërejtur? Çdo mendim na ndihmon ta bëjmë aplikacionin më të mirë.</p>
+      <div class="chips" id="fbStars" role="radiogroup" aria-label="Vlerësimi" style="margin:4px 0"></div>
+      <div class="chips" id="fbType" style="margin:4px 0"><button data-ft="Ide">💡 Ide</button><button data-ft="Gabim">🐞 Gabim</button><button data-ft="Pëlqim">❤️ Më pëlqen</button><button data-ft="Tjetër">Tjetër</button></div>
+      <textarea class="fld" id="fbText" rows="4" maxlength="1500" placeholder="Shkruaj mendimin tënd…" style="font-size:16px"></textarea>
+      <input class="fld" id="fbName" maxlength="80" placeholder="Emri ose kontakti (opsionale)">
+      <button class="btn p" id="fbSend" style="width:100%;margin-top:10px;min-height:48px">Dërgo mendimin</button>
+      <p class="note" id="fbNote"></p>
     </section>
     <section class="card">
       <h2>Kopja rezervë</h2><p class="sub">Ruaje herë pas here, që të mos humbësh asgjë nëse ndërron ose humbet telefonin.</p>
@@ -349,7 +367,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <p class="ufrom" id="fAvg" style="color:var(--ink);font-size:17px"></p><div id="fList"></div>
     </section>
     <section class="card">
-      <h2>Të dhënat e veturës</h2><p class="sub">Shifrat fillestare janë shembull – shkruaj tuajat.</p>
+      <h2>Të dhënat e veturës</h2><p class="sub">Shkruaj shpenzimet e veturës tënde.</p>
       <div class="lf">
 
         <div class="uin"><div><label for="cKm">Kilometra</label><input class="fld" id="cKm" inputmode="decimal" placeholder="p.sh. 1200"></div>
@@ -551,11 +569,19 @@ function fig(k,p,x){const q=Math.max(0,Math.min(1,p)),id=s=>x+s;
     <path d="M33 100 q-18 -6 -10 -20 q8 -8 12 4" fill="none" stroke="#d9678a" stroke-width="5" stroke-linecap="round"/>${coin}`}
   return b}
 
-const DEF={loan:{P:10000,R:6.5,N:60,F:0,D:""},fig:"pig",plans:{qira:250,fatura:120,net:35,ushqim:380,transport:120,femijet:80,shendet:40,veshje:50,argetim:60,kursim:150,tjera:30},goal:2000,tx:null};
+const OLDPL={qira:250,fatura:120,net:35,ushqim:380,transport:120,femijet:80,shendet:40,veshje:50,argetim:60,kursim:150,tjera:30};
+const DEF={loan:{P:0,R:0,N:0,F:0,D:""},fig:"pig",plans:{qira:0,fatura:0,net:0,ushqim:0,transport:0,femijet:0,shendet:0,veshje:0,argetim:0,kursim:0,tjera:0},goal:0,tx:[]};
 let S=JSON.parse(JSON.stringify(DEF)),docRef=null,saveT=null;
 try{const v=localStorage.getItem("kumbara");if(v)S=Object.assign({},DEF,JSON.parse(v))}catch(e){}
-if(!S.tx)S.tx=sampleTx();
+if(!S.tx)S.tx=[];
+function migrate(){if((S.v||1)>=2)return;S.tx=(S.tx||[]).filter(t=>!t.sample);
+  if(S.plans&&Object.keys(OLDPL).every(k=>S.plans[k]===OLDPL[k]))S.plans=Object.assign({},DEF.plans);
+  if(S.goal===2000)S.goal=0;if(S.loan&&S.loan.P===10000&&S.loan.R===6.5&&S.loan.N===60)S.loan={P:0,R:0,N:0,F:0,D:S.loan.D||""};
+  if(S.car&&S.car.ins===180&&S.car.svc===250&&S.car.km===1200)Object.assign(S.car,{km:"",ins:"",reg:"",svc:"",tyre:"",park:"",wash:""});
+  S.v=2;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+migrate();
 function persist(){try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
+  try{welcome()}catch(e){}
   try{bkInfo()}catch(e){}
   if(docRef){clearTimeout(saveT);saveT=setTimeout(()=>{docRef.set({json:JSON.stringify(S)}).catch(()=>{})},600)}}
 const catOf=(t,c)=>(t==="in"?INC:CATS).find(x=>x[0]===c)||["?","Të tjera","#a5a5a5"];
@@ -572,7 +598,7 @@ function render(){
   const bl=$("bal");bl.textContent=(bal<0?"−":"")+eur(Math.abs(bal));bl.className="big "+(bal<0?"neg":"pos");
   const Y=a.getFullYear();const ys=sums(S.tx.filter(t=>t.d.startsWith(Y+"-")));const saved=Math.max(0,ys.i-ys.o),p=S.goal>0?Math.min(1,saved/S.goal):0;
   $("gbar").style.width=(p*100).toFixed(1)+"%";
-  $("gtxt").textContent=p>=1?`Bravo! E arrite synimin e vitit: ${eur(saved)}`:`Kursyer në ${Y}: ${eur(saved)} nga ${eur(S.goal)} (${Math.round(p*100)}%)`;
+  $("gtxt").textContent=!S.goal?"Prek këtu për të vendosur synimin e kursimit":p>=1?`Bravo! E arrite synimin e vitit: ${eur(saved)}`:`Kursyer në ${Y}: ${eur(saved)} nga ${eur(S.goal)} (${Math.round(p*100)}%)`;
   $("figSvg").innerHTML=fig(S.fig||"pig",p,"");
   const fac=view==="y"?12:view==="m"?1:view==="w"?7/dim(a):1/dim(a);
   const rows=CATS.map(c=>{const sp=tx.filter(t=>t.type==="out"&&t.cat===c[0]).reduce((s,t)=>s+t.amt,0);return{c,sp,pl:(S.plans[c[0]]||0)*fac}}).filter(r=>r.sp>0||((view==="m"||view==="y")&&r.pl>0)).sort((x,y)=>y.sp-x.sp);
@@ -897,7 +923,7 @@ billsInit();
 mtInit();
 const FUEL0={t:"2026-11-30",src:"NaftaSot – çmimi mesatar në stacionet e Kosovës",p:{d:1.66,b:1.34,g:0.85}};
 const FN={d:"Nafta (dizel)",b:"Benzina",g:"Gaz (LPG)"};
-const CAR0={mi:277,road:"k",mode:"cat",f:"d",c:"",km:1200,per:"m",ins:180,reg:60,svc:250,tyre:80,park:0,wash:10,trip:"",ppl:1,price:""};
+const CAR0={mi:277,road:"k",mode:"cat",f:"d",c:"",km:"",per:"m",ins:"",reg:"",svc:"",tyre:"",park:"",wash:"",trip:"",ppl:1,price:""};
 const car=()=>{const o=Object.assign({},CAR0,S.car||{});if(o.mk){const i=CARS.findIndex(x=>x[0]+"|"+x[1]===o.mk);if(i>=0)o.mi=i}return o};
 const mkOf=i=>CARS[i]?CARS[i][0]+"|"+CARS[i][1]:"";
 const CARS=[["Alfa Romeo","147 1.9 JTD","d",6.0],["Alfa Romeo","156 1.9 JTD","d",6.3],["Alfa Romeo","159 1.9 JTDm","d",6.4],["Alfa Romeo","Giulietta 1.6 JTDm","d",5.2],["Alfa Romeo","Giulia 2.2 D","d",5.6],["Alfa Romeo","Stelvio 2.2 D","d",6.8],["Audi","A1 1.6 TDI","d",4.6],["Audi","A1 1.0 TFSI","b",5.6],["Audi","A3 1.9 TDI (8P)","d",5.6],["Audi","A3 1.6 TDI (8V)","d",4.9],["Audi","A3 2.0 TDI (8V)","d",5.3],["Audi","A3 1.4 TFSI","b",6.2],["Audi","A4 B7 1.9 TDI","d",6.0],["Audi","A4 B7 2.0 TDI","d",6.3],["Audi","A4 B8 2.0 TDI","d",5.9],["Audi","A4 B8 2.7 TDI","d",7.3],["Audi","A4 B9 2.0 TDI","d",5.5],["Audi","A4 1.8 TFSI","b",7.5],["Audi","A5 2.0 TDI","d",5.9],["Audi","A5 3.0 TDI","d",7.0],["Audi","A6 C6 2.0 TDI","d",6.6],["Audi","A6 C6 2.7 TDI","d",7.8],["Audi","A6 C7 2.0 TDI","d",5.9],["Audi","A6 C7 3.0 TDI","d",7.2],["Audi","A6 C8 40 TDI","d",5.8],["Audi","A8 4.2 TDI","d",9.8],["Audi","Q2 1.6 TDI","d",5.2],["Audi","Q3 2.0 TDI","d",6.3],["Audi","Q5 2.0 TDI","d",7.0],["Audi","Q5 3.0 TDI","d",8.2],["Audi","Q7 3.0 TDI","d",9.0],["Audi","Q8 50 TDI","d",8.8],["BMW","Seria 1 116d","d",4.9],["BMW","Seria 1 118d","d",5.2],["BMW","Seria 1 120d","d",5.5],["BMW","Seria 1 118i","b",6.8],["BMW","Seria 3 E46 320d","d",6.4],["BMW","Seria 3 E90 318d","d",5.7],["BMW","Seria 3 E90 320d","d",6.1],["BMW","Seria 3 E90 330d","d",7.2],["BMW","Seria 3 F30 318d","d",5.2],["BMW","Seria 3 F30 320d","d",5.6],["BMW","Seria 3 F30 330d","d",6.6],["BMW","Seria 3 G20 320d","d",5.3],["BMW","Seria 3 320i","b",7.4],["BMW","Seria 4 420d","d",5.6],["BMW","Seria 5 E60 520d","d",6.6],["BMW","Seria 5 E60 530d","d",7.8],["BMW","Seria 5 F10 520d","d",6.1],["BMW","Seria 5 F10 530d","d",7.0],["BMW","Seria 5 G30 520d","d",5.6],["BMW","Seria 7 730d","d",8.0],["BMW","X1 18d","d",5.8],["BMW","X1 20d","d",6.2],["BMW","X3 20d","d",6.6],["BMW","X3 30d","d",7.6],["BMW","X5 E70 3.0d","d",9.4],["BMW","X5 F15 30d","d",8.4],["BMW","X6 30d","d",8.9],["Citroën","C1 1.0","b",5.0],["Citroën","C3 1.4 HDi","d",4.6],["Citroën","C3 1.2 PureTech","b",5.8],["Citroën","C4 1.6 HDi","d",5.4],["Citroën","C4 Picasso 1.6 HDi","d",5.9],["Citroën","C5 2.0 HDi","d",6.4],["Citroën","Berlingo 1.6 HDi","d",6.0],["Citroën","Jumpy 2.0 HDi","d",7.8],["Citroën","Jumper 2.2 HDi","d",9.8],["Dacia","Sandero 1.5 dCi","d",4.7],["Dacia","Sandero 1.0 TCe","b",6.0],["Dacia","Sandero 1.0 ECO-G (gaz)","g",7.8],["Dacia","Logan 1.5 dCi","d",4.8],["Dacia","Logan 1.4 benzinë","b",7.0],["Dacia","Logan MCV 1.5 dCi","d",5.0],["Dacia","Duster 1.5 dCi 4x2","d",5.6],["Dacia","Duster 1.5 dCi 4x4","d",6.1],["Dacia","Duster 1.6 + gaz (LPG)","g",9.8],["Dacia","Dokker 1.5 dCi","d",5.5],["Dacia","Lodgy 1.5 dCi","d",5.4],["Dacia","Jogger 1.0 ECO-G (gaz)","g",8.3],["Fiat","500 1.2","b",5.6],["Fiat","Panda 1.2","b",5.9],["Fiat","Panda 1.3 Multijet","d",4.6],["Fiat","Punto 1.2","b",6.4],["Fiat","Punto 1.3 Multijet","d",4.9],["Fiat","Grande Punto 1.9 JTD","d",5.6],["Fiat","Bravo 1.9 JTD","d",5.9],["Fiat","Stilo 1.9 JTD","d",6.0],["Fiat","Tipo 1.6 Multijet","d",5.0],["Fiat","Doblo 1.3 Multijet","d",6.0],["Fiat","Doblo 1.6 Multijet","d",6.3],["Fiat","Ducato 2.3 Multijet","d",9.6],["Fiat","Fiorino 1.3 Multijet","d",5.2],["Ford","Fiesta 1.25","b",6.3],["Ford","Fiesta 1.4 TDCi","d",4.8],["Ford","Focus 1.6 TDCi","d",5.3],["Ford","Focus 1.8 TDCi","d",5.8],["Ford","Focus 1.0 EcoBoost","b",6.1],["Ford","Focus 1.6 benzinë","b",7.2],["Ford","Mondeo 2.0 TDCi","d",6.3],["Ford","C-Max 1.6 TDCi","d",5.5],["Ford","Kuga 2.0 TDCi","d",6.6],["Ford","Transit Connect 1.8 TDCi","d",6.5],["Ford","Transit 2.2 TDCi","d",9.2],["Ford","Ranger 2.2 TDCi","d",8.8],["Honda","Civic 1.4","b",6.6],["Honda","Civic 2.2 i-CTDi","d",5.6],["Honda","Accord 2.2 i-DTEC","d",6.0],["Honda","CR-V 2.2 i-DTEC","d",6.9],["Honda","Jazz 1.2","b",5.7],["Hyundai","i10 1.0","b",5.3],["Hyundai","i20 1.2","b",5.9],["Hyundai","i20 1.4 CRDi","d",4.7],["Hyundai","i30 1.6 CRDi","d",5.2],["Hyundai","i30 1.4","b",6.8],["Hyundai","Elantra 1.6","b",7.0],["Hyundai","Accent 1.5 CRDi","d",5.2],["Hyundai","ix35 1.7 CRDi","d",6.2],["Hyundai","Tucson 1.7 CRDi","d",6.3],["Hyundai","Tucson 2.0 CRDi","d",7.0],["Hyundai","Santa Fe 2.2 CRDi","d",8.2],["Hyundai","Kona 1.6 Hybrid","b",4.8],["Jeep","Renegade 1.6 Multijet","d",5.6],["Jeep","Compass 1.6 Multijet","d",5.8],["Jeep","Grand Cherokee 3.0 CRD","d",9.8],["Kia","Picanto 1.0","b",5.2],["Kia","Rio 1.2","b",5.8],["Kia","Rio 1.4 CRDi","d",4.7],["Kia","Ceed 1.6 CRDi","d",5.2],["Kia","Ceed 1.4","b",6.7],["Kia","Sportage 1.7 CRDi","d",6.3],["Kia","Sportage 2.0 CRDi","d",7.0],["Kia","Sorento 2.2 CRDi","d",8.1],["Kia","Niro 1.6 Hybrid","b",4.6],["Land Rover","Freelander 2 2.2 TD4","d",7.5],["Land Rover","Discovery Sport 2.0 TD4","d",6.9],["Land Rover","Range Rover Evoque 2.0 D","d",6.8],["Land Rover","Range Rover Sport 3.0 TDV6","d",9.8],["Land Rover","Range Rover 3.0 TDV6","d",10.2],["Mazda","Mazda2 1.5","b",5.6],["Mazda","Mazda3 1.6 CD","d",5.2],["Mazda","Mazda3 2.0","b",6.9],["Mazda","Mazda6 2.2 D","d",5.8],["Mazda","CX-5 2.2 D","d",6.4],["Mercedes-Benz","A 160 CDI","d",5.2],["Mercedes-Benz","A 180 CDI","d",5.0],["Mercedes-Benz","A 180","b",6.4],["Mercedes-Benz","B 180 CDI","d",5.4],["Mercedes-Benz","C 200 CDI (W203)","d",6.6],["Mercedes-Benz","C 220 CDI (W203)","d",6.8],["Mercedes-Benz","C 200 CDI (W204)","d",6.0],["Mercedes-Benz","C 220 CDI (W204)","d",6.4],["Mercedes-Benz","C 220d (W205)","d",5.6],["Mercedes-Benz","C 180 (W205)","b",7.0],["Mercedes-Benz","CLA 200d","d",5.1],["Mercedes-Benz","E 200 CDI (W211)","d",7.1],["Mercedes-Benz","E 220 CDI (W211)","d",7.3],["Mercedes-Benz","E 270 CDI (W211)","d",8.0],["Mercedes-Benz","E 220 CDI (W212)","d",6.6],["Mercedes-Benz","E 350 CDI (W212)","d",7.8],["Mercedes-Benz","E 220d (W213)","d",5.8],["Mercedes-Benz","S 350d","d",7.9],["Mercedes-Benz","ML 270 CDI","d",10.2],["Mercedes-Benz","ML 350 CDI","d",9.6],["Mercedes-Benz","GLC 220d","d",6.6],["Mercedes-Benz","GLE 350d","d",8.6],["Mercedes-Benz","Vito 2.2 CDI","d",8.3],["Mercedes-Benz","Viano 2.2 CDI","d",8.6],["Mercedes-Benz","Sprinter 2.1 CDI","d",9.5],["Mercedes-Benz","Sprinter 3.0 CDI","d",11.0],["Mitsubishi","Lancer 1.8 DI-D","d",5.8],["Mitsubishi","ASX 1.8 DI-D","d",5.7],["Mitsubishi","Outlander 2.2 DI-D","d",7.0],["Mitsubishi","L200 2.5 DI-D","d",9.2],["Mitsubishi","Pajero 3.2 DI-D","d",10.5],["Nissan","Micra 1.2","b",5.8],["Nissan","Note 1.5 dCi","d",4.9],["Nissan","Qashqai 1.5 dCi","d",5.3],["Nissan","Qashqai 1.6 dCi","d",5.7],["Nissan","X-Trail 2.0 dCi","d",7.2],["Nissan","Navara 2.5 dCi","d",9.4],["Nissan","Juke 1.5 dCi","d",5.1],["Opel","Corsa C 1.3 CDTI","d",4.8],["Opel","Corsa D 1.2","b",6.4],["Opel","Corsa D 1.3 CDTI","d",4.7],["Opel","Astra G 1.7 DTI","d",5.9],["Opel","Astra H 1.3 CDTI","d",5.3],["Opel","Astra H 1.7 CDTI","d",5.6],["Opel","Astra H 1.9 CDTI","d",6.2],["Opel","Astra J 1.7 CDTI","d",5.4],["Opel","Astra J 1.4","b",7.2],["Opel","Astra K 1.6 CDTI","d",4.9],["Opel","Vectra C 1.9 CDTI","d",6.5],["Opel","Insignia 2.0 CDTI","d",6.3],["Opel","Zafira 1.9 CDTI","d",6.6],["Opel","Meriva 1.7 CDTI","d",5.7],["Opel","Mokka 1.6 CDTI","d",5.4],["Opel","Combo 1.3 CDTI","d",5.6],["Opel","Vivaro 2.0 CDTI","d",8.2],["Opel","Movano 2.3 CDTI","d",9.9],["Opel","Astra 1.6 + gaz (LPG)","g",9.3],["Peugeot","106 1.5 D","d",5.0],["Peugeot","206 1.4 HDi","d",4.8],["Peugeot","207 1.4 HDi","d",4.9],["Peugeot","207 1.4","b",6.7],["Peugeot","208 1.2 PureTech","b",5.6],["Peugeot","208 1.6 HDi","d",4.4],["Peugeot","307 1.6 HDi","d",5.5],["Peugeot","307 2.0 HDi","d",6.0],["Peugeot","308 1.6 HDi","d",5.2],["Peugeot","308 1.5 BlueHDi","d",4.7],["Peugeot","407 2.0 HDi","d",6.5],["Peugeot","508 2.0 HDi","d",6.0],["Peugeot","2008 1.6 HDi","d",4.9],["Peugeot","3008 1.6 HDi","d",5.7],["Peugeot","5008 1.6 HDi","d",5.9],["Peugeot","Partner 1.6 HDi","d",6.0],["Peugeot","Boxer 2.2 HDi","d",9.6],["Porsche","Cayenne 3.0 Diesel","d",9.6],["Porsche","Macan 3.0 Diesel","d",8.4],["Porsche","Panamera 4","b",11.0],["Renault","Clio 1.2","b",6.3],["Renault","Clio 1.5 dCi","d",4.6],["Renault","Clio 0.9 TCe","b",5.9],["Renault","Megane 1.5 dCi","d",5.0],["Renault","Megane 1.9 dCi","d",6.0],["Renault","Megane 1.6","b",7.6],["Renault","Scenic 1.5 dCi","d",5.6],["Renault","Laguna 2.0 dCi","d",6.5],["Renault","Kangoo 1.5 dCi","d",5.8],["Renault","Captur 1.5 dCi","d",4.8],["Renault","Kadjar 1.5 dCi","d",5.3],["Renault","Trafic 1.9 dCi","d",8.0],["Renault","Master 2.3 dCi","d",9.8],["Seat","Ibiza 1.4 TDI","d",4.8],["Seat","Ibiza 1.2","b",6.2],["Seat","Leon 1.9 TDI","d",5.6],["Seat","Leon 1.6 TDI","d",5.1],["Seat","Leon 2.0 TDI","d",5.5],["Seat","Toledo 1.6 TDI","d",5.2],["Seat","Altea 1.9 TDI","d",5.9],["Seat","Ateca 2.0 TDI","d",6.0],["Seat","Alhambra 2.0 TDI","d",6.8],["Suzuki","Swift 1.2","b",5.6],["Suzuki","Vitara 1.6 DDiS","d",5.3],["Suzuki","SX4 1.6","b",7.0],["Suzuki","Jimny 1.5","b",7.8],["Toyota","Aygo 1.0","b",5.0],["Toyota","Yaris 1.4 D-4D","d",4.6],["Toyota","Yaris 1.5 Hybrid","b",4.2],["Toyota","Auris 1.4 D-4D","d",5.0],["Toyota","Auris 1.8 Hybrid","b",4.6],["Toyota","Corolla 1.4 D-4D","d",5.2],["Toyota","Corolla 2.0 D-4D","d",5.9],["Toyota","Corolla 1.8 Hybrid","b",4.6],["Toyota","Avensis 2.0 D-4D","d",6.0],["Toyota","C-HR 1.8 Hybrid","b",5.1],["Toyota","RAV4 2.2 D-4D","d",7.1],["Toyota","RAV4 2.5 Hybrid","b",6.0],["Toyota","Land Cruiser 3.0 D-4D","d",10.2],["Toyota","Hilux 2.5 D-4D","d",9.0],["Volkswagen","Up 1.0","b",5.2],["Volkswagen","Polo 1.2","b",6.3],["Volkswagen","Polo 1.4 TDI","d",4.7],["Volkswagen","Polo 1.6 TDI","d",4.8],["Volkswagen","Polo 1.9 TDI","d",5.2],["Volkswagen","Golf 3 1.9 TDI","d",5.6],["Volkswagen","Golf 4 1.9 SDI","d",5.5],["Volkswagen","Golf 4 1.9 TDI","d",5.6],["Volkswagen","Golf 4 1.6","b",8.0],["Volkswagen","Golf 5 1.9 TDI","d",5.8],["Volkswagen","Golf 5 2.0 TDI","d",6.2],["Volkswagen","Golf 5 1.4","b",7.4],["Volkswagen","Golf 6 1.6 TDI","d",5.2],["Volkswagen","Golf 6 2.0 TDI","d",5.6],["Volkswagen","Golf 6 1.4 TSI","b",6.8],["Volkswagen","Golf 7 1.6 TDI","d",4.9],["Volkswagen","Golf 7 2.0 TDI","d",5.3],["Volkswagen","Golf 7 1.4 TSI","b",6.4],["Volkswagen","Golf 8 2.0 TDI","d",5.0],["Volkswagen","Golf 8 1.5 TSI","b",6.0],["Volkswagen","Golf Plus 1.9 TDI","d",5.9],["Volkswagen","Jetta 1.6 TDI","d",5.2],["Volkswagen","Jetta 2.0 TDI","d",5.6],["Volkswagen","Bora 1.9 TDI","d",5.7],["Volkswagen","Passat B5 1.9 TDI","d",6.1],["Volkswagen","Passat B6 1.9 TDI","d",6.2],["Volkswagen","Passat B6 2.0 TDI","d",6.4],["Volkswagen","Passat B7 1.6 TDI","d",5.5],["Volkswagen","Passat B7 2.0 TDI","d",6.0],["Volkswagen","Passat B8 2.0 TDI","d",5.6],["Volkswagen","Passat CC 2.0 TDI","d",6.1],["Volkswagen","Arteon 2.0 TDI","d",6.0],["Volkswagen","Touran 1.9 TDI","d",6.1],["Volkswagen","Touran 2.0 TDI","d",6.2],["Volkswagen","Sharan 2.0 TDI","d",6.9],["Volkswagen","Tiguan 2.0 TDI","d",6.9],["Volkswagen","T-Roc 2.0 TDI","d",5.7],["Volkswagen","Touareg 2.5 TDI","d",10.0],["Volkswagen","Touareg 3.0 TDI","d",9.5],["Volkswagen","Caddy 1.9 TDI","d",6.3],["Volkswagen","Caddy 2.0 TDI","d",6.3],["Volkswagen","Transporter T5 1.9 TDI","d",8.5],["Volkswagen","Transporter T5 2.5 TDI","d",9.6],["Volkswagen","Transporter T6 2.0 TDI","d",8.0],["Volkswagen","Crafter 2.0 TDI","d",9.5],["Volkswagen","Amarok 2.0 TDI","d",9.0],["Volkswagen","Golf 1.6 + gaz (LPG)","g",9.5],["Volvo","V40 D2","d",4.8],["Volvo","S60 D4","d",5.6],["Volvo","V60 D3","d",5.4],["Volvo","V70 2.4 D5","d",7.3],["Volvo","XC60 D4","d",6.6],["Volvo","XC90 D5","d",8.2],["Škoda","Fabia 1.2","b",6.2],["Škoda","Fabia 1.4 TDI","d",4.7],["Škoda","Fabia 1.9 TDI","d",5.1],["Škoda","Rapid 1.6 TDI","d",4.8],["Škoda","Octavia 1.9 TDI","d",5.5],["Škoda","Octavia 1.6 TDI","d",5.1],["Škoda","Octavia 2.0 TDI","d",5.4],["Škoda","Octavia 1.4 TSI","b",6.4],["Škoda","Octavia 1.6 + gaz (LPG)","g",9.2],["Škoda","Superb 1.9 TDI","d",6.0],["Škoda","Superb 2.0 TDI","d",5.9],["Škoda","Yeti 2.0 TDI","d",6.4],["Škoda","Karoq 2.0 TDI","d",6.0],["Škoda","Kodiaq 2.0 TDI","d",6.8],["Kamion / transport","Kamion i lehtë 3,5 t","d",11.0],["Kamion / transport","Kamion 7,5 t","d",18.0],["Kamion / transport","Kamion 12–18 t","d",25.0],["Kamion / transport","Kamion tërheqës 40 t","d",32.0],["Kamion / transport","Autobus qyteti","d",35.0],["Kamion / transport","Minibus 16–20 vende","d",13.0],["Kamion / transport","Traktor bujqësor (l/orë → përafërsisht)","d",15.0],["Motor / skuter","Skuter 50 cc","b",2.5],["Motor / skuter","Skuter 125 cc","b",2.8],["Motor / skuter","Skuter 300 cc","b",3.6],["Motor / skuter","Motor 125 cc","b",2.6],["Motor / skuter","Motor 250–400 cc","b",3.8],["Motor / skuter","Motor 600–750 cc","b",5.0],["Motor / skuter","Motor 1000+ cc sportiv","b",6.5],["Motor / skuter","Motor turistik 1200 cc","b",5.6],["Motor / skuter","Motor kros / enduro 250","b",4.5],["Motor / skuter","Quad / ATV 500 cc","b",7.0]];
@@ -1018,6 +1044,22 @@ clockTick();setInterval(clockTick,15000);wxShow();
 if(!wxCity()&&navigator.geolocation){try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},()=>{},{timeout:6000})}catch(e){}}else wxLoad(false);
 setInterval(()=>wxLoad(false),30*60e3);
 
+
+const FB_EMAIL="";
+let fbStar=0,fbT="";
+function fbRender(){$("fbStars").innerHTML=[1,2,3,4,5].map(n=>`<button data-st="${n}" aria-label="${n} yje" class="${n<=fbStar?"on":""}" style="font-size:20px;padding:0 10px">${n<=fbStar?"★":"☆"}</button>`).join("");document.querySelectorAll("#fbType button").forEach(b=>b.classList.toggle("on",b.dataset.ft===fbT))}
+$("fbStars").addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(b){fbStar=+b.dataset.st;fbRender()}});
+$("fbType").addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(b){fbT=b.dataset.ft;fbRender()}});
+$("fbSend").onclick=()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){toast("Shkruaj diçka ose jep yje");$("fbText").focus();return}
+  const ua=navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac/);const body=`Vlerësimi: ${fbStar?("★".repeat(fbStar)+" ("+fbStar+"/5)"):"-"}\nLloji: ${fbT||"-"}\n\n${t}\n\n${$("fbName").value.trim()?"Nga: "+$("fbName").value.trim()+"\n":""}Pajisja: ${ua?ua[0]:"-"} · ${ds(today)}`;
+  if(!FB_EMAIL){toast("Dërgimi ende nuk është aktivizuar");return}
+  location.href=`mailto:${FB_EMAIL}?subject=${encodeURIComponent("Mendim për Buxheti Im"+(fbT?" – "+fbT:""))}&body=${encodeURIComponent(body)}`;
+  $("fbNote").textContent="Po hapet emaili me mendimin tënd – shtyp «Dërgo» atje. Faleminderit! 🙏";$("fbText").value="";fbStar=0;fbT="";fbRender()};
+fbRender();
+function welcome(){$("welcome").hidden=!!(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)}
+$("w1").onclick=()=>$("openPlan").click();$("w2").onclick=()=>$("add").click();$("w3").onclick=()=>$("openGoal").click();
+$("gtxt").onclick=()=>$("openGoal").click();
+
 let tab="B";function showTab(t){tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -1028,12 +1070,12 @@ document.addEventListener("mouseup",e=>{const t=e.target;if(t.tagName==="INPUT"&
 document.addEventListener("focusout",e=>{if(e.target.dataset)delete e.target.dataset.sel});
 $("copyCsv").onclick=async()=>{const rows=[["Data","Lloji","Kategoria","Shuma","Shënim"]].concat(S.tx.slice().sort((x,y)=>x.d.localeCompare(y.d)).map(t=>[t.d,t.type==="in"?"Të ardhura":"Shpenzim",catOf(t.type,t.cat)[1],String(t.amt).replace(".",","),t.note||""]));
   try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));toast("U kopjua – ngjite në Excel")}catch(e){toast("Kopjimi nuk u lejua këtu")}};
-genRec();render();bkInfo();
+genRec();render();bkInfo();welcome();
 $("store").textContent="Të dhënat ruhen në këtë pajisje.";
 (async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use("db"),u=await claude.use("user");if(!d||!u)return;
   const id=await u.id();if(!id)return;docRef=d.collection("data/users/"+id).doc("kumbara");
   const snap=await docRef.get();const val=snap&&(typeof snap.data==="function"?snap.data():snap);
-  if(val&&val.json){S=Object.assign({},DEF,JSON.parse(val.json));genRec();render();loanInit();try{billsInit();carInit();recRender();bkInfo()}catch(e){}}else persist();
+  if(val&&val.json){S=Object.assign({},DEF,JSON.parse(val.json));migrate();genRec();render();loanInit();try{billsInit();carInit();recRender();bkInfo()}catch(e){}}else persist();
   $("store").textContent="Të dhënat ruhen në llogarinë tënde – i sheh edhe nga pajisje të tjera.";
 }catch(e){}})();
 }
