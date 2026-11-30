@@ -217,6 +217,11 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 
 <main id="pgBm">
   <div class="cols">
+    <section class="card" id="bkRemind" style="grid-column:1/-1;border:2px solid var(--pinkd)" hidden>
+      <h2>🛟 Ruaj kopjen e të dhënave</h2>
+      <p class="sub" id="bkRemTxt" style="font-size:15px;color:var(--ink)"></p>
+      <div class="row" style="margin-top:6px"><button class="btn p" id="bkRemGo">Ruaj kopjen tani</button><button class="btn g" id="bkRemLater">Më vonë</button></div>
+    </section>
     <section class="card" id="welcome" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
       <h2>Mirë se erdhe në Buxheti Im 👋</h2>
       <p class="sub" style="font-size:15px;color:var(--ink)">Fillo me tre hapa të thjeshtë:</p>
@@ -589,7 +594,7 @@ function migrate(){if((S.v||1)>=2)return;S.tx=(S.tx||[]).filter(t=>!t.sample);
   S.v=2;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 migrate();
 function persist(){try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
-  try{welcome()}catch(e){}
+  try{welcome();bkRemind()}catch(e){}
   try{bkInfo()}catch(e){}
   if(docRef){clearTimeout(saveT);saveT=setTimeout(()=>{docRef.set({json:JSON.stringify(S)}).catch(()=>{})},600)}}
 const catOf=(t,c)=>(t==="in"?INC:CATS).find(x=>x[0]===c)||["?","Të tjera","#a5a5a5"];
@@ -1001,15 +1006,24 @@ $("recList").addEventListener("click",e=>{const b=e.target.closest("[data-rdel]"
 function addRec(type,cat,amt,note,d){const id="r"+Date.now().toString(36)+Math.floor(Math.random()*999);(S.rec=S.rec||[]).push({id,type,cat,amt,note,day:+d.slice(8,10),start:ym(d),done:[ym(d)]});return id}
 // ---- backup
 $("bkSave").onclick=async()=>{const data=JSON.stringify({app:"BuxhetiIm",v:1,saved:new Date().toISOString(),S},null,1);const name=`Buxheti-Im-kopje-${ds(today)}.json`;
+  const done=()=>{S.lastBk=ds(today);S.bkSnooze="";persist();bkInfo();bkRemind()};
   let dl=null;try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}
-  if(dl){try{await dl.save({filename:name,data});toast("Kopja u ruajt");S.lastBk=ds(today);persist();bkInfo()}catch(e){toast(e&&e.code==="declined"?"U anulua":"Ruajtja nuk u lejua këtu – përdor «Kopjo kodin»")}return}
-  try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastBk=ds(today);persist();bkInfo();toast("Kopja u ruajt")}catch(e){toast("Ruajtja nuk u lejua – përdor «Kopjo kodin»")}};
+  if(dl){try{await dl.save({filename:name,data});toast("Kopja u ruajt");done()}catch(e){toast(e&&e.code==="declined"?"U anulua":"Ruajtja nuk u lejua këtu – përdor «Kopjo kodin»")}return}
+  try{const f=new File([data],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Kopja e Buxheti Im"});toast("Zgjidh «Save to Files / Ruaj te Skedarët»");done();return}}catch(e){if(e&&e.name==="AbortError"){toast("U anulua");return}}
+  try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);done();toast("Kopja u ruajt")}catch(e){toast("Ruajtja nuk u lejua – përdor «Kopjo kodin»")}};
 $("bkCopy").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({app:"BuxhetiIm",v:1,S}));toast("U kopjua – ruaje në Shënime ose email");S.lastBk=ds(today);persist();bkInfo()}catch(e){toast("Kopjimi nuk u lejua këtu")}};
 function bkRestore(txt){let o;try{o=JSON.parse(txt)}catch(e){toast("Kjo nuk është kopje e vlefshme");return}const ns=o&&o.S?o.S:o;if(!ns||!Array.isArray(ns.tx)){toast("Kjo nuk është kopje e Buxheti Im");return}
   const old=JSON.parse(JSON.stringify(S));S=Object.assign({},DEF,ns);persist();render();try{loanInit();billsInit();carInit();recRender()}catch(e){}toast(`U rikthyen ${S.tx.length} lëvizje`,()=>{S=old;persist();render();try{loanInit();billsInit();carInit();recRender()}catch(e){}})}
 $("bkFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>bkRestore(String(r.result));r.readAsText(f);e.target.value=""});
 $("bkPasteGo").onclick=()=>{const t=$("bkPaste").value.trim();if(t)bkRestore(t)};
-function bkInfo(){$("bkInfo").textContent=(S.lastBk?`Kopja e fundit: ${fmtD(new Date(S.lastBk+"T00:00"))}. `:"Ende pa kopje. ")+`Të dhënat: ${S.tx.length} lëvizje, ${(S.rec||[]).length} të përsëritura, ${(S.fills||[]).length} mbushje.`}
+var persisted=null;
+async function askPersist(){try{if(navigator.storage&&navigator.storage.persist){persisted=await navigator.storage.persisted();if(!persisted)persisted=await navigator.storage.persist();bkInfo()}}catch(e){}}
+const daysSince=d=>d?Math.floor((today-new Date(d+"T00:00"))/864e5):null;
+function bkRemind(){const n=daysSince(S.lastBk),sn=S.bkSnooze&&daysSince(S.bkSnooze)<3;const need=S.tx.length>=3&&(n===null||n>=7)&&!sn;$("bkRemind").hidden=!need;
+  if(need)$("bkRemTxt").textContent=(n===null?`Ke ${S.tx.length} lëvizje të shënuara dhe ende asnjë kopje rezervë.`:`Kopjen e fundit e ke ruajtur para ${n} ditësh.`)+" Ruaje te iCloud Drive / Files, që të mos humbësh asgjë nëse ndërron telefonin ose fshin aplikacionin."}
+$("bkRemGo").onclick=()=>$("bkSave").click();
+$("bkRemLater").onclick=()=>{S.bkSnooze=ds(today);persist();bkRemind();toast("Do të të kujtoj pas 3 ditësh")};
+function bkInfo(){$("bkInfo").textContent=(persisted===true?"🔒 Telefoni nuk do t'i fshijë vetë të dhënat. ":"")+(S.lastBk?`Kopja e fundit: ${fmtD(new Date(S.lastBk+"T00:00"))}. `:"Ende pa kopje. ")+`Të dhënat: ${S.tx.length} lëvizje, ${(S.rec||[]).length} të përsëritura, ${(S.fills||[]).length} mbushje.`}
 // ---- salary
 const TAXB=[[250,0],[450,.08],[Infinity,.10]];
 function salTax(taxable,sec){if(sec)return{t:taxable*.1,rows:[["10% (punëdhënës sekondar)",taxable,taxable*.1]]};let prev=0,t=0;const rows=[];for(const[lim,r]of TAXB){const part=Math.max(0,Math.min(taxable,lim)-prev);if(part>0){rows.push([`${r*100}% për ${nfmt(prev)}–${lim===Infinity?"…":nfmt(lim)} €`,part,part*r]);t+=part*r}prev=lim;if(taxable<=lim)break}return{t,rows}}
@@ -1078,7 +1092,7 @@ document.addEventListener("mouseup",e=>{const t=e.target;if(t.tagName==="INPUT"&
 document.addEventListener("focusout",e=>{if(e.target.dataset)delete e.target.dataset.sel});
 $("copyCsv").onclick=async()=>{const rows=[["Data","Lloji","Kategoria","Shuma","Shënim"]].concat(S.tx.slice().sort((x,y)=>x.d.localeCompare(y.d)).map(t=>[t.d,t.type==="in"?"Të ardhura":"Shpenzim",catOf(t.type,t.cat)[1],String(t.amt).replace(".",","),t.note||""]));
   try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));toast("U kopjua – ngjite në Excel")}catch(e){toast("Kopjimi nuk u lejua këtu")}};
-genRec();render();bkInfo();welcome();
+genRec();render();bkInfo();welcome();bkRemind();askPersist();
 $("store").textContent="Të dhënat ruhen në këtë pajisje.";
 (async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use("db"),u=await claude.use("user");if(!d||!u)return;
   const id=await u.id();if(!id)return;docRef=d.collection("data/users/"+id).doc("kumbara");
@@ -1089,7 +1103,7 @@ $("store").textContent="Të dhënat ruhen në këtë pajisje.";
 }
 
 </script>
-<script>const APP_VER="202611302057";
+<script>const APP_VER="202611302104";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
