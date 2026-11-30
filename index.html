@@ -1461,7 +1461,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){salInit();shRender();evRender();heatInit();trustInit();remInit()}
+function moreInit(){salInit();shRender();evRender();heatInit();trustInit();remInit();histInit()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1480,7 +1480,31 @@ $("dCal").onclick=()=>{const d=(S.dues||[]).find(x=>x.id===dueEdit);if(d)icsSave
 $("dueCalAll").onclick=()=>{const D=S.dues||[];if(!D.length){toast("Shto së pari afatet e pagesave");return}icsSave("afatet-e-pagesave.ics",D.map(dueEv))};
 function calDebt(b){const left=dbtLeft(b);const title=b.dir==="out"?`${b.name} duhet të ta kthejë borxhin (${eur(left)})`:`Kthe borxhin te ${b.name} (${eur(left)})`;
   icsSave("borxhi-"+fname(b.name)+".ics",[icsEv({uid:"debt-"+b.id,date:new Date(b.due+"T00:00"),title,desc:"Kujtesë nga Buxheti Im."+(b.note?" "+b.note:"")})])}
-let tab="B";function showTab(t){tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+// ===== Pastrimi i kalkulatorëve + historiku =====
+var CALCF={K:["sAmt","tAge","tRet","tG","tB","tX","tR","tGr","pP","pM","pR","pN","pT","lP","lR","lN","lF"],F:["eA","eN","wM","hA"],V:["qKm","cTrip","cPpl"],N:["fxV","rA","mtW"]};
+function calcClear(t){const L=CALCF[t];if(!L)return;L.forEach(id=>{const el=$(id);if(!el||el.value===el.defaultValue)return;el.value=el.defaultValue;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))});
+  if(t==="N"&&S.rem&&S.rem.offers){S.rem.offers.forEach(o=>{o.fee="";o.rate=""});remRender()}
+  if(t==="K")delete S.sal;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+const HC=[["sal","K","sNet","Paga"],["trust","K","tTot","Trusti"],["dep","K","pTot","Depozita"],["loan","K","lM","Kredia"],["el","F","eTot","Rryma"],["wat","F","wTot","Uji"],["heat","F","hList","Ngrohja"],["lit","V","qL","Litrat e karburantit"],["car","V","cTot","Kostoja e veturës"],["fx","N","fxR","Monedhat"],["rem","N","rList","Paratë nga diaspora"],["mt","N","mtV","Ari dhe metalet"]];
+function hSec(c){return $(c[2]).closest("section")}
+function hRes(c){const el=$(c[2]);if(c[0]==="heat"){const n=el.querySelector(".nm"),a=el.querySelector(".am");return n?"Më e lira: "+n.textContent.replace("🏆 ","")+" – "+a.textContent:""}
+  if(c[0]==="rem"){const a=[...el.querySelectorAll(".am")].find(x=>/🏆/.test(x.textContent));if(!a)return"";const n=a.parentNode.querySelector("[data-rn]");return"Më mirë: "+(n?n.value:"")+" – "+a.textContent.replace("🏆 ","")}
+  const t=el.textContent.trim();return t&&t!=="–"?t:""}
+function hInfo(sec){const out=[];sec.querySelectorAll("input[id],select[id]").forEach(el=>{if(el.closest("#hPrices")||el.type==="checkbox"||el.type==="date")return;const v=el.tagName==="SELECT"?(el.selectedOptions[0]||{}).textContent:el.value;if(!v||(el.tagName!=="SELECT"&&el.value===el.defaultValue&&!el.value))return;
+  const lb=sec.querySelector(`label[for="${el.id}"]`);let l=lb?lb.childNodes[0].textContent.trim():(el.getAttribute("aria-label")||"");l=l.replace(/\s*\(.*$/,"");out.push((l?l+": ":"")+v)});return out.slice(0,7)}
+function hSave(k){const c=HC.find(x=>x[0]===k),sec=hSec(c),res=hRes(c);if(!res){toast("Plotëso së pari kalkulatorin");return}
+  const f={};sec.querySelectorAll("input[id],select[id]").forEach(el=>{if(el.closest("#hPrices"))return;f[el.id]=el.type==="checkbox"?el.checked:el.value});
+  (S.hist=S.hist||[]).unshift({id:"h"+Date.now().toString(36),t:new Date().toISOString(),k,tab:c[1],n:c[3],res,info:hInfo(sec),f,x:k==="rem"&&S.rem?JSON.parse(JSON.stringify(S.rem.offers)):null});S.hist=S.hist.slice(0,60);persist();hRender();toast("U ruajt në historik")}
+function hOpen(h){const c=HC.find(x=>x[0]===h.k),sec=hSec(c);sec.querySelectorAll("input[id],select[id]").forEach(el=>{if(!(el.id in h.f))return;if(el.type==="checkbox")el.checked=h.f[el.id];else el.value=h.f[el.id];el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))});
+  if(h.x){S.rem.offers=JSON.parse(JSON.stringify(h.x));remRender()}sec.scrollIntoView({behavior:"smooth",block:"start"})}
+function hRender(){["K","F","V","N"].forEach(t=>{const box=$("hist"+t);if(!box)return;const L=(S.hist||[]).filter(h=>h.tab===t);
+  box.innerHTML=L.map(h=>{const d=new Date(h.t);return`<div class="tx" style="align-items:flex-start"><span class="dot" style="background:var(--gold);margin-top:8px"></span><button class="nm" data-hopen="${esc(h.id)}" style="text-align:left;min-height:40px"><div class="t">${esc(h.n)} · <span style="color:var(--pinkd)">${esc(h.res)}</span></div><div class="d">${esc(fmtD(d))} ${pad(d.getHours())}:${pad(d.getMinutes())}${h.info.length?" · "+esc(h.info.join(" · ")):""}</div></button><button class="x" data-hdel="${esc(h.id)}" aria-label="Fshi">×</button></div>`}).join("")||`<p class="empty">Bosh. Kalkulimet fshihen kur del nga faqja – shtyp «💾 Ruaj në historik» për t'i mbajtur.</p>`})}
+function histInit(){HC.forEach(c=>{const sec=hSec(c);if(!sec||sec.querySelector("[data-hsave]"))return;const d=document.createElement("div");d.className="links";d.innerHTML=`<button data-hsave="${c[0]}">💾 Ruaj në historik</button>`;sec.appendChild(d)});
+  ["K","F","V","N"].forEach(t=>{if($("hist"+t))return;const cols=$("pg"+t).querySelector(".cols");const s=document.createElement("section");s.className="card";s.style.gridColumn="1/-1";s.innerHTML=`<h2>🕘 Historiku</h2><p class="sub">Kalkulimet që i ke ruajtur. Prek njërin për ta hapur prapë.</p><div id="hist${t}"></div>`;cols.appendChild(s);
+   s.addEventListener("click",e=>{const o=e.target.closest("[data-hopen]"),x=e.target.closest("[data-hdel]");if(o){const h=S.hist.find(z=>z.id===o.dataset.hopen);if(h)hOpen(h)}if(x){const old=S.hist.slice();S.hist=S.hist.filter(z=>z.id!==x.dataset.hdel);persist();hRender();toast("U fshi",()=>{S.hist=old;persist();hRender()})}})});
+  hRender();["K","F","V","N"].forEach(calcClear)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hsave]");if(b)hSave(b.dataset.hsave)});
+let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -1501,7 +1525,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202611302147";
+<script>const APP_VER="202611302156";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
