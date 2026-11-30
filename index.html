@@ -1067,7 +1067,7 @@ if(!wxCity()&&navigator.geolocation){try{navigator.geolocation.getCurrentPositio
 setInterval(()=>wxLoad(false),30*60e3);
 
 
-const FB_KEY="";
+const FB_KEY="41effbc3-8052-418e-ad48-e045f78d0238";
 let fbStar=0,fbT="";
 function fbRender(){$("fbStars").innerHTML=[1,2,3,4,5].map(n=>`<button data-st="${n}" aria-label="${n} yje" class="${n<=fbStar?"on":""}" style="font-size:20px;padding:0 10px">${n<=fbStar?"★":"☆"}</button>`).join("");document.querySelectorAll("#fbType button").forEach(b=>b.classList.toggle("on",b.dataset.ft===fbT))}
 $("fbStars").addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(b){fbStar=+b.dataset.st;fbRender()}});
@@ -1108,7 +1108,7 @@ $("store").textContent="Të dhënat ruhen në këtë pajisje.";
 }
 
 </script>
-<script>const APP_VER="202611302107";
+<script>const APP_VER="202611302111";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
