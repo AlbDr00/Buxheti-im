@@ -528,7 +528,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <p class="ufrom" id="rMid" style="color:var(--ink)"></p>
       <div id="rList"></div>
       <div class="links"><button id="rAdd">+ Shto ofertë</button></div>
-      <p class="note">Shkruaj tarifën dhe kursin që të jep secili shërbim (Western Union, MoneyGram, Ria, Wise, banka…). Aplikacioni llogarit sa del «kursi i fshehur» krahasuar me kursin e tregut.</p>
+      <p class="note">Tarifat dhe kurset janë tipike, sipas krahasimeve në internet (nëntor 2026). Dalin të ndryshme sipas shumës, mënyrës së pagesës dhe nëse merren në cash. Kursi i tregut përditësohet vetë. Për rezultat të saktë, shkruaj tarifën dhe kursin që të tregon aplikacioni i shërbimit para se të dërgosh.</p>
     </section>
     <section class="card" style="grid-column:1/-1">
       <h2>Ari, argjendi dhe metalet e çmuara</h2><p class="sub">Çmimi në euro dhe sa vlen stoli ose shufra jote.</p>
@@ -740,11 +740,11 @@ const DEF={loan:{P:0,R:0,N:0,F:0,D:""},fig:"pig",plans:{qira:0,fatura:0,net:0,us
 let S=JSON.parse(JSON.stringify(DEF)),docRef=null,saveT=null;
 try{const v=localStorage.getItem("kumbara");if(v)S=Object.assign({},DEF,JSON.parse(v))}catch(e){}
 if(!S.tx)S.tx=[];
-function migrate(){if((S.v||1)>=2)return;S.tx=(S.tx||[]).filter(t=>!t.sample);
+function migrate(){if((S.v||1)>=3)return;if((S.v||1)>=2){if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}return}S.tx=(S.tx||[]).filter(t=>!t.sample);
   if(S.plans&&Object.keys(OLDPL).every(k=>S.plans[k]===OLDPL[k]))S.plans=Object.assign({},DEF.plans);
   if(S.goal===2000)S.goal=0;if(S.loan&&S.loan.P===10000&&S.loan.R===6.5&&S.loan.N===60)S.loan={P:0,R:0,N:0,F:0,D:S.loan.D||""};
   if(S.car&&S.car.ins===180&&S.car.svc===250&&S.car.km===1200)Object.assign(S.car,{km:"",ins:"",reg:"",svc:"",tyre:"",park:"",wash:""});
-  S.v=2;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+  if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 migrate();
 function persist(){try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
   try{welcome();bkRemind()}catch(e){}
@@ -1448,20 +1448,21 @@ function trustInit(){const t=S.trust||{};$("tAge").value=t.a||"";$("tRet").value
 $("tG").addEventListener("input",()=>{S.trust=S.trust||{};S.trust.gm=$("tG").value!=="";trustCalc();trustSync()});
 $("tGsrc").addEventListener("click",e=>{if(e.target.id==="tGlink"){S.trust.gm=false;trustSync(true)}});
 // ===== Diaspora =====
-const REM0=[{n:"Western Union",fee:"",rate:""},{n:"Wise",fee:"",rate:""},{n:"Banka (SEPA)",fee:"",rate:""}];
+const REM0=[{n:"Wise",df:"0,5%",dmk:0},{n:"Remitly",df:"0",dmk:1.5},{n:"Western Union",df:"3",dmk:2.5},{n:"Ria",df:"5",dmk:3}].map(o=>({...o,fee:o.df,mk:o.dmk,rate:""}));
+function remFee(f,a){const t=String(f||"").trim();if(/%/.test(t))return a*(num(t.replace("%",""))||0)/100;return num(t)||0}
 function remRender(){const R=S.rem&&S.rem.offers?S.rem.offers:REM0;const c=$("rC").value||"EUR",a=num($("rA").value);const RT=fxR().r;const mid=c==="EUR"?1:1/RT[c];
-  $("rMid").textContent=c==="EUR"?"Nga euro në euro – krahaso vetëm tarifat.":`Kursi i tregut: 1 ${c} = ${mid.toLocaleString("de-DE",{maximumFractionDigits:4})} EUR (${fxWhen(fxR().t)})`;
-  const res=R.map(o=>{const fee=num(o.fee)||0,rt=c==="EUR"?1:(num(o.rate)||mid);const got=a>0?(a-fee)*rt:0;const ideal=a>0?a*mid:0;const lost=ideal-got;return{o,got,lost,pct:ideal?lost/ideal*100:0,rt}});
-  const best=Math.max(...res.map(r=>r.got));
+  $("rMid").textContent=c==="EUR"?"Nga euro në euro: krahasohen vetëm tarifat.":`Kursi i tregut sot: 1 ${c} = ${mid.toLocaleString("de-DE",{maximumFractionDigits:4})} € (${fxWhen(fxR().t)})`;
+  const res=R.map(o=>{const fee=remFee(o.fee,a>0?a:0),auto=mid*(1-(o.mk||0)/100),rt=c==="EUR"?1:(num(o.rate)||auto);const got=a>0?Math.max(0,(a-fee)*rt):0,ideal=a>0?a*mid:0,lost=ideal-got;return{o,got,lost,pct:ideal?lost/ideal*100:0,auto,fee}});
+  const best=Math.max(...res.map(r=>r.got));const f4=v=>v.toLocaleString("de-DE",{maximumFractionDigits:4});
   $("rList").innerHTML=res.map((r,i)=>`<div class="cat" style="grid-template-columns:minmax(0,1fr) auto"><input class="fld" data-rn="${i}" value="${esc(r.o.n)}" style="margin:0;font-weight:800;min-height:38px;padding:6px 10px"><span class="am" style="color:${a>0&&r.got===best?"var(--ok)":"inherit"}">${a>0?(r.got===best?"🏆 ":"")+esc(e2(r.got)):"–"}</span>
-    <span style="grid-column:1/3" class="uin"><input class="fld" data-rf="${i}" inputmode="decimal" placeholder="Tarifa (${esc(c)})" value="${esc(r.o.fee)}" style="margin:0;font-size:15px;min-height:38px"><input class="fld" data-rr="${i}" inputmode="decimal" placeholder="${c==="EUR"?"–":"Kursi (1 "+esc(c)+" = ? €)"}" value="${esc(r.o.rate)}" ${c==="EUR"?"disabled":""} style="margin:0;font-size:15px;min-height:38px"></span>
-    <span style="grid-column:1/3;font-size:13px;color:var(--mute)">${a>0?`Humbje: ${esc(e2(r.lost))} (${r.pct.toLocaleString("de-DE",{maximumFractionDigits:1})}%) krahasuar me kursin e tregut`:""} <button data-rd="${i}" style="color:var(--mute);min-height:30px">fshi</button></span></div>`).join("")}
+    <span style="grid-column:1/3" class="uin"><span><small style="color:var(--mute)">Tarifa (${esc(c)} ose %)</small><input class="fld" data-rf="${i}" inputmode="decimal" placeholder="0" value="${esc(r.o.fee)}" style="margin:0;font-size:15px;min-height:38px"></span><span><small style="color:var(--mute)">Kursi: 1 ${esc(c)} = ? €</small><input class="fld" data-rr="${i}" inputmode="decimal" placeholder="${c==="EUR"?"–":esc(f4(r.auto))}" value="${esc(r.o.rate)}" ${c==="EUR"?"disabled":""} style="margin:0;font-size:15px;min-height:38px"></span></span>
+    <span style="grid-column:1/3;font-size:13px;color:var(--mute)">${a>0?`Familja merr ${esc(e2(r.got))} · humbje ${esc(e2(r.lost))} (${r.pct.toLocaleString("de-DE",{maximumFractionDigits:1})}%)`:""}${!r.o.rate&&c!=="EUR"&&r.o.dmk!==undefined?` · kurs tipik (−${String(r.o.mk||0).replace(".",",")}%)`:""} <button data-rd="${i}" style="color:var(--mute);min-height:30px">fshi</button></span></div>`).join("")}
 function remSave(){const R=(S.rem&&S.rem.offers?S.rem.offers:REM0.map(o=>({...o})));S.rem={offers:R,c:$("rC").value,a:$("rA").value};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 function remInit(){$("rC").innerHTML=["EUR","CHF","USD","GBP","SEK","NOK","DKK","CAD","AUD"].map(k=>`<option value="${k}">${esc(FXN[k]||k)}</option>`).join("");const r=S.rem||{};$("rC").value=r.c||"CHF";$("rA").value=r.a||"";remRender()}
 $("rA").addEventListener("input",()=>{remSave();remRender()});$("rC").addEventListener("change",()=>{remSave();remRender()});
 $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.rem.offers;let k;if((k=t.dataset.rn)!==undefined)R[+k].n=t.value;if((k=t.dataset.rf)!==undefined)R[+k].fee=t.value;if((k=t.dataset.rr)!==undefined)R[+k].rate=t.value;persist();remRender()});
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
-$("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",rate:""});persist();remRender()};
+$("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
 function moreInit(){salInit();shRender();evRender();heatInit();trustInit();remInit();histInit()}
 
@@ -1485,7 +1486,7 @@ function calDebt(b){const left=dbtLeft(b);const title=b.dir==="out"?`${b.name} d
 // ===== Pastrimi i kalkulatorëve + historiku =====
 var CALCF={K:["sAmt","tAge","tRet","tG","tB","tX","tR","tGr","pP","pM","pR","pN","pT","lP","lR","lN","lF"],F:["eA","eN","wM","hA"],V:["qKm","cTrip","cPpl"],N:["fxV","rA","mtW"]};
 function calcClear(t){const L=CALCF[t];if(!L)return;L.forEach(id=>{const el=$(id);if(!el||el.value===el.defaultValue)return;el.value=el.defaultValue;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))});
-  if(t==="N"&&S.rem&&S.rem.offers){S.rem.offers.forEach(o=>{o.fee="";o.rate=""});remRender()}
+  if(t==="N"&&S.rem&&S.rem.offers){S.rem.offers.forEach(o=>{o.fee=o.df!==undefined?o.df:"";if(o.dmk!==undefined)o.mk=o.dmk;o.rate=""});remRender()}
   if(t==="K")delete S.sal;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 const HC=[["sal","K","sNet","Paga"],["trust","K","tTot","Trusti"],["dep","K","pTot","Depozita"],["loan","K","lM","Kredia"],["el","F","eTot","Rryma"],["wat","F","wTot","Uji"],["heat","F","hList","Ngrohja"],["lit","V","qL","Litrat e karburantit"],["car","V","cTot","Kostoja e veturës"],["fx","N","fxR","Monedhat"],["rem","N","rList","Paratë nga diaspora"],["mt","N","mtV","Ari dhe metalet"]];
 function hSec(c){return $(c[2]).closest("section")}
@@ -1527,7 +1528,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202611302158";
+<script>const APP_VER="202611302207";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
