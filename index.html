@@ -141,7 +141,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .ucats{display:flex;flex-wrap:wrap;gap:8px}.ucats button{border:1px solid var(--line);border-radius:99px;padding:0 14px;font-weight:700;font-size:14px;min-height:40px}
 .ucats button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .uin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;margin-top:10px}
-.uin .fld{margin:0;font-size:22px;font-weight:800;font-family:"Baloo 2"}.uin select.fld{font-size:16px;font-family:Nunito;font-weight:700}
+.uin .fld{margin:0;font-size:22px;font-weight:800;font-family:"Baloo 2"}.uin>div,.uin>span{min-width:0}.uin:has(>div>label){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.uin>div>label{display:block;line-height:1.25}.uin:has(>div>label) .fld{box-sizing:border-box;height:58px;min-height:58px}input.fld[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:58px;font-size:17px;font-family:Nunito;font-weight:700;text-align:left}input.fld[type=date]::-webkit-date-and-time-value{text-align:left}.uin select.fld{font-size:16px;font-family:Nunito;font-weight:700}
 .ufrom{color:var(--mute);font-weight:700;margin:14px 0 4px}
 .urow{display:flex;justify-content:space-between;gap:12px;width:100%;padding:10px 4px;border-top:1px solid var(--line);text-align:left;align-items:center}
 .urow span{color:var(--mute);font-weight:700}.urow b{font-family:"Baloo 2";font-size:20px;text-align:right;overflow-wrap:anywhere}
@@ -502,16 +502,16 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <h2>🔧 Kilometrazhi, servisi, sigurimi, regjistrimi</h2><p class="sub" id="vehSub">Shkruaji njëherë, aplikacioni të tregon kur të vjen radha.</p>
       <div id="vehAlert"></div>
       <div class="lf">
-        <div class="uin"><div><label for="vOdo">Km totale tani (kilometrazhi)</label><input class="fld" id="vOdo" inputmode="numeric" placeholder="p.sh. 185000"></div><div><label for="vKw">Fuqia e motorit (kW)</label><input class="fld" id="vKw" inputmode="numeric" placeholder="p.sh. 77"></div></div>
+        <div class="uin"><div><label for="vOdo">Km totale</label><input class="fld" id="vOdo" inputmode="numeric" placeholder="185000"></div><div><label for="vKw">Fuqia (kW)</label><input class="fld" id="vKw" inputmode="numeric" placeholder="77"></div></div>
         <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">🛠 Servisi</p>
-        <div class="uin"><div><label for="vSD">Data e servisit të fundit</label><input class="fld" id="vSD" type="date"></div><div><label for="vSK">Km në servisin e fundit</label><input class="fld" id="vSK" inputmode="numeric" placeholder="p.sh. 175000"></div></div>
-        <div class="uin"><div><label for="vSI">Servis çdo (km)</label><input class="fld" id="vSI" inputmode="numeric" placeholder="15000"></div><div><label for="vSP">Kushtoi (€)</label><input class="fld" id="vSP" inputmode="decimal" placeholder="opsionale"></div></div>
+        <div class="uin"><div><label for="vSD">Servisi i fundit</label><input class="fld" id="vSD" type="date"></div><div><label for="vSK">Km te servisi</label><input class="fld" id="vSK" inputmode="numeric" placeholder="175000"></div></div>
+        <div class="uin"><div><label for="vSI">Servis çdo km</label><input class="fld" id="vSI" inputmode="numeric" placeholder="15000"></div><div><label for="vSP">Kushtoi (€)</label><input class="fld" id="vSP" inputmode="decimal" placeholder="opsionale"></div></div>
         <p class="ufrom" id="vSvc" style="color:var(--ink)"></p>
         <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">🛡 Sigurimi (TPL)</p>
-        <div class="uin"><div><label for="vID">E bëre më</label><input class="fld" id="vID" type="date"></div><div><label for="vIP">Pagove (€)</label><input class="fld" id="vIP" inputmode="decimal" placeholder="opsionale"></div></div>
+        <div class="uin"><div><label for="vID">Data</label><input class="fld" id="vID" type="date"></div><div><label for="vIP">Pagove (€)</label><input class="fld" id="vIP" inputmode="decimal" placeholder="opsionale"></div></div>
         <p class="ufrom" id="vIns" style="color:var(--ink)"></p>
         <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">📄 Regjistrimi</p>
-        <div class="uin"><div><label for="vRD">E regjistrove më</label><input class="fld" id="vRD" type="date"></div><div><label for="vRP">Pagove (€)</label><input class="fld" id="vRP" inputmode="decimal" placeholder="opsionale"></div></div>
+        <div class="uin"><div><label for="vRD">Data</label><input class="fld" id="vRD" type="date"></div><div><label for="vRP">Pagove (€)</label><input class="fld" id="vRP" inputmode="decimal" placeholder="opsionale"></div></div>
         <p class="ufrom" id="vReg" style="color:var(--ink)"></p>
       </div>
       <div class="links"><button id="vCal">📅 Afatet në kalendar</button></div>
@@ -1607,7 +1607,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202611302322";
+<script>const APP_VER="202611302325";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
