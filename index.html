@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a1b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buxheti Im">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Buxheti Im</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, homely, a family's kitchen-table money talk – encouraging, never preachy
+   IDEA: a piggy bank on the shelf that fills with coins as you save
+   PICTURE: big pink pig whose belly fills with gold to the yearly goal, month balance beside it
+   COLOUR and TYPE: deep plum ground for the hero, piggy pink support, coin gold accent; Baloo 2 + Nunito
+   LAYOUT: phone-first single column: hero pig, add button, categories, list; two columns above 900px */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f3,#17101a);--card:light-dark(#ffffff,#241a28);--ink:light-dark(#2a1b2e,#f6ecf2);--mute:light-dark(#7b6a7f,#b9a8bd);
+--line:light-dark(#efe2e8,#3a2c3f);--plum:#2a1b2e;--pink:#ef8fa8;--pinkd:#d9678a;--gold:#f2b134;--red:#d9463b;--ok:#3f9a6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--plum);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 26px;border-radius:0 0 28px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top h1{font-size:26px}.top h1 span{color:var(--pink)}
+.month{display:flex;align-items:center;gap:2px;background:#ffffff14;border-radius:999px;padding:2px}
+.month button{width:44px;font-size:20px;color:#fff}.month b{min-width:96px;text-align:center;font-weight:800}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center;margin-top:14px}
+.pig{width:100%;max-width:240px;justify-self:center}
+.lab{font-size:13px;color:#e9d7e4}
+.big{font-size:clamp(34px,10vw,52px);white-space:nowrap}
+.pos{color:var(--gold)}.neg{color:#ff8a80}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mini div{background:#ffffff12;border-radius:14px;padding:8px 10px}.mini b{display:block;font-size:17px;white-space:nowrap}
+.goal{margin-top:16px;font-size:14px;color:#e9d7e4}
+.bar{height:12px;background:#ffffff20;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd36e);border-radius:99px;transition:width .6s}
+main{padding:0 max(5vw,16px);max-width:1100px;margin:0 auto}
+.cols{display:grid;gap:18px;margin-top:20px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}.hgrid{grid-template-columns:260px 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.card h2{font-size:22px;margin-bottom:4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.cat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.cat:first-of-type{border-top:0}
+.dot{width:12px;height:12px;border-radius:50%}
+.cat .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat .am{font-weight:800;white-space:nowrap;text-align:right}.cat .am small{color:var(--mute);font-weight:600}
+.cat .tr{grid-column:2/4;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.cat .tr i{display:block;height:100%;border-radius:9px}
+.cat.over .am{color:var(--red)}
+.tx{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.tx .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx .d{font-size:13px;color:var(--mute)}
+.tx .v{font-weight:800;white-space:nowrap;text-align:right}.tx .v.in{color:var(--ok)}
+.tx .x{width:44px;color:var(--mute);font-size:20px}
+.empty{color:var(--mute);text-align:center;padding:22px 0}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:var(--gold);color:#2a1b2e;font-weight:800;font-size:18px;padding:0 28px;height:58px;border-radius:999px;box-shadow:0 8px 24px #2a1b2e55;z-index:5}
+.sheet{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.pane{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:14px;padding:4px;margin:10px 0}
+.seg button{border-radius:11px;font-weight:800}.seg button.on{background:var(--card);box-shadow:0 1px 4px #0002}
+.amt{width:100%;font-size:40px;font-family:"Baloo 2";text-align:center;border:0;border-bottom:2px solid var(--line);background:none;padding:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:0 14px;font-size:15px;display:flex;align-items:center;gap:6px}
+.chips button.on{border-color:var(--ink);background:var(--ink);color:var(--card)}
+.fld{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-top:8px;min-height:44px}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}
+.btn{border-radius:14px;font-weight:800;padding:0 16px}.btn.p{background:var(--plum);color:#fff}.btn.g{background:var(--line)}
+:root[data-theme=dark] .btn.p{background:var(--pink);color:#2a1b2e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{background:var(--pink);color:#2a1b2e}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.links button{color:var(--pinkd);font-weight:800;padding:0 4px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(146px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;transition:.25s;z-index:10;display:flex;gap:12px;align-items:center;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast button{color:var(--gold);font-weight:800;min-height:auto}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;margin-top:6px}
+.plan input{text-align:right}
+#coin{transition:transform .6s}
+.fabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:5}
+.fabs .fab{position:static;transform:none;white-space:nowrap;padding:0 20px;font-size:17px}
+.fab.s{background:var(--card);color:var(--ink);border:2px solid var(--gold);font-size:16px;padding:0 18px}
+.dn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.dn svg{width:150px;height:150px}
+.dn .ct{font-family:"Baloo 2";font-weight:800}
+.leg{display:grid;gap:6px;font-size:14px}.leg div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.leg span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.leg b{white-space:nowrap}
+@media(max-width:420px){.dn{grid-template-columns:1fr;justify-items:center}.leg{width:100%}}
+.m6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:170px;align-items:end;margin-top:8px}
+.m6 .c{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+.m6 .bb{display:flex;gap:3px;align-items:flex-end;height:130px;width:100%;justify-content:center}
+.m6 .bb i{display:block;width:40%;max-width:18px;border-radius:6px 6px 2px 2px;transition:height .6s}
+.m6 .c small{font-size:13px;color:var(--mute);font-weight:700}.m6 .c.now small{color:var(--ink)}
+.m6 .r{font-size:12px;font-weight:800;white-space:nowrap}
+.key{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}.key span{display:flex;gap:6px;align-items:center}
+.pace svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats div{background:var(--bg);border-radius:12px;padding:8px}.stats small{display:block;color:var(--mute);font-size:13px}.stats b{white-space:nowrap}
+.bulk{display:grid;grid-template-columns:auto minmax(0,1fr) 96px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.bulk input{margin:0;text-align:right;padding:10px}
+.bulk .nn{grid-column:2/4;margin:0;text-align:left;font-size:15px;padding:8px 10px;display:none}
+.bulk.f .nn{display:block}
+.bh{font-weight:800;margin:14px 0 4px;color:var(--pinkd)}
+.bsum{position:sticky;bottom:0;background:var(--card);padding-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.per{display:grid;grid-template-columns:repeat(4,1fr);background:#ffffff14;border-radius:14px;padding:4px;margin-top:14px}
+.per button{color:#e9d7e4;border-radius:11px;font-weight:800;min-height:40px}.per button.on{background:var(--gold);color:#2a1b2e}
+.month b{min-width:120px}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.figs button{border:2px solid var(--line);border-radius:14px;padding:6px 2px 4px;background:var(--plum);display:flex;flex-direction:column;align-items:center;gap:2px}
+.figs button.on{border-color:var(--gold)}.figs svg{width:100%;height:auto}.figs small{color:#e9d7e4;font-size:11px;font-weight:700}
+@media(max-width:400px){.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.loan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:700px){.loan{grid-template-columns:1fr}}
+.lf label{display:block;font-weight:700;font-size:14px;margin-top:10px}.lf label small{color:var(--mute);font-weight:600}
+.lf .fld{margin-top:4px;font-weight:800;font-size:18px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lchips button{border:1px solid var(--line);border-radius:99px;padding:0 12px;min-height:36px;font-size:14px;font-weight:700}
+.lchips button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.lres{background:var(--plum);color:#fff;border-radius:18px;padding:16px}
+.lres .lab{color:#e9d7e4}.lres .big{color:var(--gold);margin:2px 0 10px}
+.lsplit{height:14px;border-radius:99px;overflow:hidden;display:flex;margin:6px 0}.lsplit i{display:block;height:100%}
+.lrow{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0}.lrow b{white-space:nowrap}
+.lres .btn{width:100%;margin-top:12px;background:var(--gold);color:#2a1b2e;min-height:44px}
+details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;color:var(--pinkd);min-height:44px;display:flex;align-items:center}
+.amt2{width:100%;border-collapse:collapse;font-size:14px}.amt2 th,.amt2 td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.amt2 th:first-child,.amt2 td:first-child{text-align:left}
+.amt2 th{color:var(--mute);font-weight:700;font-size:13px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:6}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mute);min-height:52px;justify-content:center;border-radius:12px}
+.tabs button.on{color:var(--ink);background:var(--bg)}.tabs svg{width:22px;height:22px}
+.tabs button.on svg{color:var(--pinkd)}
+.tbar{background:var(--plum);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 22px;border-radius:0 0 28px 28px}
+.tbar h1{font-size:28px}.tbar h1 span{color:var(--pink)}.tbar p{margin:6px 0 0;color:#e9d7e4;font-size:14px}
+[hidden]{display:none!important}
+.ucats{display:flex;flex-wrap:wrap;gap:8px}.ucats button{border:1px solid var(--line);border-radius:99px;padding:0 14px;font-weight:700;font-size:14px;min-height:40px}
+.ucats button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.uin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;margin-top:10px}
+.uin .fld{margin:0;font-size:22px;font-weight:800;font-family:"Baloo 2"}.uin select.fld{font-size:16px;font-family:Nunito;font-weight:700}
+.ufrom{color:var(--mute);font-weight:700;margin:14px 0 4px}
+.urow{display:flex;justify-content:space-between;gap:12px;width:100%;padding:10px 4px;border-top:1px solid var(--line);text-align:left;align-items:center}
+.urow span{color:var(--mute);font-weight:700}.urow b{font-family:"Baloo 2";font-size:20px;text-align:right;overflow-wrap:anywhere}
+.fuel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sum4b{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.sum4b small{display:block;color:var(--mute);font-size:12px;font-weight:700}.sum4b b{display:block;font-family:"Baloo 2";font-size:clamp(17px,5vw,22px)}.sum4b em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.stats4 div{background:#ffffff14;border-radius:12px;padding:6px}.stats4 small{display:block;font-size:11px;color:#e9d7e4}.stats4 b{font-size:13px;white-space:nowrap}
+@media(max-width:380px){.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tstrip{background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 0}
+.tstrip .dt{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tstrip .dt b{font-family:"Baloo 2";font-size:22px}.tstrip .dt span{font-size:12px;color:#e9d7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tsWx{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:999px;padding:0 14px 0 10px;color:#fff;min-height:44px;max-width:60%}
+#tsWx .wi{font-size:22px}#tsWx b{font-size:18px;font-family:"Baloo 2"}#tsWx .wc{font-size:12px;color:#e9d7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero,.tbar{padding-top:12px!important}
+.wxd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+@media(min-width:900px){
+ body{padding-left:104px;padding-bottom:40px}
+ .tabs{top:0;bottom:0;right:auto;width:104px;grid-template-columns:1fr;grid-auto-rows:min-content;align-content:start;gap:6px;border-top:0;border-right:1px solid var(--line);padding:24px 8px}
+ .tabs button{min-height:68px;font-size:13px}.tabs svg{width:26px;height:26px}
+ .fab{bottom:28px;left:auto;right:40px;transform:none}
+ .toast{bottom:40px}
+ .tstrip,.hero,.tbar{padding-left:max(4vw,32px);padding-right:max(4vw,32px)}
+ .hero>*,.tbar>*,.tstrip>*{max-width:1100px}
+ main{max-width:1180px;padding:0 32px}
+ .pane{border-radius:24px;margin-bottom:5vh}.sheet{align-items:center}
+ .sum4b b{font-size:22px}
+}
+@media(min-width:1300px){.cols{grid-template-columns:1fr 1fr 1fr}.cols>.card[style*="1/-1"]{grid-column:1/-1}}
+.sum4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sum4 button{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;display:block;width:100%}
+.sum4 button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.sum4 small{display:block;color:var(--mute);font-size:12px;font-weight:700}.sum4 b{display:block;font-size:clamp(14px,4vw,18px);white-space:nowrap;font-family:"Baloo 2"}
+.sum4 em{display:block;font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap}
+@media(max-width:380px){.sum4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.arow{display:grid;grid-template-columns:auto minmax(0,1fr) 104px 40px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.arow .nm{text-align:left;font-weight:700;min-height:40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow .nm small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.arow input.a{margin:0;text-align:right;padding:10px;font-weight:800}
+.arow .rm{width:40px;color:var(--mute);font-size:20px}
+.arow input.nn{grid-column:2/4;margin:0;font-size:15px;padding:8px 10px;display:none}
+.arow.f input.nn{display:block}
+.hint{color:var(--mute);font-size:14px;text-align:center;padding:14px 0;border-top:1px dashed var(--line)}
+.chips button .ct{background:var(--gold);color:#2a1b2e;border-radius:99px;font-size:12px;font-weight:800;padding:0 6px;margin-left:2px}
+</style>
+</head>
+<body>
+<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><button id="tsWx" aria-label="Moti"></button></div>
+<header class="tbar" id="tbarK" hidden><h1>Paga dhe <span>kredia</span></h1><p>Paga bruto ↔ neto sipas ligjit në Kosovë, dhe kësti i kredisë.</p></header>
+<header class="tbar" id="tbarF" hidden><h1>Rryma dhe <span>uji</span></h1><p>Sa del fatura sipas tarifave zyrtare të ZRRE-së dhe ARRU-së.</p></header>
+<header class="tbar" id="tbarV" hidden><h1>Vetura <span>ime</span></h1><p>Çmimet e karburantit dhe sa të kushton vetura në muaj.</p></header>
+<header class="tbar" id="tbarN" hidden><h1>Monedhat dhe <span>njësitë</span></h1><p>Valutat, ari e argjendi dhe çdo njësi matëse.</p></header>
+<header class="hero" id="pgB">
+  <div class="top"><h1>Buxheti <span>Im</span></h1>
+    <div class="month"><button id="prev" aria-label="Periudha e kaluar">‹</button><b id="mlab">…</b><button id="next" aria-label="Periudha tjetër">›</button></div></div>
+  <div class="per" role="tablist" aria-label="Periudha"><button data-v="d">Ditore</button><button data-v="w">Javore</button><button data-v="m" class="on">Mujore</button><button data-v="y">Vjetore</button></div>
+  <div class="hgrid">
+    <button id="figBtn" class="pig" aria-label="Ndrysho figurën e kursimeve" style="padding:0;min-height:0"><svg viewBox="0 0 240 190" id="figSvg" role="img" aria-label="Figura që mbushet me kursime" style="width:100%;display:block"></svg></button>
+    <div>
+      <div class="lab" id="ballab">Mbetja e muajit</div>
+      <div class="big" id="bal">0 €</div>
+      <div class="mini"><div><span class="lab">Të ardhura</span><b id="inc">0 €</b></div><div><span class="lab">Shpenzime</span><b id="exp">0 €</b></div></div>
+    </div>
+  </div>
+  <div class="goal"><span id="gtxt">Synimi vjetor</span><div class="bar"><i id="gbar" style="width:0"></i></div></div>
+</header>
+
+<main id="pgBm">
+  <div class="cols">
+    <section class="card" style="grid-column:1/-1">
+      <h2>Shpenzimet deri tani</h2><p class="sub">Çdo shpenzim i ditës shtohet vetë te java, muaji dhe viti. Prek një kuti për ta parë.</p>
+      <div class="sum4" id="sum4"></div>
+    </section>
+    <section class="card">
+      <h2 id="dnh">Pamja e muajit</h2><p class="sub">Si u ndanë shpenzimet</p>
+      <div class="dn"><svg viewBox="0 0 150 150" id="donut" role="img" aria-label="Shpenzimet sipas kategorive"></svg><div class="leg" id="leg"></div></div>
+    </section>
+    <section class="card">
+      <h2 id="m6h">6 muajt e fundit</h2><p class="sub" id="m6sub">Të ardhura kundrejt shpenzimeve</p>
+      <div class="m6" id="m6"></div>
+      <div class="key"><span><span class="dot" style="background:var(--ok)"></span>Të ardhura</span><span><span class="dot" style="background:var(--pink)"></span>Shpenzime</span><span><span class="dot" style="background:var(--gold)"></span>Mbetja</span></div>
+    </section>
+    <section class="card pace" id="paceCard" style="grid-column:1/-1">
+      <h2>Ritmi i shpenzimeve</h2><p class="sub" id="pacesub">Sa ke shpenzuar ditë pas dite, kundrejt planit</p>
+      <svg viewBox="0 0 340 150" id="pace" role="img" aria-label="Shpenzimet kumulative gjatë periudhës"></svg>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section class="card">
+      <h2>Ku shkojnë paret</h2>
+      <p class="sub" id="catsub">Shpenzimet kundrejt planit</p>
+      <div id="cats"></div>
+      <div class="links"><button id="openPlan">Ndrysho planin mujor</button><button id="openGoal">Synimi i kursimit</button></div>
+    </section>
+    <section class="card">
+      <h2>Lëvizjet</h2>
+      <p class="sub" id="txsub">Të gjitha hyrjet dhe daljet</p>
+      <div id="txs"></div>
+      <div class="links"><button id="copyCsv">Kopjo si tabelë (Excel)</button><button id="clearSample" hidden>Fshi shembujt</button><button id="openReset">Rifillo buxhetin</button></div>
+      <p class="note" id="store">Të dhënat ruhen…</p>
+    </section>
+    <section class="card">
+      <h2>🔁 Çdo muaj</h2><p class="sub" id="recSub"></p>
+      <div id="recList"></div>
+    </section>
+    <section class="card">
+      <h2>Kopja rezervë</h2><p class="sub">Ruaje herë pas here, që të mos humbësh asgjë nëse ndërron ose humbet telefonin.</p>
+      <div class="row" style="margin-top:6px"><button class="btn p" id="bkSave">⬇ Ruaj kopjen</button><label class="btn g" style="display:flex;align-items:center;justify-content:center;cursor:pointer">⬆ Rikthe nga kopja<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div>
+      <details class="am"><summary>Mënyrë tjetër: kopjo/ngjit si tekst</summary>
+        <button class="btn g" id="bkCopy" style="width:100%;margin-top:4px">Kopjo kodin e të dhënave</button>
+        <textarea class="fld" id="bkPaste" rows="3" placeholder="Ngjit këtu kodin e kopjuar më parë" style="margin-top:8px;font-size:14px"></textarea>
+        <button class="btn p" id="bkPasteGo" style="width:100%;margin-top:8px">Rikthe nga kodi</button></details>
+      <p class="note" id="bkInfo"></p>
+    </section>
+  </div>
+</main>
+<main id="pgK" hidden><div class="cols">
+    <section class="card" style="grid-column:1/-1">
+      <h2>Kalkulatori i pagës</h2><p class="sub">Trusti 5% + 5% dhe tatimi në paga: 0% deri 250 €, 8% për 250–450 €, 10% mbi 450 € (në muaj).</p>
+      <div class="seg" id="sMode"><button data-sm="g" class="on">Bruto → Neto</button><button data-sm="n">Neto → Bruto</button></div>
+      <div class="lf"><label for="sAmt" id="sAmtL">Paga bruto (€ në muaj)</label><input class="fld" id="sAmt" inputmode="decimal" placeholder="p.sh. 800">
+      <label for="sEmp">Punëdhënësi</label><select class="fld" id="sEmp"><option value="p">Primar (puna kryesore)</option><option value="s">Sekondar (punë e dytë – 10% fikse)</option></select></div>
+      <div class="lres" style="margin-top:12px"><div class="lab" id="sLab">Paga neto (në dorë)</div><div class="big" id="sNet">–</div><div id="sRows" style="margin-top:8px"></div>
+        <button class="btn" id="sUse">Shtoje si pagë mujore te buxheti</button></div>
+    </section>
+    <section class="card" style="grid-column:1/-1" id="loanCard">
+      <h2>Kalkulatori i kredisë</h2><p class="sub">Sa del kësti mujor dhe sa paguan gjithsej me kamatë.</p>
+      <div class="loan">
+        <div class="lf">
+          <label for="lP">Shuma e kredisë (€)</label><input class="fld" id="lP" inputmode="decimal" placeholder="p.sh. 10000">
+          <label for="lR">Norma e kamatës vjetore (%) <small>– si në ofertën e bankës</small></label><input class="fld" id="lR" inputmode="decimal" placeholder="p.sh. 6,5">
+          <label for="lN">Afati (muaj)</label><input class="fld" id="lN" inputmode="numeric" placeholder="p.sh. 60">
+          <div class="lchips" id="lNc"></div>
+          <label for="lF">Shpenzimet administrative (%) <small>– nëse ka, përndryshe 0</small></label><input class="fld" id="lF" inputmode="decimal" placeholder="0">
+          <label for="lD">Data e këstit të parë</label><input class="fld" id="lD" type="date">
+          <button class="btn g" id="lReset" style="width:100%;margin-top:14px">↺ Rifillo kalkulatorin</button>
+        </div>
+        <div class="lres">
+          <div class="lab">Kësti mujor</div><div class="big" id="lM">0 €</div>
+          <div class="lsplit"><i id="lbP" style="background:#7bc47f"></i><i id="lbI" style="background:var(--pink)"></i></div>
+          <div class="lrow"><span><span class="dot" style="background:#7bc47f;display:inline-block;margin-right:6px"></span>Kryegjëja</span><b id="lTP">0 €</b></div>
+          <div class="lrow"><span><span class="dot" style="background:var(--pink);display:inline-block;margin-right:6px"></span>Kamata gjithsej</span><b id="lTI">0 €</b></div>
+          <div class="lrow"><span>Shpenzimet administrative</span><b id="lTF">0 €</b></div>
+          <div class="lrow" style="border-top:1px solid #ffffff30;margin-top:4px;padding-top:6px"><span>Paguan gjithsej</span><b id="lT">0 €</b></div>
+          <div class="lrow"><span>Kësti kundrejt të ardhurave të muajit</span><b id="lPct">–</b></div>
+          <div class="lrow"><span>Kësti i parë → i fundit</span><b id="lDates">–</b></div>
+          <button class="btn" id="lUse">Vendose te plani: Qiraja / Kredia</button>
+          <button class="btn" id="lPdf" style="background:#fff;color:#2a1b2e">Shkarko planin e pagesës (PDF)</button>
+        </div>
+      </div>
+      <details class="am"><summary>Plani i pagesës muaj pas muaji</summary><div class="scroll" style="max-height:420px;overflow:auto"><table class="amt2" id="lTabM"></table></div></details>
+      <details class="am"><summary>Përmbledhje sipas viteve</summary><div class="scroll"><table class="amt2" id="lTab"></table></div></details>
+      <p class="note">Llogaritja është për këste të barabarta (si zakonisht në banka). Shuma e saktë mund të ndryshojë pak sipas bankës.</p>
+    </section>
+</div></main>
+<main id="pgF" hidden><div class="cols">
+    <section class="card">
+      <h2>Fatura e rrymës</h2><p class="sub">Shkruaj kWh nga fatura ose njehsori (A1 = dita, A2 = nata).</p>
+      <div class="lf"><label for="eA">Tarifa e lartë – dita (kWh)</label><input class="fld" id="eA" inputmode="decimal" placeholder="p.sh. 380">
+      <label for="eN">Tarifa e ulët – nata (kWh)</label><input class="fld" id="eN" inputmode="decimal" placeholder="p.sh. 220"></div>
+      <div class="lres" style="margin-top:12px"><div class="lab">Fatura e rrymës për muaj</div><div class="big" id="eTot">–</div><div class="lab" id="eAvg"></div>
+        <div id="eRows" style="margin-top:8px"></div><p id="eWarn" class="lab" style="color:#ff8a80;font-weight:800" hidden></p>
+        <button class="btn" id="eAdd">Shtoje te shpenzimet e sotme</button></div>
+      <p class="note" id="eSrc"></p>
+      <details class="am"><summary>Ndrysho tarifat e rrymës (centë/kWh)</summary>
+        <div class="lf"><div class="uin"><div><label for="tA1">Blloku 1 – dita</label><input class="fld" id="tA1" inputmode="decimal"></div><div><label for="tA2">Blloku 1 – nata</label><input class="fld" id="tA2" inputmode="decimal"></div></div>
+        <div class="uin"><div><label for="tB1">Blloku 2 – dita</label><input class="fld" id="tB1" inputmode="decimal"></div><div><label for="tB2">Blloku 2 – nata</label><input class="fld" id="tB2" inputmode="decimal"></div></div>
+        <div class="uin"><div><label for="tFix">Tarifa fikse (€)</label><input class="fld" id="tFix" inputmode="decimal"></div><div><label for="tLim">Kufiri i bllokut (kWh)</label><input class="fld" id="tLim" inputmode="numeric"></div></div></div>
+        <div class="row"><button class="btn g" id="tReset">Rikthe tarifat zyrtare</button><button class="btn p" id="tSave">Ruaj tarifat</button></div></details>
+    </section>
+    <section class="card">
+      <h2>Fatura e ujit</h2><p class="sub">Zgjidh kompaninë e ujësjellësit dhe shkruaj m³ të harxhuar.</p>
+      <div class="lf"><label for="wK">Kompania (KRU)</label><select class="fld" id="wK"></select>
+      <label for="wT">Lloji i konsumatorit</label><select class="fld" id="wT"><option value="s">Shtëpiak (familje)</option><option value="j">Jo-shtëpiak (biznes, institucion)</option></select>
+      <label for="wM">Uji i faturuar (m³)</label><input class="fld" id="wM" inputmode="decimal" placeholder="p.sh. 12">
+      <label for="wF">Diametri i kyçjes (ujëmatësi)</label><select class="fld" id="wF"></select>
+      <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wW" style="width:22px;height:22px"> Kam edhe kanalizim (ujëra të ndotura)</label></div>
+      <div class="lres" style="margin-top:12px"><div class="lab">Fatura e ujit për muaj</div><div class="big" id="wTot">–</div><div class="lab" id="wAvg"></div>
+        <div id="wRows" style="margin-top:8px"></div>
+        <button class="btn" id="wAdd">Shtoje te shpenzimet e sotme</button></div>
+      <details class="am"><summary>Tarifat e plota të KRU-së së zgjedhur (pa TVSH)</summary><div class="scroll"><table class="amt2" id="wTab"></table></div></details>
+      <p class="note" id="wSrc"></p>
+    </section>
+</div></main>
+<main id="pgV" hidden><div class="cols">
+    <section class="card" style="grid-column:1/-1">
+      <h2>Çmimet e karburantit sot</h2>
+      <div class="fuel3" id="fuelList" style="margin-top:8px"></div>
+      <p class="note" id="fuelSrc"></p>
+    </section>
+    <section class="card" style="grid-column:1/-1">
+      <h2>Sa litra harxhon?</h2><p class="sub">Zgjidh veturën dhe shkruaj kilometrat – harxhimin e gjej unë.</p>
+      <div class="lf">
+        <div class="uin"><div><label for="cBr">Marka</label><select class="fld" id="cBr"></select></div><div><label for="cMo">Modeli dhe motori</label><select class="fld" id="cMo"></select></div></div>
+        <div class="uin"><div><label for="cRoad">Ku vozit më shumë</label><select class="fld" id="cRoad"><option value="k">Kombinuar</option><option value="q">Kryesisht qytet</option><option value="a">Rrugë e hapur</option></select></div>
+        <div><label for="cF">Karburanti</label><select class="fld" id="cF"><option value="d">Nafta (dizel)</option><option value="b">Benzina</option><option value="g">Gaz (LPG)</option></select></div></div>
+        <div class="seg" id="cMode" style="grid-template-columns:repeat(3,1fr)"><button data-m="cat" class="on">Sipas modelit</button><button data-m="log">Nga mbushjet</button><button data-m="man">E shkruaj vetë</button></div>
+        <div id="cManW" hidden><label for="cC">Harxhimi yt (l/100 km)</label><input class="fld" id="cC" inputmode="decimal" placeholder="p.sh. 6,5"></div>
+        <p class="note" id="cConsTxt" style="font-size:15px;color:var(--ink)"></p>
+<label for="qKm">Kilometrat</label><input class="fld" id="qKm" inputmode="decimal" placeholder="p.sh. 350"></div>
+      <div class="lres" style="margin-top:12px"><div class="lab" id="qLab">Litra të harxhuara</div><div class="big" id="qL">–</div><div class="lab" id="qCost"></div><div class="lab" id="qSrc" style="margin-top:6px"></div></div>
+    </section>
+    <section class="card" style="grid-column:1/-1">
+      <h2>Mbushjet e mia</h2><p class="sub">Për mesataren më të saktë: kur mbush rezervuarin plot, shkruaj litrat dhe km që ke bërë që nga mbushja e kaluar (te kilometrazhi ditor).</p>
+      <div class="lf"><div class="uin"><div><label for="fL">Litra</label><input class="fld" id="fL" inputmode="decimal" placeholder="p.sh. 42"></div><div><label for="fK">Km nga mbushja e kaluar</label><input class="fld" id="fK" inputmode="decimal" placeholder="p.sh. 710"></div></div>
+      <label for="fE">Paguar (€) <small>– opsionale, shtohet te shpenzimet</small></label><input class="fld" id="fE" inputmode="decimal" placeholder="p.sh. 70"></div>
+      <button class="btn p" id="fAdd" style="width:100%;margin-top:12px">Ruaj mbushjen</button>
+      <p class="ufrom" id="fAvg" style="color:var(--ink);font-size:17px"></p><div id="fList"></div>
+    </section>
+    <section class="card">
+      <h2>Të dhënat e veturës</h2><p class="sub">Shifrat fillestare janë shembull – shkruaj tuajat.</p>
+      <div class="lf">
+
+        <div class="uin"><div><label for="cKm">Kilometra</label><input class="fld" id="cKm" inputmode="decimal" placeholder="p.sh. 1200"></div>
+        <div><label for="cPerSel">Për</label><select class="fld" id="cPerSel"><option value="d">ditë</option><option value="w">javë</option><option value="m">muaj</option><option value="y">vit</option></select></div></div>
+        <label for="cPr">Çmimi yt i karburantit (€/l) <small>– bosh = mesatarja e sotme</small></label><input class="fld" id="cPr" inputmode="decimal">
+        <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">Shpenzimet e tjera</p>
+        <div class="uin"><div><label for="cIns">Sigurimi (€/vit)</label><input class="fld" id="cIns" inputmode="decimal" placeholder="0"></div><div><label for="cReg">Regjistrimi (€/vit)</label><input class="fld" id="cReg" inputmode="decimal" placeholder="0"></div></div>
+        <div class="uin"><div><label for="cSvc">Servisi (€/vit)</label><input class="fld" id="cSvc" inputmode="decimal" placeholder="0"></div><div><label for="cTyre">Gomat (€/vit)</label><input class="fld" id="cTyre" inputmode="decimal" placeholder="0"></div></div>
+        <div class="uin"><div><label for="cPark">Parkingu (€/muaj)</label><input class="fld" id="cPark" inputmode="decimal" placeholder="0"></div><div><label for="cWash">Larja (€/muaj)</label><input class="fld" id="cWash" inputmode="decimal" placeholder="0"></div></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Sa të kushton vetura</h2>
+      <div class="lres" style="margin-top:8px"><div class="lab">Mesatarja në muaj</div><div class="big" id="cTot">–</div><div class="lab" id="cPerKm"></div>
+        <div class="lsplit" id="cSplit" style="margin-top:10px"></div><div id="cRows"></div>
+        <div class="stats4" id="cPer"></div>
+        <p class="lab" id="cLit" style="margin:8px 0 0"></p><p class="lab" id="cFuelP" style="margin:2px 0 0"></p>
+        <button class="btn" id="cUse">Vendose te plani: Transporti</button></div>
+      <p class="note" id="cReal"></p>
+      <h2 style="margin-top:16px;font-size:20px">Sa kushton një udhëtim</h2>
+      <div class="lf"><div class="uin"><div><label for="cTrip">Kilometrat</label><input class="fld" id="cTrip" inputmode="decimal" placeholder="p.sh. 70"></div><div><label for="cPpl">Persona</label><input class="fld" id="cPpl" inputmode="numeric" placeholder="1"></div></div></div>
+      <p class="ufrom" id="cTripR" style="color:var(--ink);font-size:18px"></p>
+    </section>
+</div></main>
+<main id="pgN" hidden><div class="cols">
+    <section class="card" style="grid-column:1/-1">
+      <h2>Konvertuesi i monedhave</h2>
+      <div class="uin"><input class="fld" id="fxV" inputmode="decimal" value="100" aria-label="Shuma"><select class="fld" id="fxF" aria-label="Nga monedha"></select></div>
+      <div style="display:flex;justify-content:center;margin:6px 0"><button id="fxSw" aria-label="Ndërro monedhat" style="width:44px;font-size:22px;color:var(--pinkd)">⇅</button></div>
+      <select class="fld" id="fxT" aria-label="Në monedhën" style="margin:0;font-weight:700"></select>
+      <button class="btn p" id="fxGo" style="width:100%;margin-top:12px;min-height:50px;font-size:17px">Konverto</button>
+      <div class="lres" style="margin-top:12px"><div class="lab" id="fxL">Rezultati</div><div class="big" id="fxR" style="margin:2px 0 4px;font-size:clamp(28px,8vw,42px)">–</div><div class="lab" id="fxRate"></div></div>
+      <p class="note" id="fxInfo"></p>
+      <details class="am"><summary>Shiko të gjitha monedhat</summary><div id="fxList"></div></details>
+    </section>
+    <section class="card" style="grid-column:1/-1">
+      <h2>Ari, argjendi dhe metalet e çmuara</h2><p class="sub">Çmimi në euro dhe sa vlen stoli ose shufra jote.</p>
+      <div class="scroll"><table class="amt2" id="mtTab"></table></div>
+      <div class="lf" style="margin-top:10px"><div class="uin"><div><label for="mtM">Metali</label><select class="fld" id="mtM"></select></div><div><label for="mtP">Pastërtia</label><select class="fld" id="mtP"></select></div></div>
+      <label for="mtW">Pesha (gram)</label><input class="fld" id="mtW" inputmode="decimal" placeholder="p.sh. 10"></div>
+      <div class="lres" style="margin-top:12px"><div class="lab" id="mtVL">Shkruaj peshën në gram</div><div class="big" id="mtV" style="font-size:clamp(28px,8vw,42px)">–</div></div>
+      <button class="btn p" id="mtGo" style="width:100%;margin-top:12px;min-height:50px">Përditëso çmimet</button>
+      <p class="note" id="mtInfo"></p>
+    </section>
+    <section class="card" style="grid-column:1/-1">
+      <div class="ucats" id="ucats"></div>
+    </section>
+    <section class="card" style="grid-column:1/-1">
+      <h2 id="uTitle">Gjatësia</h2>
+      <div class="uin"><input class="fld" id="uVal" inputmode="decimal" value="1" aria-label="Vlera"><select class="fld" id="uFrom" aria-label="Nga njësia"></select></div>
+      <p class="ufrom" id="uFromLab"></p>
+      <div id="uList"></div>
+      <p class="note">Prek një rresht për ta bërë njësi fillestare.</p>
+    </section>
+</div></main>
+
+<button class="fab" id="add">+ Shto</button>
+<nav class="tabs" aria-label="Seksionet">
+  <button data-tab="B" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3"/><circle cx="16" cy="13" r="1.5"/></svg>Buxheti</button>
+  <button data-tab="K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>Paga</button>
+  <button data-tab="F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Faturat</button>
+  <button data-tab="V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M5 12h14"/></svg>Vetura</button>
+  <button data-tab="N"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>Njësitë</button>
+</nav>
+
+<div class="sheet" id="sh-add" role="dialog" aria-modal="true" aria-labelledby="addh"><div class="pane">
+  <h2 id="addh">Shto lëvizje</h2>
+  <p class="sub">Prek kategoritë një nga një dhe shkruaj shumat. Ruaj të gjitha në fund.</p>
+  <input class="fld" id="date" type="date" aria-label="Data">
+  <div class="seg"><button id="tExp" class="on">Shpenzim</button><button id="tInc">Të ardhura</button></div>
+  <div class="chips" id="chips"></div>
+  <div class="links" style="margin-top:0"><button id="bLast">+ Si muaji i kaluar</button><button id="bPlan">+ Sipas planit</button><button id="bClear">Pastro</button></div>
+  <div id="rows"></div>
+  <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700"><input type="checkbox" id="rep" style="width:22px;height:22px"> 🔁 Përsërite çdo muaj në këtë datë</label>
+  <div class="bsum"><div class="stats"><div><small>Të ardhura</small><b id="bIn">0 €</b></div><div><small>Shpenzime</small><b id="bOut">0 €</b></div><div><small>Rreshta</small><b id="bN">0</b></div></div>
+  <div class="row"><button class="btn g" data-close>Mbyll</button><button class="btn p" id="save">Ruaj të gjitha</button></div></div>
+</div></div>
+
+<div class="sheet" id="sh-plan" role="dialog" aria-modal="true" aria-labelledby="planh"><div class="pane">
+  <h2 id="planh">Plani mujor</h2><p class="sub">Sa mendon të shpenzosh çdo muaj për secilën kategori. Për ditën dhe javën plani ndahet vetë.</p>
+  <div id="plans"></div>
+  <div class="row"><button class="btn g" data-close>Mbyll</button><button class="btn p" id="savePlan">Ruaj planin</button></div>
+</div></div>
+
+<div class="sheet" id="sh-goal" role="dialog" aria-modal="true" aria-labelledby="goalh"><div class="pane">
+  <h2 id="goalh">Synimi vjetor i kursimit</h2><p class="sub" style="margin-bottom:0">Zgjidh figurën që mbushet me kursime:</p><div class="figs" id="figs"></div><p class="sub">Sa do të kesh kursyer në fund të vitit? Figura mbushet sipas këtij synimi.</p>
+  <input class="amt" id="goalIn" inputmode="decimal" aria-label="Synimi në euro">
+  <div class="row"><button class="btn g" data-close>Mbyll</button><button class="btn p" id="saveGoal">Ruaj</button></div>
+</div></div>
+
+<div class="sheet" id="sh-reset" role="dialog" aria-modal="true" aria-labelledby="reseth"><div class="pane">
+  <h2 id="reseth">Rifillo buxhetin</h2><p class="sub">1. Zgjidh cilat lëvizje do të fshish.</p>
+  <div class="chips" id="rsOpts" style="flex-direction:column;align-items:stretch;margin-top:4px">
+    <button data-rs="d">Dita: <span id="rlD"></span> <span class="ct" id="rsD">0</span></button>
+    <button data-rs="w">Java: <span id="rlW"></span> <span class="ct" id="rsW">0</span></button>
+    <button data-rs="m">Muaji: <span id="rlM"></span> <span class="ct" id="rsM">0</span></button>
+    <button data-rs="y">Viti: <span id="rlY"></span> <span class="ct" id="rsY">0</span></button>
+    <button data-rs="all">Të gjitha lëvizjet <span class="ct" id="rsA">0</span></button>
+    <button data-rs="none">Asnjë lëvizje</button>
+  </div>
+  <p class="sub" style="margin-top:6px">2. Zgjidh nëse do të rifillosh edhe këto:</p>
+  <div class="chips" id="rsExtra" style="flex-direction:column;align-items:stretch;margin-top:4px">
+    <button data-rx="plan">☐ Plani mujor (të gjitha kategoritë në 0 €)</button>
+    <button data-rx="goal">☐ Synimi vjetor i kursimit (në 0 €)</button>
+  </div>
+  <p class="note" id="rsNote"></p>
+  <div class="row"><button class="btn g" data-close>Anulo</button><button class="btn p" id="doReset" style="background:var(--red);color:#fff">Fshi</button></div>
+</div></div>
+
+<div class="sheet" id="sh-wx" role="dialog" aria-modal="true" aria-labelledby="wxh"><div class="pane">
+  <h2 id="wxh">Moti</h2>
+  <div class="lres" style="margin-top:8px" id="wxNow"></div>
+  <div class="wxd" id="wxDays"></div>
+  <div class="lf"><label for="wxCity">Qyteti</label><select class="fld" id="wxCity"></select></div>
+  <div class="row"><button class="btn g" id="wxGeo">📍 Vendndodhja ime</button><button class="btn g" id="wxRef">↻ Rifresko</button></div>
+  <p class="note" id="wxInfo"></p>
+  <div class="row"><button class="btn p" data-close>Mbyll</button></div>
+</div></div>
+<div class="toast" id="toast"><span id="ttxt"></span><button id="undo" hidden>Kthe</button></div>
+
+<script>
+{
+const CATS=[["qira","Qiraja / Kredia","#7b5ea7"],["fatura","Rryma, uji, ngrohja","#4fa3ac"],["net","Internet dhe telefon","#5b9bd5"],["ushqim","Ushqimi dhe pazari","#e08a5b"],["transport","Transporti","#8e9aaf"],["femijet","Fëmijët","#ef8fa8"],["shendet","Shëndeti","#3f9a6b"],["veshje","Veshmbathja","#c9a227"],["argetim","Argëtimi","#d9463b"],["kursim","Kursimet","#f2b134"],["tjera","Të tjera","#a5a5a5"]];
+const INC=[["paga","Paga","#3f9a6b"],["shtese","Të ardhura shtesë","#7bc47f"],["tjera_i","Të tjera","#a5a5a5"]];
+const MONTHS=["Janar","Shkurt","Mars","Prill","Maj","Qershor","Korrik","Gusht","Shtator","Tetor","Nëntor","Dhjetor"];
+const WD=["Die","Hën","Mar","Mër","Enj","Pre","Sht"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=n=>(Math.round(n*100)/100).toLocaleString("de-DE",{minimumFractionDigits:0,maximumFractionDigits:2})+" €";
+const pad=n=>String(n).padStart(2,"0");
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const num=v=>parseFloat(String(v||"").replace(",","."));
+const today=new Date();today.setHours(0,0,0,0);
+let view="m",ref=new Date(today);
+function range(v,r){const a=new Date(r);a.setHours(0,0,0,0);let b;
+  if(v==="d"){b=new Date(a);b.setDate(a.getDate()+1)}
+  else if(v==="w"){a.setDate(a.getDate()-((a.getDay()+6)%7));b=new Date(a);b.setDate(a.getDate()+7)}
+  else if(v==="y"){a.setMonth(0,1);b=new Date(a.getFullYear()+1,0,1)}
+  else{a.setDate(1);b=new Date(a.getFullYear(),a.getMonth()+1,1)}
+  return[a,b]}
+const dim=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+function label(v,r){const[a,b]=range(v,r);
+  if(v==="d"){const diff=Math.round((a-today)/864e5);return diff===0?"Sot":diff===-1?"Dje":diff===1?"Nesër":`${WD[a.getDay()]} ${a.getDate()} ${MONTHS[a.getMonth()].slice(0,3)}`}
+  if(v==="w"){const e=new Date(b);e.setDate(e.getDate()-1);return a.getMonth()===e.getMonth()?`${a.getDate()}–${e.getDate()} ${MONTHS[a.getMonth()].slice(0,3)}`:`${a.getDate()} ${MONTHS[a.getMonth()].slice(0,3)}–${e.getDate()} ${MONTHS[e.getMonth()].slice(0,3)}`}
+  if(v==="y")return "Viti "+a.getFullYear();
+  return MONTHS[a.getMonth()]+" "+a.getFullYear()}
+function sampleTx(){const y=today.getFullYear(),m=pad(today.getMonth()+1),last=Math.min(dim(today),today.getDate());const L=[[2,"in","paga",750,"Paga e muajit"],[2,"in","paga",600,"Paga e dytë"],[3,"out","qira",250,"Qiraja"],[3,"out","kursim",150,"Në kumbara"],[5,"out","ushqim",86.4,"Pazari i javës"],[8,"out","fatura",72,"Rryma"],[9,"out","transport",40,"Karburant"],[12,"out","ushqim",64.2,"Market"],[14,"out","femijet",35,"Libra për shkollë"],[15,"out","net",35,"Interneti"],[18,"out","argetim",28,"Pica me familjen"],[20,"in","shtese",60,"Punë anësore"]];return L.filter(r=>r[0]<=last).map((r,i)=>({id:"s"+i,d:`${y}-${m}-${pad(r[0])}`,type:r[1],cat:r[2],amt:r[3],note:r[4],sample:true}))}
+const FIGS=[["pig","Derrkuci"],["jar","Kavanozi"],["safe","Kasaforta"],["tree","Pema"],["house","Shtëpia"]];
+function fig(k,p,x){const q=Math.max(0,Math.min(1,p)),id=s=>x+s;
+  const coin=`<g id="${x?id("c"):"coin"}"><circle cx="120" cy="16" r="13" fill="#f2b134" stroke="#c98a10" stroke-width="3"/><text x="120" y="21.5" text-anchor="middle" font-size="14" font-weight="800" fill="#7a5206" font-family="Nunito">€</text></g>`;
+  const gold=`<linearGradient id="${id("g")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#e09a1c"/></linearGradient>`;
+  const lvl=(top,bot)=>{const h=(bot-top)*q;return{y:(bot-h).toFixed(1),h:h.toFixed(1)}};
+  let b="";
+  if(k==="jar"){const L=lvl(46,172);const jp="M84 44 h72 q16 0 16 18 v96 q0 16 -16 16 h-72 q-16 0 -16 -16 v-96 q0 -18 16 -18z";
+    b=`<defs>${gold}<clipPath id="${id("k")}"><path d="${jp}"/></clipPath><pattern id="${id("p")}" width="26" height="12" patternUnits="userSpaceOnUse"><ellipse cx="13" cy="6" rx="11" ry="4" fill="#c98a10" opacity=".45"/></pattern></defs>
+    <ellipse cx="120" cy="180" rx="66" ry="7" fill="#0004"/>
+    <path d="${jp}" fill="#dff1f5" opacity=".25"/>
+    <g clip-path="url(#${id("k")})"><rect x="60" y="${L.y}" width="120" height="${L.h}" fill="url(#${id("g")})"/><rect x="60" y="${L.y}" width="120" height="${L.h}" fill="url(#${id("p")})"/></g>
+    <path d="${jp}" fill="none" stroke="#bfe3ec" stroke-width="4"/>
+    <rect x="80" y="30" width="80" height="18" rx="6" fill="#b98b5e"/><rect x="80" y="30" width="80" height="6" rx="3" fill="#d6a978"/>
+    <rect x="80" y="62" width="10" height="70" rx="5" fill="#fff" opacity=".45"/>${coin}`}
+  else if(k==="safe"){const L=lvl(48,152);
+    b=`<defs>${gold}<clipPath id="${id("k")}"><rect x="52" y="48" width="116" height="104" rx="6"/></clipPath><pattern id="${id("p")}" width="38" height="16" patternUnits="userSpaceOnUse"><path d="M3 15 l5 -10 h22 l5 10z" fill="#ffd36e" stroke="#c98a10" stroke-width="1.5"/></pattern></defs>
+    <ellipse cx="120" cy="182" rx="86" ry="7" fill="#0004"/>
+    <rect x="58" y="164" width="18" height="14" rx="3" fill="#2d3640"/><rect x="164" y="164" width="18" height="14" rx="3" fill="#2d3640"/>
+    <rect x="38" y="34" width="164" height="132" rx="14" fill="#6b7c8c"/><rect x="38" y="34" width="164" height="10" rx="5" fill="#8597a8"/>
+    <rect x="52" y="48" width="116" height="104" rx="6" fill="#2d3640"/>
+    <g clip-path="url(#${id("k")})"><rect x="52" y="${L.y}" width="116" height="${L.h}" fill="url(#${id("p")})"/></g>
+    <circle cx="186" cy="100" r="10" fill="#3e4a56" stroke="#a9b6c2" stroke-width="3"/><path d="M186 92 v8 h6" stroke="#dfe6ec" stroke-width="2.5" fill="none" stroke-linecap="round"/>${coin}`}
+  else if(k==="tree"){const L=lvl(28,122);const cr=`<circle cx="120" cy="70" r="44"/><circle cx="82" cy="88" r="32"/><circle cx="158" cy="88" r="32"/>`;
+    const fr=[[100,60],[138,58],[86,94],[152,96],[120,92],[118,42]].filter((_,i)=>q>=(i+1)/7).map(([a,c])=>`<circle cx="${a}" cy="${c}" r="7" fill="#f2b134" stroke="#c98a10" stroke-width="2"/>`).join("");
+    b=`<defs><clipPath id="${id("k")}">${cr}</clipPath><linearGradient id="${id("g")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7bc47f"/><stop offset="1" stop-color="#3f9a6b"/></linearGradient></defs>
+    <ellipse cx="120" cy="182" rx="60" ry="7" fill="#0004"/>
+    <path d="M114 176 v-70 q0 -8 6 -14 q6 6 6 14 v70z" fill="#8a5a3b"/>
+    <path d="M86 150 h68 l-8 30 h-52z" fill="#c9714b"/><rect x="82" y="146" width="76" height="10" rx="4" fill="#d9825a"/>
+    <g fill="#3f9a6b" opacity=".22">${cr}</g>
+    <g clip-path="url(#${id("k")})"><rect x="30" y="${L.y}" width="180" height="${L.h}" fill="url(#${id("g")})"/></g>
+    <g fill="none" stroke="#7bc47f" stroke-width="2" opacity=".6">${cr}</g>${fr}`}
+  else if(k==="house"){const L=lvl(30,170);const hp="M120 30 L196 88 V170 H44 V88 Z";
+    b=`<defs><clipPath id="${id("k")}"><path d="${hp}"/></clipPath><pattern id="${id("p")}" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#e08a5b"/><path d="M0 11.5 H24 M12 0 V6 M0 6 H24 M6 6 V12 M18 6 V12" stroke="#b9653b" stroke-width="1.2"/></pattern></defs>
+    <ellipse cx="120" cy="178" rx="90" ry="7" fill="#0004"/>
+    <path d="${hp}" fill="#ffffff" opacity=".12"/>
+    <g clip-path="url(#${id("k")})"><rect x="40" y="${L.y}" width="160" height="${L.h}" fill="url(#${id("p")})"/></g>
+    <path d="${hp}" fill="none" stroke="#f6c9a8" stroke-width="4" stroke-dasharray="${q>=1?"0":"8 6"}" stroke-linejoin="round"/>
+    <path d="M110 24 L120 16 L130 24" stroke="#ef8fa8" stroke-width="0" fill="none"/>
+    <rect x="104" y="124" width="32" height="46" rx="4" fill="#2a1b2e" opacity="${q>.35?.85:.25}"/><rect x="62" y="102" width="28" height="24" rx="3" fill="#ffd36e" opacity="${q>.55?.95:.2}"/><rect x="150" y="102" width="28" height="24" rx="3" fill="#ffd36e" opacity="${q>.55?.95:.2}"/>
+    <rect x="160" y="40" width="16" height="30" fill="#c9714b" opacity="${q>.9?1:.25}"/>${coin}`}
+  else{const L=lvl(40,168);
+    b=`<defs><clipPath id="${id("k")}"><ellipse cx="118" cy="104" rx="86" ry="64"/></clipPath>${gold}</defs>
+    <ellipse cx="120" cy="178" rx="80" ry="8" fill="#0004"/>
+    <rect x="56" y="150" width="22" height="26" rx="8" fill="#d9678a"/><rect x="152" y="150" width="22" height="26" rx="8" fill="#d9678a"/>
+    <ellipse cx="118" cy="104" rx="86" ry="64" fill="#ef8fa8"/>
+    <g clip-path="url(#${id("k")})"><rect x="30" y="${L.y}" width="180" height="${L.h}" fill="url(#${id("g")})" opacity=".92"/></g>
+    <ellipse cx="96" cy="70" rx="40" ry="16" fill="#fff" opacity=".22"/>
+    <path d="M70 52 L62 18 L98 42Z" fill="#d9678a"/>
+    <ellipse cx="200" cy="108" rx="20" ry="24" fill="#f6a9bc"/><circle cx="195" cy="104" r="4" fill="#a8456a"/><circle cx="206" cy="112" r="4" fill="#a8456a"/>
+    <circle cx="165" cy="80" r="6" fill="#2a1b2e"/><circle cx="167" cy="78" r="2" fill="#fff"/>
+    <rect x="98" y="38" width="40" height="7" rx="3.5" fill="#a8456a"/>
+    <path d="M33 100 q-18 -6 -10 -20 q8 -8 12 4" fill="none" stroke="#d9678a" stroke-width="5" stroke-linecap="round"/>${coin}`}
+  return b}
+
+const DEF={loan:{P:10000,R:6.5,N:60,F:0,D:""},fig:"pig",plans:{qira:250,fatura:120,net:35,ushqim:380,transport:120,femijet:80,shendet:40,veshje:50,argetim:60,kursim:150,tjera:30},goal:2000,tx:null};
+let S=JSON.parse(JSON.stringify(DEF)),docRef=null,saveT=null;
+try{const v=localStorage.getItem("kumbara");if(v)S=Object.assign({},DEF,JSON.parse(v))}catch(e){}
+if(!S.tx)S.tx=sampleTx();
+function persist(){try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
+  try{bkInfo()}catch(e){}
+  if(docRef){clearTimeout(saveT);saveT=setTimeout(()=>{docRef.set({json:JSON.stringify(S)}).catch(()=>{})},600)}}
+const catOf=(t,c)=>(t==="in"?INC:CATS).find(x=>x[0]===c)||["?","Të tjera","#a5a5a5"];
+const txIn=(a,b)=>{const A=ds(a),B=ds(b);return S.tx.filter(t=>t.d>=A&&t.d<B)};
+function sums(tx){let i=0,o=0,s=0;tx.forEach(t=>{if(t.type==="in")i+=t.amt;else if(t.cat==="kursim")s+=t.amt;else o+=t.amt});return{i,o,s}}
+const NAMES={d:["ditës","Dita"],w:["javës","Java"],m:["muajit","Muaji"],y:["vitit","Viti"]};
+function render(){
+  $("mlab").textContent=label(view,ref);
+  document.querySelectorAll(".per button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+  const[a,b]=range(view,ref);const tx=txIn(a,b).sort((x,y)=>y.d.localeCompare(x.d));
+  const{i:inc,o:out,s:sav}=sums(tx),bal=inc-out-sav;
+  $("ballab").textContent=(view==="m"||view==="y"?"Mbetja e ":"Bilanci i ")+NAMES[view][0];
+  $("inc").textContent=eur(inc);$("exp").textContent=eur(out);
+  const bl=$("bal");bl.textContent=(bal<0?"−":"")+eur(Math.abs(bal));bl.className="big "+(bal<0?"neg":"pos");
+  const Y=a.getFullYear();const ys=sums(S.tx.filter(t=>t.d.startsWith(Y+"-")));const saved=Math.max(0,ys.i-ys.o),p=S.goal>0?Math.min(1,saved/S.goal):0;
+  $("gbar").style.width=(p*100).toFixed(1)+"%";
+  $("gtxt").textContent=p>=1?`Bravo! E arrite synimin e vitit: ${eur(saved)}`:`Kursyer në ${Y}: ${eur(saved)} nga ${eur(S.goal)} (${Math.round(p*100)}%)`;
+  $("figSvg").innerHTML=fig(S.fig||"pig",p,"");
+  const fac=view==="y"?12:view==="m"?1:view==="w"?7/dim(a):1/dim(a);
+  const rows=CATS.map(c=>{const sp=tx.filter(t=>t.type==="out"&&t.cat===c[0]).reduce((s,t)=>s+t.amt,0);return{c,sp,pl:(S.plans[c[0]]||0)*fac}}).filter(r=>r.sp>0||((view==="m"||view==="y")&&r.pl>0)).sort((x,y)=>y.sp-x.sp);
+  const tot=CATS.reduce((s,c)=>s+(S.plans[c[0]]||0)*fac,0),totS=rows.reduce((s,r)=>s+r.sp,0);
+  $("catsub").textContent=`Shpenzuar ${eur(Math.round(totS*100)/100)} nga plani i ${NAMES[view][0]} ${eur(Math.round(tot))}`;
+  $("cats").innerHTML=rows.map(r=>{const w=r.pl>0?Math.min(100,r.sp/r.pl*100):(r.sp>0?100:0),over=r.c[0]!=="kursim"&&r.sp>r.pl+0.005;
+    return `<div class="cat${over?" over":""}"><span class="dot" style="background:${r.c[2]}"></span><span class="nm">${esc(r.c[1])}</span><span class="am">${eur(r.sp)} <small>/ ${eur(Math.round(r.pl))}</small></span><span class="tr"><i style="width:${w}%;background:${over?"var(--red)":r.c[2]}"></i></span></div>`}).join("")||`<p class="empty">Asnjë shpenzim në këtë periudhë.</p>`;
+  $("txsub").textContent=tx.length?`${tx.length} lëvizje`:"Të gjitha hyrjet dhe daljet";
+  $("txs").innerHTML=tx.map(t=>{const c=catOf(t.type,t.cat);const[,mm,dd]=t.d.split("-");
+    return `<div class="tx"><span class="dot" style="background:${c[2]}"></span><div><div class="t">${esc(t.note||c[1])}</div><div class="d">${esc(dd+"."+mm)} · ${esc(c[1])}</div></div><span class="v ${t.type==="in"?"in":""}">${t.type==="in"?"+":"−"}${eur(t.amt)}</span><button class="x" data-del="${esc(t.id)}" aria-label="Fshi">×</button></div>`}).join("")||`<p class="empty">Asnjë lëvizje këtu.<br>Shtyp «+ Shto» për të filluar.</p>`;
+  const hasS=S.tx.some(t=>t.sample);$("clearSample").hidden=!hasS;if(hasS&&tx.some(t=>t.sample))$("txsub").textContent+=" · disa janë shembuj";
+  charts(tx,a,b,CATS.filter(c=>c[0]!=="kursim").reduce((q,c)=>q+(S.plans[c[0]]||0)*fac,0));
+  const T=[["d","Sot"],["w","Kjo javë"],["m","Ky muaj"],["y","Ky vit"]];
+  $("sum4").innerHTML=T.map(([v,l])=>{const[x,y]=range(v,today);const s=sums(txIn(x,y));const pl=CATS.filter(c=>c[0]!=="kursim").reduce((q,c)=>q+(S.plans[c[0]]||0),0)*(v==="y"?12:v==="m"?1:v==="w"?7/dim(today):1/dim(today));
+    return `<button data-sv="${v}" class="${v===view&&ds(range(view,ref)[0])===ds(x)?"on":""}"><small>${l}</small><b style="color:${s.o>pl&&pl>0?"var(--red)":"var(--ink)"}">${esc(eur(Math.round(s.o)))}</b><em>nga ${esc(eur(Math.round(pl)))}</em></button>`}).join("");
+}
+function charts(tx,a,b,plan){
+  $("dnh").textContent="Pamja e "+NAMES[view][0];
+  const by=CATS.filter(c=>c[0]!=="kursim").map(c=>({c,v:tx.filter(t=>t.type==="out"&&t.cat===c[0]).reduce((s,t)=>s+t.amt,0)})).filter(r=>r.v>0).sort((x,y)=>y.v-x.v);
+  const tot=by.reduce((s,r)=>s+r.v,0),C=2*Math.PI*56;let off=0;
+  $("donut").innerHTML=`<circle cx="75" cy="75" r="56" fill="none" stroke="var(--line)" stroke-width="22"/>`+by.map(r=>{const l=r.v/tot*C;const seg=`<circle cx="75" cy="75" r="56" fill="none" stroke="${r.c[2]}" stroke-width="22" stroke-dasharray="${Math.max(0,l-1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 75 75)"/>`;off+=l;return seg}).join("")+
+   `<text x="75" y="72" text-anchor="middle" font-size="12" fill="var(--mute)">shpenzuar</text><text class="ct" x="75" y="92" text-anchor="middle" font-size="20" fill="var(--ink)">${esc(eur(Math.round(tot)))}</text>`;
+  $("leg").innerHTML=by.slice(0,6).map(r=>`<div><span class="dot" style="background:${r.c[2]}"></span><span class="n">${esc(r.c[1])}</span><b>${Math.round(r.v/tot*100)}%</b></div>`).join("")+(by.length>6?`<div><span class="dot" style="background:var(--line)"></span><span class="n">Të tjera (${by.length-6})</span><b>${Math.round(by.slice(6).reduce((s,r)=>s+r.v,0)/tot*100)}%</b></div>`:"")||`<p class="empty">Ende pa shpenzime.</p>`;
+  // trend buckets
+  const N=view==="d"?7:view==="y"?12:6,bk=[];
+  for(let k=N-1;k>=0;k--){const r=new Date(a);let vv=view;if(view==="d")r.setDate(r.getDate()-k);else if(view==="w")r.setDate(r.getDate()-7*k);else if(view==="y"){r.setMonth(11-k,1);vv="m"}else r.setMonth(r.getMonth()-k);
+    const[x,y]=range(vv,r);const s=sums(txIn(x,y));
+    const lab=view==="d"?WD[x.getDay()]:view==="w"?`${x.getDate()}.${x.getMonth()+1}`:view==="y"?MONTHS[x.getMonth()].slice(0,1):MONTHS[x.getMonth()].slice(0,3);bk.push({lab,...s})}
+  $("m6h").textContent=view==="d"?"7 ditët e fundit":view==="w"?"6 javët e fundit":view==="y"?"Muajt e vitit":"6 muajt e fundit";
+  const mx=Math.max(1,...bk.map(x=>Math.max(x.i,x.o)));
+  $("m6").style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;
+  $("m6").innerHTML=bk.map((x,j)=>{const r=x.i-x.o;return `<div class="c${(view==="y"?j===today.getMonth()&&a.getFullYear()===today.getFullYear():j===N-1)?" now":""}"><span class="r" style="color:${r<0?"var(--red)":"var(--gold)"}">${(x.i||x.o)&&view!=="y"?(r<0?"−":"+")+Math.round(Math.abs(r)):""}</span><div class="bb"><i style="height:${x.i/mx*100}%;background:var(--ok)"></i><i style="height:${x.o/mx*100}%;background:var(--pink)"></i></div><small>${esc(x.lab)}</small></div>`}).join("");
+  const nb=bk.filter(x=>x.o),avg=nb.length?nb.reduce((s,x)=>s+x.o,0)/nb.length:0;
+  $("m6sub").textContent=nb.length?`Shpenzim mesatar: ${eur(Math.round(avg))} në ${view==="d"?"ditë":view==="w"?"javë":"muaj"}`:"Të ardhura kundrejt shpenzimeve";
+  // pace (week & month)
+  const pc=$("paceCard");if(view==="d"){pc.hidden=true;return}pc.hidden=false;
+  const days=Math.round((b-a)/864e5),daily=Array(days).fill(0);
+  tx.forEach(t=>{if(t.type==="out"&&t.cat!=="kursim"){const i=Math.round((new Date(t.d+"T00:00")-a)/864e5);if(i>=0&&i<days)daily[i]+=t.amt}});
+  let acc=0;const cum=daily.map(v=>acc+=v);
+  const lastD=today>=a&&today<b?Math.round((today-a)/864e5)+1:(today<a?0:days);const spent=lastD?cum[lastD-1]:0;
+  const W=340,H=150,L=8,Rr=8,T=14,B=22,ym=Math.max(1,plan,acc)*1.1,X=d=>L+(d/days)*(W-L-Rr),Yy=v=>T+(1-v/ym)*(H-T-B);
+  const pts=cum.slice(0,lastD).map((v,i)=>`${X(i+1).toFixed(1)},${Yy(v).toFixed(1)}`);
+  const over=spent>plan*(lastD/days)+0.01,col=over?"#d9463b":"#d9678a";
+  const ticks=view==="y"?[0,3,6,9].map(m=>{const d=new Date(a.getFullYear(),m,1);return`<text x="${X(Math.round((d-a)/864e5))+(m?0:2)}" y="${H-6}" font-size="11" text-anchor="${m?"middle":"start"}" fill="var(--mute)">${MONTHS[m].slice(0,3)}</text>`}).join(""):view==="w"?[0,1,2,3,4,5,6].map(i=>{const d=new Date(a);d.setDate(d.getDate()+i);return`<text x="${X(i+.5)}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mute)">${WD[d.getDay()]}</text>`}).join(""):
+   `<text x="${L}" y="${H-6}" font-size="11" fill="var(--mute)">1</text><text x="${X(Math.ceil(days/2))}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mute)">${Math.ceil(days/2)}</text><text x="${W-Rr}" y="${H-6}" font-size="11" text-anchor="end" fill="var(--mute)">${days}</text>`;
+  $("pace").innerHTML=`<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".4"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+   <line x1="${L}" y1="${Yy(0)}" x2="${W-Rr}" y2="${Yy(0)}" stroke="var(--line)"/>
+   <line x1="${X(0)}" y1="${Yy(0)}" x2="${X(days)}" y2="${Yy(plan)}" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 5"/>
+   <text x="${W-Rr}" y="${Yy(plan)-6}" text-anchor="end" font-size="11" fill="var(--mute)">plani ${esc(eur(Math.round(plan)))}</text>
+   ${pts.length?`<path d="M${X(0)},${Yy(0)} L${pts.join(" L")} L${X(lastD).toFixed(1)},${Yy(0)} Z" fill="url(#pg)"/><polyline points="${X(0)},${Yy(0)} ${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(lastD)}" cy="${Yy(spent)}" r="5" fill="${col}"/>`:""}${ticks}`;
+  $("pacesub").textContent=!plan?"Vendos një plan për të parë ritmin":lastD===0?"Kjo periudhë s'ka filluar ende":over?"Kujdes: po shpenzon më shpejt se plani":"Mirë: je brenda ritmit të planit";
+  const mxd=Math.max(...daily),dmax=daily.indexOf(mxd),dd=new Date(a);dd.setDate(dd.getDate()+dmax);
+  $("stats").innerHTML=`<div><small>Mesatarja ditore</small><b>${esc(eur(Math.round(spent/Math.max(1,lastD))))}</b></div><div><small>Dita më e shtrenjtë</small><b>${mxd?esc(WD[dd.getDay()]+" "+dd.getDate()+" · "+eur(Math.round(mxd))):"–"}</b></div><div><small>Mbetet nga plani</small><b style="color:${plan-acc<0?"var(--red)":"var(--ok)"}">${esc(eur(Math.round(plan-acc)))}</b></div>`;
+}
+let toastT;function toast(msg,undo){$("ttxt").textContent=msg;const u=$("undo");u.hidden=!undo;u.onclick=()=>{undo();hideT()};$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(hideT,4000)}
+function hideT(){$("toast").classList.remove("on")}
+function open(id){$(id).classList.add("on")}function closeAll(){document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on"))}
+document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target===s||e.target.hasAttribute("data-close"))closeAll()}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+// ---- multi add
+let ty="out",draft=[];
+function chips(){const L=ty==="in"?INC:CATS;
+  $("chips").innerHTML=L.map(c=>{const n=draft.filter(r=>r.type===ty&&r.cat===c[0]).length;return `<button data-c="${c[0]}" class="${n?"on":""}"><span class="dot" style="background:${c[2]}"></span>${esc(c[1])}${n>1?`<span class="ct">${n}</span>`:""}</button>`}).join("");
+  $("tExp").classList.toggle("on",ty==="out");$("tInc").classList.toggle("on",ty==="in")}
+function rowsHtml(){$("rows").innerHTML=draft.map((r,i)=>{const c=catOf(r.type,r.cat);return `<div class="arow${r.note?" f":""}" data-i="${i}"><span class="dot" style="background:${c[2]}"></span><button class="nm" data-nt="${i}">${esc(c[1])}<small>${r.type==="in"?"të ardhura":"shpenzim"} · prek për shënim</small></button><input class="fld a" inputmode="decimal" placeholder="0 €" data-a="${i}" value="${esc(r.amt)}" aria-label="Shuma për ${esc(c[1])}"><button class="rm" data-rm="${i}" aria-label="Hiq">×</button><input class="fld nn" placeholder="Shënim (p.sh. market)" maxlength="60" data-n="${i}" value="${esc(r.note)}" aria-label="Shënim"></div>`}).join("")||`<p class="hint">Prek një kategori lart për ta shtuar këtu.<br>Mund të shtosh sa të duash para se t'i ruash.</p>`;bsum();chips()}
+function bsum(){let i=0,o=0,n=0;draft.forEach(r=>{const v=num(r.amt);if(v>0){n++;r.type==="in"?i+=v:o+=v}});$("bIn").textContent=eur(i);$("bOut").textContent=eur(o);$("bN").textContent=n;$("save").textContent=n?`Ruaj të gjitha (${n})`:"Ruaj të gjitha"}
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;draft.push({type:ty,cat:b.dataset.c,amt:"",note:""});rowsHtml();const ins=document.querySelectorAll("[data-a]");ins[ins.length-1].focus()});
+$("rows").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!==undefined){draft[+t.dataset.a].amt=t.value;bsum()}if(t.dataset.n!==undefined)draft[+t.dataset.n].note=t.value});
+$("rows").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){draft.splice(+rm.dataset.rm,1);rowsHtml();return}
+  const nt=e.target.closest("[data-nt]");if(nt){const row=nt.closest(".arow");row.classList.toggle("f");if(row.classList.contains("f"))row.querySelector(".nn").focus()}});
+$("tExp").onclick=()=>{ty="out";chips()};$("tInc").onclick=()=>{ty="in";chips()};
+$("add").onclick=()=>{const[a,b]=range(view,ref);$("date").value=ds(today>=a&&today<b?today:a);rowsHtml();open("sh-add")};
+$("bClear").onclick=()=>{draft=[];rowsHtml()};
+$("bPlan").onclick=()=>{CATS.forEach(c=>{if(S.plans[c[0]]&&!draft.some(r=>r.type==="out"&&r.cat===c[0]))draft.push({type:"out",cat:c[0],amt:String(S.plans[c[0]]),note:""})});rowsHtml()};
+$("bLast").onclick=()=>{const d=new Date(($("date").value||ds(today))+"T00:00");const pm=new Date(d.getFullYear(),d.getMonth()-1,1);const[x,y]=range("m",pm);const tx=txIn(x,y);
+  if(!tx.length){toast("Muaji i kaluar s'ka të dhëna");return}
+  [...INC.map(c=>["in",c[0]]),...CATS.map(c=>["out",c[0]])].forEach(([t,c])=>{const v=tx.filter(z=>z.type===t&&z.cat===c).reduce((s,z)=>s+z.amt,0);if(v&&!draft.some(r=>r.type===t&&r.cat===c))draft.push({type:t,cat:c,amt:String(Math.round(v*100)/100),note:""})});rowsHtml()};
+$("save").onclick=()=>{const d=$("date").value||ds(today);const base=Date.now();let n=0;
+  const rp=$("rep").checked;draft.forEach(r=>{const v=num(r.amt);if(v>0){const a=Math.round(v*100)/100,nt=(r.note||"").trim();if(rp){const rid=addRec(r.type,r.cat,a,nt,d);S.tx.push({id:rid+"-"+ym(d),d,type:r.type,cat:r.cat,amt:a,note:nt,rid})}else S.tx.push({id:(base+n).toString(36)+"m",d,type:r.type,cat:r.cat,amt:a,note:nt});n++}});$("rep").checked=false;recRender();
+  if(!n){toast("Shkruaj të paktën një shumë");return}
+  draft=[];persist();closeAll();ref=new Date(d+"T00:00");render();
+  const c=$("coin");c.style.transform="translateY(26px)";setTimeout(()=>c.style.transform="",500);toast(n===1?"U ruajt 1 lëvizje":`U ruajtën ${n} lëvizje`)};
+// ---- other
+$("txs").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const i=S.tx.findIndex(t=>t.id===b.dataset.del);if(i<0)return;
+  const[rm]=S.tx.splice(i,1);persist();render();toast("U fshi",()=>{S.tx.push(rm);persist();render()})});
+function shift(k){if(view==="y")ref=new Date(ref.getFullYear()+k,0,1);else if(view==="d")ref.setDate(ref.getDate()+k);else if(view==="w")ref.setDate(ref.getDate()+7*k);else ref=new Date(ref.getFullYear(),ref.getMonth()+k,1);render()}
+$("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);
+document.querySelectorAll(".per button").forEach(b=>b.onclick=()=>{view=b.dataset.v;const[a,e]=range("y",ref);if(today>=a&&today<e)ref=new Date(today);render()});
+$("sum4").addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(!b)return;view=b.dataset.sv;ref=new Date(today);render();window.scrollTo({top:0,behavior:"smooth"})});
+$("openPlan").onclick=()=>{$("plans").innerHTML=CATS.map(c=>`<label class="plan"><span><span class="dot" style="background:${c[2]};display:inline-block;margin-right:8px"></span>${esc(c[1])}</span><input class="fld" inputmode="decimal" data-p="${c[0]}" value="${esc(S.plans[c[0]]||0)}" aria-label="${esc(c[1])}"></label>`).join("");open("sh-plan")};
+$("savePlan").onclick=()=>{document.querySelectorAll("[data-p]").forEach(i=>{const v=num(i.value);S.plans[i.dataset.p]=v>=0?v:0});persist();closeAll();render();toast("Plani u ruajt")};
+function figPick(){$("figs").innerHTML=FIGS.map(([k,n],i)=>`<button data-fig="${k}" class="${(S.fig||"pig")===k?"on":""}" aria-label="${esc(n)}"><svg viewBox="0 0 240 190">${fig(k,.6,"t"+i)}</svg><small>${esc(n)}</small></button>`).join("")}
+$("figs").addEventListener("click",e=>{const b=e.target.closest("[data-fig]");if(!b)return;S.fig=b.dataset.fig;persist();figPick();render()});
+$("openGoal").onclick=()=>{$("goalIn").value=S.goal;figPick();open("sh-goal")};
+$("figBtn").onclick=()=>$("openGoal").click();
+$("saveGoal").onclick=()=>{const v=num($("goalIn").value);S.goal=v>0?v:0;persist();closeAll();render();toast("Synimi u ruajt")};
+$("clearSample").onclick=()=>{const old=S.tx.slice();S.tx=S.tx.filter(t=>!t.sample);persist();render();toast("Shembujt u fshinë",()=>{S.tx=old;persist();render()})};
+let rsSel="m",rx={plan:false,goal:false};
+function rsSet(){const L={d:"rlD",w:"rlW",m:"rlM",y:"rlY"},C={d:"rsD",w:"rsW",m:"rsM",y:"rsY"};
+  for(const v of ["d","w","m","y"]){const[a,b]=range(v,ref);$(L[v]).textContent=v==="y"?String(a.getFullYear()):label(v,ref);$(C[v]).textContent=txIn(a,b).length}
+  $("rsA").textContent=S.tx.length;
+  document.querySelectorAll("[data-rs]").forEach(b=>b.classList.toggle("on",b.dataset.rs===rsSel));
+  document.querySelectorAll("[data-rx]").forEach(b=>{const on=rx[b.dataset.rx];b.classList.toggle("on",on);b.firstChild.textContent=(on?"☑ ":"☐ ")+b.firstChild.textContent.slice(2)});
+  const parts=[];if(rsSel==="all")parts.push("të gjitha lëvizjet");else if(rsSel!=="none")parts.push(`lëvizjet e ${({d:"ditës",w:"javës",m:"muajit",y:"vitit"})[rsSel]} «${label(rsSel,ref)}»`);
+  if(rx.plan)parts.push("plani mujor");if(rx.goal)parts.push("synimi i kursimit");
+  $("rsNote").textContent=parts.length?"Do të fshihen: "+parts.join(", ")+".":"Nuk ke zgjedhur asgjë.";$("doReset").disabled=!parts.length;$("doReset").style.opacity=parts.length?1:.4}
+$("openReset").onclick=()=>{rsSel=view;rx={plan:false,goal:false};rsSet();open("sh-reset")};
+$("rsOpts").addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(b){rsSel=b.dataset.rs;rsSet()}});
+$("rsExtra").addEventListener("click",e=>{const b=e.target.closest("[data-rx]");if(b){rx[b.dataset.rx]=!rx[b.dataset.rx];rsSet()}});
+$("doReset").onclick=()=>{const old=JSON.parse(JSON.stringify(S));
+  if(["d","w","m","y"].includes(rsSel)){const[a,b]=range(rsSel,ref),A=ds(a),B=ds(b);S.tx=S.tx.filter(t=>!(t.d>=A&&t.d<B))}
+  else if(rsSel==="all")S.tx=[];
+  if(rx.plan)CATS.forEach(c=>S.plans[c[0]]=0);
+  if(rx.goal)S.goal=0;
+  persist();closeAll();render();toast("U rifillua",()=>{S=old;persist();render()})};
+function makePdf(pages){// pages: array of op arrays; returns Uint8Array
+  const W=595.28,H=841.89;
+  const map={"€":128,"–":150,"—":151,"‘":145,"’":146,"“":147,"”":148,"•":149,"…":133};
+  const enc=t=>{let o="";for(const ch of String(t)){let c=ch.charCodeAt(0);if(map[ch])c=map[ch];else if(c>255)c=63;
+    if(c===40||c===41||c===92)o+="\\"+ch;else if(c<32||c>126)o+="\\"+c.toString(8).padStart(3,"0");else o+=ch}return o};
+  const objs=[];const add=s=>{objs.push(s);return objs.length};
+  const f1=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  const f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  const pagesId=objs.length+1;objs.push(null);
+  const kids=[];
+  pages.forEach(ops=>{let c="";ops.forEach(o=>{
+    if(o.t==="text"){c+=`BT /${o.b?"F2":"F1"} ${o.s||10} Tf ${(o.c||[0.16,0.1,0.18]).join(" ")} rg ${o.x.toFixed(2)} ${(H-o.y).toFixed(2)} Td (${enc(o.v)}) Tj ET\n`}
+    else if(o.t==="rect"){c+=`${o.c.join(" ")} rg ${o.x.toFixed(2)} ${(H-o.y-o.h).toFixed(2)} ${o.w.toFixed(2)} ${o.h.toFixed(2)} re f\n`}
+    else if(o.t==="line"){c+=`${o.c.join(" ")} RG ${o.w||0.5} w ${o.x1.toFixed(2)} ${(H-o.y).toFixed(2)} m ${o.x2.toFixed(2)} ${(H-o.y).toFixed(2)} l S\n`}});
+    const cs=add(`<< /Length ${c.length} >>\nstream\n${c}endstream`);
+    kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cs} 0 R >>`))});
+  objs[pagesId-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
+  const cat=add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+  let out="%PDF-1.4\n%\xe2\xe3\xcf\xd3\n";const offs=[];
+  objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const x=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("");
+  out+=`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${x}\n%%EOF`;
+  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
+const HW={" ":278,".":278,",":278,"-":333,"€":556,"%":889};const tw=(t,s)=>[...String(t)].reduce((a,c)=>a+(HW[c]||556),0)*s/1000;
+const fmtE=n=>(Math.round(n*100)/100).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const fmtD=d=>`${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
+function schedule(){const L=S.loan,P=Math.max(0,L.P||0),r=Math.max(0,L.R||0)/1200,n=Math.max(1,Math.round(L.N||1));
+  const M=r?P*r/(1-Math.pow(1+r,-n)):P/n;const d0=new Date((L.D||ds(today))+"T00:00");const day=d0.getDate();
+  let bal=P;const rows=[];for(let k=1;k<=n;k++){const y=d0.getFullYear(),m=d0.getMonth()+k-1;const dd=new Date(y,m,1);dd.setDate(Math.min(day,dim(dd)));
+    const i=bal*r;let p=M-i;if(k===n)p=bal;bal=Math.max(0,bal-p);rows.push({k,d:dd,pay:p+i,p,i,bal})}
+  return{P,R:L.R||0,n,M,fee:P*Math.max(0,L.F||0)/100,rows}}
+function loanPdf(){const s=schedule();const pages=[];let ops=[],y=0;
+  const plum=[0.165,0.106,0.18],mute=[0.48,0.42,0.5],gold=[0.95,0.69,0.2],pinkL=[0.99,0.95,0.96],line=[0.9,0.86,0.88];
+  const cols=[{h:"Nr.",x:46,a:"l"},{h:"Data",x:80,a:"l"},{h:"Kësti",x:250,a:"r"},{h:"Kryegjëja",x:340,a:"r"},{h:"Kamata",x:430,a:"r"},{h:"Mbetja e borxhit",x:549,a:"r"}];
+  const txt=(v,x,yy,o={})=>{const s2=o.s||10;const xx=o.a==="r"?x-tw(v,s2):x;ops.push({t:"text",v,x:xx,y:yy,s:s2,b:o.b,c:o.c})};
+  const head=()=>{ops.push({t:"rect",x:40,y:y,w:515,h:22,c:plum});cols.forEach(c=>txt(c.h,c.x,y+15,{a:c.a,b:1,s:9,c:[1,1,1]}));y+=22};
+  const newPage=()=>{if(ops.length)pages.push(ops);ops=[];y=50};
+  newPage();
+  ops.push({t:"rect",x:0,y:0,w:595.28,h:8,c:gold});
+  txt("Plani i pagesës së kredisë",40,y+10,{s:22,b:1,c:plum});y+=34;
+  txt("Krijuar me Buxheti Im më "+fmtD(today),40,y,{s:9,c:mute});y+=22;
+  const sum=[["Shuma e kredisë",fmtE(s.P)],["Kamata vjetore",String(s.R).replace(".",",")+" %"],["Afati",s.n+" muaj"],["Shpenzimet administrative",fmtE(s.fee)],
+    ["Kësti i parë",fmtD(s.rows[0].d)],["Kësti i fundit",fmtD(s.rows[s.n-1].d)],["Kamata gjithsej",fmtE(s.M*s.n-s.P)],["Paguan gjithsej",fmtE(s.M*s.n+s.fee)]];
+  ops.push({t:"rect",x:40,y:y,w:515,h:96,c:pinkL});
+  sum.forEach((r,i)=>{const cx=i<4?52:310,cy=y+20+(i%4)*20;txt(r[0],cx,cy,{s:10,c:mute});txt(r[1],cx+235,cy,{s:10,b:1,a:"r"})});y+=110;
+  ops.push({t:"rect",x:40,y:y,w:515,h:40,c:plum});txt("Kësti mujor",54,y+25,{s:11,c:[0.91,0.84,0.89]});txt(fmtE(s.M),541,y+28,{s:20,b:1,a:"r",c:gold});y+=56;
+  head();
+  s.rows.forEach((r,i)=>{if(y>800){newPage();head()}
+    if(i%2)ops.push({t:"rect",x:40,y:y,w:515,h:17,c:[0.985,0.97,0.975]});
+    const yy=y+12;txt(String(r.k),cols[0].x,yy,{s:9});txt(fmtD(r.d),cols[1].x,yy,{s:9});txt(fmtE(r.pay),cols[2].x,yy,{s:9,a:"r",b:1});
+    txt(fmtE(r.p),cols[3].x,yy,{s:9,a:"r"});txt(fmtE(r.i),cols[4].x,yy,{s:9,a:"r"});txt(fmtE(r.bal),cols[5].x,yy,{s:9,a:"r"});
+    if(r.d.getMonth()===11&&i<s.n-1)ops.push({t:"line",x1:40,x2:555,y:y+17,c:line,w:0.8});y+=17});
+  y+=14;if(y>790)newPage();
+  txt("Llogaritje për këste të barabarta. Shumat e sakta mund të ndryshojnë pak sipas bankës.",40,y,{s:8,c:mute});
+  pages.push(ops);
+  pages.forEach((p,i)=>p.push({t:"text",v:`Faqe ${i+1} nga ${pages.length}`,x:555-tw(`Faqe ${i+1} nga ${pages.length}`,8),y:825,s:8,c:mute}));
+  return makePdf(pages)}
+
+function loanEmpty(){["lM","lTP","lTI","lTF","lT"].forEach(k=>$(k).textContent="–");$("lPct").textContent="–";$("lDates").textContent="–";$("lbP").style.width="0";$("lbI").style.width="0";$("lTab").innerHTML="";$("lTabM").innerHTML="";
+  $("lNc").innerHTML=[12,24,36,60,84,120,240].map(m=>`<button data-n="${m}">${m%12?m+" muaj":(m/12)+" vjet"}</button>`).join("");return 0}
+function loanOk(){const L=S.loan||{};return (L.P||0)>0&&(L.N||0)>=1}
+function loanCalc(){const L=S.loan||(S.loan={...DEF.loan});if(!loanOk())return loanEmpty();const P=Math.max(0,L.P||0),r=Math.max(0,L.R||0)/1200,n=Math.max(1,Math.round(L.N||1)),fee=P*Math.max(0,L.F||0)/100;
+  const M=r?P*r/(1-Math.pow(1+r,-n)):P/n,tot=M*n,int=tot-P;
+  $("lM").textContent=eur(Math.round(M*100)/100);$("lTP").textContent=eur(Math.round(P));$("lTI").textContent=eur(Math.round(int));$("lTF").textContent=eur(Math.round(fee));$("lT").textContent=eur(Math.round(tot+fee));
+  const sp=tot>0?P/tot*100:100;$("lbP").style.width=sp+"%";$("lbI").style.width=(100-sp)+"%";
+  const[ma,mb]=range("m",today),inc=sums(txIn(ma,mb)).i;const pc=inc?M/inc:0;
+  $("lPct").textContent=inc?Math.round(pc*100)+"%":"–";$("lPct").style.color=pc>.4?"#ff8a80":pc>.3?"var(--gold)":"#b6e6b8";
+  $("lNc").innerHTML=[12,24,36,60,84,120,240].map(m=>`<button data-n="${m}" class="${m===n?"on":""}">${m%12?m+" muaj":(m/12)+" vjet"}</button>`).join("");
+  let bal=P,rows=[],yi=0,yp=0;for(let k=1;k<=n;k++){const i=bal*r,p=M-i;bal=Math.max(0,bal-p);yi+=i;yp+=p;if(k%12===0||k===n){rows.push([Math.ceil(k/12),yp,yi,bal]);yi=0;yp=0}}
+  $("lTab").innerHTML=`<thead><tr><th>Viti</th><th>Kryegjëja</th><th>Kamata</th><th>Mbetet</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(eur(Math.round(r[1])))}</td><td>${esc(eur(Math.round(r[2])))}</td><td>${esc(eur(Math.round(r[3])))}</td></tr>`).join("")+`</tbody>`;
+  if(!S.loan.D){const nx=new Date(today.getFullYear(),today.getMonth()+1,1);S.loan.D=ds(nx)}
+  const sc=schedule();$("lDates").textContent=fmtD(sc.rows[0].d)+" → "+fmtD(sc.rows[sc.n-1].d);
+  $("lTabM").innerHTML=`<thead><tr><th>Nr.</th><th>Data</th><th>Kësti</th><th>Kryegjëja</th><th>Kamata</th><th>Mbetet</th></tr></thead><tbody>`+sc.rows.map(r=>`<tr><td>${r.k}</td><td>${esc(fmtD(r.d))}</td><td><b>${esc(fmtE(r.pay))}</b></td><td>${esc(fmtE(r.p))}</td><td>${esc(fmtE(r.i))}</td><td>${esc(fmtE(r.bal))}</td></tr>`).join("")+`</tbody>`;
+  return M}
+function loanInit(){const L=S.loan||(S.loan={...DEF.loan});if(!L.D){const nx=new Date(today.getFullYear(),today.getMonth()+1,1);L.D=ds(nx)}const sv=v=>v?String(v).replace(".",","):"";$("lP").value=sv(L.P);$("lR").value=sv(L.R);$("lN").value=sv(L.N);$("lF").value=sv(L.F);$("lD").value=L.D;loanCalc()}
+$("lD").addEventListener("change",()=>{if($("lD").value){S.loan.D=$("lD").value;loanCalc();persist()}});
+$("lReset").onclick=()=>{const old=JSON.parse(JSON.stringify(S.loan));const nx=new Date(today.getFullYear(),today.getMonth()+1,1);S.loan={P:0,R:0,N:0,F:0,D:ds(nx)};persist();loanInit();$("lP").focus();
+  toast("Kalkulatori u rifillua",()=>{S.loan=old;persist();loanInit()})};
+$("lPdf").onclick=async()=>{if(!loanOk()){toast("Plotëso shumën dhe afatin");return}const bytes=loanPdf();const name=`Plani-i-kredise-${Math.round(S.loan.P||0)}EUR-${S.loan.N}muaj.pdf`;
+  let dl=null;try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:new Blob([bytes],{type:"application/pdf"})});toast("PDF-ja u shkarkua")}catch(e){toast(e&&e.code==="declined"?"Shkarkimi u anulua":e&&e.code==="host_unavailable"?"Hape në shfletues për ta shkarkuar":"Shkarkimi nuk u lejua këtu")}return}
+  try{const u=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("PDF-ja u shkarkua")}catch(e){toast("Shkarkimi nuk u lejua këtu")}};
+["lP","lR","lN","lF"].forEach(k=>$(k).addEventListener("input",()=>{const L=S.loan||(S.loan={...DEF.loan});L[k.slice(1)]=num($(k).value)||0;loanCalc();persist()}));
+$("lNc").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;$("lN").value=b.dataset.n;S.loan.N=+b.dataset.n;loanCalc();persist()});
+$("lUse").onclick=()=>{if(!loanOk()){toast("Plotëso shumën dhe afatin");return}const M=loanCalc(),old=S.plans.qira;S.plans.qira=Math.round(M*100)/100;persist();render();toast(`Plani i kredisë: ${eur(S.plans.qira)} në muaj`,()=>{S.plans.qira=old;persist();render()})};
+loanInit();
+const FXN={EUR:"Euro (EUR)",USD:"Dollar amerikan (USD)",CHF:"Frang zviceran (CHF)",GBP:"Paund britanik (GBP)",ALL:"Lek shqiptar (ALL)",MKD:"Denar maqedonas (MKD)",RSD:"Dinar serb (RSD)",TRY:"Lirë turke (TRY)",SEK:"Koronë suedeze (SEK)",NOK:"Koronë norvegjeze (NOK)",DKK:"Koronë daneze (DKK)",CAD:"Dollar kanadez (CAD)",AUD:"Dollar australian (AUD)",JPY:"Jen japonez (JPY)",CNY:"Juan kinez (CNY)",HUF:"Forint hungarez (HUF)",CZK:"Koronë çeke (CZK)",PLN:"Zlot polak (PLN)",BAM:"Markë boshnjake (BAM)",AED:"Dirham i EBA (AED)",SAR:"Rial saudit (SAR)"};
+const FX0={t:"2026-11-30T00:02:32Z",r:{EUR:1,USD:1.093716,CHF:0.914866,GBP:0.835011,ALL:89.74913,MKD:61.497,RSD:117.640138,TRY:55.573964,SEK:11.221494,NOK:10.722537,DKK:7.474085,CAD:1.558553,AUD:1.645565,JPY:174.487342,CNY:7.287715,HUF:370.034211,CZK:24.424143,PLN:4.468197,BAM:1.95583,AED:4.016667,SAR:4.10143}};
+const fxR=()=>(S.fx&&S.fx.r&&new Date(S.fx.t)>=new Date(FX0.t))?S.fx:FX0;
+let fxF="EUR",fxT="CHF";
+const fxWhen=t=>{const d=new Date(t);return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const fxFmt=(x,c)=>isFinite(x)?x.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:x<1?4:2})+" "+c:"–";
+function fxCalc(){const R=fxR().r,v=num($("fxV").value),out=v/R[fxF]*R[fxT];
+  $("fxL").textContent=isNaN(v)?"Shkruaj shumën":fxFmt(v,fxF)+" =";$("fxR").textContent=isNaN(v)?"–":fxFmt(out,fxT);
+  $("fxRate").textContent=`1 ${fxF} = ${(R[fxT]/R[fxF]).toLocaleString("de-DE",{maximumFractionDigits:4})} ${fxT}`;
+  $("fxList").innerHTML=Object.keys(FXN).filter(c=>c!==fxF).map(c=>`<div class="urow"><span>${esc(FXN[c])}</span><b>${esc(isNaN(v)?"–":fxFmt(v/R[fxF]*R[c],c))}</b></div>`).join("")}
+function fxInit(){const o=c=>Object.keys(FXN).map(k=>`<option value="${k}"${k===c?" selected":""}>${esc(FXN[k])}</option>`).join("");$("fxF").innerHTML=o(fxF);$("fxT").innerHTML=o(fxT);
+  $("fxInfo").textContent="Kursi: "+fxWhen(fxR().t)+". Shtyp «Konverto» për kursin më të ri.";fxCalc()}
+$("fxF").onchange=()=>{fxF=$("fxF").value;fxCalc()};$("fxT").onchange=()=>{fxT=$("fxT").value;fxCalc()};$("fxV").oninput=fxCalc;
+$("fxSw").onclick=()=>{[fxF,fxT]=[fxT,fxF];fxInit()};
+$("fxGo").onclick=async()=>{const b=$("fxGo");b.textContent="Duke marrë kursin…";b.disabled=true;
+  try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch("https://open.er-api.com/v6/latest/EUR",{signal:ctl.signal});clearTimeout(tm);const j=await r.json();
+    if(j.result!=="success"||!j.rates)throw 0;const rr={};Object.keys(FXN).forEach(c=>{if(j.rates[c])rr[c]=j.rates[c]});rr.EUR=1;
+    S.fx={t:new Date(j.time_last_update_unix*1000).toISOString(),r:Object.assign({},FX0.r,rr)};persist();fxInit();
+    $("fxInfo").textContent="✔ Kursi u përditësua: "+fxWhen(S.fx.t)+" (burimi: open.er-api.com).";toast("Kursi u përditësua")}
+  catch(e){fxCalc();$("fxInfo").textContent="Nuk u lidh dot për kursin e ri. Po përdoret kursi i fundit i ruajtur: "+fxWhen(fxR().t)+".";toast("Po përdoret kursi i fundit i ruajtur")}
+  b.textContent="Konverto";b.disabled=false};
+fxInit();
+const MET=[["XAU","Ari","#d4a017",[["24K (999)",.999],["22K (916)",.916],["21K (875)",.875],["18K (750)",.75],["14K (585)",.585],["9K (375)",.375]]],["XAG","Argjendi","#a8b3bd",[["999",.999],["925 (sterling)",.925],["800",.8]]],["XPT","Platini","#8e9aaf",[["950",.95],["999",.999],["900",.9]]],["XPD","Paladiumi","#b4a7d6",[["999",.999],["950",.95],["500",.5]]]];
+const MT0={t:"2026-11-30T17:05:00Z",usd:{XAU:3632.61,XAG:43.66,XPT:1335,XPD:903}};
+const OZ=31.1034768;
+const mtR=()=>(S.mt&&S.mt.usd&&new Date(S.mt.t)>=new Date(MT0.t))?S.mt:MT0;
+const eurG=c=>mtR().usd[c]/(fxR().r.USD||1.093716)/OZ;
+function mtRender(){const m=mtR();
+  $("mtTab").innerHTML=`<thead><tr><th>Metali</th><th>1 gram</th><th>1 ons (31,1 g)</th><th>1 kg</th></tr></thead><tbody>`+MET.map(([c,n,col])=>{const g=eurG(c);return `<tr><td><span class="dot" style="background:${col};display:inline-block;margin-right:6px"></span>${esc(n)}</td><td><b>${esc(e2(g))}</b></td><td>${esc(e2(g*OZ))}</td><td>${esc(e2(g*1000))}</td></tr>`}).join("")+`</tbody>`;
+  const mi=MET.find(x=>x[0]===$("mtM").value)||MET[0];const pi=+$("mtP").value||0;const p=mi[3][pi]||mi[3][0];
+  const w=num($("mtW").value),v=w*eurG(mi[0])*p[1];
+  $("mtV").textContent=isNaN(w)||!w?"–":e2(v);$("mtVL").textContent=isNaN(w)||!w?"Shkruaj peshën në gram":`${nfmt(w)} g ${mi[1].toLowerCase()} ${p[0]} =`;
+  $("mtInfo").textContent=`Çmimet e bursës (spot), pa punën e argjendarit dhe pa TVSH. Përditësuar: ${fxWhen(m.t)}.`}
+function mtPur(){const mi=MET.find(x=>x[0]===$("mtM").value)||MET[0];$("mtP").innerHTML=mi[3].map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join("")}
+function mtInit(){$("mtM").innerHTML=MET.map(m=>`<option value="${m[0]}">${esc(m[1])}</option>`).join("");mtPur();mtRender()}
+$("mtM").onchange=()=>{mtPur();mtRender()};$("mtP").onchange=mtRender;$("mtW").oninput=mtRender;
+$("mtGo").onclick=async()=>{const b=$("mtGo");b.textContent="Duke marrë çmimet…";b.disabled=true;
+  try{const get=async c=>{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);const r=await fetch("https://api.gold-api.com/price/"+c,{signal:ctl.signal});clearTimeout(tm);const j=await r.json();if(!(j.price>0))throw 0;return j.price};
+    const out={};for(const m of MET)out[m[0]]=await get(m[0]);S.mt={t:new Date().toISOString(),usd:out};persist();mtRender();toast("Çmimet u përditësuan")}
+  catch(e){mtRender();$("mtInfo").textContent=`Nuk u lidh dot për çmimet e reja. Po përdoren të fundit të ruajtura: ${fxWhen(mtR().t)}.`;toast("Po përdoren çmimet e fundit të ruajtura")}
+  b.textContent="Përditëso çmimet";b.disabled=false};
+
+const UNITS={
+ len:["Gjatësia",[["mm","Milimetër",.001],["cm","Centimetër",.01],["dm","Decimetër",.1],["m","Metër",1],["km","Kilometër",1000],["in","Inç",.0254],["ft","Këmbë (ft)",.3048],["yd","Jard",.9144],["mi","Milje",1609.344],["nmi","Milje detare",1852]]],
+ mass:["Pesha",[["mg","Miligram",1e-6],["g","Gram",.001],["dag","Dekagram",.01],["kg","Kilogram",1],["q","Kuintal",100],["t","Ton",1000],["oz","Ons",.028349523125],["lb","Paund",.45359237]]],
+ vol:["Vëllimi",[["ml","Mililitër",.001],["cl","Centilitër",.01],["dl","Decilitër",.1],["l","Litër",1],["m3","Metër kub (m³)",1000],["cm3","Centimetër kub (cm³)",.001],["tsp","Lugë çaji",.005],["tbsp","Lugë gjelle",.015],["cup","Filxhan (cup)",.2365882365],["gal","Gallon (SHBA)",3.785411784],["ukgal","Gallon (UK)",4.54609]]],
+ area:["Sipërfaqja",[["mm2","mm²",1e-6],["cm2","cm²",1e-4],["m2","Metër katror (m²)",1],["ar","Ar (100 m²)",100],["dyn","Dynym (1000 m²)",1000],["ha","Hektar",10000],["km2","km²",1e6],["ft2","Këmbë katrore",.09290304],["ac","Akër",4046.8564224]]],
+ temp:["Temperatura",[["c","Celsius (°C)"],["f","Fahrenheit (°F)"],["k","Kelvin (K)"]]],
+ speed:["Shpejtësia",[["kmh","km/orë",1/3.6],["ms","m/s",1],["mph","Milje/orë",.44704],["kn","Nyje",.514444444]]],
+ time:["Koha",[["s","Sekondë",1],["min","Minutë",60],["h","Orë",3600],["d","Ditë",86400],["wk","Javë",604800],["mo","Muaj (mesatar)",2629746],["y","Vit",31556952]]],
+ energy:["Energjia",[["j","Xhaul (J)",1],["kj","Kiloxhaul (kJ)",1000],["cal","Kalori (cal)",4.184],["kcal","Kilokalori (kcal)",4184],["wh","Vat-orë (Wh)",3600],["kwh","Kilovat-orë (kWh)",3.6e6]]],
+ power:["Fuqia",[["w","Vat (W)",1],["kw","Kilovat (kW)",1000],["hp","Kuaj-fuqi (KF)",735.49875],["bhp","Horsepower (hp)",745.699872]]],
+ press:["Presioni",[["pa","Paskal (Pa)",1],["kpa","Kilopaskal",1000],["bar","Bar",1e5],["atm","Atmosferë",101325],["psi","PSI",6894.757293],["mmhg","mmHg",133.322387]]],
+ data:["Të dhënat",[["b","Bajt (B)",1],["kb","Kilobajt (KB)",1024],["mb","Megabajt (MB)",1048576],["gb","Gigabajt (GB)",1073741824],["tb","Terabajt (TB)",1099511627776]]],
+ fuel:["Karburanti",[["l100","Litra / 100 km"],["kml","km / litër"],["mpg","Milje / gallon (SHBA)"]]]};
+const UNIT_KEYS=Object.keys(UNITS);
+function convert(cat,v,from,to){if(cat==="temp"){const c=from==="c"?v:from==="f"?(v-32)*5/9:v-273.15;return to==="c"?c:to==="f"?c*9/5+32:c+273.15}
+  if(cat==="fuel"){if(!v)return NaN;const kml=from==="kml"?v:from==="l100"?100/v:v*1.609344/3.785411784;return to==="kml"?kml:to==="l100"?100/kml:kml*3.785411784/1.609344}
+  const U=UNITS[cat][1],f=U.find(u=>u[0]===from)[2],t=U.find(u=>u[0]===to)[2];return v*f/t}
+function nfmt(x){if(!isFinite(x))return "–";const a=Math.abs(x);if(a!==0&&(a>=1e12||a<1e-6))return x.toExponential(4).replace(".",",");
+  return x.toLocaleString("de-DE",{maximumFractionDigits:a>=100?3:a>=1?6:8})}
+let uc=UNIT_KEYS[0],uf=null;
+function convRender(){const[name,U]=UNITS[uc];if(!uf||!U.some(u=>u[0]===uf))uf=U[uc==="len"?3:uc==="temp"?0:uc==="vol"?3:uc==="mass"?3:uc==="area"?2:0][0];
+  $("ucats").innerHTML=UNIT_KEYS.map(k=>`<button data-uc="${k}" class="${k===uc?"on":""}">${esc(UNITS[k][0])}</button>`).join("");
+  $("uFrom").innerHTML=U.map(u=>`<option value="${u[0]}"${u[0]===uf?" selected":""}>${esc(u[1])}</option>`).join("");
+  $("uTitle").textContent=name;
+  const v=num($("uVal").value);
+  $("uList").innerHTML=U.filter(u=>u[0]!==uf).map(u=>{const r=isNaN(v)?NaN:convert(uc,v,uf,u[0]);return `<button class="urow" data-uto="${u[0]}"><span>${esc(u[1])}</span><b>${esc(nfmt(r))}</b></button>`}).join("");
+  const fu=U.find(u=>u[0]===uf);$("uFromLab").textContent=isNaN(v)?"Shkruaj një vlerë":`${nfmt(v)} ${fu[1]} =`}
+
+$("ucats").addEventListener("click",e=>{const b=e.target.closest("[data-uc]");if(!b)return;uc=b.dataset.uc;uf=null;convRender()});
+$("uFrom").addEventListener("change",()=>{uf=$("uFrom").value;convRender()});
+$("uVal").addEventListener("input",convRender);
+$("uList").addEventListener("click",e=>{const b=e.target.closest("[data-uto]");if(!b)return;const v=num($("uVal").value);const r=convert(uc,v,uf,b.dataset.uto);uf=b.dataset.uto;if(isFinite(r))$("uVal").value=String(+r.toPrecision(10)).replace(".",",");convRender();window.scrollTo({top:0,behavior:"smooth"})});
+convRender();
+const TAR0={
+ el:{a1:9.05,a2:3.88,b1:15.43,b2:7.28,lim:800,fix:2.32,vat:8,src:"ZRRE – tarifat e KESCO-s për konsumatorët familjarë, pa TVSH (në fuqi nga maji 2025; ZRRE i la të pandryshuara për 2026 me vendimin e majit 2026)",date:"2025-05-01"},
+ wa:{vat:8,src:"ARRU – Urdhëresat Tarifore të Shërbimeve për vitin 2026 (31.12.2025), në fuqi 01.01–31.12.2026, pa TVSH",date:"2026-01-01",
+  kru:{bif:["Bifurkacioni (Ferizaj)",.5345,.1345,.6948,.2959],pri:["Prishtina",.6345,.1279,.8248,.2813],drn:["Hidrodrini (Pejë)",.3949,.1558,.5133,.2961],jug:["Hidroregjioni Jugor (Prizren)",.5680,.1911,.7384,.4205],mor:["Hidromorava (Gjilan)",.5463,.1463,.7101,.3218],gjk:["Gjakova",.5219,.1843,.6784,.4055],mit:["Mitrovica",.5324,.1354,.6921,.2979]},
+  fix:[["15–20 mm",1.3040],["25–32 mm",2.0864],["40–50 mm",8.4500],["65–80 mm",20.8642],["100–125 mm",25.6630],["150–200 mm",40.4765],["250 mm",56.3333],["Vetëm kanalizim (pa ujë)",0.6520,1]],fixWW:.6520}};
+const T=()=>{const o=S.tar||{};return{el:Object.assign({},TAR0.el,o.el||{}),wa:TAR0.wa}};
+const e2=n=>(Math.round(n*100)/100).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+function elCalc(){const t=T().el,A=Math.max(0,num($("eA").value)||0),N=Math.max(0,num($("eN").value)||0),tot=A+N;
+  const over=Math.max(0,tot-t.lim),fA=tot?A/tot:0,oA=over*fA,oN=over-oA,bA=A-oA,bN=N-oN;
+  const rows=[[`Blloku 1 (deri ${t.lim} kWh) – tarifa e lartë`,bA,t.a1],[`Blloku 1 – tarifa e ulët (nata)`,bN,t.a2],[`Blloku 2 (mbi ${t.lim} kWh) – tarifa e lartë`,oA,t.b1],[`Blloku 2 – tarifa e ulët (nata)`,oN,t.b2]];
+  let net=t.fix;const html=rows.filter(r=>r[1]>0).map(r=>{const v=r[1]*r[2]/100;net+=v;return `<div class="lrow"><span>${esc(r[0])}<br><small style="opacity:.75">${esc(nfmt(Math.round(r[1]*100)/100))} kWh × ${esc(String(r[2]).replace(".",","))} c</small></span><b>${esc(e2(v))}</b></div>`}).join("");
+  const vat=net*t.vat/100,sum=net+vat;
+  $("eRows").innerHTML=html+`<div class="lrow"><span>Tarifa fikse mujore</span><b>${esc(e2(t.fix))}</b></div><div class="lrow"><span>TVSH ${esc(String(t.vat))}%</span><b>${esc(e2(vat))}</b></div>`;
+  $("eTot").textContent=tot?e2(sum):"–";$("eAvg").textContent=tot?`${tot.toLocaleString("de-DE")} kWh · mesatarisht ${(sum/tot*100).toLocaleString("de-DE",{maximumFractionDigits:2})} c/kWh me gjithçka`:"Shkruaj kWh nga fatura ose njehsori";
+  $("eWarn").hidden=!(over>0);$("eWarn").textContent=over>0?`Kujdes: ${nfmt(Math.round(over))} kWh janë mbi ${t.lim} dhe paguhen rreth 1,7–1,9 herë më shtrenjtë.`:"";
+  return tot?sum:0}
+const e4=n=>n.toLocaleString("de-DE",{minimumFractionDigits:4,maximumFractionDigits:4})+" €";
+function waCalc(){const w=T().wa,k=w.kru[$("wK").value]||w.kru.bif,nonH=$("wT").value==="j",m3=Math.max(0,num($("wM").value)||0),ww=$("wW").checked,fx=w.fix[+$("wF").value]||w.fix[0];
+  const only=!!fx[2];const pw=nonH?k[3]:k[1],pk=nonH?k[4]:k[2];const vW=only?0:m3*pw,vK=(ww||only)?m3*pk:0,net=vW+vK+fx[1],vat=net*w.vat/100,sum=net+vat;
+  $("wRows").innerHTML=(only?"":`<div class="lrow"><span>Uji i pijshëm<br><small style="opacity:.75">${esc(nfmt(m3))} m³ × ${esc(e4(pw))}</small></span><b>${esc(e4(vW))}</b></div>`)+
+   ((ww||only)?`<div class="lrow"><span>Ujërat e ndotura (kanalizimi)<br><small style="opacity:.75">${esc(nfmt(m3))} m³ × ${esc(e4(pk))}</small></span><b>${esc(e4(vK))}</b></div>`:"")+
+   `<div class="lrow"><span>Tarifa fikse mujore (${esc(fx[0])})</span><b>${esc(e4(fx[1]))}</b></div><div class="lrow"><span>Gjithsej pa TVSH</span><b>${esc(e4(net))}</b></div><div class="lrow"><span>TVSH ${w.vat}%</span><b>${esc(e4(vat))}</b></div><div class="lrow" style="border-top:1px solid #ffffff30;padding-top:6px"><span>Gjithsej me TVSH</span><b>${esc(e4(sum))}</b></div>`;
+  $("wTot").textContent=m3||only?e2(sum):"–";$("wAvg").textContent=m3?`${nfmt(m3)} m³ · ${(sum/m3).toLocaleString("de-DE",{minimumFractionDigits:4,maximumFractionDigits:4})} € për m³ me gjithçka`:"Shkruaj m³ nga fatura ose ujëmatësi";
+  $("wTab").innerHTML=`<thead><tr><th>${esc(k[0])}</th><th>Uji</th><th>Kanalizimi</th></tr></thead><tbody><tr><td>Shtëpiak</td><td>${esc(e4(k[1]))}/m³</td><td>${esc(e4(k[2]))}/m³</td></tr><tr><td>Jo-shtëpiak</td><td>${esc(e4(k[3]))}/m³</td><td>${esc(e4(k[4]))}/m³</td></tr></tbody>`;
+  return m3?sum:0}
+function billsInit(){const w=TAR0.wa,o=S.bills||{};
+  $("wK").innerHTML=Object.entries(w.kru).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join("");$("wF").innerHTML=w.fix.map((f,i)=>`<option value="${i}">${esc(f[0])} – ${esc(e4(f[1]))}</option>`).join("");
+  $("wK").value=o.kru||"bif";$("wT").value=o.typ||"s";$("wF").value=o.fix||"0";$("wW").checked=o.ww!==false;$("eA").value=o.a||"";$("eN").value=o.n||"";$("wM").value=o.m||"";
+  const t=T().el;$("tA1").value=t.a1;$("tA2").value=t.a2;$("tB1").value=t.b1;$("tB2").value=t.b2;$("tFix").value=t.fix;$("tLim").value=t.lim;
+  $("eSrc").textContent=`Burimi: ${TAR0.el.src}. Ora e tarifës së ulët: dimër 22:00–07:00, verë 23:00–08:00.`+(S.tar&&S.tar.el?" Ke ndryshuar tarifat me dorë.":"");
+  $("wSrc").textContent=`Burimi: ${w.src}. TVSH 8% shtohet mbi të gjitha.`;
+  elCalc();waCalc()}
+function billsSave(){S.bills={a:$("eA").value,n:$("eN").value,m:$("wM").value,kru:$("wK").value,typ:$("wT").value,fix:$("wF").value,ww:$("wW").checked};persist()}
+["eA","eN"].forEach(k=>$(k).addEventListener("input",()=>{elCalc();billsSave()}));
+["wM"].forEach(k=>$(k).addEventListener("input",()=>{waCalc();billsSave()}));
+["wK","wT","wF","wW"].forEach(k=>$(k).addEventListener("change",()=>{waCalc();billsSave()}));
+$("tSave").onclick=()=>{const g=id=>{const v=num($(id).value);return isFinite(v)&&v>=0?v:null};const el={};[["a1","tA1"],["a2","tA2"],["b1","tB1"],["b2","tB2"],["fix","tFix"],["lim","tLim"]].forEach(([k,id])=>{const v=g(id);if(v!==null&&v!==TAR0.el[k])el[k]=v});
+  S.tar=Object.keys(el).length?{el}:null;persist();billsInit();toast("Tarifat u ruajtën")};
+$("tReset").onclick=()=>{S.tar=null;persist();billsInit();toast("U rikthyen tarifat zyrtare")};
+const addBill=(amt,note,ok)=>{if(!ok){toast("Plotëso fushat së pari");return}const id=Date.now().toString(36)+"f";S.tx.push({id,d:ds(today),type:"out",cat:"fatura",amt:Math.round(amt*100)/100,note});persist();render();
+  toast(`U shtua te shpenzimet: ${e2(amt)}`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render()})};
+$("eAdd").onclick=()=>{const v=elCalc();addBill(v,"Fatura e rrymës",v>0)};
+$("wAdd").onclick=()=>{const v=waCalc();addBill(v,"Fatura e ujit",v>0)};
+billsInit();
+mtInit();
+const FUEL0={t:"2026-11-30",src:"NaftaSot – çmimi mesatar në stacionet e Kosovës",p:{d:1.66,b:1.34,g:0.85}};
+const FN={d:"Nafta (dizel)",b:"Benzina",g:"Gaz (LPG)"};
+const CAR0={mi:277,road:"k",mode:"cat",f:"d",c:"",km:1200,per:"m",ins:180,reg:60,svc:250,tyre:80,park:0,wash:10,trip:"",ppl:1,price:""};
+const car=()=>{const o=Object.assign({},CAR0,S.car||{});if(o.mk){const i=CARS.findIndex(x=>x[0]+"|"+x[1]===o.mk);if(i>=0)o.mi=i}return o};
+const mkOf=i=>CARS[i]?CARS[i][0]+"|"+CARS[i][1]:"";
+const CARS=[["Alfa Romeo","147 1.9 JTD","d",6.0],["Alfa Romeo","156 1.9 JTD","d",6.3],["Alfa Romeo","159 1.9 JTDm","d",6.4],["Alfa Romeo","Giulietta 1.6 JTDm","d",5.2],["Alfa Romeo","Giulia 2.2 D","d",5.6],["Alfa Romeo","Stelvio 2.2 D","d",6.8],["Audi","A1 1.6 TDI","d",4.6],["Audi","A1 1.0 TFSI","b",5.6],["Audi","A3 1.9 TDI (8P)","d",5.6],["Audi","A3 1.6 TDI (8V)","d",4.9],["Audi","A3 2.0 TDI (8V)","d",5.3],["Audi","A3 1.4 TFSI","b",6.2],["Audi","A4 B7 1.9 TDI","d",6.0],["Audi","A4 B7 2.0 TDI","d",6.3],["Audi","A4 B8 2.0 TDI","d",5.9],["Audi","A4 B8 2.7 TDI","d",7.3],["Audi","A4 B9 2.0 TDI","d",5.5],["Audi","A4 1.8 TFSI","b",7.5],["Audi","A5 2.0 TDI","d",5.9],["Audi","A5 3.0 TDI","d",7.0],["Audi","A6 C6 2.0 TDI","d",6.6],["Audi","A6 C6 2.7 TDI","d",7.8],["Audi","A6 C7 2.0 TDI","d",5.9],["Audi","A6 C7 3.0 TDI","d",7.2],["Audi","A6 C8 40 TDI","d",5.8],["Audi","A8 4.2 TDI","d",9.8],["Audi","Q2 1.6 TDI","d",5.2],["Audi","Q3 2.0 TDI","d",6.3],["Audi","Q5 2.0 TDI","d",7.0],["Audi","Q5 3.0 TDI","d",8.2],["Audi","Q7 3.0 TDI","d",9.0],["Audi","Q8 50 TDI","d",8.8],["BMW","Seria 1 116d","d",4.9],["BMW","Seria 1 118d","d",5.2],["BMW","Seria 1 120d","d",5.5],["BMW","Seria 1 118i","b",6.8],["BMW","Seria 3 E46 320d","d",6.4],["BMW","Seria 3 E90 318d","d",5.7],["BMW","Seria 3 E90 320d","d",6.1],["BMW","Seria 3 E90 330d","d",7.2],["BMW","Seria 3 F30 318d","d",5.2],["BMW","Seria 3 F30 320d","d",5.6],["BMW","Seria 3 F30 330d","d",6.6],["BMW","Seria 3 G20 320d","d",5.3],["BMW","Seria 3 320i","b",7.4],["BMW","Seria 4 420d","d",5.6],["BMW","Seria 5 E60 520d","d",6.6],["BMW","Seria 5 E60 530d","d",7.8],["BMW","Seria 5 F10 520d","d",6.1],["BMW","Seria 5 F10 530d","d",7.0],["BMW","Seria 5 G30 520d","d",5.6],["BMW","Seria 7 730d","d",8.0],["BMW","X1 18d","d",5.8],["BMW","X1 20d","d",6.2],["BMW","X3 20d","d",6.6],["BMW","X3 30d","d",7.6],["BMW","X5 E70 3.0d","d",9.4],["BMW","X5 F15 30d","d",8.4],["BMW","X6 30d","d",8.9],["Citroën","C1 1.0","b",5.0],["Citroën","C3 1.4 HDi","d",4.6],["Citroën","C3 1.2 PureTech","b",5.8],["Citroën","C4 1.6 HDi","d",5.4],["Citroën","C4 Picasso 1.6 HDi","d",5.9],["Citroën","C5 2.0 HDi","d",6.4],["Citroën","Berlingo 1.6 HDi","d",6.0],["Citroën","Jumpy 2.0 HDi","d",7.8],["Citroën","Jumper 2.2 HDi","d",9.8],["Dacia","Sandero 1.5 dCi","d",4.7],["Dacia","Sandero 1.0 TCe","b",6.0],["Dacia","Sandero 1.0 ECO-G (gaz)","g",7.8],["Dacia","Logan 1.5 dCi","d",4.8],["Dacia","Logan 1.4 benzinë","b",7.0],["Dacia","Logan MCV 1.5 dCi","d",5.0],["Dacia","Duster 1.5 dCi 4x2","d",5.6],["Dacia","Duster 1.5 dCi 4x4","d",6.1],["Dacia","Duster 1.6 + gaz (LPG)","g",9.8],["Dacia","Dokker 1.5 dCi","d",5.5],["Dacia","Lodgy 1.5 dCi","d",5.4],["Dacia","Jogger 1.0 ECO-G (gaz)","g",8.3],["Fiat","500 1.2","b",5.6],["Fiat","Panda 1.2","b",5.9],["Fiat","Panda 1.3 Multijet","d",4.6],["Fiat","Punto 1.2","b",6.4],["Fiat","Punto 1.3 Multijet","d",4.9],["Fiat","Grande Punto 1.9 JTD","d",5.6],["Fiat","Bravo 1.9 JTD","d",5.9],["Fiat","Stilo 1.9 JTD","d",6.0],["Fiat","Tipo 1.6 Multijet","d",5.0],["Fiat","Doblo 1.3 Multijet","d",6.0],["Fiat","Doblo 1.6 Multijet","d",6.3],["Fiat","Ducato 2.3 Multijet","d",9.6],["Fiat","Fiorino 1.3 Multijet","d",5.2],["Ford","Fiesta 1.25","b",6.3],["Ford","Fiesta 1.4 TDCi","d",4.8],["Ford","Focus 1.6 TDCi","d",5.3],["Ford","Focus 1.8 TDCi","d",5.8],["Ford","Focus 1.0 EcoBoost","b",6.1],["Ford","Focus 1.6 benzinë","b",7.2],["Ford","Mondeo 2.0 TDCi","d",6.3],["Ford","C-Max 1.6 TDCi","d",5.5],["Ford","Kuga 2.0 TDCi","d",6.6],["Ford","Transit Connect 1.8 TDCi","d",6.5],["Ford","Transit 2.2 TDCi","d",9.2],["Ford","Ranger 2.2 TDCi","d",8.8],["Honda","Civic 1.4","b",6.6],["Honda","Civic 2.2 i-CTDi","d",5.6],["Honda","Accord 2.2 i-DTEC","d",6.0],["Honda","CR-V 2.2 i-DTEC","d",6.9],["Honda","Jazz 1.2","b",5.7],["Hyundai","i10 1.0","b",5.3],["Hyundai","i20 1.2","b",5.9],["Hyundai","i20 1.4 CRDi","d",4.7],["Hyundai","i30 1.6 CRDi","d",5.2],["Hyundai","i30 1.4","b",6.8],["Hyundai","Elantra 1.6","b",7.0],["Hyundai","Accent 1.5 CRDi","d",5.2],["Hyundai","ix35 1.7 CRDi","d",6.2],["Hyundai","Tucson 1.7 CRDi","d",6.3],["Hyundai","Tucson 2.0 CRDi","d",7.0],["Hyundai","Santa Fe 2.2 CRDi","d",8.2],["Hyundai","Kona 1.6 Hybrid","b",4.8],["Jeep","Renegade 1.6 Multijet","d",5.6],["Jeep","Compass 1.6 Multijet","d",5.8],["Jeep","Grand Cherokee 3.0 CRD","d",9.8],["Kia","Picanto 1.0","b",5.2],["Kia","Rio 1.2","b",5.8],["Kia","Rio 1.4 CRDi","d",4.7],["Kia","Ceed 1.6 CRDi","d",5.2],["Kia","Ceed 1.4","b",6.7],["Kia","Sportage 1.7 CRDi","d",6.3],["Kia","Sportage 2.0 CRDi","d",7.0],["Kia","Sorento 2.2 CRDi","d",8.1],["Kia","Niro 1.6 Hybrid","b",4.6],["Land Rover","Freelander 2 2.2 TD4","d",7.5],["Land Rover","Discovery Sport 2.0 TD4","d",6.9],["Land Rover","Range Rover Evoque 2.0 D","d",6.8],["Land Rover","Range Rover Sport 3.0 TDV6","d",9.8],["Land Rover","Range Rover 3.0 TDV6","d",10.2],["Mazda","Mazda2 1.5","b",5.6],["Mazda","Mazda3 1.6 CD","d",5.2],["Mazda","Mazda3 2.0","b",6.9],["Mazda","Mazda6 2.2 D","d",5.8],["Mazda","CX-5 2.2 D","d",6.4],["Mercedes-Benz","A 160 CDI","d",5.2],["Mercedes-Benz","A 180 CDI","d",5.0],["Mercedes-Benz","A 180","b",6.4],["Mercedes-Benz","B 180 CDI","d",5.4],["Mercedes-Benz","C 200 CDI (W203)","d",6.6],["Mercedes-Benz","C 220 CDI (W203)","d",6.8],["Mercedes-Benz","C 200 CDI (W204)","d",6.0],["Mercedes-Benz","C 220 CDI (W204)","d",6.4],["Mercedes-Benz","C 220d (W205)","d",5.6],["Mercedes-Benz","C 180 (W205)","b",7.0],["Mercedes-Benz","CLA 200d","d",5.1],["Mercedes-Benz","E 200 CDI (W211)","d",7.1],["Mercedes-Benz","E 220 CDI (W211)","d",7.3],["Mercedes-Benz","E 270 CDI (W211)","d",8.0],["Mercedes-Benz","E 220 CDI (W212)","d",6.6],["Mercedes-Benz","E 350 CDI (W212)","d",7.8],["Mercedes-Benz","E 220d (W213)","d",5.8],["Mercedes-Benz","S 350d","d",7.9],["Mercedes-Benz","ML 270 CDI","d",10.2],["Mercedes-Benz","ML 350 CDI","d",9.6],["Mercedes-Benz","GLC 220d","d",6.6],["Mercedes-Benz","GLE 350d","d",8.6],["Mercedes-Benz","Vito 2.2 CDI","d",8.3],["Mercedes-Benz","Viano 2.2 CDI","d",8.6],["Mercedes-Benz","Sprinter 2.1 CDI","d",9.5],["Mercedes-Benz","Sprinter 3.0 CDI","d",11.0],["Mitsubishi","Lancer 1.8 DI-D","d",5.8],["Mitsubishi","ASX 1.8 DI-D","d",5.7],["Mitsubishi","Outlander 2.2 DI-D","d",7.0],["Mitsubishi","L200 2.5 DI-D","d",9.2],["Mitsubishi","Pajero 3.2 DI-D","d",10.5],["Nissan","Micra 1.2","b",5.8],["Nissan","Note 1.5 dCi","d",4.9],["Nissan","Qashqai 1.5 dCi","d",5.3],["Nissan","Qashqai 1.6 dCi","d",5.7],["Nissan","X-Trail 2.0 dCi","d",7.2],["Nissan","Navara 2.5 dCi","d",9.4],["Nissan","Juke 1.5 dCi","d",5.1],["Opel","Corsa C 1.3 CDTI","d",4.8],["Opel","Corsa D 1.2","b",6.4],["Opel","Corsa D 1.3 CDTI","d",4.7],["Opel","Astra G 1.7 DTI","d",5.9],["Opel","Astra H 1.3 CDTI","d",5.3],["Opel","Astra H 1.7 CDTI","d",5.6],["Opel","Astra H 1.9 CDTI","d",6.2],["Opel","Astra J 1.7 CDTI","d",5.4],["Opel","Astra J 1.4","b",7.2],["Opel","Astra K 1.6 CDTI","d",4.9],["Opel","Vectra C 1.9 CDTI","d",6.5],["Opel","Insignia 2.0 CDTI","d",6.3],["Opel","Zafira 1.9 CDTI","d",6.6],["Opel","Meriva 1.7 CDTI","d",5.7],["Opel","Mokka 1.6 CDTI","d",5.4],["Opel","Combo 1.3 CDTI","d",5.6],["Opel","Vivaro 2.0 CDTI","d",8.2],["Opel","Movano 2.3 CDTI","d",9.9],["Opel","Astra 1.6 + gaz (LPG)","g",9.3],["Peugeot","106 1.5 D","d",5.0],["Peugeot","206 1.4 HDi","d",4.8],["Peugeot","207 1.4 HDi","d",4.9],["Peugeot","207 1.4","b",6.7],["Peugeot","208 1.2 PureTech","b",5.6],["Peugeot","208 1.6 HDi","d",4.4],["Peugeot","307 1.6 HDi","d",5.5],["Peugeot","307 2.0 HDi","d",6.0],["Peugeot","308 1.6 HDi","d",5.2],["Peugeot","308 1.5 BlueHDi","d",4.7],["Peugeot","407 2.0 HDi","d",6.5],["Peugeot","508 2.0 HDi","d",6.0],["Peugeot","2008 1.6 HDi","d",4.9],["Peugeot","3008 1.6 HDi","d",5.7],["Peugeot","5008 1.6 HDi","d",5.9],["Peugeot","Partner 1.6 HDi","d",6.0],["Peugeot","Boxer 2.2 HDi","d",9.6],["Porsche","Cayenne 3.0 Diesel","d",9.6],["Porsche","Macan 3.0 Diesel","d",8.4],["Porsche","Panamera 4","b",11.0],["Renault","Clio 1.2","b",6.3],["Renault","Clio 1.5 dCi","d",4.6],["Renault","Clio 0.9 TCe","b",5.9],["Renault","Megane 1.5 dCi","d",5.0],["Renault","Megane 1.9 dCi","d",6.0],["Renault","Megane 1.6","b",7.6],["Renault","Scenic 1.5 dCi","d",5.6],["Renault","Laguna 2.0 dCi","d",6.5],["Renault","Kangoo 1.5 dCi","d",5.8],["Renault","Captur 1.5 dCi","d",4.8],["Renault","Kadjar 1.5 dCi","d",5.3],["Renault","Trafic 1.9 dCi","d",8.0],["Renault","Master 2.3 dCi","d",9.8],["Seat","Ibiza 1.4 TDI","d",4.8],["Seat","Ibiza 1.2","b",6.2],["Seat","Leon 1.9 TDI","d",5.6],["Seat","Leon 1.6 TDI","d",5.1],["Seat","Leon 2.0 TDI","d",5.5],["Seat","Toledo 1.6 TDI","d",5.2],["Seat","Altea 1.9 TDI","d",5.9],["Seat","Ateca 2.0 TDI","d",6.0],["Seat","Alhambra 2.0 TDI","d",6.8],["Suzuki","Swift 1.2","b",5.6],["Suzuki","Vitara 1.6 DDiS","d",5.3],["Suzuki","SX4 1.6","b",7.0],["Suzuki","Jimny 1.5","b",7.8],["Toyota","Aygo 1.0","b",5.0],["Toyota","Yaris 1.4 D-4D","d",4.6],["Toyota","Yaris 1.5 Hybrid","b",4.2],["Toyota","Auris 1.4 D-4D","d",5.0],["Toyota","Auris 1.8 Hybrid","b",4.6],["Toyota","Corolla 1.4 D-4D","d",5.2],["Toyota","Corolla 2.0 D-4D","d",5.9],["Toyota","Corolla 1.8 Hybrid","b",4.6],["Toyota","Avensis 2.0 D-4D","d",6.0],["Toyota","C-HR 1.8 Hybrid","b",5.1],["Toyota","RAV4 2.2 D-4D","d",7.1],["Toyota","RAV4 2.5 Hybrid","b",6.0],["Toyota","Land Cruiser 3.0 D-4D","d",10.2],["Toyota","Hilux 2.5 D-4D","d",9.0],["Volkswagen","Up 1.0","b",5.2],["Volkswagen","Polo 1.2","b",6.3],["Volkswagen","Polo 1.4 TDI","d",4.7],["Volkswagen","Polo 1.6 TDI","d",4.8],["Volkswagen","Polo 1.9 TDI","d",5.2],["Volkswagen","Golf 3 1.9 TDI","d",5.6],["Volkswagen","Golf 4 1.9 SDI","d",5.5],["Volkswagen","Golf 4 1.9 TDI","d",5.6],["Volkswagen","Golf 4 1.6","b",8.0],["Volkswagen","Golf 5 1.9 TDI","d",5.8],["Volkswagen","Golf 5 2.0 TDI","d",6.2],["Volkswagen","Golf 5 1.4","b",7.4],["Volkswagen","Golf 6 1.6 TDI","d",5.2],["Volkswagen","Golf 6 2.0 TDI","d",5.6],["Volkswagen","Golf 6 1.4 TSI","b",6.8],["Volkswagen","Golf 7 1.6 TDI","d",4.9],["Volkswagen","Golf 7 2.0 TDI","d",5.3],["Volkswagen","Golf 7 1.4 TSI","b",6.4],["Volkswagen","Golf 8 2.0 TDI","d",5.0],["Volkswagen","Golf 8 1.5 TSI","b",6.0],["Volkswagen","Golf Plus 1.9 TDI","d",5.9],["Volkswagen","Jetta 1.6 TDI","d",5.2],["Volkswagen","Jetta 2.0 TDI","d",5.6],["Volkswagen","Bora 1.9 TDI","d",5.7],["Volkswagen","Passat B5 1.9 TDI","d",6.1],["Volkswagen","Passat B6 1.9 TDI","d",6.2],["Volkswagen","Passat B6 2.0 TDI","d",6.4],["Volkswagen","Passat B7 1.6 TDI","d",5.5],["Volkswagen","Passat B7 2.0 TDI","d",6.0],["Volkswagen","Passat B8 2.0 TDI","d",5.6],["Volkswagen","Passat CC 2.0 TDI","d",6.1],["Volkswagen","Arteon 2.0 TDI","d",6.0],["Volkswagen","Touran 1.9 TDI","d",6.1],["Volkswagen","Touran 2.0 TDI","d",6.2],["Volkswagen","Sharan 2.0 TDI","d",6.9],["Volkswagen","Tiguan 2.0 TDI","d",6.9],["Volkswagen","T-Roc 2.0 TDI","d",5.7],["Volkswagen","Touareg 2.5 TDI","d",10.0],["Volkswagen","Touareg 3.0 TDI","d",9.5],["Volkswagen","Caddy 1.9 TDI","d",6.3],["Volkswagen","Caddy 2.0 TDI","d",6.3],["Volkswagen","Transporter T5 1.9 TDI","d",8.5],["Volkswagen","Transporter T5 2.5 TDI","d",9.6],["Volkswagen","Transporter T6 2.0 TDI","d",8.0],["Volkswagen","Crafter 2.0 TDI","d",9.5],["Volkswagen","Amarok 2.0 TDI","d",9.0],["Volkswagen","Golf 1.6 + gaz (LPG)","g",9.5],["Volvo","V40 D2","d",4.8],["Volvo","S60 D4","d",5.6],["Volvo","V60 D3","d",5.4],["Volvo","V70 2.4 D5","d",7.3],["Volvo","XC60 D4","d",6.6],["Volvo","XC90 D5","d",8.2],["Škoda","Fabia 1.2","b",6.2],["Škoda","Fabia 1.4 TDI","d",4.7],["Škoda","Fabia 1.9 TDI","d",5.1],["Škoda","Rapid 1.6 TDI","d",4.8],["Škoda","Octavia 1.9 TDI","d",5.5],["Škoda","Octavia 1.6 TDI","d",5.1],["Škoda","Octavia 2.0 TDI","d",5.4],["Škoda","Octavia 1.4 TSI","b",6.4],["Škoda","Octavia 1.6 + gaz (LPG)","g",9.2],["Škoda","Superb 1.9 TDI","d",6.0],["Škoda","Superb 2.0 TDI","d",5.9],["Škoda","Yeti 2.0 TDI","d",6.4],["Škoda","Karoq 2.0 TDI","d",6.0],["Škoda","Kodiaq 2.0 TDI","d",6.8],["Kamion / transport","Kamion i lehtë 3,5 t","d",11.0],["Kamion / transport","Kamion 7,5 t","d",18.0],["Kamion / transport","Kamion 12–18 t","d",25.0],["Kamion / transport","Kamion tërheqës 40 t","d",32.0],["Kamion / transport","Autobus qyteti","d",35.0],["Kamion / transport","Minibus 16–20 vende","d",13.0],["Kamion / transport","Traktor bujqësor (l/orë → përafërsisht)","d",15.0],["Motor / skuter","Skuter 50 cc","b",2.5],["Motor / skuter","Skuter 125 cc","b",2.8],["Motor / skuter","Skuter 300 cc","b",3.6],["Motor / skuter","Motor 125 cc","b",2.6],["Motor / skuter","Motor 250–400 cc","b",3.8],["Motor / skuter","Motor 600–750 cc","b",5.0],["Motor / skuter","Motor 1000+ cc sportiv","b",6.5],["Motor / skuter","Motor turistik 1200 cc","b",5.6],["Motor / skuter","Motor kros / enduro 250","b",4.5],["Motor / skuter","Quad / ATV 500 cc","b",7.0]];
+const ROAD={k:[1,"Kombinuar"],q:[1.2,"Kryesisht qytet"],a:[0.88,"Rrugë e hapur / autostradë"]};
+function cons(){const c=car();if(c.mode==="log"){const L=(S.fills||[]).filter(f=>f.l>0&&f.km>0);if(L.length){const l=L.reduce((s,f)=>s+f.l,0),k=L.reduce((s,f)=>s+f.km,0);return{v:l/k*100,src:`nga ${L.length} mbushjet e tua`}}}
+  if(c.mode==="man"&&c.c>0)return{v:+c.c,src:"e shkruar nga ti"};
+  const m=CARS[+c.mi]||CARS[0];const r=ROAD[c.road||"k"];return{v:m[3]*r[0],src:`mesatare e përafërt për ${m[0]} ${m[1]}${c.road&&c.road!=="k"?", "+r[1].toLowerCase():""}`}}
+
+function fuelP(f){const c=car();return c.price!==""&&c.price!=null&&+c.price>0&&f===c.f?+c.price:FUEL0.p[f]}
+function carCalc(){const c=car(),pr=fuelP(c.f);const kmM=c.per==="d"?c.km*30.44:c.per==="w"?c.km*52/12:c.per==="y"?c.km/12:c.km;
+  const CV=cons();const perKm=CV.v/100*pr,fuelM=kmM*perKm,fixY=(+c.ins||0)+(+c.reg||0)+(+c.svc||0)+(+c.tyre||0),fixM=fixY/12+(+c.park||0)+(+c.wash||0),totM=fuelM+fixM;
+  $("cFuelP").textContent=`${FN[c.f]}: ${e2(pr)} / litër`;
+  $("cTot").textContent=kmM>0?e2(totM):"–";$("cPerKm").textContent=kmM>0?`${(totM/kmM*100).toLocaleString("de-DE",{maximumFractionDigits:1})} centë për km me gjithçka · vetëm karburanti ${(perKm*100).toLocaleString("de-DE",{maximumFractionDigits:1})} c/km`:"";
+  const L=[["Karburanti",fuelM,"#f2b134"],["Sigurimi",(+c.ins||0)/12,"#7b5ea7"],["Regjistrimi",(+c.reg||0)/12,"#5b9bd5"],["Servisi",(+c.svc||0)/12,"#4fa3ac"],["Gomat",(+c.tyre||0)/12,"#8e9aaf"],["Parkingu",+c.park||0,"#ef8fa8"],["Larja",+c.wash||0,"#7bc47f"]].filter(r=>r[1]>0);
+  $("cSplit").innerHTML=L.map(r=>`<i style="width:${totM?r[1]/totM*100:0}%;background:${r[2]}"></i>`).join("");
+  $("cRows").innerHTML=L.map(r=>`<div class="lrow"><span><span class="dot" style="background:${r[2]};display:inline-block;margin-right:6px"></span>${esc(r[0])}</span><b>${esc(e2(r[1]))}</b></div>`).join("");
+  $("cPer").innerHTML=[["Në ditë",totM*12/365],["Në javë",totM*12/52],["Në muaj",totM],["Në vit",totM*12]].map(([l,v])=>`<div><small>${l}</small><b>${esc(e2(v))}</b></div>`).join("");
+  $("cLit").textContent=kmM>0?`${nfmt(Math.round(kmM))} km në muaj · rreth ${nfmt(Math.round(kmM*CV.v/100))} litra karburant`:"";
+  const tk=num(c.trip),pp=Math.max(1,Math.round(num(c.ppl)||1));
+  if(tk>0){const fc=tk*perKm;$("cTripR").textContent=`${e2(fc)} karburant`+(pp>1?` · ${e2(fc/pp)} për person`:"")+` · ${nfmt(Math.round(tk*CV.v/100*10)/10)} litra`}else $("cTripR").textContent="Shkruaj kilometrat e udhëtimit";
+  const ms=[];for(let k=1;k<=6;k++){const d=new Date(today.getFullYear(),today.getMonth()-k,1);const[a,b]=range("m",d);const v=txIn(a,b).filter(t=>t.type==="out"&&t.cat==="transport").reduce((s,t)=>s+t.amt,0);if(v>0)ms.push(v)}
+  const[ca,cb]=range("m",today);const cur=txIn(ca,cb).filter(t=>t.type==="out"&&t.cat==="transport").reduce((s,t)=>s+t.amt,0);
+  $("cReal").textContent=ms.length?`Sipas shpenzimeve që ke shënuar te «Transporti»: mesatarisht ${e2(ms.reduce((s,v)=>s+v,0)/ms.length)} në muaj (${ms.length} muaj). Këtë muaj: ${e2(cur)}.`:`Te «Transporti» këtë muaj ke shënuar ${e2(cur)}. Mesatarja reale del pasi të kesh të dhëna për muajt e kaluar.`;
+  $("cConsTxt").textContent=`Harxhimi: ${CV.v.toLocaleString("de-DE",{maximumFractionDigits:1})} l/100 km (${CV.src})`;
+  const qk=num($("qKm").value);if(qk>0){const L=qk*CV.v/100;$("qL").textContent=L.toLocaleString("de-DE",{maximumFractionDigits:1})+" litra";$("qLab").textContent=`Për ${nfmt(qk)} km harxhon rreth`;$("qCost").textContent=`Kushton rreth ${e2(L*pr)} (${FN[c.f].toLowerCase()} ${e2(pr)}/l)`}else{$("qL").textContent="–";$("qLab").textContent="Litra të harxhuara";$("qCost").textContent=""}
+  const m=CARS[+c.mi]||CARS[0];$("qSrc").textContent=`Vetura: ${m[0]} ${m[1]} · ${CV.v.toLocaleString("de-DE",{maximumFractionDigits:1})} l/100 km, ${CV.src}.`;
+  const F=(S.fills||[]);const FL=F.filter(f=>f.l>0&&f.km>0);$("fAvg").textContent=FL.length?`Mesatarja jote reale: ${(FL.reduce((s,f)=>s+f.l,0)/FL.reduce((s,f)=>s+f.km,0)*100).toLocaleString("de-DE",{maximumFractionDigits:2})} l/100 km`:"Ende pa mbushje.";
+  $("fList").innerHTML=F.slice().reverse().slice(0,8).map(f=>`<div class="tx"><span class="dot" style="background:var(--gold)"></span><div><div class="t">${esc(nfmt(f.l))} l për ${esc(nfmt(f.km))} km</div><div class="d">${esc(fmtD(new Date(f.d+"T00:00")))} · ${esc((f.l/f.km*100).toLocaleString("de-DE",{maximumFractionDigits:1}))} l/100 km</div></div><span class="v">${f.e?esc(e2(f.e)):""}</span><button class="x" data-fdel="${esc(f.id)}" aria-label="Fshi">×</button></div>`).join("");
+  document.querySelectorAll("#cMode button").forEach(b=>b.classList.toggle("on",b.dataset.m===c.mode));$("cManW").hidden=c.mode!=="man";
+  return totM}
+function carModels(){const c=car();const brands=[...new Set(CARS.map(x=>x[0]))];const cb=(CARS[+c.mi]||CARS[0])[0];
+  $("cBr").innerHTML=brands.map(b=>`<option${b===cb?" selected":""}>${esc(b)}</option>`).join("");
+  $("cMo").innerHTML=CARS.map((x,i)=>x[0]===cb?`<option value="${i}"${i===+c.mi?" selected":""}>${esc(x[1])}</option>`:"").join("")}
+function carInit(){const c=car();carModels();$("cRoad").value=c.road||"k";$("cF").value=c.f;$("cC").value=c.c?String(c.c).replace(".",","):"";$("cKm").value=c.km;$("cPerSel").value=c.per;$("cPr").value=c.price?String(c.price).replace(".",","):"";$("cPr").placeholder=String(FUEL0.p[c.f]).replace(".",",");
+  [["cIns","ins"],["cReg","reg"],["cSvc","svc"],["cTyre","tyre"],["cPark","park"],["cWash","wash"],["cTrip","trip"],["cPpl","ppl"]].forEach(([id,k])=>$(id).value=c[k]===""?"":String(c[k]).replace(".",","));
+  $("fuelList").innerHTML=Object.keys(FN).map(k=>`<div class="sum4b"><small>${esc(FN[k])}</small><b>${esc(e2(FUEL0.p[k]))}</b><em>për litër</em></div>`).join("");
+  $("fuelSrc").textContent=`Mesatarja në Kosovë më ${fmtD(new Date(FUEL0.t+"T00:00"))} (burimi: NaftaSot). Çmimi ndryshon nga stacioni në stacion – mund të shkruash çmimin tënd më poshtë.`;carCalc()}
+function carSave(){const g=id=>{const v=num($(id).value);return isFinite(v)?v:""};const o=car();S.car={mi:+$("cMo").value,mk:mkOf(+$("cMo").value),road:$("cRoad").value,mode:o.mode,f:$("cF").value,c:g("cC")||"",km:g("cKm")||0,per:$("cPerSel").value,price:g("cPr"),ins:g("cIns"),reg:g("cReg"),svc:g("cSvc"),tyre:g("cTyre"),park:g("cPark"),wash:g("cWash"),trip:g("cTrip"),ppl:g("cPpl")||1};persist();carCalc()}
+["cC","cKm","cPr","cIns","cReg","cSvc","cTyre","cPark","cWash","cTrip","cPpl"].forEach(k=>$(k).addEventListener("input",carSave));
+$("qKm").addEventListener("input",carCalc);
+$("cBr").addEventListener("change",()=>{const i=CARS.findIndex(x=>x[0]===$("cBr").value);S.car=Object.assign(car(),{mi:i,mk:mkOf(i),f:CARS[i][2],price:""});persist();carInit()});
+$("cMo").addEventListener("change",()=>{const i=+$("cMo").value;S.car=Object.assign(car(),{mi:i,mk:mkOf(i),f:CARS[i][2],price:""});persist();carInit()});
+$("cRoad").addEventListener("change",carSave);
+$("cMode").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;if(b.dataset.m==="log"&&!(S.fills||[]).length){toast("Shto së pari një mbushje më poshtë")}S.car=Object.assign(car(),{mode:b.dataset.m});persist();carCalc();if(b.dataset.m==="man")$("cC").focus()});
+$("fAdd").onclick=()=>{const l=num($("fL").value),k=num($("fK").value),e=num($("fE").value);if(!(l>0&&k>0)){toast("Shkruaj litrat dhe kilometrat");return}
+  const id=Date.now().toString(36);(S.fills=S.fills||[]).push({id,d:ds(today),l,km:k,e:e>0?e:0});
+  if(e>0)S.tx.push({id:id+"c",d:ds(today),type:"out",cat:"transport",amt:Math.round(e*100)/100,note:`Karburant ${nfmt(l)} l`});
+  S.car=Object.assign(car(),{mode:"log"});persist();render();$("fL").value=$("fK").value=$("fE").value="";carCalc();toast(`Mbushja u ruajt: ${(l/k*100).toLocaleString("de-DE",{maximumFractionDigits:1})} l/100 km`)};
+$("fList").addEventListener("click",e=>{const b=e.target.closest("[data-fdel]");if(!b)return;const old=(S.fills||[]).slice();S.fills=S.fills.filter(f=>f.id!==b.dataset.fdel);persist();carCalc();toast("U fshi",()=>{S.fills=old;persist();carCalc()})});
+["cF","cPerSel"].forEach(k=>$(k).addEventListener("change",()=>{if(k==="cF"){$("cPr").value="";$("cPr").placeholder=String(FUEL0.p[$("cF").value]).replace(".",",")}carSave()}));
+$("cUse").onclick=()=>{const v=carCalc();if(!(v>0)){toast("Plotëso kilometrat");return}const old=S.plans.transport;S.plans.transport=Math.round(v);persist();render();toast(`Plani i transportit: ${e2(S.plans.transport)} në muaj`,()=>{S.plans.transport=old;persist();render()})};
+
+carInit();
+recRender();bkInfo();
+
+// ---- recurring
+const ym=d=>d.slice(0,7);
+function genRec(){const R=S.rec||[];if(!R.length)return 0;let n=0;const tY=today.getFullYear(),tM=today.getMonth();
+  R.forEach(r=>{r.done=r.done||[];const[sy,sm]=r.start.split("-").map(Number);let y=sy,m=sm-1;
+    while(y<tY||(y===tY&&m<=tM)){const k=`${y}-${pad(m+1)}`;if(!r.done.includes(k)){const dd=new Date(y,m,1);dd.setDate(Math.min(r.day,dim(dd)));
+        if(dd<=today){S.tx.push({id:r.id+"-"+k,d:ds(dd),type:r.type,cat:r.cat,amt:r.amt,note:r.note,rid:r.id});r.done.push(k);n++}}
+      m++;if(m>11){m=0;y++}}});
+  if(n)persist();return n}
+function recRender(){const R=S.rec||[];$("recList").innerHTML=R.map(r=>{const c=catOf(r.type,r.cat);return `<div class="tx"><span class="dot" style="background:${c[2]}"></span><div><div class="t">${esc(r.note||c[1])}</div><div class="d">Çdo muaj më ${r.day} · ${esc(c[1])}</div></div><span class="v ${r.type==="in"?"in":""}">${r.type==="in"?"+":"−"}${esc(eur(r.amt))}</span><button class="x" data-rdel="${esc(r.id)}" aria-label="Ndalo">×</button></div>`}).join("")||`<p class="empty">Asnjë. Kur shton një lëvizje, aktivizo «Përsërite çdo muaj».</p>`;
+  const sIn=R.filter(r=>r.type==="in").reduce((s,r)=>s+r.amt,0),sOut=R.filter(r=>r.type==="out").reduce((s,r)=>s+r.amt,0);$("recSub").textContent=R.length?`Çdo muaj: +${eur(sIn)} të ardhura, −${eur(sOut)} shpenzime – shtohen vetë.`:"Paga, qiraja, interneti… shtohen vetë çdo muaj."}
+$("recList").addEventListener("click",e=>{const b=e.target.closest("[data-rdel]");if(!b)return;const old=(S.rec||[]).slice();S.rec=S.rec.filter(r=>r.id!==b.dataset.rdel);persist();recRender();toast("U ndal përsëritja (lëvizjet e kaluara mbeten)",()=>{S.rec=old;persist();recRender()})});
+function addRec(type,cat,amt,note,d){const id="r"+Date.now().toString(36)+Math.floor(Math.random()*999);(S.rec=S.rec||[]).push({id,type,cat,amt,note,day:+d.slice(8,10),start:ym(d),done:[ym(d)]});return id}
+// ---- backup
+$("bkSave").onclick=async()=>{const data=JSON.stringify({app:"BuxhetiIm",v:1,saved:new Date().toISOString(),S},null,1);const name=`Buxheti-Im-kopje-${ds(today)}.json`;
+  let dl=null;try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}
+  if(dl){try{await dl.save({filename:name,data});toast("Kopja u ruajt");S.lastBk=ds(today);persist();bkInfo()}catch(e){toast(e&&e.code==="declined"?"U anulua":"Ruajtja nuk u lejua këtu – përdor «Kopjo kodin»")}return}
+  try{const u=URL.createObjectURL(new Blob([data],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);S.lastBk=ds(today);persist();bkInfo();toast("Kopja u ruajt")}catch(e){toast("Ruajtja nuk u lejua – përdor «Kopjo kodin»")}};
+$("bkCopy").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({app:"BuxhetiIm",v:1,S}));toast("U kopjua – ruaje në Shënime ose email");S.lastBk=ds(today);persist();bkInfo()}catch(e){toast("Kopjimi nuk u lejua këtu")}};
+function bkRestore(txt){let o;try{o=JSON.parse(txt)}catch(e){toast("Kjo nuk është kopje e vlefshme");return}const ns=o&&o.S?o.S:o;if(!ns||!Array.isArray(ns.tx)){toast("Kjo nuk është kopje e Buxheti Im");return}
+  const old=JSON.parse(JSON.stringify(S));S=Object.assign({},DEF,ns);persist();render();try{loanInit();billsInit();carInit();recRender()}catch(e){}toast(`U rikthyen ${S.tx.length} lëvizje`,()=>{S=old;persist();render();try{loanInit();billsInit();carInit();recRender()}catch(e){}})}
+$("bkFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>bkRestore(String(r.result));r.readAsText(f);e.target.value=""});
+$("bkPasteGo").onclick=()=>{const t=$("bkPaste").value.trim();if(t)bkRestore(t)};
+function bkInfo(){$("bkInfo").textContent=(S.lastBk?`Kopja e fundit: ${fmtD(new Date(S.lastBk+"T00:00"))}. `:"Ende pa kopje. ")+`Të dhënat: ${S.tx.length} lëvizje, ${(S.rec||[]).length} të përsëritura, ${(S.fills||[]).length} mbushje.`}
+// ---- salary
+const TAXB=[[250,0],[450,.08],[Infinity,.10]];
+function salTax(taxable,sec){if(sec)return{t:taxable*.1,rows:[["10% (punëdhënës sekondar)",taxable,taxable*.1]]};let prev=0,t=0;const rows=[];for(const[lim,r]of TAXB){const part=Math.max(0,Math.min(taxable,lim)-prev);if(part>0){rows.push([`${r*100}% për ${nfmt(prev)}–${lim===Infinity?"…":nfmt(lim)} €`,part,part*r]);t+=part*r}prev=lim;if(taxable<=lim)break}return{t,rows}}
+function g2n(g,sec){const pen=g*.05,tx=salTax(g-pen,sec);return{g,pen,tax:tx.t,rows:tx.rows,net:g-pen-tx.t,emp:g*.05,cost:g*1.05}}
+function n2g(n,sec){let lo=n,hi=n*1.5+100;for(let i=0;i<80;i++){const m=(lo+hi)/2;g2n(m,sec).net<n?lo=m:hi=m}return g2n((lo+hi)/2,sec)}
+let salMode="g";
+function salCalc(){const v=num($("sAmt").value),sec=$("sEmp").value==="s";if(!(v>0)){$("sNet").textContent="–";$("sRows").innerHTML="";$("sLab").textContent=salMode==="g"?"Paga neto (në dorë)":"Paga bruto";return null}
+  const r=salMode==="g"?g2n(v,sec):n2g(v,sec);$("sLab").textContent=salMode==="g"?"Paga neto (në dorë)":"Paga bruto që duhet";$("sNet").textContent=e2(salMode==="g"?r.net:r.g);
+  $("sRows").innerHTML=`<div class="lrow"><span>Paga bruto</span><b>${esc(e2(r.g))}</b></div><div class="lrow"><span>Trusti – pjesa e punëtorit 5%</span><b>−${esc(e2(r.pen))}</b></div><div class="lrow"><span>Paga e tatueshme</span><b>${esc(e2(r.g-r.pen))}</b></div>`+
+   r.rows.map(x=>`<div class="lrow"><span><small style="opacity:.8">Tatimi ${esc(x[0])}</small></span><b>−${esc(e2(x[2]))}</b></div>`).join("")+
+   `<div class="lrow" style="border-top:1px solid #ffffff30;padding-top:6px"><span>Paga neto</span><b>${esc(e2(r.net))}</b></div><div class="lrow"><span><small style="opacity:.8">Trusti – pjesa e punëdhënësit 5%</small></span><b>${esc(e2(r.emp))}</b></div><div class="lrow"><span>Kostoja e punëdhënësit</span><b>${esc(e2(r.cost))}</b></div>`;
+  return r}
+$("sMode").addEventListener("click",e=>{const b=e.target.closest("[data-sm]");if(!b)return;salMode=b.dataset.sm;document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x===b));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";salCalc()});
+$("sAmt").addEventListener("input",salCalc);$("sEmp").addEventListener("change",salCalc);
+$("sUse").onclick=()=>{const r=salCalc();if(!r){toast("Shkruaj pagën");return}const d=ds(today);const id=addRec("in","paga",Math.round(r.net*100)/100,"Paga neto",d);S.tx.push({id:id+"-"+ym(d),d,type:"in",cat:"paga",amt:Math.round(r.net*100)/100,note:"Paga neto",rid:id});persist();render();recRender();toast(`Paga ${e2(r.net)} u shtua – përsëritet çdo muaj`)};
+
+const CITIES=[["Prishtinë",42.6629,21.1655],["Ferizaj",42.3702,21.1553],["Prizren",42.2139,20.7397],["Pejë",42.6593,20.2887],["Gjakovë",42.3803,20.4308],["Gjilan",42.4635,21.4694],["Mitrovicë",42.8914,20.866],["Podujevë",42.9106,21.1939],["Vushtrri",42.8231,20.9675],["Suharekë",42.3586,20.825],["Rahovec",42.3994,20.6547],["Drenas",42.6253,20.8936],["Lipjan",42.5217,21.1259],["Malishevë",42.4828,20.7458],["Kamenicë",42.5781,21.5803],["Viti",42.3214,21.3581],["Deçan",42.5402,20.2879],["Istog",42.7808,20.4875],["Klinë",42.6203,20.5778],["Skenderaj",42.7467,20.7886],["Kaçanik",42.2319,21.2594],["Shtime",42.4331,21.0397],["Dragash",42.0625,20.6533],["Fushë Kosovë",42.6378,21.0961],["Obiliq",42.6869,21.0703],["Hani i Elezit",42.15,21.2967],["Graçanicë",42.6,21.19],["Shtërpcë",42.24,21.03],["Tiranë",41.3275,19.8187],["Shkup",41.9981,21.4254],["Zürich",47.3769,8.5417],["München",48.1351,11.582],["Wien",48.2082,16.3738],["Stuttgart",48.7758,9.1829]];
+const WD_FULL=["E diel","E hënë","E martë","E mërkurë","E enjte","E premte","E shtunë"];
+const WXC=c=>c===0?["☀️","Kthjellët"]:c<=2?["🌤","Pjesërisht me re"]:c===3?["☁️","Vranët"]:c<=48?["🌫","Mjegull"]:c<=57?["🌦","Vesë"]:c<=67?["🌧","Shi"]:c<=77?["🌨","Borë"]:c<=82?["🌦","Rrebeshe shiu"]:c<=86?["🌨","Rrebeshe bore"]:["⛈","Stuhi"];
+let WX=null;try{WX=JSON.parse(localStorage.getItem("bx_wx")||"null")}catch(e){}
+const wxCity=()=>{try{return JSON.parse(localStorage.getItem("bx_city")||"null")}catch(e){return null}};
+function clockTick(){const d=new Date();$("tsTime").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$("tsDate").textContent=`${WD_FULL[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`}
+function wxShow(){const b=$("tsWx");if(WX&&WX.cur){const[i,t]=WXC(WX.cur.weather_code);b.innerHTML=`<span class="wi">${i}</span><b>${Math.round(WX.cur.temperature_2m)}°</b><span class="wc">${esc(WX.city||"")}</span>`;b.title=t}else{b.innerHTML=`<span class="wi">🌡</span><b>–°</b><span class="wc">${esc((wxCity()||{}).n||"Zgjidh qytetin")}</span>`}
+  if(WX&&WX.daily){const D=WX.daily;$("wxNow").innerHTML=`<div class="big" style="font-size:44px">${WXC(WX.cur.weather_code)[0]} ${Math.round(WX.cur.temperature_2m)}°C</div><div class="lab">${esc(WXC(WX.cur.weather_code)[1])} · era ${Math.round(WX.cur.wind_speed_10m)} km/h · ${esc(WX.city||"")}</div>`;
+    $("wxDays").innerHTML=D.time.slice(0,5).map((t,i)=>{const d=new Date(t+"T00:00");return `<div class="sum4b"><small>${i===0?"Sot":WD_FULL[d.getDay()].replace("E ","")}</small><b>${WXC(D.weather_code[i])[0]}</b><em>${Math.round(D.temperature_2m_max[i])}° / ${Math.round(D.temperature_2m_min[i])}°</em></div>`}).join("");
+    $("wxInfo").textContent=`Përditësuar ${fxWhen(WX.t)} · burimi: Open-Meteo`}
+  else{$("wxNow").innerHTML="";$("wxDays").innerHTML="";$("wxInfo").textContent="Moti merret nga interneti (Open-Meteo). Brenda Claude-it lidhja me internetin nuk lejohet – moti shfaqet kur aplikacioni hapet nga faqja e vet (p.sh. Netlify)."}}
+async function wxLoad(force){const c=wxCity();if(!c)return wxShow();if(!force&&WX&&WX.city===c.n&&Date.now()-new Date(WX.t)<20*60e3)return wxShow();
+  try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.la}&longitude=${c.lo}&current=temperature_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`,{signal:ctl.signal});clearTimeout(tm);
+    const j=await r.json();if(!j.current)throw 0;WX={t:new Date().toISOString(),city:c.n,cur:j.current,daily:j.daily};try{localStorage.setItem("bx_wx",JSON.stringify(WX))}catch(e){}}catch(e){}
+  wxShow()}
+function wxSet(c){try{localStorage.setItem("bx_city",JSON.stringify(c))}catch(e){}WX=null;$("wxCity").value=CITIES.some(x=>x[0]===c.n)?c.n:"";wxLoad(true)}
+$("tsWx").onclick=()=>{$("wxCity").innerHTML=`<option value="">— zgjidh —</option>`+CITIES.map(c=>`<option>${esc(c[0])}</option>`).join("");$("wxCity").value=(wxCity()||{}).n||"";wxShow();open("sh-wx")};
+$("wxCity").onchange=()=>{const c=CITIES.find(x=>x[0]===$("wxCity").value);if(c)wxSet({n:c[0],la:c[1],lo:c[2]})};
+$("wxGeo").onclick=()=>{if(!navigator.geolocation){toast("Vendndodhja nuk mbështetet këtu");return}
+  navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},()=>toast("Vendndodhja nuk u lejua – zgjidh qytetin nga lista"),{timeout:8000})};
+$("wxRef").onclick=()=>wxLoad(true);
+clockTick();setInterval(clockTick,15000);wxShow();
+if(!wxCity()&&navigator.geolocation){try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},()=>{},{timeout:6000})}catch(e){}}else wxLoad(false);
+setInterval(()=>wxLoad(false),30*60e3);
+
+let tab="B";function showTab(t){tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  $("pgB").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";
+  try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+try{const t=localStorage.getItem("bx_tab");if(["K","N","F","V"].includes(t))showTab(t)}catch(e){}
+document.addEventListener("focusin",e=>{const t=e.target;if(t.tagName==="INPUT"&&(t.inputMode==="decimal"||t.inputMode==="numeric")&&t.value){setTimeout(()=>{try{t.select();t.setSelectionRange(0,t.value.length)}catch(_){}},0)}});
+document.addEventListener("mouseup",e=>{const t=e.target;if(t.tagName==="INPUT"&&(t.inputMode==="decimal"||t.inputMode==="numeric")&&t.dataset.sel!=="1"){t.dataset.sel="1";e.preventDefault()}},true);
+document.addEventListener("focusout",e=>{if(e.target.dataset)delete e.target.dataset.sel});
+$("copyCsv").onclick=async()=>{const rows=[["Data","Lloji","Kategoria","Shuma","Shënim"]].concat(S.tx.slice().sort((x,y)=>x.d.localeCompare(y.d)).map(t=>[t.d,t.type==="in"?"Të ardhura":"Shpenzim",catOf(t.type,t.cat)[1],String(t.amt).replace(".",","),t.note||""]));
+  try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));toast("U kopjua – ngjite në Excel")}catch(e){toast("Kopjimi nuk u lejua këtu")}};
+genRec();render();bkInfo();
+$("store").textContent="Të dhënat ruhen në këtë pajisje.";
+(async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use("db"),u=await claude.use("user");if(!d||!u)return;
+  const id=await u.id();if(!id)return;docRef=d.collection("data/users/"+id).doc("kumbara");
+  const snap=await docRef.get();const val=snap&&(typeof snap.data==="function"?snap.data():snap);
+  if(val&&val.json){S=Object.assign({},DEF,JSON.parse(val.json));genRec();render();loanInit();try{billsInit();carInit();recRender();bkInfo()}catch(e){}}else persist();
+  $("store").textContent="Të dhënat ruhen në llogarinë tënde – i sheh edhe nga pajisje të tjera.";
+}catch(e){}})();
+}
+
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
+</body>
+</html>
