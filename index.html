@@ -599,7 +599,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 </div></main>
 <main id="pgI" hidden><div class="cols">
     <section class="card" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: KRU, ATK, inspektorati, pasaporta…" aria-label="Kërko institucionin" style="margin:0">
-      <p class="note">«🔗» hap faqen zyrtare. «🔎 Kërko faqen» e kërkon në Google, sepse adresën e faqes nuk e kemi verifikuar.</p></section>
+      <p class="note">«🔗» hap faqen e institucionit. Te «Hap faqen» të çon drejt në rezultatin e parë të kërkimit – nëse s'është faqja e duhur, na shkruaj te «Na thuaj mendimin».</p></section>
     <div id="inList" style="display:contents"></div>
 </div></main>
 <main id="pgN" hidden><div class="cols">
@@ -1702,56 +1702,56 @@ $("wkFood").onclick=()=>{const on=(S.workers||[]).filter(w=>w.on!==false&&w.food
 $("wkOther").addEventListener("click",e=>{const b=e.target.closest("[data-wkx]");if(!b)return;const o=WKO.find(x=>x[0]===b.dataset.wkx);
   askAmt(o[1],"Shuma e paguar sot për punëtorët.","",null,v=>{const id="wx"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"pun_tjera",amt:v,note:o[1]});persist();render();qRender();toast(`${eur(v)} u shtua`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render();qRender()})})});
 // ===== Institucionet =====
-const KS=s=>"https://www.google.com/search?q="+encodeURIComponent(s+" faqja zyrtare");
+const KS=s=>"https://duckduckgo.com/?q="+encodeURIComponent("\\"+s+" faqja zyrtare");
 const INST=[
  ["🚨 Emergjencat",[["Emergjenca (numri i përgjithshëm)","",[["📞 112","tel:112"]]],["Policia","",[["📞 192","tel:192"],["kosovopolice.com","https://www.kosovopolice.com"]]],["Zjarrfikësit","",[["📞 193","tel:193"]]],["Ndihma e shpejtë","",[["📞 194","tel:194"]]]]],
  ["💧 Uji, rryma, ngrohja",[
   ["KRU «Bifurkacioni»","Uji dhe kanalizimi: Ferizaj, Kaçanik, Hani i Elezit, Shtërpcë · Rr. Enver Topalli 163, Ferizaj 70000",[["📞 0800 00 100","tel:080000100"],["bifurkacioni.com","https://bifurkacioni.com"]]],
-  ["KRU «Prishtina»","Prishtinë, Podujevë, Obiliq, Drenas, Fushë Kosovë, Graçanicë, Lipjan, Shtime",[["Kërko faqen",KS("KRU Prishtina")]]],
-  ["KRU «Hidroregjioni Jugor»","Prizren, Suharekë, Dragash, Malishevë, Mamushë",[["Kërko faqen",KS("KRU Hidroregjioni Jugor Prizren")]]],
-  ["KRU «Hidrodrini»","Pejë, Istog, Klinë, Deçan, Junik",[["Kërko faqen",KS("KRU Hidrodrini Pejë")]]],
-  ["KRU «Hidromorava»","Gjilan, Kamenicë, Viti, Novobërdë, Ranillug, Partesh, Kllokot",[["Kërko faqen",KS("KRU Hidromorava Gjilan")]]],
-  ["KRU «Gjakova» / Radoniqi","Gjakovë, Rahovec",[["Kërko faqen",KS("KRU Gjakova")]]],
-  ["KRU «Mitrovica»","Mitrovicë, Vushtrri, Skenderaj",[["Kërko faqen",KS("KRU Mitrovica")]]],
+  ["KRU «Prishtina»","Prishtinë, Podujevë, Obiliq, Drenas, Fushë Kosovë, Graçanicë, Lipjan, Shtime",[["kru-prishtina.com","https://kru-prishtina.com"]]],
+  ["KRU «Hidroregjioni Jugor»","Prizren, Suharekë, Dragash, Malishevë, Mamushë",[["hidroregjioni-jugor.com","https://hidroregjioni-jugor.com"]]],
+  ["KRU «Hidrodrini»","Pejë, Istog, Klinë, Deçan, Junik",[["Hap faqen",KS("KRU Hidrodrini Pejë")]]],
+  ["KRU «Hidromorava»","Gjilan, Kamenicë, Viti, Novobërdë, Ranillug, Partesh, Kllokot",[["Hap faqen",KS("KRU Hidromorava Gjilan")]]],
+  ["KRU «Gjakova» / Radoniqi","Gjakovë, Rahovec",[["Hap faqen",KS("KRU Gjakova")]]],
+  ["KRU «Mitrovica»","Mitrovicë, Vushtrri, Skenderaj",[["Hap faqen",KS("KRU Mitrovica")]]],
   ["KESCO","Furnizimi dhe faturat e rrymës",[["kesco-energy.com","https://www.kesco-energy.com"]]],
   ["KEK","Prodhimi i rrymës",[["kek-energy.com","https://www.kek-energy.com"]]],
   ["ZRRE","Rregullatori i energjisë – tarifat e rrymës",[["ero-ks.org","https://www.ero-ks.org"]]],
-  ["ARRU","Rregullatori i ujit – tarifat e ujit",[["Kërko faqen",KS("ARRU Autoriteti Rregullator i Shërbimeve të Ujit")]]],
-  ["Termokos","Ngrohja qendrore Prishtinë",[["Kërko faqen",KS("Termokos")]]]]],
+  ["ARRU","Rregullatori i ujit – tarifat e ujit",[["Hap faqen",KS("ARRU Autoriteti Rregullator i Shërbimeve të Ujit")]]],
+  ["Termokos","Ngrohja qendrore Prishtinë",[["Hap faqen",KS("Termokos")]]]]],
  ["📄 Dokumente, tatime, pension",[
   ["eKosova","Certifikata dhe shërbime online të shtetit",[["ekosova.rks-gov.net","https://ekosova.rks-gov.net"]]],
-  ["ARC – Regjistrimi Civil","Letërnjoftimi, pasaporta, patentë shoferi, regjistrimi i veturës",[["Kërko faqen",KS("Agjencia e Regjistrimit Civil Kosovë")]]],
+  ["ARC – Regjistrimi Civil","Letërnjoftimi, pasaporta, patentë shoferi, regjistrimi i veturës",[["Hap faqen",KS("Agjencia e Regjistrimit Civil Kosovë")]]],
   ["ATK – Administrata Tatimore","Tatimet, TVSH, deklarimet",[["atk-ks.org","https://www.atk-ks.org"]]],
   ["ARBK – Regjistrimi i bizneseve","Hapja dhe ndryshimi i biznesit",[["arbk.rks-gov.net","https://arbk.rks-gov.net"]]],
   ["Trusti","Kursimet pensionale",[["trusti.org","https://www.trusti.org"]]],
-  ["Dogana e Kosovës","Doganat, importi",[["Kërko faqen",KS("Dogana e Kosovës")]]],
-  ["Agjencia Kadastrale","Prona, certifikata e pronës",[["Kërko faqen",KS("Agjencia Kadastrale e Kosovës")]]],
+  ["Dogana e Kosovës","Doganat, importi",[["Hap faqen",KS("Dogana e Kosovës")]]],
+  ["Agjencia Kadastrale","Prona, certifikata e pronës",[["Hap faqen",KS("Agjencia Kadastrale e Kosovës")]]],
   ["BQK – Banka Qendrore","Bankat, sigurimet, pensionet",[["bqk-kos.org","https://bqk-kos.org"]]]]],
  ["🔍 Inspektoratet",[
-  ["Inspektorati i Punës","Të drejtat e punëtorëve: kontrata, paga, orari, pushimet, siguria në punë – ankesa",[["Kërko faqen",KS("Inspektorati i Punës Kosovë")]]],
-  ["Agjencia e Ushqimit dhe Veterinarisë (AUV)","Inspektimi i ushqimit, restoranteve, marketeve, mishit dhe kafshëve",[["Kërko faqen",KS("Agjencia e Ushqimit dhe Veterinarisë AUV Kosovë")]]],
-  ["Inspektorati i Tregut","Mbrojtja e konsumatorit: çmimet, garancia, produktet me defekt",[["Kërko faqen",KS("Inspektorati i Tregut Kosovë")]]],
-  ["Inspektorati Shëndetësor","Ordinancat, klinikat dhe institucionet shëndetësore",[["Kërko faqen",KS("Inspektorati Shëndetësor Kosovë")]]],
-  ["Inspektorati Farmaceutik","Barnatoret dhe barnat",[["Kërko faqen",KS("Inspektorati Farmaceutik Kosovë AKPPM")]]],
-  ["Inspektorati i Mjedisit","Ndotja, mbeturinat, uji dhe natyra",[["Kërko faqen",KS("Inspektorati i Mjedisit Kosovë")]]],
-  ["Inspektorati i Ndërtimit","Ndërtimet pa leje dhe siguria e ndërtimeve",[["Kërko faqen",KS("Inspektorati i Ndërtimit Kosovë")]]],
-  ["Inspektorati i Arsimit","Shkollat dhe kopshtet",[["Kërko faqen",KS("Inspektorati i Arsimit Kosovë")]]],
-  ["Inspektorati Komunal","Problemet në lagje: mbeturinat, zhurma, tregtia në rrugë – në komunën tënde",[["Kërko faqen",KS("Inspektorati Komunal")]]]]],
+  ["Inspektorati i Punës","Të drejtat e punëtorëve: kontrata, paga, orari, pushimet, siguria në punë – ankesa",[["inspektorati.rks-gov.net","https://inspektorati.rks-gov.net/en/central-labor-inspectorate/"]]],
+  ["Agjencia e Ushqimit dhe Veterinarisë (AUV)","Inspektimi i ushqimit, restoranteve, marketeve, mishit dhe kafshëve",[["auvk.rks-gov.net","https://auvk.rks-gov.net"]]],
+  ["Inspektorati i Tregut","Mbrojtja e konsumatorit: çmimet, garancia, produktet me defekt",[["inspektorati.rks-gov.net","https://inspektorati.rks-gov.net/en/the-central-directorate-of-forestry-and-hunting-inspection-2/"]]],
+  ["Inspektorati Shëndetësor","Ordinancat, klinikat dhe institucionet shëndetësore",[["inspektorati.rks-gov.net","https://inspektorati.rks-gov.net/en/the-central-inspectorate-of-health/"]]],
+  ["Inspektorati Farmaceutik","Barnatoret dhe barnat",[["inspektorati.rks-gov.net","https://inspektorati.rks-gov.net/en/the-pharmaceutical-inspectorate/"]]],
+  ["Inspektorati i Mjedisit","Ndotja, mbeturinat, uji dhe natyra",[["inspektorati.rks-gov.net","https://inspektorati.rks-gov.net/en/central-inspectorate-of-environment-water-nature-spatial-planning-and-construction/"]]],
+  ["Inspektorati i Ndërtimit","Ndërtimet pa leje dhe siguria e ndërtimeve",[["inspektorati.rks-gov.net","https://inspektorati.rks-gov.net/en/central-inspectorate-of-environment-water-nature-spatial-planning-and-construction/"]]],
+  ["Inspektorati i Arsimit","Shkollat dhe kopshtet",[["inspektorati.rks-gov.net","https://inspektorati.rks-gov.net/en/central-inspectorate-of-education/"]]],
+  ["Inspektorati Komunal","Problemet në lagje: mbeturinat, zhurma, tregtia në rrugë – në komunën tënde",[["inspektorati.rks-gov.net","https://inspektorati.rks-gov.net/en/local-inspectorates/"]]]]],
  ["🏥 Shëndetësia",[
-  ["SHSKUK – Spitalet","Shërbimi Spitalor dhe Klinik Universitar",[["Kërko faqen",KS("SHSKUK")]]],
+  ["SHSKUK – Spitalet","Shërbimi Spitalor dhe Klinik Universitar",[["Hap faqen",KS("SHSKUK")]]],
   ["IKSHPK","Instituti i Shëndetit Publik",[["niph-rks.org","https://niph-rks.org"]]]]],
  ["🏛 Shteti",[
   ["Qeveria e Kosovës","Zyra e Kryeministrit dhe ministritë",[["kryeministri.rks-gov.net","https://kryeministri.rks-gov.net"]]],
   ["Ministria e Ekonomisë","",[["me.rks-gov.net","https://me.rks-gov.net"]]],
   ["Ministria e Mjedisit, Planifikimit Hapësinor dhe Infrastrukturës","",[["mmphi.rks-gov.net","https://mmphi.rks-gov.net"]]],
-  ["Kuvendi i Kosovës","",[["Kërko faqen",KS("Kuvendi i Kosovës")]]],
-  ["Presidenca","",[["Kërko faqen",KS("Presidenca e Republikës së Kosovës")]]],
-  ["Avokati i Popullit","Ankesa ndaj institucioneve",[["Kërko faqen",KS("Avokati i Popullit Kosovë")]]],
-  ["Posta e Kosovës","",[["Kërko faqen",KS("Posta e Kosovës")]]]]],
- ["🏘 Komunat",["Prishtinë","Prizren","Ferizaj","Pejë","Gjakovë","Gjilan","Mitrovicë","Podujevë","Vushtrri","Suharekë","Rahovec","Drenas","Lipjan","Malishevë","Kamenicë","Viti","Deçan","Istog","Klinë","Skenderaj","Dragash","Fushë Kosovë","Kaçanik","Shtime","Obiliq","Novobërdë","Graçanicë","Hani i Elezit","Junik","Mamushë","Kllokot","Ranillug","Partesh","Shtërpcë","Leposaviq","Zubin Potok","Zveçan","Mitrovicë e Veriut"].map(n=>n==="Ferizaj"?["Komuna e Ferizajt","Rr. Dëshmorët e Kombit",[["ferizaj.rks-gov.net","https://ferizaj.rks-gov.net"]]]:["Komuna e "+n,"",[["Kërko faqen",KS("Komuna e "+n)]]])]];
+  ["Kuvendi i Kosovës","",[["Hap faqen",KS("Kuvendi i Kosovës")]]],
+  ["Presidenca","",[["Hap faqen",KS("Presidenca e Republikës së Kosovës")]]],
+  ["Avokati i Popullit","Ankesa ndaj institucioneve",[["Hap faqen",KS("Avokati i Popullit Kosovë")]]],
+  ["Posta e Kosovës","",[["Hap faqen",KS("Posta e Kosovës")]]]]],
+ ["🏘 Komunat",["Prishtinë","Prizren","Ferizaj","Pejë","Gjakovë","Gjilan","Mitrovicë","Podujevë","Vushtrri","Suharekë","Rahovec","Drenas","Lipjan","Malishevë","Kamenicë","Viti","Deçan","Istog","Klinë","Skenderaj","Dragash","Fushë Kosovë","Kaçanik","Shtime","Obiliq","Novobërdë","Graçanicë","Hani i Elezit","Junik","Mamushë","Kllokot","Ranillug","Partesh","Shtërpcë","Leposaviq","Zubin Potok","Zveçan","Mitrovicë e Veriut"].map(n=>{const M={"Pejë":"peja","Prizren":"prizren","Gjakovë":"gjakova","Gjilan":"gjilan","Klinë":"kline","Vushtrri":"vushtrri","Zubin Potok":"zubinpotok"};if(n==="Ferizaj")return["Komuna e Ferizajt","Rr. Dëshmorët e Kombit",[["ferizaj.rks-gov.net","https://ferizaj.rks-gov.net"]]];return["Komuna e "+n,"",M[n]?[[M[n]+".rks-gov.net","https://"+M[n]+".rks-gov.net"]]:[["Hap faqen",KS("Komuna e "+n)]]]})]];
 function instRender(){const q=($("inQ").value||"").trim().toLowerCase();const nz=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");const qq=nz(q);
   $("inList").innerHTML=INST.map(([g,L])=>{const M=L.filter(i=>!qq||nz(i[0]+" "+i[1]).includes(qq));if(!M.length)return"";
-   return`<section class="card" style="grid-column:1/-1"><h2>${esc(g)}</h2>${M.map(i=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="font-weight:800">${esc(i[0])}</div>${i[1]?`<div style="font-size:14px;color:var(--mute)">${esc(i[1])}</div>`:""}<div class="links" style="margin-top:4px">${i[2].map(l=>`<a href="${esc(l[1])}" ${l[1].startsWith("tel:")?"":'target="_blank" rel="noopener"'} style="font-weight:800;color:var(--pinkd);text-decoration:none;padding:6px 0;display:inline-block;margin-right:14px">${l[1].includes("google.com/maps")?"":l[1].startsWith("http")&&!l[1].includes("google.com")?"🔗 ":l[1].includes("google.com")?"🔎 ":""}${esc(l[0])}</a>`).join("")}</div></div>`).join("")}</section>`}).join("")||`<section class="card" style="grid-column:1/-1"><p class="empty">S'u gjet. Provo një fjalë tjetër.</p></section>`}
+   return`<section class="card" style="grid-column:1/-1"><h2>${esc(g)}</h2>${M.map(i=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="font-weight:800">${esc(i[0])}</div>${i[1]?`<div style="font-size:14px;color:var(--mute)">${esc(i[1])}</div>`:""}<div class="links" style="margin-top:4px">${i[2].map(l=>`<a href="${esc(l[1])}" ${l[1].startsWith("tel:")?"":'target="_blank" rel="noopener"'} style="font-weight:800;color:var(--pinkd);text-decoration:none;padding:6px 0;display:inline-block;margin-right:14px">${l[1].startsWith("http")?"🔗 ":""}${esc(l[0])}</a>`).join("")}</div></div>`).join("")}</section>`}).join("")||`<section class="card" style="grid-column:1/-1"><p class="empty">S'u gjet. Provo një fjalë tjetër.</p></section>`}
 $("inQ").addEventListener("input",instRender);
 
 // ===== Shpenzimet në punë =====
@@ -1775,7 +1775,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=8";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=9";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -1835,7 +1835,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612022152";
+<script>const APP_VER="202612022157";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
