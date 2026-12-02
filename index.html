@@ -329,9 +329,8 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <div class="chips" id="fbStars" role="radiogroup" aria-label="Vlerësimi" style="margin:4px 0"></div>
       <div class="chips" id="fbType" style="margin:4px 0"><button data-ft="Ide">💡 Ide</button><button data-ft="Gabim">🐞 Gabim</button><button data-ft="Pëlqim">❤️ Më pëlqen</button><button data-ft="Tjetër">Tjetër</button></div>
       <textarea class="fld" id="fbText" rows="4" maxlength="1500" placeholder="Shkruaj mendimin tënd…" style="font-size:16px"></textarea>
-      <input class="fld" id="fbName" maxlength="80" placeholder="Emri ose kontakti (opsionale)">
       <button class="btn p" id="fbSend" style="width:100%;margin-top:10px;min-height:48px">Dërgo mendimin</button>
-      <p class="note" id="fbNote"></p>
+      <p class="note" id="fbNote">Mendimi dërgohet pa emër, pa kontakt dhe pa të dhëna nga buxheti yt. Mos shkruaj aty të dhëna personale apo financiare.</p>
     </section>
     <section class="card" id="ntCard" style="grid-column:1/-1">
       <h2>🔔 Njoftimet</h2><p class="sub" id="ntSub">Telefoni të njofton kur afrohet afati i një fature, kthimi i një borxhi, sigurimi ose regjistrimi i veturës.</p>
@@ -371,7 +370,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <p class="note">Kujdes: të dhënat e kësaj pajisjeje zëvendësohen me ato të pajisjes tjetër. Skedarin mund ta dërgosh vetes me AirDrop, WhatsApp, e-mail ose USB.</p>
     </section>
     <section class="card">
-      <h2>Kopja rezervë</h2><p class="sub">Ruaje herë pas here, që të mos humbësh asgjë nëse ndërron ose humbet telefonin.</p>
+      <h2>Kopja rezervë</h2><p class="sub">Të dhënat e tua ruhen vetëm në këtë pajisje – ne nuk kemi qasje në to dhe nuk mund t'i rikthejmë nëse humbin. Prandaj ruaje kopjen rregullisht: në telefon, tablet, kompjuter ose në cloud-in tënd (iCloud, Google Drive, OneDrive).</p>
       <div class="row" style="margin-top:6px"><button class="btn p" id="bkSave">⬇ Ruaj kopjen</button><label class="btn g" style="display:flex;align-items:center;justify-content:center;cursor:pointer">⬆ Rikthe nga kopja<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div>
       <details class="am"><summary>Mënyrë tjetër: kopjo/ngjit si tekst</summary>
         <button class="btn g" id="bkCopy" style="width:100%;margin-top:4px">Kopjo kodin e të dhënave</button>
@@ -1353,13 +1352,13 @@ function fbRender(){$("fbStars").innerHTML=[1,2,3,4,5].map(n=>`<button data-st="
 $("fbStars").addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(b){fbStar=+b.dataset.st;fbRender()}});
 $("fbType").addEventListener("click",e=>{const b=e.target.closest("[data-ft]");if(b){fbT=b.dataset.ft;fbRender()}});
 $("fbSend").onclick=async()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){toast("Shkruaj diçka ose jep yje");$("fbText").focus();return}
-  const ua=navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac/);const body=`Vlerësimi: ${fbStar?("★".repeat(fbStar)+" ("+fbStar+"/5)"):"-"}\nLloji: ${fbT||"-"}\n\n${t}\n\n${$("fbName").value.trim()?"Nga: "+$("fbName").value.trim()+"\n":""}Pajisja: ${ua?ua[0]:"-"} · ${ds(today)}`;
+  const body=`Vlerësimi: ${fbStar?("★".repeat(fbStar)+" ("+fbStar+"/5)"):"-"}\nLloji: ${fbT||"-"}\n\n${t}`;
   if(!FB_KEY){toast("Dërgimi ende nuk është aktivizuar");return}
   const btn=$("fbSend");btn.disabled=true;btn.textContent="Po dërgohet…";
   try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({access_key:FB_KEY,subject:"Mendim për Buxheti Im"+(fbT?" – "+fbT:"")+(fbStar?" ("+fbStar+"★)":""),from_name:"Buxheti Im",message:body,botcheck:""})});
     const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;
-    $("fbNote").textContent="✔ U dërgua. Faleminderit për mendimin! 🙏";$("fbText").value="";$("fbName").value="";fbStar=0;fbT="";fbRender();toast("Mendimi u dërgua")}
+    $("fbNote").textContent="✔ U dërgua. Faleminderit për mendimin! 🙏";$("fbText").value="";fbStar=0;fbT="";fbRender();toast("Mendimi u dërgua")}
   catch(e){$("fbNote").textContent="Nuk u dërgua – kontrollo internetin dhe provo përsëri.";toast("Nuk u dërgua")}
   btn.disabled=false;btn.textContent="Dërgo mendimin"};
 fbRender();
@@ -1783,7 +1782,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=10";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=11";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -1843,7 +1842,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612022314";
+<script>const APP_VER="202612022319";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
