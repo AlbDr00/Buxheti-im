@@ -578,7 +578,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 </div></main>
 <main id="pgI" hidden><div class="cols">
     <section class="card" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: KRU, ATK, Ferizaj, pasaporta…" aria-label="Kërko institucionin" style="margin:0">
-      <p class="note">«🔗» hap faqen zyrtare. «🔎 Kërko faqen» e kërkon faqen zyrtare në Google, sepse për këto nuk e kemi verifikuar adresën.</p></section>
+      <p class="note">«🔗» hap faqen zyrtare. «🔎 Kërko faqen» e kërkon në Google, sepse adresën e faqes nuk e kemi verifikuar. «📍» hap zyrat në hartë – te institucionet me shumë zyra të tregon më të afërtat.</p></section>
     <div id="inList" style="display:contents"></div>
 </div></main>
 <main id="pgN" hidden><div class="cols">
@@ -1675,6 +1675,9 @@ $("wkFood").onclick=()=>{const on=(S.workers||[]).filter(w=>w.on!==false&&w.food
 $("wkOther").addEventListener("click",e=>{const b=e.target.closest("[data-wkx]");if(!b)return;const o=WKO.find(x=>x[0]===b.dataset.wkx);
   askAmt(o[1],"Shuma e paguar sot për punëtorët.","",null,v=>{const id="wx"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"pun_tjera",amt:v,note:o[1]});persist();render();qRender();toast(`${eur(v)} u shtua`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render();qRender()})})});
 // ===== Institucionet =====
+const MQ={"KRU «Bifurkacioni»":"Rruga Enver Topalli, Ferizaj","Komuna e Ferizajt":"Komuna e Ferizajt, Rruga Dëshmorët e Kombit, Ferizaj","KRU «Prishtina»":"KRU Prishtina","KRU «Hidroregjioni Jugor»":"KRU Hidroregjioni Jugor Prizren","KRU «Hidrodrini»":"KRU Hidrodrini Pejë","KRU «Hidromorava»":"KRU Hidromorava Gjilan","KRU «Gjakova» / Radoniqi":"KRU Gjakova","KRU «Mitrovica»":"KRU Mitrovica","ARC – Regjistrimi Civil":"Qendra e Regjistrimit Civil","ATK – Administrata Tatimore":"Administrata Tatimore e Kosovës","SHSKUK – Spitalet":"Spitali","Posta e Kosovës":"Posta e Kosovës"};
+const NOMAP=/Emergjenca|^Zjarrfik|^Ndihma e shpejtë|^eKosova|^Trusti$|^ZRRE|^ARRU|^Qeveria|^Ministria|^Kuvendi|^Presidenca|^KEK$/;
+const MAPU=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((MQ[n]||n.replace(/^Komuna e /,"Komuna "))+", Kosovë");
 const KS=s=>"https://www.google.com/search?q="+encodeURIComponent(s+" faqja zyrtare");
 const INST=[
  ["🚨 Emergjencat",[["Emergjenca (numri i përgjithshëm)","",[["📞 112","tel:112"]]],["Policia","",[["📞 192","tel:192"],["kosovopolice.com","https://www.kosovopolice.com"]]],["Zjarrfikësit","",[["📞 193","tel:193"]]],["Ndihma e shpejtë","",[["📞 194","tel:194"]]]]],
@@ -1714,7 +1717,7 @@ const INST=[
  ["🏘 Komunat",["Prishtinë","Prizren","Ferizaj","Pejë","Gjakovë","Gjilan","Mitrovicë","Podujevë","Vushtrri","Suharekë","Rahovec","Drenas","Lipjan","Malishevë","Kamenicë","Viti","Deçan","Istog","Klinë","Skenderaj","Dragash","Fushë Kosovë","Kaçanik","Shtime","Obiliq","Novobërdë","Graçanicë","Hani i Elezit","Junik","Mamushë","Kllokot","Ranillug","Partesh","Shtërpcë","Leposaviq","Zubin Potok","Zveçan","Mitrovicë e Veriut"].map(n=>n==="Ferizaj"?["Komuna e Ferizajt","Rr. Dëshmorët e Kombit",[["ferizaj.rks-gov.net","https://ferizaj.rks-gov.net"]]]:["Komuna e "+n,"",[["Kërko faqen",KS("Komuna e "+n)]]])]];
 function instRender(){const q=($("inQ").value||"").trim().toLowerCase();const nz=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");const qq=nz(q);
   $("inList").innerHTML=INST.map(([g,L])=>{const M=L.filter(i=>!qq||nz(i[0]+" "+i[1]).includes(qq));if(!M.length)return"";
-   return`<section class="card" style="grid-column:1/-1"><h2>${esc(g)}</h2>${M.map(i=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="font-weight:800">${esc(i[0])}</div>${i[1]?`<div style="font-size:14px;color:var(--mute)">${esc(i[1])}</div>`:""}<div class="links" style="margin-top:4px">${i[2].map(l=>`<a href="${esc(l[1])}" ${l[1].startsWith("tel:")?"":'target="_blank" rel="noopener"'} style="font-weight:800;color:var(--pinkd);text-decoration:none;padding:6px 0;display:inline-block;margin-right:14px">${l[1].startsWith("http")&&!l[1].includes("google.com")?"🔗 ":l[1].includes("google.com")?"🔎 ":""}${esc(l[0])}</a>`).join("")}</div></div>`).join("")}</section>`}).join("")||`<section class="card" style="grid-column:1/-1"><p class="empty">S'u gjet. Provo një fjalë tjetër.</p></section>`}
+   return`<section class="card" style="grid-column:1/-1"><h2>${esc(g)}</h2>${M.map(i=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="font-weight:800">${esc(i[0])}</div>${i[1]?`<div style="font-size:14px;color:var(--mute)">${esc(i[1])}</div>`:""}<div class="links" style="margin-top:4px">${(NOMAP.test(i[0])?i[2]:i[2].concat([[MQ[i[0]]||/^Komuna/.test(i[0])?"📍 Harta":"📍 Zyrat në hartë",MAPU(i[0])]])).map(l=>`<a href="${esc(l[1])}" ${l[1].startsWith("tel:")?"":'target="_blank" rel="noopener"'} style="font-weight:800;color:var(--pinkd);text-decoration:none;padding:6px 0;display:inline-block;margin-right:14px">${l[1].includes("google.com/maps")?"":l[1].startsWith("http")&&!l[1].includes("google.com")?"🔗 ":l[1].includes("google.com")?"🔎 ":""}${esc(l[0])}</a>`).join("")}</div></div>`).join("")}</section>`}).join("")||`<section class="card" style="grid-column:1/-1"><p class="empty">S'u gjet. Provo një fjalë tjetër.</p></section>`}
 $("inQ").addEventListener("input",instRender);
 // ===== Shpenzimet në punë =====
 var pwEd=false;const PW0=[{n:"Kafe",p:1},{n:"Ushqim / sanduiç",p:2.5},{n:"Byrek",p:1.5},{n:"Ujë / lëng",p:0.7},{n:"Ëmbëlsirë",p:1}];
@@ -1753,7 +1756,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612021403";
+<script>const APP_VER="202612021407";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
