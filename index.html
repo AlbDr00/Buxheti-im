@@ -230,6 +230,13 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <button class="btn p" id="qGo" style="width:100%;margin-top:8px;min-height:50px">+ Shto shpenzimin</button>
       <div id="qToday" style="margin-top:6px"></div>
     </section>
+    <section class="card" id="pwCard" style="grid-column:1/-1">
+      <h2>☕ Sa shpenzoj në punë</h2><p class="sub">Prek atë që e bleve, shtohet menjëherë.</p>
+      <div class="chips" id="pwBtns" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
+      <div class="links"><button id="pwEdit">✏️ Ndrysho çmimet</button><button id="pwNew">+ Artikull i ri</button></div>
+      <div class="stats4" id="pwStats" style="margin-top:8px"></div>
+      <p class="note" id="pwNote"></p>
+    </section>
     <section class="card" id="wkCard" style="grid-column:1/-1" hidden>
       <h2>👷 Punëtorët</h2><p class="sub" id="wkSub">Shto punëtorët dhe sa kushton ushqimi i tyre në ditë.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><input class="fld" id="wkN" maxlength="30" placeholder="Emri" style="font-size:16px;font-family:Nunito;font-weight:700"><input class="fld" id="wkF" inputmode="decimal" placeholder="Ushqimi €/ditë"></div>
@@ -723,7 +730,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 
 <script>
 {
-const CATS=[["qira","Qiraja / Kredia","#7b5ea7"],["fatura","Rryma, uji, ngrohja","#4fa3ac"],["net","Internet dhe telefon","#5b9bd5"],["ushqim","Ushqimi dhe pazari","#e08a5b"],["transport","Transporti","#8e9aaf"],["femijet","Fëmijët","#ef8fa8"],["shendet","Shëndeti","#3f9a6b"],["veshje","Veshmbathja","#c9a227"],["argetim","Argëtimi","#d9463b"],["kursim","Kursimet","#f2b134"],["tjera","Të tjera","#a5a5a5"]];
+const CATS=[["qira","Qiraja / Kredia","#7b5ea7"],["fatura","Rryma, uji, ngrohja","#4fa3ac"],["net","Internet dhe telefon","#5b9bd5"],["ushqim","Ushqimi dhe pazari","#e08a5b"],["transport","Transporti","#8e9aaf"],["pune","Në punë (ushqim, kafe)","#c27c4e"],["femijet","Fëmijët","#ef8fa8"],["shendet","Shëndeti","#3f9a6b"],["veshje","Veshmbathja","#c9a227"],["argetim","Argëtimi","#d9463b"],["kursim","Kursimet","#f2b134"],["tjera","Të tjera","#a5a5a5"]];
 const INC=[["paga","Paga","#3f9a6b"],["shtese","Të ardhura shtesë","#7bc47f"],["tjera_i","Të tjera","#a5a5a5"]];
 try{const _st=JSON.parse(localStorage.getItem("kumbara")||"{}");if(_st.prof==="biz"||(_st.tx||[]).some(t=>/^(pun_|biz_)/.test(t.cat||""))){CATS.push(["biz_mall","Mallra / furnitorët","#b5651d"],["biz_lokali","Qiraja e lokalit","#6d4c41"],["pun_paga","Pagat e punëtorëve","#2e7d6b"],["pun_ushqim","Ushqimi i punëtorëve","#d4884a"],["pun_tjera","Punëtorët – të tjera","#9c7bb5"],["biz_tatime","Tatimet (TVSH, tatimi)","#c0504d"],["biz_reklama","Reklama dhe marketingu","#e0a3c2"]);INC.push(["biz_shitje","Shitjet","#2f8f5b"],["biz_sherbime","Shërbimet","#56a77a"])}}catch(e){}
 const MONTHS=["Janar","Shkurt","Mars","Prill","Maj","Qershor","Korrik","Gusht","Shtator","Tetor","Nëntor","Dhjetor"];
@@ -822,7 +829,7 @@ const catOf=(t,c)=>(t==="in"?INC:CATS).find(x=>x[0]===c)||["?","Të tjera","#a5a
 const txIn=(a,b)=>{const A=ds(a),B=ds(b);return S.tx.filter(t=>t.d>=A&&t.d<B)};
 function sums(tx){let i=0,o=0,s=0;tx.forEach(t=>{if(t.type==="in")i+=t.amt;else if(t.cat==="kursim")s+=t.amt;else o+=t.amt});return{i,o,s}}
 const NAMES={d:["ditës","Dita"],w:["javës","Java"],m:["muajit","Muaji"],y:["vitit","Viti"]};
-function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeout(qRender);
+function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeout(()=>{qRender();pwRender()});
   $("mlab").textContent=label(view,ref);
   document.querySelectorAll(".per button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   const[a,b]=range(view,ref);const tx=txIn(a,b).sort((x,y)=>y.d.localeCompare(x.d));
@@ -1541,7 +1548,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){qRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit()}
+function moreInit(){qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1699,6 +1706,22 @@ function instRender(){const q=($("inQ").value||"").trim().toLowerCase();const nz
   $("inList").innerHTML=INST.map(([g,L])=>{const M=L.filter(i=>!qq||nz(i[0]+" "+i[1]).includes(qq));if(!M.length)return"";
    return`<section class="card" style="grid-column:1/-1"><h2>${esc(g)}</h2>${M.map(i=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="font-weight:800">${esc(i[0])}</div>${i[1]?`<div style="font-size:14px;color:var(--mute)">${esc(i[1])}</div>`:""}<div class="links" style="margin-top:4px">${i[2].map(l=>`<a href="${esc(l[1])}" ${l[1].startsWith("tel:")?"":'target="_blank" rel="noopener"'} style="font-weight:800;color:var(--pinkd);text-decoration:none;padding:6px 0;display:inline-block;margin-right:14px">${l[1].startsWith("http")&&!l[1].includes("google.com")?"🔗 ":l[1].includes("google.com")?"🔎 ":""}${esc(l[0])}</a>`).join("")}</div></div>`).join("")}</section>`}).join("")||`<section class="card" style="grid-column:1/-1"><p class="empty">S'u gjet. Provo një fjalë tjetër.</p></section>`}
 $("inQ").addEventListener("input",instRender);
+// ===== Shpenzimet në punë =====
+var pwEd=false;const PW0=[{n:"Kafe",p:1},{n:"Ushqim / sanduiç",p:2.5},{n:"Byrek",p:1.5},{n:"Ujë / lëng",p:0.7},{n:"Ëmbëlsirë",p:1}];
+function pwL(){return S.pwItems||PW0}
+function pwRender(){const L=pwL();$("pwBtns").innerHTML=L.map((it,i)=>`<button class="btn ${pwEd?"g":"p"}" data-pw="${i}" style="min-height:44px;padding:6px 12px;font-size:15px">${pwEd?"✏️ ":""}${esc(it.n)} · ${esc(eur(it.p))}</button>`).join("")+(pwEd?"":`<button class="btn g" data-pw="x" style="min-height:44px;padding:6px 12px;font-size:15px">Tjetër…</button>`);
+  $("pwEdit").textContent=pwEd?"✔ Mbaro":"✏️ Ndrysho çmimet";
+  const T=S.tx.filter(t=>t.type==="out"&&t.cat==="pune");const td=ds(today),ym=td.slice(0,7);const sumD=T.filter(t=>t.d===td).reduce((a,t)=>a+t.amt,0);
+  const M=T.filter(t=>t.d.slice(0,7)===ym),days=new Set(M.map(t=>t.d)).size,sumM=M.reduce((a,t)=>a+t.amt,0);
+  const all=new Set(T.map(t=>t.d)).size,avg=all?T.reduce((a,t)=>a+t.amt,0)/all:0;
+  $("pwStats").innerHTML=`<div><small>Sot</small><b>${esc(eur(sumD))}</b></div><div><small>Mesatarja / ditë pune</small><b>${esc(eur(Math.round(avg*100)/100))}</b></div><div><small>Ky muaj</small><b>${esc(eur(sumM))}</b></div><div><small>Në vit (rreth)</small><b>${esc(eur(Math.round(avg*22*12)))}</b></div>`;
+  $("pwNote").textContent=all?`Mesatarja llogaritet nga ${all} ${all===1?"ditë":"ditë"} pune me shpenzime. Me 22 ditë pune del rreth ${eur(Math.round(avg*22))} në muaj.`:"Shpenzimet shkojnë te kategoria «Në punë (ushqim, kafe)», që t'i shohësh veç."}
+$("pwBtns").addEventListener("click",e=>{const b=e.target.closest("[data-pw]");if(!b)return;const k=b.dataset.pw,L=pwL().map(x=>({...x}));
+  const add=(n,v)=>{const id="pw"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"pune",amt:Math.round(v*100)/100,note:n});persist();render();pwRender();toast(`${n} ${eur(v)} u shtua`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render();pwRender()})};
+  if(k==="x"){askAmt("Tjetër në punë","Shuma që e pagove.","",null,v=>add("Në punë",v));return}
+  const it=L[+k];if(pwEd){askAmt(it.n,"Çmimi i ri (shkruaj 0 për ta hequr).",it.p,null,v=>{if(v>0)L[+k].p=v;else L.splice(+k,1);S.pwItems=L;persist();pwRender()});return}add(it.n,it.p)});
+$("pwEdit").onclick=()=>{pwEd=!pwEd;pwRender()};
+$("pwNew").onclick=()=>{const n=prompt("Emri (p.sh. Pica, Cigare, Çaj):");if(!n||!n.trim())return;askAmt(n.trim(),"Çmimi.","",null,v=>{const L=pwL().map(x=>({...x}));L.push({n:n.trim().slice(0,24),p:v});S.pwItems=L;persist();pwRender()})};
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -1720,7 +1743,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612021349";
+<script>const APP_VER="202612021354";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
