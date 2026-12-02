@@ -151,7 +151,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.stats4 div{background:#ffffff14;border-radius:12px;padding:6px}.stats4 small{display:block;font-size:11px;color:#e9d7e4}.stats4 b{font-size:13px;white-space:nowrap}
 @media(max-width:370px){.seg button{font-size:13px;padding-left:4px;padding-right:4px}.fld{font-size:15px}}@media(max-width:380px){.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tstrip{background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 0}
-.tstrip .dt{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tstrip .dt b{font-family:"Baloo 2";font-size:22px}.tstrip .dt span{font-size:12px;color:#e9d7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#langSel option{color:#2a1b2e}.tstrip .dt{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tstrip .dt b{font-family:"Baloo 2";font-size:22px}.tstrip .dt span{font-size:12px;color:#e9d7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tsWx{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:999px;padding:0 14px 0 10px;color:#fff;min-height:44px;max-width:60%}
 #tsWx .wi{font-size:22px}#tsWx b{font-size:18px;font-family:"Baloo 2"}#tsWx .wc{font-size:12px;color:#e9d7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero,.tbar{padding-top:12px!important}
@@ -196,7 +196,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 </head>
 <body>
 <div class="stick">
-<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><button id="tsWx" aria-label="Moti"></button></div>
+<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center"><select id="langSel" aria-label="Gjuha" style="background:#ffffff1a;color:#fff;border:0;border-radius:999px;padding:6px 8px;font-weight:800;font-size:13px"><option value="sq">SQ</option><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option></select><button id="tsWx" aria-label="Moti"></button></div></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarP" hidden><h1>Plane dhe <span>afate</span></h1><p>Afatet, synimet, borxhet, pazari dhe festat.</p></header>
 <header class="tbar" id="tbarF" hidden><h1>Faturat dhe <span>ngrohja</span></h1><p>Rryma dhe uji sipas tarifave zyrtare, dhe cila ngrohje del më lirë.</p></header>
@@ -1748,6 +1748,18 @@ $("pwBtns").addEventListener("click",e=>{const b=e.target.closest("[data-pw]");i
   const it=L[+k];if(pwEd){askAmt(it.n,"Çmimi i ri (shkruaj 0 për ta hequr).",it.p,null,v=>{if(v>0)L[+k].p=v;else L.splice(+k,1);S.pwItems=L;persist();pwRender()});return}add(it.n,it.p)});
 $("pwEdit").onclick=()=>{pwEd=!pwEd;pwRender()};
 $("pwNew").onclick=()=>{const n=prompt("Emri (p.sh. Pica, Cigare, Çaj):");if(!n||!n.trim())return;askAmt(n.trim(),"Çmimi.","",null,v=>{const L=pwL().map(x=>({...x}));L.push({n:n.trim().slice(0,24),p:v});S.pwItems=L;persist();pwRender()})};
+// ===== Gjuhët =====
+var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
+$("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
+(function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
+  const sc=document.createElement("script");sc.src="i18n.js?v=4";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+    const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
+    const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
+    const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
+    const ta=el=>{["placeholder","aria-label","title"].forEach(a=>{const v=el.getAttribute&&el.getAttribute(a);if(v){const k="__a_"+a;if(el[k]===v)return;const t=trS(v);el[k]=t;if(t!==v)el.setAttribute(a,t)}})};
+    const walk=root=>{if(root.nodeType===3){tn(root);return}if(root.nodeType!==1)return;ta(root);const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=it.nextNode()){if(n.nodeType===3)tn(n);else ta(n)}};
+    walk(document.body);new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==="characterData")tn(m.target);else if(m.type==="attributes")ta(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]})};
+  document.head.appendChild(sc)})();
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -1769,7 +1781,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612021437";
+<script>const APP_VER="202612021443";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
