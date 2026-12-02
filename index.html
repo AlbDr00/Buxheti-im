@@ -1331,7 +1331,7 @@ function wxSet(c){try{localStorage.setItem("bx_city",JSON.stringify(c))}catch(e)
 $("tsWx").onclick=()=>{$("wxCity").innerHTML=`<option value="">— zgjidh —</option>`+CITIES.map(c=>`<option>${esc(c[0])}</option>`).join("");$("wxCity").value=(wxCity()||{}).n||"";wxShow();open("sh-wx")};
 $("wxCity").onchange=()=>{const c=CITIES.find(x=>x[0]===$("wxCity").value);if(c)wxSet({n:c[0],la:c[1],lo:c[2]})};
 $("wxGeo").onclick=()=>{if(!navigator.geolocation){toast("Vendndodhja nuk mbështetet këtu");return}
-  navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},()=>toast("Vendndodhja nuk u lejua – zgjidh qytetin nga lista"),{timeout:8000})};
+  navigator.geolocation.getCurrentPosition(p=>{const la=Math.round(p.coords.latitude*10)/10,lo=Math.round(p.coords.longitude*10)/10;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},()=>toast("Vendndodhja nuk u lejua – zgjidh qytetin nga lista"),{timeout:8000})};
 $("wxRef").onclick=()=>wxLoad(true);
 let wxQT=null;$("wxQ").addEventListener("input",()=>{clearTimeout(wxQT);const q=$("wxQ").value.trim();if(q.length<2){$("wxRes").innerHTML="";return}
   wxQT=setTimeout(async()=>{try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=6&language=de&name="+encodeURIComponent(q));const j=await r.json();const L=(j.results||[]);
@@ -1342,7 +1342,7 @@ clockTick();setInterval(clockTick,15000);wxShow();
   const def=()=>{if(!wxCity())wxSet({n:"Prishtinë",la:42.6629,lo:21.1655})};
   if(wxCity())wxLoad(false);
   else if(!asked&&navigator.geolocation){try{localStorage.setItem("bx_geoAsked","1")}catch(e){}
-    try{navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},def,{timeout:8000,maximumAge:864e5})}catch(e){def()}}
+    try{navigator.geolocation.getCurrentPosition(p=>{const la=Math.round(p.coords.latitude*10)/10,lo=Math.round(p.coords.longitude*10)/10;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},def,{timeout:8000,maximumAge:864e5})}catch(e){def()}}
   else def()}
 setInterval(()=>wxLoad(false),30*60e3);
 
@@ -1843,7 +1843,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612022222";
+<script>const APP_VER="202612022314";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
