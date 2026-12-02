@@ -352,6 +352,14 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
     </section>
     <section class="card" id="syncCard">
       <h2>📲 Dërgo te pajisja tjetër</h2><p class="sub">Kalo të dhënat nga telefoni në kompjuter, tablet ose anasjelltas. Skedari mbyllet me kod. Pa kodin s'e hap dot askush, as ne.</p>
+      <details class="am" open><summary>❓ Ndërron telefonin? (p.sh. nga iPhone në Android)</summary>
+        <p style="margin:8px 0 4px;font-weight:800">Në telefonin e vjetër:</p>
+        <p style="margin:2px 0">1. Prek «📤 Dërgo nga kjo pajisje» – del një kod me 6 shenja. Shkruaje diku.</p>
+        <p style="margin:2px 0">2. Prek «Dërgo skedarin» dhe dërgoje vetes me WhatsApp, e-mail ose Google Drive.</p>
+        <p style="margin:8px 0 4px;font-weight:800">Në telefonin e ri:</p>
+        <p style="margin:2px 0">3. Instalo Buxheti Im dhe hape këtë kartë.</p>
+        <p style="margin:2px 0">4. Te «📥 Merr në këtë pajisje» zgjidh skedarin, shkruaj kodin dhe prek «Hap të dhënat».</p>
+        <p class="note">Kalojnë të gjitha: shpenzimet, afatet, borxhet, vetura, synimet. Kodin mos e dërgo bashkë me skedarin. Mos e fshi aplikacionin në telefonin e vjetër para se t'i kalosh të dhënat – ato ruhen vetëm në telefon.</p></details>
       <button class="btn p" id="syDo" style="width:100%;margin-top:6px">📤 Dërgo nga kjo pajisje</button>
       <div id="syOut" hidden style="margin-top:10px"><div class="lres"><div class="lab">Kodi për ta hapur (shkruaje në pajisjen tjetër)</div><div class="big" id="syCode" style="letter-spacing:4px">–</div><div class="lab">Kodi nuk ruhet në skedar. Mbaje vetëm për vete.</div></div>
         <div class="row"><button class="btn g" id="syShare">Dërgo skedarin</button><button class="btn g" id="syCopy">Kopjo si tekst</button></div></div>
@@ -1775,7 +1783,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=9";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=10";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -1835,7 +1843,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612022159";
+<script>const APP_VER="202612022222";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
