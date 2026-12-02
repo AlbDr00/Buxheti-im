@@ -680,7 +680,8 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
   <h2 id="wxh">Moti</h2>
   <div class="lres" style="margin-top:8px" id="wxNow"></div>
   <div class="wxd" id="wxDays"></div>
-  <div class="lf"><label for="wxCity">Qyteti</label><select class="fld" id="wxCity"></select></div>
+  <div class="lf"><label for="wxQ">Kërko çdo qytet në botë</label><input class="fld" id="wxQ" type="search" placeholder="p.sh. Ingolstadt, Wien, Zürich" autocomplete="off"><div id="wxRes"></div>
+  <label for="wxCity">Ose zgjidh nga lista</label><select class="fld" id="wxCity"></select></div>
   <div class="row"><button class="btn g" id="wxGeo">📍 Vendndodhja ime</button><button class="btn g" id="wxRef">↻ Rifresko</button></div>
   <p class="note" id="wxInfo"></p>
   <div class="row"><button class="btn p" data-close>Mbyll</button></div>
@@ -1302,6 +1303,10 @@ $("wxCity").onchange=()=>{const c=CITIES.find(x=>x[0]===$("wxCity").value);if(c)
 $("wxGeo").onclick=()=>{if(!navigator.geolocation){toast("Vendndodhja nuk mbështetet këtu");return}
   navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:lo}=p.coords;let best=CITIES[0],bd=1e9;CITIES.forEach(c=>{const d=(c[1]-la)**2+(c[2]-lo)**2;if(d<bd){bd=d;best=c}});wxSet({n:bd<0.05?best[0]:"Vendndodhja ime",la,lo})},()=>toast("Vendndodhja nuk u lejua – zgjidh qytetin nga lista"),{timeout:8000})};
 $("wxRef").onclick=()=>wxLoad(true);
+let wxQT=null;$("wxQ").addEventListener("input",()=>{clearTimeout(wxQT);const q=$("wxQ").value.trim();if(q.length<2){$("wxRes").innerHTML="";return}
+  wxQT=setTimeout(async()=>{try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=6&language=de&name="+encodeURIComponent(q));const j=await r.json();const L=(j.results||[]);
+    $("wxRes").innerHTML=L.length?L.map((c,i)=>`<button class="btn g" data-wxr="${i}" style="width:100%;margin-top:6px;justify-content:flex-start;display:flex;text-align:left">${esc(c.name)}<small style="color:var(--mute);margin-left:6px">${esc([c.admin1,c.country].filter(Boolean).join(", "))}</small></button>`).join(""):`<p class="note">S'u gjet. Provo emrin në gjermanisht ose anglisht.</p>`;
+    $("wxRes").onclick=e=>{const b=e.target.closest("[data-wxr]");if(!b)return;const c=L[+b.dataset.wxr];wxSet({n:c.name,la:c.latitude,lo:c.longitude});$("wxQ").value="";$("wxRes").innerHTML=""}}catch(e){$("wxRes").innerHTML=`<p class="note">Kërkimi kërkon internet.</p>`}},400)});
 clockTick();setInterval(clockTick,15000);wxShow();
 {let asked=null;try{asked=localStorage.getItem("bx_geoAsked")}catch(e){}
   const def=()=>{if(!wxCity())wxSet({n:"Prishtinë",la:42.6629,lo:21.1655})};
@@ -1764,7 +1769,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612021436";
+<script>const APP_VER="202612021437";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
