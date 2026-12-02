@@ -577,7 +577,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
     </section>
 </div></main>
 <main id="pgI" hidden><div class="cols">
-    <section class="card" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: KRU, ATK, Ferizaj, pasaporta…" aria-label="Kërko institucionin" style="margin:0">
+    <section class="card" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: KRU, ATK, inspektorati, pasaporta…" aria-label="Kërko institucionin" style="margin:0">
       <p class="note">«🔗» hap faqen zyrtare. «🔎 Kërko faqen» e kërkon në Google, sepse adresën e faqes nuk e kemi verifikuar.</p></section>
     <div id="inList" style="display:contents"></div>
 </div></main>
@@ -1700,6 +1700,16 @@ const INST=[
   ["Dogana e Kosovës","Doganat, importi",[["Kërko faqen",KS("Dogana e Kosovës")]]],
   ["Agjencia Kadastrale","Prona, certifikata e pronës",[["Kërko faqen",KS("Agjencia Kadastrale e Kosovës")]]],
   ["BQK – Banka Qendrore","Bankat, sigurimet, pensionet",[["bqk-kos.org","https://bqk-kos.org"]]]]],
+ ["🔍 Inspektoratet",[
+  ["Inspektorati i Punës","Të drejtat e punëtorëve: kontrata, paga, orari, pushimet, siguria në punë – ankesa",[["Kërko faqen",KS("Inspektorati i Punës Kosovë")]]],
+  ["Agjencia e Ushqimit dhe Veterinarisë (AUV)","Inspektimi i ushqimit, restoranteve, marketeve, mishit dhe kafshëve",[["Kërko faqen",KS("Agjencia e Ushqimit dhe Veterinarisë AUV Kosovë")]]],
+  ["Inspektorati i Tregut","Mbrojtja e konsumatorit: çmimet, garancia, produktet me defekt",[["Kërko faqen",KS("Inspektorati i Tregut Kosovë")]]],
+  ["Inspektorati Shëndetësor","Ordinancat, klinikat dhe institucionet shëndetësore",[["Kërko faqen",KS("Inspektorati Shëndetësor Kosovë")]]],
+  ["Inspektorati Farmaceutik","Barnatoret dhe barnat",[["Kërko faqen",KS("Inspektorati Farmaceutik Kosovë AKPPM")]]],
+  ["Inspektorati i Mjedisit","Ndotja, mbeturinat, uji dhe natyra",[["Kërko faqen",KS("Inspektorati i Mjedisit Kosovë")]]],
+  ["Inspektorati i Ndërtimit","Ndërtimet pa leje dhe siguria e ndërtimeve",[["Kërko faqen",KS("Inspektorati i Ndërtimit Kosovë")]]],
+  ["Inspektorati i Arsimit","Shkollat dhe kopshtet",[["Kërko faqen",KS("Inspektorati i Arsimit Kosovë")]]],
+  ["Inspektorati Komunal","Problemet në lagje: mbeturinat, zhurma, tregtia në rrugë – në komunën tënde",[["Kërko faqen",KS("Inspektorati Komunal")]]]]],
  ["🏥 Shëndetësia",[
   ["SHSKUK – Spitalet","Shërbimi Spitalor dhe Klinik Universitar",[["Kërko faqen",KS("SHSKUK")]]],
   ["IKSHPK","Instituti i Shëndetit Publik",[["niph-rks.org","https://niph-rks.org"]]]]],
@@ -1754,7 +1764,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612021415";
+<script>const APP_VER="202612021436";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
