@@ -1702,7 +1702,7 @@ $("wkFood").onclick=()=>{const on=(S.workers||[]).filter(w=>w.on!==false&&w.food
 $("wkOther").addEventListener("click",e=>{const b=e.target.closest("[data-wkx]");if(!b)return;const o=WKO.find(x=>x[0]===b.dataset.wkx);
   askAmt(o[1],"Shuma e paguar sot për punëtorët.","",null,v=>{const id="wx"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"pun_tjera",amt:v,note:o[1]});persist();render();qRender();toast(`${eur(v)} u shtua`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render();qRender()})})});
 // ===== Institucionet =====
-const KS=s=>"https://duckduckgo.com/?q="+encodeURIComponent("\\"+s+" faqja zyrtare");
+const KS=s=>"https://www.google.com/search?btnI=1&q="+encodeURIComponent(s+" faqja zyrtare");
 const INST=[
  ["🚨 Emergjencat",[["Emergjenca (numri i përgjithshëm)","",[["📞 112","tel:112"]]],["Policia","",[["📞 192","tel:192"],["kosovopolice.com","https://www.kosovopolice.com"]]],["Zjarrfikësit","",[["📞 193","tel:193"]]],["Ndihma e shpejtë","",[["📞 194","tel:194"]]]]],
  ["💧 Uji, rryma, ngrohja",[
@@ -1835,7 +1835,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612022157";
+<script>const APP_VER="202612022159";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
