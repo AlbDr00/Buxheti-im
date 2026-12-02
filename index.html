@@ -1675,14 +1675,14 @@ $("wkFood").onclick=()=>{const on=(S.workers||[]).filter(w=>w.on!==false&&w.food
 $("wkOther").addEventListener("click",e=>{const b=e.target.closest("[data-wkx]");if(!b)return;const o=WKO.find(x=>x[0]===b.dataset.wkx);
   askAmt(o[1],"Shuma e paguar sot për punëtorët.","",null,v=>{const id="wx"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"pun_tjera",amt:v,note:o[1]});persist();render();qRender();toast(`${eur(v)} u shtua`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render();qRender()})})});
 // ===== Institucionet =====
-const MQ={"KRU «Bifurkacioni»":"KRU Bifurkacioni Sh.A., Ferizaj","Komuna e Ferizajt":"Komuna e Ferizajt, Rruga Dëshmorët e Kombit, Ferizaj","KRU «Prishtina»":"KRU Prishtina","KRU «Hidroregjioni Jugor»":"KRU Hidroregjioni Jugor Prizren","KRU «Hidrodrini»":"KRU Hidrodrini Pejë","KRU «Hidromorava»":"KRU Hidromorava Gjilan","KRU «Gjakova» / Radoniqi":"KRU Gjakova","KRU «Mitrovica»":"KRU Mitrovica","ARC – Regjistrimi Civil":"Qendra e Regjistrimit Civil","ATK – Administrata Tatimore":"Administrata Tatimore e Kosovës","SHSKUK – Spitalet":"Spitali","Posta e Kosovës":"Posta e Kosovës"};
+const MQ={"KRU «Bifurkacioni»":"9573+35P Ferizaj","Komuna e Ferizajt":"Komuna e Ferizajt, Rruga Dëshmorët e Kombit, Ferizaj","KRU «Prishtina»":"KRU Prishtina","KRU «Hidroregjioni Jugor»":"KRU Hidroregjioni Jugor Prizren","KRU «Hidrodrini»":"KRU Hidrodrini Pejë","KRU «Hidromorava»":"KRU Hidromorava Gjilan","KRU «Gjakova» / Radoniqi":"KRU Gjakova","KRU «Mitrovica»":"KRU Mitrovica","ARC – Regjistrimi Civil":"Qendra e Regjistrimit Civil","ATK – Administrata Tatimore":"Administrata Tatimore e Kosovës","SHSKUK – Spitalet":"Spitali","Posta e Kosovës":"Posta e Kosovës"};
 const NOMAP=/Emergjenca|^Zjarrfik|^Ndihma e shpejtë|^eKosova|^Trusti$|^ZRRE|^ARRU|^Qeveria|^Ministria|^Kuvendi|^Presidenca|^KEK$/;
-const MAPU=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((MQ[n]||n.replace(/^Komuna e /,"Komuna "))+", Kosovë");
+const MAPU=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(/^[0-9A-Z]{4}\+/.test(MQ[n]||"")?MQ[n]+", Kosovë":(MQ[n]||n.replace(/^Komuna e /,"Komuna "))+", Kosovë");
 const KS=s=>"https://www.google.com/search?q="+encodeURIComponent(s+" faqja zyrtare");
 const INST=[
  ["🚨 Emergjencat",[["Emergjenca (numri i përgjithshëm)","",[["📞 112","tel:112"]]],["Policia","",[["📞 192","tel:192"],["kosovopolice.com","https://www.kosovopolice.com"]]],["Zjarrfikësit","",[["📞 193","tel:193"]]],["Ndihma e shpejtë","",[["📞 194","tel:194"]]]]],
  ["💧 Uji, rryma, ngrohja",[
-  ["KRU «Bifurkacioni»","Uji dhe kanalizimi: Ferizaj, Kaçanik, Hani i Elezit, Shtërpcë · Rr. Enver Topalli, Ferizaj",[["📞 0800 00 100","tel:080000100"],["bifurkacioni.com","https://bifurkacioni.com"]]],
+  ["KRU «Bifurkacioni»","Uji dhe kanalizimi: Ferizaj, Kaçanik, Hani i Elezit, Shtërpcë · Rr. Enver Topalli 163, Ferizaj 70000",[["📞 0800 00 100","tel:080000100"],["bifurkacioni.com","https://bifurkacioni.com"]]],
   ["KRU «Prishtina»","Prishtinë, Podujevë, Obiliq, Drenas, Fushë Kosovë, Graçanicë, Lipjan, Shtime",[["Kërko faqen",KS("KRU Prishtina")]]],
   ["KRU «Hidroregjioni Jugor»","Prizren, Suharekë, Dragash, Malishevë, Mamushë",[["Kërko faqen",KS("KRU Hidroregjioni Jugor Prizren")]]],
   ["KRU «Hidrodrini»","Pejë, Istog, Klinë, Deçan, Junik",[["Kërko faqen",KS("KRU Hidrodrini Pejë")]]],
@@ -1756,7 +1756,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612021409";
+<script>const APP_VER="202612021410";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
