@@ -215,7 +215,8 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
     <div>
       <div class="lab" id="ballab">Mbetja e muajit</div>
       <div class="big" id="bal">0 €</div>
-      <div class="mini"><div><span class="lab">Të ardhura</span><b id="inc">0 €</b></div><div><span class="lab">Shpenzime</span><b id="exp">0 €</b></div></div>
+      <div class="lab" id="balHint" hidden style="margin:-2px 0 8px;opacity:.85;font-size:13px"></div>
+      <div class="mini"><div><span class="lab" id="incL">Të ardhura</span><b id="inc">0 €</b></div><div><span class="lab" id="expL">Shpenzime</span><b id="exp">0 €</b></div></div>
     </div>
   </div>
   <div class="goal"><button id="gtxt" style="color:inherit;font:inherit;padding:0;min-height:0;text-align:left">Synimi vjetor</button><div class="bar"><i id="gbar" style="width:0"></i></div></div>
@@ -834,9 +835,16 @@ function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeou
   document.querySelectorAll(".per button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   const[a,b]=range(view,ref);const tx=txIn(a,b).sort((x,y)=>y.d.localeCompare(x.d));
   const{i:inc,o:out,s:sav}=sums(tx),bal=inc-out-sav;
-  $("ballab").textContent=(view==="m"||view==="y"?"Mbetja e ":"Bilanci i ")+NAMES[view][0];
+  let shown=bal,hint="";
+  if(view==="d"||view==="w"){const md=view==="w"?new Date(Math.min(b-864e5,new Date(ref.getFullYear(),ref.getMonth()+1,0))):a;const ma=new Date(md.getFullYear(),md.getMonth(),1),me=new Date(md.getFullYear(),md.getMonth(),md.getDate()+1);
+    const ms=sums(txIn(ma,me));shown=ms.i-ms.o-ms.s;$("ballab").textContent="Të mbetura në "+MONTHS[md.getMonth()].toLowerCase();
+    const end=new Date(md.getFullYear(),md.getMonth()+1,0),left=Math.round((end-md)/864e5);
+    hint=ms.i>0?`Nga ${eur(ms.i)} të ardhura këtë muaj${shown>0&&left>0?` · rreth ${eur(Math.floor(shown/left*100)/100)} në ditë për ${left} ditët që mbeten`:""}`:"Shto pagën (të ardhurat e muajit) që të shohësh sa të mbeten.";
+    $("incL").textContent=view==="d"?"Të ardhura sot":"Të ardhura javën";$("expL").textContent=view==="d"?"Shpenzime sot":"Shpenzime javën"}
+  else{$("ballab").textContent="Mbetja e "+NAMES[view][0];$("incL").textContent="Të ardhura";$("expL").textContent="Shpenzime"}
+  $("balHint").textContent=hint;$("balHint").hidden=!hint;
   $("inc").textContent=eur(inc);$("exp").textContent=eur(out);
-  const bl=$("bal");bl.textContent=(bal<0?"−":"")+eur(Math.abs(bal));bl.className="big "+(bal<0?"neg":"pos");
+  const bl=$("bal");bl.textContent=(shown<0?"−":"")+eur(Math.abs(shown));bl.className="big "+(shown<0?"neg":"pos");
   const Y=a.getFullYear();const ys=sums(S.tx.filter(t=>t.d.startsWith(Y+"-")));const saved=Math.max(0,ys.i-ys.o),p=S.goal>0?Math.min(1,saved/S.goal):0;
   $("gbar").style.width=(p*100).toFixed(1)+"%";
   $("gtxt").textContent=!S.goal?"Prek këtu për të vendosur synimin e kursimit":p>=1?`Bravo! E arrite synimin e vitit: ${eur(saved)}`:`Kursyer në ${Y}: ${eur(saved)} nga ${eur(S.goal)} (${Math.round(p*100)}%)`;
@@ -1743,7 +1751,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612021354";
+<script>const APP_VER="202612021356";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
