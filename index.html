@@ -224,6 +224,15 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 
 <main id="pgBm">
   <div class="cols">
+    <section class="card" id="instCard" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
+      <h2>📲 Shtoje si aplikacion</h2>
+      <div id="instIos" hidden><p class="sub" style="margin-bottom:6px">Në iPhone, me 2 hapa:</p>
+        <p style="margin:6px 0;font-weight:700">1. Poshtë në Safari prek <span style="display:inline-flex;vertical-align:-4px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span> (Share)</p>
+        <p style="margin:6px 0;font-weight:700">2. Zgjidh «Add to Home Screen» / «Shto në ekranin bazë»</p>
+        <p class="note">Ikona del në ekran si çdo aplikacion, hapet pa shiritin e adresës dhe përditësohet vetë.</p></div>
+      <div id="instAnd" hidden><p class="sub">Instaloje në telefon – hapet si aplikacion, pa shiritin e adresës.</p><button class="btn p" id="instGo" style="width:100%;margin-top:6px">📲 Instalo aplikacionin</button></div>
+      <div class="links"><button id="instNo" style="color:var(--mute)">Jo tani</button></div>
+    </section>
     <section class="card" id="qCard" style="grid-column:1/-1;border:2px solid var(--pink)">
       <h2>✍️ Shpenzimi i sotëm</h2><p class="sub" id="qSub">Shkruaj shumën, zgjidh kategorinë, shto.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><input class="fld" id="qAmt" inputmode="decimal" placeholder="0,00 €" aria-label="Shuma"><input class="fld" id="qNote" maxlength="40" placeholder="Shënim (opsional)" aria-label="Shënim" style="font-size:16px;font-family:Nunito;font-weight:700"></div>
@@ -1576,7 +1585,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit()}
+function moreInit(){instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1766,7 +1775,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=7";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=8";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -1796,6 +1805,15 @@ $("ntOn").onclick=async()=>{if(!("Notification" in window)){toast("Ky shfletues 
   toast("Njoftimet u aktivizuan");ntRun()};
 ["ntDue","ntDebt","ntCar","ntDay"].forEach(id=>$(id).addEventListener("change",()=>{S.notif=Object.assign(ntCfg(),{on:true},{[{ntDue:"due",ntDebt:"debt",ntCar:"car",ntDay:"day"}[id]]:$(id).checked});persist();ntSync()}));
 $("ntTest").onclick=async()=>{try{const r=await navigator.serviceWorker.ready;await r.showNotification("Buxheti Im",{body:TR("Kështu do të duken njoftimet. 👍"),icon:"icon-192.png?v=2",badge:"icon-192.png?v=2",tag:"bx-test"})}catch(e){toast("Njoftimi nuk u shfaq")}};
+// ===== Shtoje si aplikacion =====
+var instEvt=null;
+function instShow(){let hid=false;try{hid=localStorage.getItem("bx_instNo")==="1"}catch(e){}
+  const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const showIos=ios&&!standalone,showAnd=!!instEvt&&!standalone;$("instIos").hidden=!showIos;$("instAnd").hidden=!showAnd;$("instCard").hidden=hid||!(showIos||showAnd)}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEvt=e;instShow()});
+window.addEventListener("appinstalled",()=>{instEvt=null;instShow()});
+$("instGo").onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;instShow()};
+$("instNo").onclick=()=>{try{localStorage.setItem("bx_instNo","1")}catch(e){}instShow()};
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -1817,7 +1835,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612022147";
+<script>const APP_VER="202612022152";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
