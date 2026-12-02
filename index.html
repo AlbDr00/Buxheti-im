@@ -1441,10 +1441,12 @@ function repPdf(R){R=R||repData();const pages=[];let ops=[],y=50;const plum=[0.1
     txt(fmtD(new Date(t.d+"T00:00")),48,y+12,{s:9});txt(String(t.note||c[1]).slice(0,42),110,y+12,{s:9});txt(c[1].slice(0,30),330,y+12,{s:9,c:mute});txt((t.type==="in"?"+":"-")+fmtE(t.amt),549,y+12,{s:9,a:"r",b:1,c:t.type==="in"?green:[0.16,0.1,0.18]});y+=17});
   if(!R.tx.length){txt("Asnjë lëvizje në këtë periudhë.",48,y+14,{s:10,c:mute})}
   pages.push(ops);pages.forEach((p,i)=>p.push({t:"text",v:`Faqe ${i+1} nga ${pages.length}`,x:555-tw(`Faqe ${i+1} nga ${pages.length}`,8),y:825,s:8,c:mute}));return makePdf(pages)}
-async function saveFile(name,data,type){let dl=null;try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}
+async function saveFile(name,data,type){const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios&&type==="application/pdf"){try{const u=URL.createObjectURL(new Blob([data],{type}));const w=window.open(u,"_blank");if(w){toast("Raporti u hap – prek ⬆ për ta ruajtur ose dërguar");setTimeout(()=>URL.revokeObjectURL(u),120000);return}}catch(e){}}
+  let dl=null;try{if(window.claude&&claude.use)dl=await claude.use("downloads")}catch(e){}
   if(dl){try{await dl.save({filename:name,data:new Blob([data],{type})});toast("U ruajt");return}catch(e){toast(e&&e.code==="declined"?"U anulua":"Ruajtja nuk u lejua këtu");return}}
   try{const f=new File([data],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
-  try{const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("U ruajt")}catch(e){toast("Ruajtja nuk u lejua")}}
+  try{const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast("U ruajt te Shkarkimet (Downloads)")}catch(e){toast("Ruajtja nuk u lejua")}}
 var repAct="pdf";function repRun(v,r){const R=repData(v,r);const nm="Raporti-"+R.label.replace(/[^\wëçËÇ]+/g,"-");if(!R.tx.length){toast("Nuk ka lëvizje në këtë periudhë – zgjidh tjetër");return}closeAll();
   if(repAct==="pdf")saveFile(nm+".pdf",repPdf(R),"application/pdf");else repCsvRun(R,nm)}
 $("repPdf").onclick=()=>{repAct="pdf";repOpen()};
@@ -1751,7 +1753,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612021356";
+<script>const APP_VER="202612021403";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
