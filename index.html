@@ -1843,7 +1843,7 @@ $("instNo").onclick=()=>{try{localStorage.setItem("bx_instNo","1")}catch(e){}ins
 (function(){let twa=false;try{if(document.referrer.startsWith("android-app://com.buxhetiim.app"))localStorage.setItem("bx_twa","1");twa=localStorage.getItem("bx_twa")==="1"}catch(e){}
   if(twa){$("fbPlay").hidden=false}})();
 // ===== Google Drive (llogaria e përdoruesit) dhe iCloud =====
-const GD_CLIENT="";const GD_FILE="Buxheti-Im-kopja.json";const GD_SCOPE="https://www.googleapis.com/auth/drive.file";
+const GD_CLIENT="699659680068-rj2ph57lksv8rs8ea8ic4of21s6nm11i.apps.googleusercontent.com";const GD_FILE="Buxheti-Im-kopja.json";const GD_SCOPE="https://www.googleapis.com/auth/drive.file";
 var gdTok=null,gdExp=0,gdTC=null,gdResolve=null,gdTimer=null;
 function gdCfg(){try{return JSON.parse(localStorage.getItem("bx_gd")||"null")}catch(e){return null}}
 function gdSet(o){try{o?localStorage.setItem("bx_gd",JSON.stringify(o)):localStorage.removeItem("bx_gd")}catch(e){}}
@@ -1898,7 +1898,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612030912";
+<script>const APP_VER="202612031201";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
