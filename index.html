@@ -565,12 +565,27 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <div class="fuel3" id="fuelList" style="margin-top:8px"></div>
       <p class="note" id="fuelSrc"></p>
     </section>
+    <section class="card" id="evCard" style="grid-column:1/-1">
+      <h2>⚡ Vetura elektrike</h2><p class="sub">Sa të kushton karikimi në muaj dhe sa kursen kundrejt naftës. Shkruaj vetëm ato që i di – të tjerat i plotësoj me vlera mesatare.</p>
+      <div class="uin"><div><label for="evC">Harxhimi (kWh / 100 km)</label><input class="fld" id="evC" inputmode="decimal" placeholder="16"></div><div><label for="evK">Km në muaj</label><input class="fld" id="evK" inputmode="decimal" placeholder="1200"></div></div>
+      <div class="uin"><div><label for="evH">Rryma në shtëpi (€/kWh)</label><input class="fld" id="evH" inputmode="decimal"></div><div><label for="evP">Karikuesi publik (€/kWh)</label><input class="fld" id="evP" inputmode="decimal" placeholder="çmimi i stacionit"></div></div>
+      <div class="lf"><label for="evS">Sa karikon në shtëpi: <b id="evSv">100%</b></label><input type="range" id="evS" min="0" max="100" step="10" value="100" style="width:100%"></div>
+      <div id="evO"></div>
+      <details class="am"><summary>🔌 Karikimet e mia</summary>
+        <div class="uin"><div><label for="evL_k">kWh të karikuara</label><input class="fld" id="evL_k" inputmode="decimal" placeholder="p.sh. 40"></div><div><label for="evL_e">Paguar (€)</label><input class="fld" id="evL_e" inputmode="decimal" placeholder="p.sh. 6"></div></div>
+        <div class="uin"><div><label for="evL_w">Ku</label><select class="fld" id="evL_w"><option value="h">🏠 Në shtëpi</option><option value="p">🔌 Stacion publik</option></select></div><div><label for="evL_d">Data</label><input class="fld" id="evL_d" type="date"></div></div>
+        <button class="btn p" id="evAdd" style="width:100%;margin-top:8px">Ruaj karikimin</button>
+        <div id="evLog"></div>
+      </details>
+      <p class="note">Rryma në shtëpi: vendos çmimin nga fatura jote (me TVSH). Çmimi te stacionet publike ndryshon nga operatori – shkruaj atë që paguan. Krahasimi me naftën përdor 6 l/100 km dhe çmimin mesatar të sotëm.</p>
+    </section>
     <section class="card" id="k_sa_litra_harxhon" style="grid-column:1/-1">
       <h2>Sa litra harxhon?</h2><p class="sub">Zgjidh veturën dhe shkruaj kilometrat – harxhimin e gjej unë.</p>
       <div class="lf">
         <div class="uin"><div><label for="cBr">Marka</label><select class="fld" id="cBr"></select></div><div><label for="cMo">Modeli dhe motori</label><select class="fld" id="cMo"></select></div></div>
         <div class="uin"><div><label for="cRoad">Ku vozit më shumë</label><select class="fld" id="cRoad"><option value="k">Kombinuar</option><option value="q">Kryesisht qytet</option><option value="a">Rrugë e hapur</option></select></div>
         <div><label for="cF">Karburanti</label><select class="fld" id="cF"><option value="d">Nafta (dizel)</option><option value="b">Benzina</option><option value="g">Gaz (LPG)</option></select></div></div>
+      <p class="note" style="margin-top:0">Ke veturë elektrike? Shih kartën «⚡ Vetura elektrike» më sipër.</p>
         <div class="seg" id="cMode" style="grid-template-columns:repeat(3,1fr)"><button data-m="cat" class="on">Sipas modelit</button><button data-m="log">Nga mbushjet</button><button data-m="man">E shkruaj vetë</button></div>
         <div id="cManW" hidden><label for="cC">Harxhimi yt (l/100 km)</label><input class="fld" id="cC" inputmode="decimal" placeholder="p.sh. 6,5"></div>
         <p class="note" id="cConsTxt" style="font-size:15px;color:var(--ink)"></p>
@@ -1756,7 +1771,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();ptRender();meRender();bpRender();meWhich((S.prof||"fam")==="biz"?"b":"p");bzInit();uiApply();uiRender();wlApply();uiFontApply();miniRender();chRender();infRender();shortcutGo()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();evInit();ptRender();meRender();bpRender();meWhich((S.prof||"fam")==="biz"?"b":"p");bzInit();uiApply();uiRender();wlApply();uiFontApply();miniRender();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1958,7 +1973,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=28";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=29";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2292,6 +2307,21 @@ $("ptCalc").addEventListener("click",e=>{if(e.target.id!=="ptUse")return;const v
 $("ptBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const P=S.ptax,y=+P.y||today.getFullYear(),a=num(P.a),half=Math.round(a/2*100)/100;P.paid=P.paid||{};P.paid[y]=P.paid[y]||[0,0];
   if(b.dataset.ptp!=null){const i=+b.dataset.ptp,amt=i?Math.round((a-half)*100)/100:half,id="ptax-"+y+"-"+i;P.paid[y][i]=1;S.tx.push({id,d:ds(today),type:"out",cat:"fatura",amt,note:`Tatimi në pronë ${y} – kësti ${i+1}`});persist();render();ptRender();toast(`U shtua te shpenzimet: ${e2(amt)}`,()=>{P.paid[y][i]=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();ptRender()})}
   if(b.dataset.ptu!=null){const i=+b.dataset.ptu,id="ptax-"+y+"-"+i;P.paid[y][i]=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();ptRender();toast("Kësti u shënua si i papaguar")}});
+
+/* ===== Vetura elektrike ===== */
+function evGet(){return S.ev=S.ev||{}}
+function evRun(){const E=evGet(),c=num(E.c)||16,k=num(E.k)||1200,h=num(E.h)||HEAT0.rryma,p=num(E.p),sh=E.s!=null?+E.s:100;$("evSv").textContent=sh+"%";
+  const kwh=k*c/100,priceAvg=p>0?(h*sh+p*(100-sh))/100:h,cost=kwh*priceAvg,per100=c*priceAvg,dz=FUEL0.p.d,dCost=k*6/100*dz;
+  $("evO").innerHTML=bzS([["Rrymë në muaj",nfmt(Math.round(kwh))+" kWh"],["Kushton në muaj",e2(cost)],["Për 100 km",e2(per100)],["Me naftë do të ishte",e2(dCost)]])+
+   `<p class="note" style="font-weight:800;color:${dCost>cost?"var(--ok)":"var(--red)"}">${dCost>cost?`Kursen rreth ${e2(dCost-cost)} në muaj · ${e2((dCost-cost)*12)} në vit kundrejt një veture me naftë.`:`Me këto çmime, vetura elektrike del ${e2(cost-dCost)} në muaj më shtrenjtë se nafta.`}</p>`+(!(p>0)&&sh<100?'<p class="note">Shkruaj çmimin e karikuesit publik që të llogaritet edhe pjesa jashtë shtëpisë.</p>':"");
+  evLogRender()}
+function evLogRender(){const L=(evGet().log||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)),m=ds(today).slice(0,7),mm=L.filter(x=>x.d.startsWith(m)),tk=L.reduce((s,x)=>s+x.k,0),te=L.reduce((s,x)=>s+x.e,0);
+  $("evLog").innerHTML=(L.length?bzS([["Këtë muaj",e2(mm.reduce((s,x)=>s+x.e,0))],["kWh këtë muaj",nfmt(Math.round(mm.reduce((s,x)=>s+x.k,0)))],["Mesatarja",tk>0?e2(te/tk).replace(" €"," €/kWh"):"–"]])+`<div class="scroll"><table class="amt2"><tr><th>Data</th><th>Ku</th><th>kWh</th><th>€</th><th></th></tr>${L.slice(0,20).map(x=>`<tr><td>${x.d.split("-").reverse().join(".")}</td><td>${x.w==="p"?"🔌":"🏠"}</td><td>${nfmt(x.k)}</td><td>${e2(x.e)}</td><td><button class="btn" data-evd="${x.id}" style="min-height:30px;padding:0 8px" aria-label="Fshij">✕</button></td></tr>`).join("")}</table></div>`:'<p class="note">Ende s\'ke karikime të shënuara.</p>')}
+function evInit(){const E=evGet();[["evC","c"],["evK","k"],["evH","h"],["evP","p"]].forEach(([id,k])=>$(id).value=E[k]||"");$("evH").placeholder=String(HEAT0.rryma).replace(".",",");$("evS").value=E.s!=null?E.s:100;$("evL_d").value=ds(today);evRun()}
+[["evC","c"],["evK","k"],["evH","h"],["evP","p"],["evS","s"]].forEach(([id,k])=>$(id).addEventListener("input",()=>{const E=evGet();E[k]=$(id).value;persist();evRun()}));
+$("evAdd").onclick=()=>{const k=num($("evL_k").value),e=num($("evL_e").value)||0;if(!(k>0)){toast("Shkruaj kWh e karikuara");return}const E=evGet();E.log=E.log||[];const id="ev"+Date.now().toString(36),d=$("evL_d").value||ds(today),w=$("evL_w").value;E.log.push({id,k,e,d,w});
+  if(e>0)S.tx.push({id:id+"t",d,type:"out",cat:"transport",amt:Math.round(e*100)/100,note:`Karikim ${nfmt(k)} kWh`+(w==="p"?" (stacion)":"")});$("evL_k").value="";$("evL_e").value="";persist();render();evLogRender();toast(e>0?`U ruajt · ${e2(e)} te shpenzimet`:"Karikimi u ruajt")};
+$("evLog").addEventListener("click",e=>{const b=e.target.closest("[data-evd]");if(!b)return;const E=evGet(),i=E.log.findIndex(x=>x.id===b.dataset.evd);if(i<0)return;const[rm]=E.log.splice(i,1),tx=S.tx.find(t=>t.id===rm.id+"t");if(tx)S.tx=S.tx.filter(t=>t!==tx);persist();render();evLogRender();toast("Karikimi u fshi",()=>{E.log.push(rm);if(tx)S.tx.push(tx);persist();render();evLogRender()})});
 let tab="B";function showTab(t){document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2313,7 +2343,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041937";
+<script>const APP_VER="202612041940";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
