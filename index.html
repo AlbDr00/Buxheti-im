@@ -673,6 +673,20 @@ html.wall .stick .tstrip,html.wall .stick .tbar,html.wall .stick .hero{backgroun
     </section>
 </div></main>
 <main id="pgI" hidden><div class="cols">
+    <section class="card" id="meCard" style="grid-column:1/-1">
+      <h2>👤 Profili im</h2><p class="sub">Vetëm në këtë telefon – askush s'e sheh, as ne. Të duhet kur thërret KRU-në, KEDS-in ose komunën.</p>
+      <div id="meView"></div>
+      <details class="am" id="meEd"><summary>✏️ Plotëso / ndrysho profilin</summary>
+        <div class="uin"><div><label for="me_n">Emri dhe mbiemri</label><input class="fld" id="me_n" maxlength="60" autocomplete="name"></div><div><label for="me_k">Komuna</label><select class="fld" id="me_k"></select></div></div>
+        <div class="uin"><div><label for="me_t">Telefoni</label><input class="fld" id="me_t" inputmode="tel" maxlength="20" autocomplete="tel"></div><div><label for="me_e">E-mail</label><input class="fld" id="me_e" inputmode="email" maxlength="60" autocomplete="email"></div></div>
+        <div class="lf"><label for="me_a">Adresa (rruga, fshati / lagjja)</label><input class="fld" id="me_a" maxlength="80" autocomplete="street-address"></div>
+        <div class="uin"><div><label for="me_ku">Nr. i konsumatorit – uji</label><input class="fld" id="me_ku" maxlength="30"></div><div><label for="me_kr">Nr. i konsumatorit – rryma</label><input class="fld" id="me_kr" maxlength="30"></div></div>
+        <div class="uin"><div><label for="me_v">Targat e veturës</label><input class="fld" id="me_v" maxlength="15"></div><div></div></div>
+        <div class="uin"><div><label for="me_xn">Kontakti në rast emergjence</label><input class="fld" id="me_xn" maxlength="40" placeholder="Emri"></div><div><label for="me_xt">Telefoni i tij/saj</label><input class="fld" id="me_xt" inputmode="tel" maxlength="20"></div></div>
+        <div class="links"><button id="meDel">🗑 Fshije profilin</button></div>
+        <p class="note">Profili ruhet vetëm në këtë pajisje dhe përfshihet në kopjen rezervë që e bën ti. Nuk dërgohet askund.</p>
+      </details>
+    </section>
     <section class="card" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: KRU, ATK, inspektorati, pasaporta…" aria-label="Kërko institucionin" style="margin:0">
       <p class="note">«🔗» hap faqen e institucionit. Te «Hap faqen» të çon drejt në rezultatin e parë të kërkimit – nëse s'është faqja e duhur, na shkruaj te «Na thuaj mendimin».</p></section>
     <div id="inList" style="display:contents"></div>
@@ -1671,7 +1685,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();bzInit();uiApply();uiRender();wlApply();chRender();infRender();shortcutGo()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();meRender();bzInit();uiApply();uiRender();wlApply();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1861,7 +1875,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=19";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=20";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2117,6 +2131,24 @@ $("wlFile").onchange=()=>{const f=$("wlFile").files[0];if(!f)return;const img=ne
     try{localStorage.setItem("bx_wall",d);wlApply();toast("Sfondi u vendos")}catch(e){toast("Fotoja është shumë e madhe – provo një tjetër")}$("wlFile").value=""};img.onerror=()=>{URL.revokeObjectURL(url);toast("Kjo foto nuk mund të hapet")};img.src=url};
 $("wlOff").onclick=()=>{let old=null;try{old=localStorage.getItem("bx_wall");localStorage.removeItem("bx_wall")}catch(e){}wlApply();toast("Sfondi u hoq",old?()=>{try{localStorage.setItem("bx_wall",old)}catch(e){}wlApply()}:null)};
 $("wlDim").addEventListener("input",()=>{const u=uiGet();u.wd=+$("wlDim").value/100;try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}document.documentElement.style.setProperty("--wd",u.wd)});
+
+/* ===== Profili im (vetëm lokal) ===== */
+const MEF=["n","k","t","e","a","ku","kr","v","xn","xt"];
+function meKom(){const g=INST.find(x=>/Komunat/.test(x[0]));return g?g[1]:[]}
+function meRender(){const M=S.me||{},has=MEF.some(k=>M[k]);
+  if(!$("me_k").options.length)$("me_k").innerHTML='<option value="">– zgjidh –</option>'+meKom().map(x=>{const n=x[0].replace(/^Komuna e /,"");return`<option value="${esc(n)}">${esc(n)}</option>`}).join("");
+  MEF.forEach(k=>{const f=$("me_"+k);if(f&&document.activeElement!==f)f.value=M[k]||""});
+  if(!has){$("meView").innerHTML='<p class="note">Ende s\'ke profil. Hape «Plotëso profilin» më poshtë.</p>';return}
+  const row=(l,v,act)=>v?`<div style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)"><span class="note" style="min-width:110px">${l}</span><b style="flex:1;overflow-wrap:anywhere">${esc(v)}</b>${act||""}</div>`:"";
+  const cp=v=>`<button class="btn" data-mecp="${esc(v)}" style="min-height:32px;padding:0 10px">Kopjo</button>`;
+  let h=(M.n?`<p style="font-size:1.25em;font-weight:800;margin:0 0 6px">${esc(M.n)}</p>`:"")+row("Komuna",M.k)+row("Adresa",M.a)+row("Telefoni",M.t)+row("E-mail",M.e)+row("Konsumatori – uji",M.ku,cp(M.ku))+row("Konsumatori – rryma",M.kr,cp(M.kr))+row("Targat",M.v,cp(M.v))+(M.xn||M.xt?row("Emergjenca",[M.xn,M.xt].filter(Boolean).join(" · "),M.xt?`<a class="btn" href="tel:${esc(M.xt.replace(/[^+\d]/g,""))}" style="min-height:32px;padding:0 10px;text-decoration:none">📞</a>`:""):"");
+  if(M.k){const kom=meKom().find(x=>x[0].replace(/^Komuna e /,"")===M.k||x[0]==="Komuna e Ferizajt"&&M.k==="Ferizaj"),wg=INST.find(x=>/Uji, rryma/.test(x[0])),kru=wg?wg[1].filter(x=>/KRU/.test(x[0])&&new RegExp("(^|[\\s,:])"+M.k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([,\\s·]|$)").test(x[1])):[];
+    const lk=x=>`<div style="padding:6px 0"><b>${esc(x[0])}</b><div class="links" style="margin-top:4px">${x[2].map(l=>`<a class="btn" href="${esc(l[1])}" target="_blank" rel="noopener" style="min-height:34px;padding:0 10px;text-decoration:none">${esc(l[0])}</a>`).join("")}</div></div>`;
+    h+=`<p class="note" style="margin:10px 0 2px"><b>Institucionet e mia</b></p>`+(kom?lk(kom):"")+kru.map(lk).join("")}
+  $("meView").innerHTML=h}
+$("meEd").addEventListener("input",e=>{const f=e.target;if(!f.id||!f.id.startsWith("me_"))return;S.me=S.me||{};const k=f.id.slice(3),v=f.value.trim();if(v)S.me[k]=v;else delete S.me[k];persist();meRender()});
+$("meView").addEventListener("click",e=>{const b=e.target.closest("[data-mecp]");if(!b)return;const v=b.dataset.mecp;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("U kopjua: "+v),()=>toast(v))});
+$("meDel").onclick=()=>{if(!S.me||!Object.keys(S.me).length){toast("Profili është bosh");return}const old=S.me;delete S.me;persist();meRender();toast("Profili u fshi",()=>{S.me=old;persist();meRender()})};
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2138,7 +2170,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041848";
+<script>const APP_VER="202612041850";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
