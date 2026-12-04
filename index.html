@@ -195,7 +195,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .chI{border-top:1px solid rgba(127,127,127,.2);padding:10px 0}.chI:first-child{border-top:0}.chBar{height:10px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:6px 0}.chBar i{display:block;height:100%;background:var(--pink)}.chBar.over i{background:#d9463b}.chW{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:6px 0}.chW button{min-height:32px;border-radius:8px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:inherit;font-size:13px}.chW button.on{background:var(--pink);color:#fff;border-color:transparent}.chW button.cur{outline:2px solid var(--pink)}
 .uHide{display:none!important}.uiDot{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}.uiDot.on{border-color:var(--ink)}
 @keyframes bxUnf{0%{filter:blur(16px) saturate(1.3);opacity:.55;transform:scale(1.035)}60%{filter:blur(3px);opacity:.92}100%{filter:none;opacity:1;transform:none}}body.bxUnf>*:not(.sheet):not(#toast){animation:bxUnf .55s cubic-bezier(.2,.8,.2,1) both}@media(prefers-reduced-motion:reduce){body.bxUnf>*{animation:none!important}}
-html.scr .stick{background:color-mix(in srgb,var(--plum) var(--ga,78%),transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 6px 24px #0002}
+html.scr .stick{background:color-mix(in srgb,var(--plum) max(var(--ga,78%),55%),transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 6px 24px #0002}
 html.scr .stick .tstrip,html.scr .stick .tbar,html.scr .stick .hero{background:transparent}
 .stick,.stick .tstrip,.stick .tbar,.stick .hero{transition:background-color .25s}
 html.wall{background:var(--bg)}html.wall body{background:transparent}
@@ -214,7 +214,7 @@ html.wall .stick .tstrip,html.wall .stick .tbar,html.wall .stick .hero{backgroun
 :root[data-eff=light] :is(.hero,.tbar) .pos,:root[data-eff=light] :is(.hero,.tbar) .big.pos{color:#a8700a}:root[data-eff=light] :is(.hero,.tbar) .neg{color:var(--red)}
 :root[data-eff=light] :is(.hero,.tbar) h1 span,:root[data-eff=light] .top h1 span{color:var(--pinkd)}
 :root[data-eff=light] .per button.on{color:#2a1b2e}
-html.scr[data-theme=light] .stick,:root[data-eff=light].scr .stick{background:color-mix(in srgb,var(--hdr) var(--ga,78%),transparent)}
+html.scr[data-theme=light] .stick,:root[data-eff=light].scr .stick{background:color-mix(in srgb,var(--hdr) max(var(--ga,78%),55%),transparent)}
 :root[data-eff=light].wall :is(.hero,.tbar,.tstrip,.stick){background:color-mix(in srgb,var(--hdr) var(--ga,78%),transparent)}:root[data-eff=light].wall .stick :is(.tstrip,.tbar,.hero){background:transparent}
 :root[data-eff=light] #tsWx *{color:var(--ink)!important}:root[data-eff=light] #tsWx .wc{color:var(--mute)!important}
 .bxMini{display:none;grid-template-columns:1fr 1.3fr 1.2fr;gap:6px;padding:6px max(5vw,16px) 8px;color:#fff}.bxMini div{background:#ffffff14;border-radius:12px;padding:5px 8px;min-width:0}.bxMini small{display:block;font-size:10.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bxMini b{font-size:15px;white-space:nowrap}.bxMini .neg{color:#ff8a80}
@@ -222,8 +222,8 @@ html.scr.tabB .bxMini{display:grid}:root[data-eff=light] .bxMini{color:var(--ink
 .cpane.card{border:0;padding:0;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-top:10px;box-shadow:none}.cpane[hidden]{display:none!important}#chSeg{margin-top:8px}#chSeg button{font-size:13px}
 #gearBtn{display:grid;place-items:center}:root[data-eff=light] #gearBtn{background:rgba(0,0,0,.06)!important}
 .ivOff{display:none!important}#ivSeg button{font-size:13px}
-.bxMini{position:absolute;left:0;right:0;top:100%;background:color-mix(in srgb,var(--plum) var(--ga,78%),transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 20px #0002;border-radius:0 0 18px 18px}
-:root[data-eff=light] .bxMini{background:color-mix(in srgb,var(--hdr) var(--ga,80%),transparent)}
+.bxMini{position:absolute;left:0;right:0;top:100%;background:color-mix(in srgb,var(--plum) 96%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 20px #0002;border-radius:0 0 18px 18px}
+:root[data-eff=light] .bxMini{background:color-mix(in srgb,var(--hdr) 97%,transparent)}
 html.scr.tabB .stick{border-radius:0}
 .seg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.seg button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px;padding-right:4px}
 .card .stats4{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}.stats4 .note{display:block;font-size:11px;margin:0 0 2px;line-height:1.25}.stats4 b{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
@@ -681,7 +681,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <div class="lf"><label>Ndriçimi</label><div class="seg" id="uiMode"><button data-um="">Automatik</button><button data-um="light">☀️ I ndritshëm</button><button data-um="dark">🌙 I errët</button></div></div>
       <div class="lf"><label>🖼️ Sfondi (wallpaper)</label><div class="links" style="margin-top:0"><button id="wlPick">📷 Zgjidh foto nga telefoni</button><button id="wlOff">✕ Hiqe sfondin</button></div><input type="file" id="wlFile" accept="image/*" hidden><div id="wlDimW" hidden><label for="wlDim" class="note">Errësimi i fotos (që të lexohet teksti më lehtë)</label><input type="range" id="wlDim" min="0" max="60" step="5" style="width:100%"></div></div>
       <div class="lf"><label>🔍 Transparenca</label>
-        <label for="glA" class="note">Shiriti lart gjatë scroll-it: majtas = më transparent, djathtas = më i mbyllur</label><input type="range" id="glA" min="10" max="100" step="5" style="width:100%">
+        <label for="glA" class="note">Shiriti lart gjatë scroll-it: majtas = më transparent, djathtas = më i mbyllur</label><input type="range" id="glA" min="55" max="100" step="5" style="width:100%">
         <label for="wlA" class="note">Kartat mbi sfondin: majtas = më shumë sfond, djathtas = më shumë shënime</label><input type="range" id="wlA" min="10" max="100" step="5" style="width:100%"><p class="note" id="wlANote" style="margin-top:0">Kartat bëhen transparente kur vendos një foto si sfond (më sipër).</p></div>
       <div class="lf"><label for="uiFont">Fonti (lloji i shkronjave)</label><select class="fld" id="uiFont"><option value="">Klasik (Nunito + Baloo)</option><option value="sys">I telefonit</option><option value="poppins">Poppins – modern</option><option value="roboto">Roboto – i pastër</option><option value="lexend">Lexend – i lehtë për lexim</option><option value="quick">Quicksand – i rrumbullakët</option><option value="serif">Serif – klasik, si libër</option><option value="read">Atkinson – shumë i lexueshëm</option><option value="hand">Dorëshkrim (titujt)</option><option value="mono">Makinë shkrimi</option></select></div>
       <div class="lf"><label>Madhësia e shkronjave</label><div class="seg" id="uiFs"><button data-uf="1">A</button><button data-uf="1.1" style="font-size:1.1em">A</button><button data-uf="1.22" style="font-size:1.25em">A</button></div></div>
@@ -2313,7 +2313,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041935";
+<script>const APP_VER="202612041937";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
