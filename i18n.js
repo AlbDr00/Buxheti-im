@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kursyer këtë muaj", "Saved this month", "Épargné ce mois-ci", "Diesen Monat gespart"],
+["Kursyer këtë javë", "Saved this week", "Épargné cette semaine", "Diese Woche gespart"],
+["Kursyer këtë vit", "Saved this year", "Épargné cette année", "Dieses Jahr gespart"],
+["vendos synimin më poshtë", "set a goal below", "fixez un objectif ci-dessous", "Ziel unten festlegen"],
 ["💰 Kursyer ", "💰 Saved ", "💰 Épargné ", "💰 Gespart "],
 ["këtë muaj", "this month", "ce mois-ci", "diesen Monat"],
 ["këtë javë", "this week", "cette semaine", "diese Woche"],
