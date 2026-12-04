@@ -1,5 +1,18 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Çdo blerje ruhet dhe krahasohet vetë: sa janë shtrenjtuar artikujt që i blen dhe si kanë ndryshuar shpenzimet sipas muajve.", "Every purchase is saved and compared automatically: how prices of what you buy changed, and your spending by month.", "Chaque achat est enregistré et comparé : évolution des prix de vos articles et de vos dépenses par mois.", "Jeder Einkauf wird gespeichert und verglichen: wie sich Preise deiner Artikel und deine Monatsausgaben verändert haben."],
+["🛒 Çmimet e blerjeve të mia", "🛒 Prices of my purchases", "🛒 Prix de mes achats", "🛒 Preise meiner Einkäufe"],
+["Artikuj të krahasuar", "Items compared", "Articles comparés", "Verglichene Artikel"],
+["Ndryshimi mesatar", "Average change", "Variation moyenne", "Durchschnittliche Änderung"],
+["U shtrenjtuan", "Got pricier", "Plus chers", "Teurer geworden"],
+["U liruan", "Got cheaper", "Moins chers", "Günstiger geworden"],
+["Artikulli", "Item", "Article", "Artikel"],
+["Herën e parë", "First time", "Première fois", "Erstes Mal"],
+["Herën e fundit", "Last time", "Dernière fois", "Letztes Mal"],
+["📅 Shpenzimet sipas muajve", "📅 Spending by month", "📅 Dépenses par mois", "📅 Ausgaben nach Monat"],
+["ky muaj (deri sot) kundrejt muajit të kaluar", "this month (so far) vs last month", "ce mois (jusqu'ici) vs mois dernier", "dieser Monat (bisher) vs. letzter Monat"],
+["muaji i kaluar kundrejt muajit para tij", "last month vs the month before", "mois dernier vs le précédent", "letzter Monat vs. Vormonat"],
+["3 muajt e fundit kundrejt 3 muajve para tyre", "last 3 months vs the 3 before", "3 derniers mois vs les 3 précédents", "letzte 3 Monate vs. die 3 davor"],
 ["Profili në krye të raporteve", "Profile at the top of reports", "Profil en haut des rapports", "Profil oben in Berichten"],
 ["✔ Po", "✔ Yes", "✔ Oui", "✔ Ja"],
 ["Jo", "No", "Non", "Nein"],
