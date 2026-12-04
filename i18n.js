@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["🧭 Renditja e menysë poshtë", "🧭 Bottom menu order", "🧭 Ordre du menu du bas", "🧭 Reihenfolge des unteren Menüs"],
+["Lëviz me ↑ ↓. Hiq shenjën te faqet që s'i përdor (Buxheti mbetet gjithmonë).", "Move with ↑ ↓. Untick pages you don't use (Budget always stays).", "Déplacez avec ↑ ↓. Décochez les pages inutiles (Budget reste toujours).", "Mit ↑ ↓ verschieben. Nicht genutzte Seiten abwählen (Budget bleibt immer)."],
+["👁️ Çka do të shohësh (fshih ose rendit kartat)", "👁️ What you see (hide or reorder cards)", "👁️ Ce que vous voyez (masquer ou réordonner)", "👁️ Was du siehst (Karten ausblenden oder ordnen)"],
+["Hiq shenjën për ta fshehur kartën. Me ↑ ↓ e ngre ose e ul në faqe.", "Untick to hide a card. Use ↑ ↓ to move it up or down.", "Décochez pour masquer une carte. ↑ ↓ pour la déplacer.", "Abwählen zum Ausblenden. Mit ↑ ↓ nach oben oder unten."],
+["↺ Shfaqi të gjitha, renditja fillestare", "↺ Show all, original order", "↺ Tout afficher, ordre d'origine", "↺ Alle anzeigen, ursprüngliche Reihenfolge"],
+["Njësitë", "Units", "Unités", "Einheiten"],
 ["🎨 Pamja dhe menytë", "🎨 Appearance and menus", "🎨 Apparence et menus", "🎨 Aussehen und Menüs"],
 ["Zgjidh ngjyrat, madhësinë e shkronjave dhe çka do të shohësh në secilën faqe.", "Choose colours, text size and what you see on each page.", "Choisissez les couleurs, la taille du texte et ce que vous voyez sur chaque page.", "Wähle Farben, Schriftgröße und was du auf jeder Seite siehst."],
 ["Ngjyra", "Colour", "Couleur", "Farbe"],

@@ -131,7 +131,7 @@ main{padding:0 max(5vw,16px);max-width:1100px;margin:0 auto}
 details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;color:var(--pinkd);min-height:44px;display:flex;align-items:center}
 .amt2{width:100%;border-collapse:collapse;font-size:14px}.amt2 th,.amt2 td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.amt2 th:first-child,.amt2 td:first-child{text-align:left}
 .amt2 th{color:var(--mute);font-weight:700;font-size:13px}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px 2px calc(4px + env(safe-area-inset-bottom));z-index:6}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(var(--tabn,7),minmax(0,1fr));padding:4px 2px calc(4px + env(safe-area-inset-bottom));z-index:6}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mute);min-height:52px;justify-content:center;border-radius:12px}
 .tabs button.on{color:var(--ink);background:var(--bg)}.tabs svg{width:22px;height:22px}
 .tabs button.on svg{color:var(--pinkd)}
@@ -359,7 +359,8 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <div class="lf"><label>Ngjyra</label><div class="chips" id="uiCol" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
       <div class="lf"><label>Ndriçimi</label><div class="seg" id="uiMode"><button data-um="">Automatik</button><button data-um="light">☀️ I ndritshëm</button><button data-um="dark">🌙 I errët</button></div></div>
       <div class="lf"><label>Madhësia e shkronjave</label><div class="seg" id="uiFs"><button data-uf="1">A</button><button data-uf="1.1" style="font-size:1.1em">A</button><button data-uf="1.22" style="font-size:1.25em">A</button></div></div>
-      <details class="am"><summary>👁️ Çka do të shohësh (fshih kartat që s'të duhen)</summary><div id="uiCards"></div><div class="links"><button id="uiAll">Shfaqi të gjitha</button></div></details>
+      <details class="am"><summary>🧭 Renditja e menysë poshtë</summary><p class="note">Lëviz me ↑ ↓. Hiq shenjën te faqet që s'i përdor (Buxheti mbetet gjithmonë).</p><div id="uiTabs"></div></details>
+      <details class="am"><summary>👁️ Çka do të shohësh (fshih ose rendit kartat)</summary><p class="note">Hiq shenjën për ta fshehur kartën. Me ↑ ↓ e ngre ose e ul në faqe.</p><div id="uiCards"></div><div class="links"><button id="uiAll">↺ Shfaqi të gjitha, renditja fillestare</button></div></details>
     </section>
     <section class="card" id="syncCard">
       <h2>📲 Dërgo te pajisja tjetër</h2><p class="sub">Kalo të dhënat nga telefoni në kompjuter, tablet ose anasjelltas. Skedari mbyllet me kod. Pa kodin s'e hap dot askush, as ne.</p>
@@ -876,15 +877,15 @@ function fig(k,p,x){const q=Math.max(0,Math.min(1,p)),id=s=>x+s;
   else{const L=lvl(40,168);
     b=`<defs><clipPath id="${id("k")}"><ellipse cx="118" cy="104" rx="86" ry="64"/></clipPath>${gold}</defs>
     <ellipse cx="120" cy="178" rx="80" ry="8" fill="#0004"/>
-    <rect x="56" y="150" width="22" height="26" rx="8" fill="#d9678a"/><rect x="152" y="150" width="22" height="26" rx="8" fill="#d9678a"/>
-    <ellipse cx="118" cy="104" rx="86" ry="64" fill="#ef8fa8"/>
+    <rect x="56" y="150" width="22" height="26" rx="8" style="fill:var(--pinkd)"/><rect x="152" y="150" width="22" height="26" rx="8" style="fill:var(--pinkd)"/>
+    <ellipse cx="118" cy="104" rx="86" ry="64" style="fill:var(--pink)"/>
     <g clip-path="url(#${id("k")})"><rect x="30" y="${L.y}" width="180" height="${L.h}" fill="url(#${id("g")})" opacity=".92"/></g>
     <ellipse cx="96" cy="70" rx="40" ry="16" fill="#fff" opacity=".22"/>
-    <path d="M70 52 L62 18 L98 42Z" fill="#d9678a"/>
-    <ellipse cx="200" cy="108" rx="20" ry="24" fill="#f6a9bc"/><circle cx="195" cy="104" r="4" fill="#a8456a"/><circle cx="206" cy="112" r="4" fill="#a8456a"/>
+    <path d="M70 52 L62 18 L98 42Z" style="fill:var(--pinkd)"/>
+    <ellipse cx="200" cy="108" rx="20" ry="24" style="fill:color-mix(in srgb,var(--pink) 75%,#fff)"/><circle cx="195" cy="104" r="4" style="fill:color-mix(in srgb,var(--pinkd) 70%,#000)"/><circle cx="206" cy="112" r="4" style="fill:color-mix(in srgb,var(--pinkd) 70%,#000)"/>
     <circle cx="165" cy="80" r="6" fill="#2a1b2e"/><circle cx="167" cy="78" r="2" fill="#fff"/>
-    <rect x="98" y="38" width="40" height="7" rx="3.5" fill="#a8456a"/>
-    <path d="M33 100 q-18 -6 -10 -20 q8 -8 12 4" fill="none" stroke="#d9678a" stroke-width="5" stroke-linecap="round"/>${coin}`}
+    <rect x="98" y="38" width="40" height="7" rx="3.5" style="fill:color-mix(in srgb,var(--pinkd) 70%,#000)"/>
+    <path d="M33 100 q-18 -6 -10 -20 q8 -8 12 4" fill="none" style="stroke:var(--pinkd)" stroke-width="5" stroke-linecap="round"/>${coin}`}
   return b}
 
 const OLDPL={qira:250,fatura:120,net:35,ushqim:380,transport:120,femijet:80,shendet:40,veshje:50,argetim:60,kursim:150,tjera:30};
@@ -1830,7 +1831,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=16";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=17";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -1978,22 +1979,36 @@ function uiGet(){try{return JSON.parse(localStorage.getItem("bx_ui")||"{}")}catc
 function uiSet(u){try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiApply();uiRender()}
 function uiApply(){const u=uiGet(),c=UIP[u.c]||UIP.pink,r=document.documentElement;r.style.setProperty("--pink",c[1]);r.style.setProperty("--pinkd",c[2]);r.style.setProperty("--plum",c[3]);
   const UIT={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,UIT[u.c]||UIT.pink);if(u.m)r.dataset.theme=u.m;else delete r.dataset.theme;r.style.zoom=u.f&&u.f!=1?u.f:"";const mt=document.querySelector("meta[name=theme-color]");if(mt)mt.content=c[3];
-  const H=u.h||[];document.querySelectorAll("main section.card[id]").forEach(x=>x.classList.toggle("uHide",H.includes(x.id)))}
+  uiTabsApply(u);uiOrderApply(u);const H=u.h||[];document.querySelectorAll("main section.card[id]").forEach(x=>x.classList.toggle("uHide",H.includes(x.id)))}
 function uiRender(){const u=uiGet(),H=u.h||[];
   $("uiCol").innerHTML=Object.entries(UIP).map(([k,v])=>`<button class="uiDot${(u.c||"pink")===k?" on":""}" data-uc="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:linear-gradient(135deg,${v[1]} 50%,${v[3]} 50%)"></button>`).join("");
   document.querySelectorAll("#uiMode [data-um]").forEach(b=>b.classList.toggle("on",b.dataset.um===(u.m||"")));
   document.querySelectorAll("#uiFs [data-uf]").forEach(b=>b.classList.toggle("on",+b.dataset.uf===(+u.f||1)));
   let h="";Object.entries(UIPG).forEach(([pg,nm])=>{const L=[...document.querySelectorAll("#"+pg+" section.card[id]")].filter(x=>!UIX.includes(x.id));if(!L.length)return;
-    h+=`<p class="note" style="margin:10px 0 2px"><b>${nm}</b></p>`+L.map(x=>{const t=(x.querySelector("h2")||{}).textContent||x.id;return`<label style="display:flex;gap:8px;align-items:center;padding:5px 0"><input type="checkbox" data-uk="${x.id}"${H.includes(x.id)?"":" checked"}> ${esc(t.trim())}</label>`}).join("")});
-  $("uiCards").innerHTML=h}
+    h+=`<p class="note" style="margin:10px 0 2px"><b>${nm}</b></p>`+L.map(x=>{const t=(x.querySelector("h2")||{}).textContent||x.id;return`<div style="display:flex;gap:6px;align-items:center;padding:3px 0"><label style="display:flex;gap:8px;align-items:center;flex:1;min-width:0"><input type="checkbox" data-uk="${x.id}"${H.includes(x.id)?"":" checked"}> <span style="overflow:hidden;text-overflow:ellipsis">${esc(t.trim())}</span></label><button class="btn" style="min-height:32px;padding:0 10px" data-um2="${x.id}" data-d="-1">↑</button><button class="btn" style="min-height:32px;padding:0 10px" data-um2="${x.id}" data-d="1">↓</button></div>`}).join("")});
+  $("uiCards").innerHTML=h;uiTabsRender()}
 $("uiCol").addEventListener("click",e=>{const b=e.target.closest("[data-uc]");if(!b)return;const u=uiGet();u.c=b.dataset.uc;uiSet(u)});
 $("uiMode").addEventListener("click",e=>{const b=e.target.closest("[data-um]");if(!b)return;const u=uiGet();u.m=b.dataset.um;uiSet(u)});
 $("uiFs").addEventListener("click",e=>{const b=e.target.closest("[data-uf]");if(!b)return;const u=uiGet();u.f=+b.dataset.uf;uiSet(u)});
 $("uiCards").addEventListener("change",e=>{const f=e.target.closest("[data-uk]");if(!f)return;const u=uiGet();u.h=(u.h||[]).filter(x=>x!==f.dataset.uk);if(!f.checked)u.h.push(f.dataset.uk);try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiApply();toast(f.checked?"Karta u shfaq":"Karta u fsheh – e kthen nga «Pamja dhe menytë»")});
-$("uiAll").onclick=()=>{const u=uiGet();u.h=[];uiSet(u);toast("U shfaqën të gjitha kartat")};
+$("uiAll").onclick=()=>{const u=uiGet();u.h=[];u.o={};u.t=null;u.th=[];try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}location.reload()};
 
 /* Efekti i hapjes në telefonat që palosen (si iPhone Duo) */
 (function(){let w=innerWidth,tm=0;const wide=x=>x>=560;addEventListener("resize",()=>{const n=innerWidth;if(wide(n)!==wide(w)&&Math.abs(n-w)>120){document.body.classList.remove("bxUnf");void document.body.offsetWidth;document.body.classList.add("bxUnf");clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove("bxUnf"),650)}w=n})})();
+
+const UITN={B:"Buxheti",P:"Plane",K:"Paga",F:"Faturat",V:"Vetura",N:"Njësitë",I:"Info"};
+function uiTabsApply(u){const nav=document.querySelector("nav.tabs");if(!nav)return;const def=["B","P","K","F","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});
+  const th=(u.th||[]).filter(k=>k!=="B");o.forEach(k=>{const b=nav.querySelector(`[data-tab="${k}"]`);if(b){nav.appendChild(b);b.classList.toggle("uHide",th.includes(k))}});
+  nav.style.setProperty("--tabn",o.length-th.length);if(th.includes(typeof tab!=="undefined"?tab:"B")&&typeof showTab==="function")showTab("B")}
+function uiOrderApply(u){const O=u.o||{};Object.keys(O).forEach(pg=>{let prev=null;O[pg].forEach(id=>{const el=document.getElementById(id);if(!el||!el.closest("#"+pg))return;if(prev&&prev.parentElement===el.parentElement)prev.insertAdjacentElement("afterend",el);prev=el})})}
+function uiMove(id,d){const el=document.getElementById(id);if(!el)return;const pg=el.closest("main")&&el.closest("main").id;const sib=[...el.parentElement.children].filter(x=>x.matches("section.card[id]")&&!x.classList.contains("uHide")||x===el);const i=sib.indexOf(el),j=i+d;if(j<0||j>=sib.length)return;
+  if(d<0)sib[j].insertAdjacentElement("beforebegin",el);else sib[j].insertAdjacentElement("afterend",el);
+  const u=uiGet();u.o=u.o||{};u.o[pg]=[...document.querySelectorAll("#"+pg+" section.card[id]")].map(x=>x.id);try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiRender();const f=document.querySelector(`[data-um2="${id}"]`);if(f)f.focus()}
+function uiTabsRender(){const u=uiGet(),def=["B","P","K","F","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});const th=u.th||[];
+  $("uiTabs").innerHTML=o.map((k,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-ut="${k}"${th.includes(k)?"":" checked"}${k==="B"?" disabled":""}><span style="flex:1">${UITN[k]}</span><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="-1"${i===0?" disabled":""}>↑</button><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="1"${i===o.length-1?" disabled":""}>↓</button></div>`).join("")}
+$("uiTabs").addEventListener("click",e=>{const b=e.target.closest("[data-utm]");if(!b)return;const u=uiGet(),def=["B","P","K","F","V","N","I"],o=(u.t||def).slice();def.forEach(k=>{if(!o.includes(k))o.push(k)});const i=o.indexOf(b.dataset.utm),j=i+(+b.dataset.d);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];u.t=o;uiSet(u)});
+$("uiTabs").addEventListener("change",e=>{const f=e.target.closest("[data-ut]");if(!f)return;const u=uiGet();u.th=(u.th||[]).filter(k=>k!==f.dataset.ut);if(!f.checked)u.th.push(f.dataset.ut);uiSet(u)});
+$("uiCards").addEventListener("click",e=>{const b=e.target.closest("[data-um2]");if(!b)return;e.preventDefault();uiMove(b.dataset.um2,+b.dataset.d)});
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2015,7 +2030,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041842";
+<script>const APP_VER="202612041845";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
