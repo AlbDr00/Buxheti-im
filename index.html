@@ -1069,9 +1069,9 @@ function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeou
   document.querySelectorAll(".per button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   const[a,b]=range(view,ref);const tx=txIn(a,b).sort((x,y)=>y.d.localeCompare(x.d));
   const{i:inc,o:out,s:sav}=sums(tx),bal=inc-out-sav;
-  let shown=bal,hint="",baseI=inc;
+  let shown=bal,hint="",baseI=inc,baseS=sav;
   if(view==="d"||view==="w"){const md=view==="w"?new Date(Math.min(b-864e5,new Date(ref.getFullYear(),ref.getMonth()+1,0))):a;const ma=new Date(md.getFullYear(),md.getMonth(),1),me=new Date(md.getFullYear(),md.getMonth(),md.getDate()+1);
-    const ms=sums(txIn(ma,me));shown=ms.i-ms.o-ms.s;baseI=ms.i;$("ballab").textContent="Të mbetura në "+MONTHS[md.getMonth()].toLowerCase();
+    const ms=sums(txIn(ma,me));shown=ms.i-ms.o-ms.s;baseI=ms.i;if(view==="d")baseS=ms.s;$("ballab").textContent="Të mbetura në "+MONTHS[md.getMonth()].toLowerCase();
     const end=new Date(md.getFullYear(),md.getMonth()+1,0),left=Math.round((end-md)/864e5);
     hint=ms.i>0?`Nga ${eur(ms.i)} të ardhura këtë muaj${shown>0&&left>0?` · rreth ${eur(Math.floor(shown/left*100)/100)} në ditë për ${left} ditët që mbeten`:""}`:"Shto pagën (të ardhurat e muajit) që të shohësh sa të mbeten.";
     $("incL").textContent=view==="d"?"Të ardhura sot":"Të ardhura javën";$("expL").textContent=view==="d"?"Shpenzime sot":"Shpenzime javën"}
@@ -1083,7 +1083,9 @@ function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeou
   $("gbar").style.width=(p*100).toFixed(1)+"%";
   $("gtxt").textContent=!S.goal?"Prek këtu për të vendosur synimin e kursimit":p>=1?`Bravo! E arrite synimin e vitit: ${eur(saved)}`:`Kursyer në ${Y}: ${eur(saved)} nga ${eur(S.goal)} (${Math.round(p*100)}%)`;
   const fq=baseI>0?Math.max(0,Math.min(1,shown/baseI)):0;$("figSvg").innerHTML=fig(S.fig||"pig",fq,"");
-  $("figCap").innerHTML=baseI>0?`Kishe <b>${eur(baseI)}</b> (100%) · mbetur <b class="${shown<0?"neg":""}">${Math.round(Math.max(0,shown)/baseI*100)}%</b>`:"Shto pagën – figura tregon sa të kanë mbetur";
+  const pN={d:"këtë muaj",w:"këtë javë",m:"këtë muaj",y:"këtë vit"}[view],gP=S.goal>0?S.goal/({d:12,w:52,m:12,y:1}[view]):0,gN={d:"mujor",w:"javor",m:"mujor",y:"vjetor"}[view];
+  const svT=gP>0?`💰 Kursyer ${pN}: <b>${eur(baseS)}</b> · <b>${Math.round(Math.min(999,baseS/gP*100))}%</b> e synimit ${gN} (${eur(Math.round(gP))})`:baseS>0?`💰 Kursyer ${pN}: <b>${eur(baseS)}</b>`:`💰 S'ke kursyer ${pN} – shto te kategoria «Kursimet»`;
+  $("figCap").innerHTML=(baseI>0?`Kishe <b>${eur(baseI)}</b> (100%) · mbetur <b class="${shown<0?"neg":""}">${Math.round(Math.max(0,shown)/baseI*100)}%</b>`:"Shto pagën – figura tregon sa të kanë mbetur")+`<div style="margin-top:3px">${svT}</div>`;
   const fac=view==="y"?12:view==="m"?1:view==="w"?7/dim(a):1/dim(a);
   const rows=CATS.map(c=>{const sp=tx.filter(t=>t.type==="out"&&t.cat===c[0]).reduce((s,t)=>s+t.amt,0);return{c,sp,pl:(S.plans[c[0]]||0)*fac}}).filter(r=>r.sp>0||((view==="m"||view==="y")&&r.pl>0)).sort((x,y)=>y.sp-x.sp);
   const tot=CATS.reduce((s,c)=>s+(S.plans[c[0]]||0)*fac,0),totS=rows.reduce((s,r)=>s+r.sp,0);
@@ -2005,7 +2007,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=37";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=38";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2462,7 +2464,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612042020";
+<script>const APP_VER="202612042022";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

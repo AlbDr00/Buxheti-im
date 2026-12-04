@@ -1,5 +1,13 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["💰 Kursyer ", "💰 Saved ", "💰 Épargné ", "💰 Gespart "],
+["këtë muaj", "this month", "ce mois-ci", "diesen Monat"],
+["këtë javë", "this week", "cette semaine", "diese Woche"],
+["këtë vit", "this year", "cette année", "dieses Jahr"],
+[" e synimit ", " of the ", " de l'objectif ", " des "],
+["mujor", "monthly goal", "mensuel", "Monatsziels"],
+["javor", "weekly goal", "hebdomadaire", "Wochenziels"],
+["vjetor", "yearly goal", "annuel", "Jahresziels"],
 ["Kishe ", "You had ", "Vous aviez ", "Du hattest "],
 [" (100%) · mbetur ", " (100%) · left ", " (100%) · reste ", " (100%) · übrig "],
 ["Shto pagën – figura tregon sa të kanë mbetur", "Add your salary – the figure shows what is left", "Ajoutez le salaire – la figure montre ce qui reste", "Gehalt eintragen – die Figur zeigt, was übrig ist"],
