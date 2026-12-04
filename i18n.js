@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kishe ", "You had ", "Vous aviez ", "Du hattest "],
+[" (100%) · mbetur ", " (100%) · left ", " (100%) · reste ", " (100%) · übrig "],
+["Shto pagën – figura tregon sa të kanë mbetur", "Add your salary – the figure shows what is left", "Ajoutez le salaire – la figure montre ce qui reste", "Gehalt eintragen – die Figur zeigt, was übrig ist"],
 ["Artikuj", "Items", "Articles", "Artikel"],
 ["Mesatarja", "Average", "Moyenne", "Durchschnitt"],
 ["Më shtrenjtë / më lirë", "Pricier / cheaper", "Plus cher / moins cher", "Teurer / günstiger"],
