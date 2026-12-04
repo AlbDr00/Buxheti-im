@@ -1,5 +1,13 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["👤 Profili", "👤 Profile", "👤 Profil", "👤 Profil"],
+["⚙️ Cilësimet", "⚙️ Settings", "⚙️ Réglages", "⚙️ Einstellungen"],
+["🏛 Institucionet", "🏛 Institutions", "🏛 Institutions", "🏛 Behörden"],
+["Foto e profilit", "Profile photo", "Photo de profil", "Profilfoto"],
+["📷 Zgjidh foto", "📷 Choose photo", "📷 Choisir une photo", "📷 Foto wählen"],
+["✕ Hiqe foton", "✕ Remove photo", "✕ Retirer la photo", "✕ Foto entfernen"],
+["Fotoja u vendos", "Photo set", "Photo ajoutée", "Foto gesetzt"],
+["Fotoja u hoq", "Photo removed", "Photo retirée", "Foto entfernt"],
 ["📊 Grafikët", "📊 Charts", "📊 Graphiques", "📊 Diagramme"],
 ["Pamja", "Overview", "Aperçu", "Übersicht"],
 ["Kategoritë", "Categories", "Catégories", "Kategorien"],
