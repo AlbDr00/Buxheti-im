@@ -192,6 +192,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .arow.f input.nn{display:block}
 .hint{color:var(--mute);font-size:14px;text-align:center;padding:14px 0;border-top:1px dashed var(--line)}
 .chips button .ct{background:var(--gold);color:#2a1b2e;border-radius:99px;font-size:12px;font-weight:800;padding:0 6px;margin-left:2px}
+.chI{border-top:1px solid rgba(127,127,127,.2);padding:10px 0}.chI:first-child{border-top:0}.chBar{height:10px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:6px 0}.chBar i{display:block;height:100%;background:var(--pink)}.chBar.over i{background:#d9463b}.chW{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:6px 0}.chW button{min-height:32px;border-radius:8px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:inherit;font-size:13px}.chW button.on{background:var(--pink);color:#fff;border-color:transparent}.chW button.cur{outline:2px solid var(--pink)}
 </style>
 </head>
 <body>
@@ -477,6 +478,15 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <details class="am"><summary>Plani i pagesës muaj pas muaji</summary><div class="scroll" style="max-height:420px;overflow:auto"><table class="amt2" id="lTabM"></table></div></details>
       <details class="am"><summary>Përmbledhje sipas viteve</summary><div class="scroll"><table class="amt2" id="lTab"></table></div></details>
       <p class="note">Llogaritja është për këste të barabarta (si zakonisht në banka). Shuma e saktë mund të ndryshojë pak sipas bankës.</p>
+    </section>
+    <section class="card" id="chCard" style="grid-column:1/-1">
+      <h2>🎯 Sfidat e kursimit</h2><p class="sub">Zgjidh një sfidë. Ecuria llogaritet vetë nga shpenzimet që shënon.</p>
+      <div id="chBox"></div>
+    </section>
+    <section class="card" id="infCard" style="grid-column:1/-1">
+      <h2>📈 Inflacioni im</h2><p class="sub">Sa janë rritur ose ulur shpenzimet e tua mujore: 3 muajt e fundit krahasuar me 3 muajt para tyre.</p>
+      <div id="infBox"></div>
+      <p class="note">Ky nuk është inflacioni zyrtar – tregon si kanë ndryshuar shpenzimet e tua (çmimet + sa blen).</p>
     </section>
 </div></main>
 <main id="pgP" hidden><div class="cols">
@@ -878,7 +888,7 @@ const catOf=(t,c)=>(t==="in"?INC:CATS).find(x=>x[0]===c)||["?","Të tjera","#a5a
 const txIn=(a,b)=>{const A=ds(a),B=ds(b);return S.tx.filter(t=>t.d>=A&&t.d<B)};
 function sums(tx){let i=0,o=0,s=0;tx.forEach(t=>{if(t.type==="in")i+=t.amt;else if(t.cat==="kursim")s+=t.amt;else o+=t.amt});return{i,o,s}}
 const NAMES={d:["ditës","Dita"],w:["javës","Java"],m:["muajit","Muaji"],y:["vitit","Viti"]};
-function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeout(()=>{qRender();pwRender()});
+function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeout(()=>{qRender();pwRender();chRender();infRender()});
   $("mlab").textContent=label(view,ref);
   document.querySelectorAll(".per button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   const[a,b]=range(view,ref);const tx=txIn(a,b).sort((x,y)=>y.d.localeCompare(x.d));
@@ -1610,7 +1620,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1800,7 +1810,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=13";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=14";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -1877,6 +1887,46 @@ function gdAutoKick(){const c=gdCfg();if(!c||!c.auto||!gdTok||Date.now()>=gdExp-
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&gdTimer){clearTimeout(gdTimer);gdTimer=null;gdSave(false)}});
 $("icBtn").onclick=()=>{$("gdBox").hidden=true;$("icBox").hidden=!$("icBox").hidden};
 $("icSave").onclick=()=>$("bkSave").click();
+
+/* Sfidat e kursimit */
+const chCat=c=>(CATS.find(x=>x[0]===c)||[c,c])[1];
+const FIXC=["qira","fatura","net","kursim","pun_paga","biz_tatime","biz_mall","biz_lokali"];
+function chMonth(off){const d=new Date(today.getFullYear(),today.getMonth()+off,1);return ds(d).slice(0,7)}
+function chSpent(m,cat){return S.tx.filter(t=>t.type==="out"&&t.d.startsWith(m)&&(cat?t.cat===cat:t.cat!=="kursim")).reduce((a,t)=>a+t.amt,0)}
+function chRender(){const B=$("chBox");if(!B)return;const C=S.chal||{};let h="";
+  /* 52 javë */
+  if(C.w52){const st=new Date(C.w52.start+"T00:00"),cw=Math.min(52,Math.max(1,Math.floor((today-st)/864e5/7)+1)),dn=C.w52.done||[],sum=dn.reduce((a,b)=>a+b,0);
+    h+=`<div class="chI"><b>🗓️ Sfida 52 javë</b><p class="note">Java 1 kurse 1 €, java 2 kurse 2 € … java 52 kurse 52 €. Në fund: 1.378 €. Prek javën kur e ke kursyer – shtohet te Kursimet.</p>
+    <div class="chBar"><i style="width:${Math.round(sum/1378*100)}%"></i></div><p class="note"><b>${e2(sum)}</b> nga 1.378,00 € · tani je në javën ${cw}</p>
+    <div class="chW">${Array.from({length:52},(_,i)=>i+1).map(n=>`<button data-w52="${n}" class="${dn.includes(n)?"on":""}${n===cw?" cur":""}">${n}</button>`).join("")}</div>
+    <div class="links"><button data-chx="w52">✕ Ndërprite sfidën</button></div></div>`}
+  else h+=`<div class="chI"><b>🗓️ Sfida 52 javë</b><p class="note">Çdo javë kurse aq euro sa është numri i javës. Pas një viti: 1.378 €.</p><button class="btn" data-chs="w52">Fillo sot</button></div>`;
+  /* Ditë pa shpenzime */
+  if(C.ns){const m=ds(today).slice(0,7),D=today.getDate(),busy=new Set(S.tx.filter(t=>t.type==="out"&&t.d.startsWith(m)&&!FIXC.includes(t.cat)).map(t=>+t.d.slice(8,10)));let free=0,str=0;for(let d=1;d<=D;d++)if(!busy.has(d))free++;for(let d=D;d>=1&&!busy.has(d);d--)str++;
+    h+=`<div class="chI"><b>🚫 Ditë pa shpenzime</b><p class="note">Ditë kur s'ke blerë asgjë (qiraja, faturat dhe kursimet nuk numërohen).</p><div class="stats4"><div><span class="note">Këtë muaj</span><b>${free} / ${D} ditë</b></div><div><span class="note">Me radhë tani</span><b>${str} ditë</b></div><div><span class="note">Synimi</span><b>${C.ns.goal} ditë</b></div></div>
+    <div class="chBar"><i style="width:${Math.min(100,Math.round(free/C.ns.goal*100))}%"></i></div>${free>=C.ns.goal?'<p class="note">🎉 E arrite synimin për këtë muaj!</p>':""}<div class="links"><button data-chx="ns">✕ Ndërprite</button></div></div>`}
+  else h+=`<div class="chI"><b>🚫 Ditë pa shpenzime</b><p class="note">Sa ditë në muaj arrin të mos shpenzosh asgjë? Synimi: 8 ditë.</p><button class="btn" data-chs="ns">Fillo</button></div>`;
+  /* Ul një kategori */
+  if(C.cut){const last=chSpent(chMonth(-1),C.cut.cat),lim=Math.round(last*(1-C.cut.pct/100)*100)/100,now=chSpent(chMonth(0),C.cut.cat),p=lim>0?now/lim:0;
+    h+=`<div class="chI"><b>✂️ Më pak për: ${chCat(C.cut.cat)} (−${C.cut.pct}%)</b>${last>0?`<p class="note">Muajin e kaluar: ${e2(last)} → këtë muaj synimi: <b>${e2(lim)}</b></p><div class="chBar${p>1?" over":""}"><i style="width:${Math.min(100,Math.round(p*100))}%"></i></div><p class="note">Deri tani: <b>${e2(now)}</b> · ${p>1?"e ke tejkaluar me "+e2(now-lim):"të kanë mbetur "+e2(lim-now)}</p>`:'<p class="note">Muajin e kaluar s\'ke shënuar asgjë në këtë kategori – sfida fillon të llogaritet nga muaji i ardhshëm.</p>'}<div class="links"><button data-chx="cut">✕ Ndërprite</button></div></div>`}
+  else{const L=CATS.filter(c=>!FIXC.includes(c[0]));h+=`<div class="chI"><b>✂️ Shpenzo më pak për…</b><p class="note">Zgjidh një kategori dhe sa për qind më pak se muajin e kaluar.</p><div class="uin" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)"><select class="fld" id="chCat">${L.map(c=>`<option value="${c[0]}"${c[0]==="pune"?" selected":""}>${c[1]}</option>`).join("")}</select><select class="fld" id="chPct"><option value="10">−10%</option><option value="20" selected>−20%</option><option value="30">−30%</option></select></div><button class="btn" data-chs="cut" style="margin-top:6px">Fillo</button></div>`}
+  B.innerHTML=h}
+$("chBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.chal=S.chal||{};
+  if(b.dataset.chs){const k=b.dataset.chs;if(k==="w52")S.chal.w52={start:ds(today),done:[]};if(k==="ns")S.chal.ns={goal:8};if(k==="cut")S.chal.cut={cat:$("chCat").value,pct:+$("chPct").value};persist();chRender();toast("Sfida filloi – suksese!");return}
+  if(b.dataset.chx){const k=b.dataset.chx,old=S.chal[k];delete S.chal[k];persist();chRender();toast("Sfida u ndërpre",()=>{S.chal[k]=old;persist();chRender()});return}
+  if(b.dataset.w52){const n=+b.dataset.w52,W=S.chal.w52,id="w52-"+W.start+"-"+n;if(W.done.includes(n)){W.done=W.done.filter(x=>x!==n);S.tx=S.tx.filter(t=>t.id!==id);toast(`Java ${n} u hoq`)}else{W.done.push(n);S.tx.push({id,d:ds(today),type:"out",cat:"kursim",amt:n,note:`Sfida 52 javë – java ${n}`});toast(`+${e2(n)} te Kursimet`)}persist();render();chRender()}});
+/* Inflacioni im */
+function infRender(){const B=$("infBox");if(!B)return;const A=[-3,-2,-1].map(chMonth),P=[-6,-5,-4].map(chMonth);
+  const agg=ms=>{const o={};S.tx.filter(t=>t.type==="out"&&t.cat!=="kursim"&&ms.includes(t.d.slice(0,7))).forEach(t=>o[t.cat]=(o[t.cat]||0)+t.amt);return o};
+  const has=ms=>ms.filter(m=>S.tx.some(t=>t.type==="out"&&t.d.startsWith(m))).length;
+  if(has(P)<2||has(A)<2){B.innerHTML=`<p class="note">Duhen të paktën rreth 6 muaj shënime që të krahasohet. Vazhdo t'i shënosh shpenzimet – llogaritja shfaqet vetë.</p>`;return}
+  const a=agg(A),p=agg(P),cats=[...new Set([...Object.keys(a),...Object.keys(p)])].map(c=>({c,n:(a[c]||0)/3,o:(p[c]||0)/3})).filter(r=>r.n>=1||r.o>=1).sort((x,y)=>y.n-x.n);
+  const tn=cats.reduce((s,r)=>s+r.n,0),to=cats.reduce((s,r)=>s+r.o,0),pc=(n,o)=>o>0?(n-o)/o*100:null,f=v=>v==null?"e re":(v>0?"+":"")+v.toFixed(1).replace(".",",")+"%",col=v=>v==null?"":v>0?"color:#d9463b":"color:#3f9a6b";const T=pc(tn,to);
+  B.innerHTML=`<div class="stats4"><div><span class="note">Mesatarja më parë</span><b>${e2(to)}/muaj</b></div><div><span class="note">Mesatarja tani</span><b>${e2(tn)}/muaj</b></div><div><span class="note">Inflacioni yt</span><b style="${col(T)}">${f(T)}</b></div></div>
+  <div class="scroll"><table class="amt2"><tr><th>Kategoria</th><th>Më parë</th><th>Tani</th><th>Ndryshimi</th></tr>${cats.map(r=>{const v=pc(r.n,r.o);return`<tr><td>${chCat(r.c)}</td><td>${e2(r.o)}</td><td>${e2(r.n)}</td><td style="${col(v)}">${f(v)}</td></tr>`}).join("")}</table></div>
+  <p class="note">Periudhat: ${P[0]} – ${P[2]} krahasuar me ${A[0]} – ${A[2]} (mesatare mujore).</p>`}
+/* Shkurtesa nga ikona: ?shto=1 */
+function shortcutGo(){if(!/[?&]shto=1/.test(location.search))return;try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(()=>{if(typeof showTab==="function")showTab("B");const q=$("qAmt");if(q){q.scrollIntoView({block:"center"});q.focus()}},300)}
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -1898,7 +1948,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612031201";
+<script>const APP_VER="202612041832";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
