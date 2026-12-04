@@ -410,6 +410,26 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
   </div>
 </main>
 <main id="pgK" hidden><div class="cols">
+    <section class="card bzOnly" id="bzCalc" style="grid-column:1/-1" hidden>
+      <h2>💼 Kalkulime për biznes</h2><p class="sub">TVSH, marzha, pika e barazimit dhe amortizimi.</p>
+      <div class="seg" id="bzT"><button data-bz="vat" class="on">TVSH</button><button data-bz="mar">Marzha</button><button data-bz="be">Barazimi</button><button data-bz="dep">Amortizimi</button></div>
+      <div id="bzBox" style="margin-top:8px"></div>
+    </section>
+    <section class="card bzOnly" id="bzHR" style="grid-column:1/-1" hidden>
+      <h2>👥 HR – pagat dhe orët</h2><p class="sub">Sa i kushton biznesit një punëtor, orët shtesë dhe pushimi vjetor.</p>
+      <div class="seg" id="hrT"><button data-hr="pay" class="on">Paga</button><button data-hr="ot">Orët shtesë</button><button data-hr="lv">Pushimi</button></div>
+      <div id="hrBox" style="margin-top:8px"></div>
+    </section>
+    <section class="card bzOnly" id="bzReg" style="grid-column:1/-1" hidden>
+      <h2>📒 Regjistrat</h2><p class="sub">Arka e ditës, faturat e lëshuara dhe stoku.</p>
+      <div class="seg" id="rgT"><button data-rg="cash" class="on">Arka</button><button data-rg="inv">Faturat</button><button data-rg="stk">Stoku</button></div>
+      <div id="rgBox" style="margin-top:8px"></div>
+    </section>
+    <section class="card bzOnly" id="bzAtk" style="grid-column:1/-1" hidden>
+      <h2>🏛️ Afatet në ATK</h2><p class="sub">Afatet e ardhshme për deklarim dhe pagesë.</p>
+      <div id="atkBox"></div>
+      <p class="note">Afatet e përgjithshme sipas ATK-së. Kontrollo gjithmonë në edeklarimi.atk-ks.org ose me kontabilistin – mund të ndryshojnë dhe kur afati bie në ditë pushimi kalon në ditën e parë të punës.</p>
+    </section>
     <section class="card" id="k_kalkulatori_i_pages" style="grid-column:1/-1">
       <h2>Kalkulatori i pagës</h2><p class="sub">Trusti 5% + 5% dhe tatimi në paga: 0% deri 250 €, 8% për 250–450 €, 10% mbi 450 € (në muaj).</p>
       <div class="seg" id="sMode"><button data-sm="g" class="on">Bruto → Neto</button><button data-sm="n">Neto → Bruto</button></div>
@@ -909,7 +929,7 @@ const catOf=(t,c)=>(t==="in"?INC:CATS).find(x=>x[0]===c)||["?","Të tjera","#a5a
 const txIn=(a,b)=>{const A=ds(a),B=ds(b);return S.tx.filter(t=>t.d>=A&&t.d<B)};
 function sums(tx){let i=0,o=0,s=0;tx.forEach(t=>{if(t.type==="in")i+=t.amt;else if(t.cat==="kursim")s+=t.amt;else o+=t.amt});return{i,o,s}}
 const NAMES={d:["ditës","Dita"],w:["javës","Java"],m:["muajit","Muaji"],y:["vitit","Viti"]};
-function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeout(()=>{qRender();pwRender();chRender();infRender()});
+function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeout(()=>{qRender();pwRender();chRender();infRender();if((S.prof||"fam")==="biz"&&rgTab==="cash"&&!$("rgBox").contains(document.activeElement))rgRender()});
   $("mlab").textContent=label(view,ref);
   document.querySelectorAll(".per button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   const[a,b]=range(view,ref);const tx=txIn(a,b).sort((x,y)=>y.d.localeCompare(x.d));
@@ -1641,7 +1661,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();uiApply();uiRender();chRender();infRender();shortcutGo()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();bzInit();uiApply();uiRender();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1831,7 +1851,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=17";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=18";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -1984,7 +2004,7 @@ function uiRender(){const u=uiGet(),H=u.h||[];
   $("uiCol").innerHTML=Object.entries(UIP).map(([k,v])=>`<button class="uiDot${(u.c||"pink")===k?" on":""}" data-uc="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:linear-gradient(135deg,${v[1]} 50%,${v[3]} 50%)"></button>`).join("");
   document.querySelectorAll("#uiMode [data-um]").forEach(b=>b.classList.toggle("on",b.dataset.um===(u.m||"")));
   document.querySelectorAll("#uiFs [data-uf]").forEach(b=>b.classList.toggle("on",+b.dataset.uf===(+u.f||1)));
-  let h="";Object.entries(UIPG).forEach(([pg,nm])=>{const L=[...document.querySelectorAll("#"+pg+" section.card[id]")].filter(x=>!UIX.includes(x.id));if(!L.length)return;
+  let h="";Object.entries(UIPG).forEach(([pg,nm])=>{const L=[...document.querySelectorAll("#"+pg+" section.card[id]")].filter(x=>!UIX.includes(x.id)&&!(x.hidden&&x.classList.contains("bzOnly")));if(!L.length)return;
     h+=`<p class="note" style="margin:10px 0 2px"><b>${nm}</b></p>`+L.map(x=>{const t=(x.querySelector("h2")||{}).textContent||x.id;return`<div style="display:flex;gap:6px;align-items:center;padding:3px 0"><label style="display:flex;gap:8px;align-items:center;flex:1;min-width:0"><input type="checkbox" data-uk="${x.id}"${H.includes(x.id)?"":" checked"}> <span style="overflow:hidden;text-overflow:ellipsis">${esc(t.trim())}</span></label><button class="btn" style="min-height:32px;padding:0 10px" data-um2="${x.id}" data-d="-1">↑</button><button class="btn" style="min-height:32px;padding:0 10px" data-um2="${x.id}" data-d="1">↓</button></div>`}).join("")});
   $("uiCards").innerHTML=h;uiTabsRender()}
 $("uiCol").addEventListener("click",e=>{const b=e.target.closest("[data-uc]");if(!b)return;const u=uiGet();u.c=b.dataset.uc;uiSet(u)});
@@ -2009,6 +2029,71 @@ function uiTabsRender(){const u=uiGet(),def=["B","P","K","F","V","N","I"],o=(u.t
 $("uiTabs").addEventListener("click",e=>{const b=e.target.closest("[data-utm]");if(!b)return;const u=uiGet(),def=["B","P","K","F","V","N","I"],o=(u.t||def).slice();def.forEach(k=>{if(!o.includes(k))o.push(k)});const i=o.indexOf(b.dataset.utm),j=i+(+b.dataset.d);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];u.t=o;uiSet(u)});
 $("uiTabs").addEventListener("change",e=>{const f=e.target.closest("[data-ut]");if(!f)return;const u=uiGet();u.th=(u.th||[]).filter(k=>k!==f.dataset.ut);if(!f.checked)u.th.push(f.dataset.ut);uiSet(u)});
 $("uiCards").addEventListener("click",e=>{const b=e.target.closest("[data-um2]");if(!b)return;e.preventDefault();uiMove(b.dataset.um2,+b.dataset.d)});
+
+/* ===== Biznesi ===== */
+const bzN=v=>{const n=num(v);return isNaN(n)?0:n};
+const bzF=(id,lab,ph,v)=>`<div><label for="${id}">${lab}</label><input class="fld" id="${id}" inputmode="decimal" placeholder="${ph}" value="${v!=null&&v!==""?String(v).replace(".",","):""}"></div>`;
+const bzS=a=>`<div class="stats4">${a.map(x=>`<div><span class="note">${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>`;
+let bzTab="vat",hrTab="pay",rgTab="cash";
+function bzSave(k,ids){S.bz=S.bz||{};S.bz[k]=S.bz[k]||{};ids.forEach(i=>S.bz[k][i]=$(i).value);persist()}
+function bzRender(){const V=(S.bz||{})[bzTab]||{},B=$("bzBox");let h="";
+  if(bzTab==="vat")h=`<div class="seg" id="vR"><button data-v="18" class="${(V.r||"18")==="18"?"on":""}">18%</button><button data-v="8" class="${V.r==="8"?"on":""}">8%</button></div><div class="uin" style="margin-top:6px">${bzF("vA","Shuma (€)","100",V.vA)}<div><label for="vM">Shuma është</label><select class="fld" id="vM"><option value="n"${V.vM!=="g"?" selected":""}>pa TVSH</option><option value="g"${V.vM==="g"?" selected":""}>me TVSH</option></select></div></div><div id="vO"></div>`;
+  if(bzTab==="mar")h=`<div class="uin">${bzF("mC","Kosto (€ pa TVSH)","10",V.mC)}${bzF("mP","Çmimi i shitjes pa TVSH (€)","15",V.mP)}</div><div class="uin">${bzF("mM","…ose marzha që do (%)","30",V.mM)}<div></div></div><div id="mO"></div>`;
+  if(bzTab==="be")h=`<div class="uin">${bzF("bF","Shpenzimet fikse në muaj (€)","2000",V.bF)}${bzF("bP","Çmimi për njësi (€)","5",V.bP)}</div><div class="uin">${bzF("bV","Kosto për njësi (€)","2",V.bV)}${bzF("bD","Ditë pune në muaj","26",V.bD)}</div><div id="bO"></div>`;
+  if(bzTab==="dep")h=`<div class="uin">${bzF("dA","Vlera e pajisjes (€)","10000",V.dA)}${bzF("dY","Vite përdorimi","5",V.dY)}</div><div class="uin">${bzF("dR","Vlera në fund (€)","0",V.dR)}<div></div></div><div id="dO"></div>`;
+  B.innerHTML=h;bzCalcRun()}
+function bzCalcRun(){const V=(S.bz||{})[bzTab]||{};
+  if(bzTab==="vat"){const r=+(V.r||18)/100,a=bzN($("vA").value),g=$("vM").value==="g";const net=g?a/(1+r):a,vat=net*r;$("vO").innerHTML=bzS([["Pa TVSH",e2(net)],["TVSH "+(r*100)+"%",e2(vat)],["Me TVSH",e2(net+vat)]])}
+  if(bzTab==="mar"){const c=bzN($("mC").value);let p=bzN($("mP").value);const m=bzN($("mM").value);if(!p&&m>0&&m<100)p=c/(1-m/100);
+    $("mO").innerHTML=c>0&&p>0?bzS([["Çmimi pa TVSH",e2(p)],["Me TVSH 18%",e2(p*1.18)],["Fitimi për copë",e2(p-c)],["Marzha",((p-c)/p*100).toFixed(1).replace(".",",")+"%"],["Ngritja (markup)",((p-c)/c*100).toFixed(1).replace(".",",")+"%"]])+'<p class="note">Marzha = fitimi / çmimi. Ngritja = fitimi / kosto.</p>':'<p class="note">Shkruaj koston dhe çmimin, ose koston dhe marzhën që do.</p>'}
+  if(bzTab==="be"){const f=bzN($("bF").value),p=bzN($("bP").value),v=bzN($("bV").value),d=bzN($("bD").value)||26,cm=p-v;
+    $("bO").innerHTML=f>0&&cm>0?bzS([["Duhet të shesësh",Math.ceil(f/cm).toLocaleString("de-DE")+" copë/muaj"],["Në ditë",Math.ceil(f/cm/d)+" copë"],["Qarkullimi",e2(f/cm*p)+"/muaj"]])+`<p class="note">Mbi këtë fillon fitimi: çdo copë shtesë sjell ${e2(cm)}.</p>`:'<p class="note">'+(f>0&&p>0&&cm<=0?"Çmimi duhet të jetë më i madh se kosto për njësi.":"Shkruaj shpenzimet fikse, çmimin dhe koston për njësi.")+"</p>"}
+  if(bzTab==="dep"){const a=bzN($("dA").value),y=Math.round(bzN($("dY").value)),r=bzN($("dR").value);if(a>0&&y>0&&a>r){const py=(a-r)/y;let rows="",bv=a;for(let i=1;i<=Math.min(y,40);i++){bv-=py;rows+=`<tr><td>${i}</td><td>${e2(py)}</td><td>${e2(Math.max(r,bv))}</td></tr>`}
+    $("dO").innerHTML=bzS([["Në vit",e2(py)],["Në muaj",e2(py/12)],["Norma",(100/y).toFixed(1).replace(".",",")+"%"]])+`<div class="scroll"><table class="amt2"><tr><th>Viti</th><th>Amortizimi</th><th>Vlera e mbetur</th></tr>${rows}</table></div><p class="note">Metoda lineare. Normat tatimore të lejuara sipas llojit të pasurisë i cakton ligji – pyet kontabilistin.</p>`}else $("dO").innerHTML='<p class="note">Shkruaj vlerën dhe vitet e përdorimit.</p>'}}
+$("bzT").addEventListener("click",e=>{const b=e.target.closest("[data-bz]");if(!b)return;bzTab=b.dataset.bz;document.querySelectorAll("#bzT button").forEach(x=>x.classList.toggle("on",x===b));bzRender()});
+$("bzBox").addEventListener("input",e=>{if(!e.target.id)return;bzSave(bzTab,[...$("bzBox").querySelectorAll("input,select")].map(x=>x.id));bzCalcRun()});
+$("bzBox").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;S.bz=S.bz||{};S.bz.vat=S.bz.vat||{};S.bz.vat.r=b.dataset.v;persist();bzRender()});
+/* HR */
+const OTR=[["ot","Jashtë orarit",30],["nt","Natën",30],["we","Fundjavë",50],["hd","Festa zyrtare",50]];
+function hrRender(){const V=(S.bz||{})["hr_"+hrTab]||{},B=$("hrBox");let h="";
+  if(hrTab==="pay")h=`<div class="uin">${bzF("hG","Paga bruto (€/muaj)","600",V.hG)}${bzF("hN","Punëtorë me këtë pagë","1",V.hN)}</div><div id="hO"></div>`;
+  if(hrTab==="ot")h=`<div class="uin">${bzF("oG","Paga bruto (€/muaj)","600",V.oG)}${bzF("oH","Orë në javë","40",V.oH)}</div><div class="uin">${OTR.map(r=>bzF("o_"+r[0],r[1]+" (orë, +"+r[2]+"%)","0",V["o_"+r[0]])).join("")}</div><div id="oO"></div>`;
+  if(hrTab==="lv")h=`<div class="uin">${bzF("lY","Vite përvojë pune","0",V.lY)}${bzF("lU","Ditë të shfrytëzuara këtë vit","0",V.lU)}</div><div id="lO"></div>`;
+  B.innerHTML=h;hrRun()}
+function hrRun(){
+  if(hrTab==="pay"){const g=bzN($("hG").value),n=bzN($("hN").value)||1;if(g>0){const r=g2n(g);$("hO").innerHTML=bzS([["Neto për punëtorin",e2(r.net)],["Tatimi në pagë",e2(r.tax)],["Trusti 5% + 5%",e2(r.pen+r.emp)],["Kosto për biznesin",e2(r.cost)]])+(n>1?bzS([[`Për ${n} punëtorë/muaj`,e2(r.cost*n)],["Në vit",e2(r.cost*n*12)]]):`<p class="note">Në vit: <b>${e2(r.cost*12)}</b>. Tatimi dhe Trusti deklarohen dhe paguhen në ATK deri më 15 të muajit pasues.</p>`)}else $("hO").innerHTML=""}
+  if(hrTab==="ot"){const g=bzN($("oG").value),wh=bzN($("oH").value)||40;if(g>0){const hr=g/(wh*52/12);let tot=0,rows="";OTR.forEach(r=>{const h=bzN($("o_"+r[0]).value);if(h>0){const v=h*hr*(1+r[2]/100);tot+=v;rows+=`<tr><td>${r[1]}</td><td>${nfmt(h)}</td><td>${e2(hr*(1+r[2]/100))}</td><td>${e2(v)}</td></tr>`}});
+    $("oO").innerHTML=bzS([["Ora e rregullt",e2(hr)],["Shtesë gjithsej (bruto)",e2(tot)]])+(rows?`<div class="scroll"><table class="amt2"><tr><th>Lloji</th><th>Orë</th><th>€/orë</th><th>Gjithsej</th></tr>${rows}</table></div>`:"")+'<p class="note">Sipas nenit 56 të Ligjit të Punës: +30% jashtë orarit dhe natën, +50% fundjavë dhe festa. Orari i plotë: 40 orë në javë. Shuma është bruto – i nënshtrohet tatimit dhe Trustit.</p>'}else $("oO").innerHTML=""}
+  if(hrTab==="lv"){const y=bzN($("lY").value),u=bzN($("lU").value),d=20+Math.floor(y/5);$("lO").innerHTML=bzS([["Të drejtë",d+" ditë pune"],["Të shfrytëzuara",u+" ditë"],["Të mbetura",Math.max(0,d-u)+" ditë"]])+'<p class="note">Minimumi ligjor: 4 javë (20 ditë pune) + 1 ditë për çdo 5 vjet përvojë. Kontrata ose kontrata kolektive mund të japë më shumë.</p>'}}
+$("hrT").addEventListener("click",e=>{const b=e.target.closest("[data-hr]");if(!b)return;hrTab=b.dataset.hr;document.querySelectorAll("#hrT button").forEach(x=>x.classList.toggle("on",x===b));hrRender()});
+$("hrBox").addEventListener("input",()=>{bzSave("hr_"+hrTab,[...$("hrBox").querySelectorAll("input")].map(x=>x.id));hrRun()});
+/* Regjistrat */
+function rgRender(){const B=$("rgBox"),R=S.reg=S.reg||{inv:[],stk:[],cash:{}};R.inv=R.inv||[];R.stk=R.stk||[];R.cash=R.cash||{};const td=ds(today);
+  if(rgTab==="cash"){const T=S.tx.filter(t=>t.d===td),i=T.filter(t=>t.type==="in").reduce((a,t)=>a+t.amt,0),o=T.filter(t=>t.type==="out").reduce((a,t)=>a+t.amt,0),c=R.cash[td]||{},op=bzN(c.o),exp=op+i-o,ac=c.a!=null&&c.a!==""?bzN(c.a):null;
+    B.innerHTML=`<div class="uin">${bzF("cO","Paratë në arkë në mëngjes (€)","0",c.o)}${bzF("cA","Numërimi në mbrëmje (€)","",c.a)}</div>`+bzS([["Hyrje sot",e2(i)],["Dalje sot",e2(o)],["Duhet të jenë",e2(exp)]])+(ac!=null?`<p class="note" style="font-weight:800;color:${Math.abs(ac-exp)<.01?"var(--ok)":"var(--red)"}">${Math.abs(ac-exp)<.01?"✔ Arka përputhet":(ac>exp?"Tepricë ":"Mungesë ")+e2(Math.abs(ac-exp))}</p>`:"")+'<p class="note">Hyrjet dhe daljet merren nga lëvizjet e sotme të shënuara te Buxheti.</p>'}
+  if(rgTab==="inv"){const L=R.inv.slice().sort((a,b)=>(a.p-b.p)||b.d.localeCompare(a.d)),un=R.inv.filter(x=>!x.p),ov=un.filter(x=>x.due&&x.due<td);
+    B.innerHTML=`<div class="uin">${bzF("iC","Klienti","p.sh. Market X","")}${bzF("iA","Shuma me TVSH (€)","0","")}</div><div class="uin"><div><label for="iD">Data</label><input class="fld" id="iD" type="date" value="${td}"></div><div><label for="iDu">Afati i pagesës</label><input class="fld" id="iDu" type="date"></div></div><button class="btn p" id="iAdd" style="width:100%;margin-top:6px">+ Shto faturën</button>`+bzS([["Pa paguar",e2(un.reduce((a,x)=>a+x.a,0))],["Me vonesë",ov.length+" fatura"]])+
+    (L.length?`<div class="scroll"><table class="amt2"><tr><th>Klienti</th><th>Shuma</th><th>Afati</th><th></th></tr>${L.map(x=>`<tr><td>${esc(x.c)}<br><small class="note">${x.d}</small></td><td>${e2(x.a)}</td><td style="${!x.p&&x.due&&x.due<td?"color:var(--red);font-weight:800":""}">${x.due||"–"}</td><td>${x.p?"✔ Paguar":`<button class="btn" data-ip="${x.id}" style="min-height:32px;padding:0 8px">Paguar</button>`} <button class="btn" data-id2="${x.id}" style="min-height:32px;padding:0 8px" aria-label="Fshij">✕</button></td></tr>`).join("")}</table></div>`:'<p class="note">Ende s\'ke fatura.</p>')+'<p class="note">Kur shënon «Paguar», shuma shtohet vetë si hyrje («Shitjet») te Buxheti.</p>'}
+  if(rgTab==="stk"){const v=R.stk.reduce((a,x)=>a+x.q*x.c,0),low=R.stk.filter(x=>x.m>0&&x.q<=x.m);
+    B.innerHTML=`<div class="uin">${bzF("sN","Artikulli","p.sh. Ujë 0,5 l","")}${bzF("sQ","Sasia","0","")}</div><div class="uin">${bzF("sC","Kosto për copë (€)","0","")}${bzF("sM","Paralajmëro nën","0","")}</div><button class="btn p" id="sAdd" style="width:100%;margin-top:6px">+ Shto artikullin</button>`+bzS([["Artikuj",R.stk.length],["Vlera e stokut",e2(v)],["Për t'u porositur",low.length]])+
+    (R.stk.length?`<div class="scroll"><table class="amt2"><tr><th>Artikulli</th><th>Sasia</th><th>Vlera</th><th></th></tr>${R.stk.map(x=>`<tr><td style="${x.m>0&&x.q<=x.m?"color:var(--red);font-weight:800":""}">${esc(x.n)}${x.m>0&&x.q<=x.m?" ⚠️":""}</td><td style="white-space:nowrap"><button class="btn" data-sq="${x.id}" data-d="-1" style="min-height:32px;padding:0 10px">−</button> ${nfmt(x.q)} <button class="btn" data-sq="${x.id}" data-d="1" style="min-height:32px;padding:0 10px">+</button></td><td>${e2(x.q*x.c)}</td><td><button class="btn" data-sd="${x.id}" style="min-height:32px;padding:0 8px" aria-label="Fshij">✕</button></td></tr>`).join("")}</table></div>`:'<p class="note">Ende s\'ke artikuj.</p>')}}
+$("rgT").addEventListener("click",e=>{const b=e.target.closest("[data-rg]");if(!b)return;rgTab=b.dataset.rg;document.querySelectorAll("#rgT button").forEach(x=>x.classList.toggle("on",x===b));rgRender()});
+$("rgBox").addEventListener("change",e=>{if(rgTab!=="cash"||!["cO","cA"].includes(e.target.id))return;const td=ds(today);S.reg.cash[td]={o:$("cO").value,a:$("cA").value};const ks=Object.keys(S.reg.cash).sort();while(ks.length>60)delete S.reg.cash[ks.shift()];persist();rgRender()});
+$("rgBox").addEventListener("click",e=>{const R=S.reg,b=e.target.closest("button");if(!b)return;const nid=()=>Date.now().toString(36);
+  if(b.id==="iAdd"){const c=$("iC").value.trim(),a=bzN($("iA").value);if(!c||!(a>0)){toast("Shkruaj klientin dhe shumën");return}R.inv.push({id:nid(),c,a:Math.round(a*100)/100,d:$("iD").value||ds(today),due:$("iDu").value,p:0});persist();rgRender();toast("Fatura u shtua")}
+  if(b.dataset.ip){const x=R.inv.find(v=>v.id===b.dataset.ip);if(!x)return;x.p=1;const id=x.id+"inv";S.tx.push({id,d:ds(today),type:"in",cat:INC.find(c=>c[0]==="biz_shitje")?"biz_shitje":"tjera",amt:x.a,note:"Fatura – "+x.c});persist();render();rgRender();toast(`+${e2(x.a)} te hyrjet`,()=>{x.p=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();rgRender()})}
+  if(b.dataset.id2){const i=R.inv.findIndex(v=>v.id===b.dataset.id2);if(i<0)return;const[rm]=R.inv.splice(i,1);persist();rgRender();toast("Fatura u fshi",()=>{R.inv.push(rm);persist();rgRender()})}
+  if(b.id==="sAdd"){const n=$("sN").value.trim();if(!n){toast("Shkruaj emrin e artikullit");return}R.stk.push({id:nid(),n,q:bzN($("sQ").value),c:bzN($("sC").value),m:bzN($("sM").value)});persist();rgRender()}
+  if(b.dataset.sq){const x=R.stk.find(v=>v.id===b.dataset.sq);if(!x)return;x.q=Math.max(0,x.q+(+b.dataset.d));persist();rgRender()}
+  if(b.dataset.sd){const i=R.stk.findIndex(v=>v.id===b.dataset.sd);if(i<0)return;const[rm]=R.stk.splice(i,1);persist();rgRender();toast("Artikulli u fshi",()=>{R.stk.push(rm);persist();rgRender()})}});
+/* ATK */
+function atkRender(){const L=[],y=today.getFullYear(),m=today.getMonth(),add=(d,t)=>{if(d>=new Date(today.getFullYear(),today.getMonth(),today.getDate()))L.push([d,t])};
+  for(let k=0;k<3;k++){const pm=new Date(y,m+k-1,1),mn=["janar","shkurt","mars","prill","maj","qershor","korrik","gusht","shtator","tetor","nëntor","dhjetor"][pm.getMonth()];add(new Date(y,m+k,15),`Tatimi në paga dhe Trusti për ${mn}`);add(new Date(y,m+k,20),`TVSH për ${mn} (për të regjistruarit në TVSH)`)}
+  [[0,"I"],[3,"II"],[6,"III"],[9,"IV"]].forEach(([qm,q])=>{for(const yy of[y,y+1]){const d=new Date(yy,qm+3,15);add(d,`Kësti tremujor (tremujori ${q} ${yy}) – biznese të vogla`)}});
+  add(new Date(y,2,31),"Deklarata vjetore për vitin "+(y-1));add(new Date(y+1,2,31),"Deklarata vjetore për vitin "+y);
+  L.sort((a,b)=>a[0]-b[0]);const T=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  $("atkBox").innerHTML=`<div class="scroll"><table class="amt2"><tr><th>Data</th><th>Çka</th><th>Edhe</th></tr>${L.slice(0,7).map(([d,t])=>{const n=Math.round((d-T)/864e5);return`<tr><td style="white-space:nowrap">${d.toLocaleDateString("de-DE")}</td><td>${t}</td><td style="${n<=3?"color:var(--red);font-weight:800":""}">${n===0?"sot":n+" ditë"}</td></tr>`}).join("")}</table></div>`}
+function bzInit(){const biz=(S.prof||"fam")==="biz";document.querySelectorAll(".bzOnly").forEach(x=>x.hidden=!biz);if(!biz)return;bzRender();hrRender();rgRender();atkRender()}
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2030,7 +2115,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041845";
+<script>const APP_VER="202612041847";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
