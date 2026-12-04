@@ -700,6 +700,7 @@ html.scr.tabB .bxMini{display:grid}:root[data-theme=light] .bxMini{color:var(--i
         <div class="uin"><div><label for="me_ku">Nr. i konsumatorit – uji</label><input class="fld" id="me_ku" maxlength="30"></div><div><label for="me_kr">Nr. i konsumatorit – rryma</label><input class="fld" id="me_kr" maxlength="30"></div></div>
         <div class="uin"><div><label for="me_v">Targat e veturës</label><input class="fld" id="me_v" maxlength="15"></div><div></div></div>
         <div class="uin"><div><label for="me_xn">Kontakti në rast emergjence</label><input class="fld" id="me_xn" maxlength="40" placeholder="Emri"></div><div><label for="me_xt">Telefoni i tij/saj</label><input class="fld" id="me_xt" inputmode="tel" maxlength="20"></div></div>
+        <button class="btn p" id="meSave" style="width:100%;margin-top:10px;min-height:50px">💾 Ruaj profilin</button>
         <div class="links"><button id="meDel">🗑 Fshije profilin</button></div>
         <p class="note">Profili ruhet vetëm në këtë pajisje dhe përfshihet në kopjen rezervë që e bën ti. Nuk dërgohet askund.</p>
       </details>
@@ -1892,7 +1893,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=21";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=22";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2153,9 +2154,9 @@ $("wlDim").addEventListener("input",()=>{const u=uiGet();u.wd=+$("wlDim").value/
 const MEF=["n","k","t","e","a","ku","kr","v","xn","xt"];
 function meKom(){const g=INST.find(x=>/Komunat/.test(x[0]));return g?g[1]:[]}
 function meRender(){const M=S.me||{},has=MEF.some(k=>M[k]);
-  if(!$("me_k").options.length)$("me_k").innerHTML='<option value="">– zgjidh –</option>'+meKom().map(x=>{const n=x[0].replace(/^Komuna e /,"");return`<option value="${esc(n)}">${esc(n)}</option>`}).join("");
+  if(!$("me_k").options.length)$("me_k").innerHTML='<option value="">– zgjidh –</option>'+meKom().map(x=>{const n=x[0]==="Komuna e Ferizajt"?"Ferizaj":x[0].replace(/^Komuna e /,"");return`<option value="${esc(n)}">${esc(n)}</option>`}).join("");
   MEF.forEach(k=>{const f=$("me_"+k);if(f&&document.activeElement!==f)f.value=M[k]||""});
-  if(!has){$("meView").innerHTML='<p class="note">Ende s\'ke profil. Hape «Plotëso profilin» më poshtë.</p>';return}
+  if(!has){$("meView").innerHTML='<p class="note">Ende s\'ke profil. Hape «Plotëso profilin» më poshtë, shkruaj të dhënat dhe shtyp «Ruaj profilin».</p>';return}
   const row=(l,v,act)=>v?`<div style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)"><span class="note" style="min-width:110px">${l}</span><b style="flex:1;overflow-wrap:anywhere">${esc(v)}</b>${act||""}</div>`:"";
   const cp=v=>`<button class="btn" data-mecp="${esc(v)}" style="min-height:32px;padding:0 10px">Kopjo</button>`;
   let h=(M.n?`<p style="font-size:1.25em;font-weight:800;margin:0 0 6px">${esc(M.n)}</p>`:"")+row("Komuna",M.k)+row("Adresa",M.a)+row("Telefoni",M.t)+row("E-mail",M.e)+row("Konsumatori – uji",M.ku,cp(M.ku))+row("Konsumatori – rryma",M.kr,cp(M.kr))+row("Targat",M.v,cp(M.v))+(M.xn||M.xt?row("Emergjenca",[M.xn,M.xt].filter(Boolean).join(" · "),M.xt?`<a class="btn" href="tel:${esc(M.xt.replace(/[^+\d]/g,""))}" style="min-height:32px;padding:0 10px;text-decoration:none">📞</a>`:""):"");
@@ -2177,6 +2178,8 @@ function miniRender(){const el=$("bxMini");if(!el)return;const t0=new Date(today
   const ms=sums(txIn(ma,me)),ts=sums(txIn(t0,me)),left=ms.i-ms.o-ms.s,end=new Date(t0.getFullYear(),t0.getMonth()+1,0),dl=Math.max(1,Math.round((end-t0)/864e5)+1),pd=left>0?Math.floor(left/dl*100)/100:0;
   el.innerHTML=`<div><small>Shpenzime sot</small><b>${e2(ts.o)}</b></div><div><small>Mund të shpenzosh në ditë</small><b class="${left>0?"":"neg"}">${ms.i>0?e2(pd):"–"}</b></div><div><small>Të mbetura në muaj</small><b class="${left>=0?"":"neg"}">${ms.i>0?e2(left):"–"}</b></div>`}
 $("wlA").addEventListener("input",()=>{const u=uiGet();u.wa=+$("wlA").value;try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}document.documentElement.style.setProperty("--wa",u.wa+"%")});
+$("meSave").onclick=()=>{S.me=S.me||{};MEF.forEach(k=>{const f=$("me_"+k);const v=f?f.value.trim():"";if(v)S.me[k]=v;else delete S.me[k]});persist();meRender();$("meEd").open=false;$("meCard").scrollIntoView({behavior:"smooth",block:"start"});toast(Object.keys(S.me).length?"✔ Profili u ruajt":"Plotëso të paktën një fushë")};
+$("meEd").addEventListener("change",e=>{const f=e.target;if(!f.id||!f.id.startsWith("me_"))return;S.me=S.me||{};const k=f.id.slice(3),v=f.value.trim();if(v)S.me[k]=v;else delete S.me[k];persist();meRender()});
 let tab="B";function showTab(t){document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2198,7 +2201,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041854";
+<script>const APP_VER="202612041857";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

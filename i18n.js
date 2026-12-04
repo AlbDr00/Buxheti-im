@@ -1,5 +1,7 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["💾 Ruaj profilin", "💾 Save profile", "💾 Enregistrer le profil", "💾 Profil speichern"],
+["✔ Profili u ruajt", "✔ Profile saved", "✔ Profil enregistré", "✔ Profil gespeichert"],
 ["Fonti (lloji i shkronjave)", "Font", "Police", "Schriftart"],
 ["Klasik (Nunito + Baloo)", "Classic (Nunito + Baloo)", "Classique (Nunito + Baloo)", "Klassisch (Nunito + Baloo)"],
 ["I telefonit", "Phone default", "Celle du téléphone", "Wie am Handy"],
