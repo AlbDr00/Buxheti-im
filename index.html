@@ -195,8 +195,17 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .chI{border-top:1px solid rgba(127,127,127,.2);padding:10px 0}.chI:first-child{border-top:0}.chBar{height:10px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:6px 0}.chBar i{display:block;height:100%;background:var(--pink)}.chBar.over i{background:#d9463b}.chW{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:6px 0}.chW button{min-height:32px;border-radius:8px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:inherit;font-size:13px}.chW button.on{background:var(--pink);color:#fff;border-color:transparent}.chW button.cur{outline:2px solid var(--pink)}
 .uHide{display:none!important}.uiDot{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}.uiDot.on{border-color:var(--ink)}
 @keyframes bxUnf{0%{filter:blur(16px) saturate(1.3);opacity:.55;transform:scale(1.035)}60%{filter:blur(3px);opacity:.92}100%{filter:none;opacity:1;transform:none}}body.bxUnf>*:not(.sheet):not(#toast){animation:bxUnf .55s cubic-bezier(.2,.8,.2,1) both}@media(prefers-reduced-motion:reduce){body.bxUnf>*{animation:none!important}}
+html.scr .stick{background:color-mix(in srgb,var(--plum) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 6px 24px #0002}
+html.scr .stick .tstrip,html.scr .stick .tbar,html.scr .stick .hero{background:transparent}
+.stick,.stick .tstrip,.stick .tbar,.stick .hero{transition:background-color .25s}
+html.wall{background:var(--bg)}html.wall body{background:transparent}
+html.wall body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,var(--wd,.15)),rgba(0,0,0,var(--wd,.15))),var(--wall) center/cover no-repeat}
+html.wall .card,html.wall .tabs{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html.wall .hero,html.wall .tbar,html.wall .tstrip,html.wall .stick{background:color-mix(in srgb,var(--plum) 55%,transparent)}
+html.wall .stick{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html.wall .stick .tstrip,html.wall .stick .tbar,html.wall .stick .hero{background:transparent}
 </style>
-<script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
+<script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15)}}catch(e){}if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
 <body>
 <div class="stick">
@@ -358,6 +367,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <h2>🎨 Pamja dhe menytë</h2><p class="sub">Zgjidh ngjyrat, madhësinë e shkronjave dhe çka do të shohësh në secilën faqe.</p>
       <div class="lf"><label>Ngjyra</label><div class="chips" id="uiCol" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
       <div class="lf"><label>Ndriçimi</label><div class="seg" id="uiMode"><button data-um="">Automatik</button><button data-um="light">☀️ I ndritshëm</button><button data-um="dark">🌙 I errët</button></div></div>
+      <div class="lf"><label>🖼️ Sfondi (wallpaper)</label><div class="links" style="margin-top:0"><button id="wlPick">📷 Zgjidh foto nga telefoni</button><button id="wlOff">✕ Hiqe sfondin</button></div><input type="file" id="wlFile" accept="image/*" hidden><div id="wlDimW" hidden><label for="wlDim" class="note">Errësimi i fotos (që të lexohet teksti më lehtë)</label><input type="range" id="wlDim" min="0" max="60" step="5" style="width:100%"></div></div>
       <div class="lf"><label>Madhësia e shkronjave</label><div class="seg" id="uiFs"><button data-uf="1">A</button><button data-uf="1.1" style="font-size:1.1em">A</button><button data-uf="1.22" style="font-size:1.25em">A</button></div></div>
       <details class="am"><summary>🧭 Renditja e menysë poshtë</summary><p class="note">Lëviz me ↑ ↓. Hiq shenjën te faqet që s'i përdor (Buxheti mbetet gjithmonë).</p><div id="uiTabs"></div></details>
       <details class="am"><summary>👁️ Çka do të shohësh (fshih ose rendit kartat)</summary><p class="note">Hiq shenjën për ta fshehur kartën. Me ↑ ↓ e ngre ose e ul në faqe.</p><div id="uiCards"></div><div class="links"><button id="uiAll">↺ Shfaqi të gjitha, renditja fillestare</button></div></details>
@@ -1661,7 +1671,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();bzInit();uiApply();uiRender();chRender();infRender();shortcutGo()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();bzInit();uiApply();uiRender();wlApply();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1851,7 +1861,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=18";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=19";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2094,6 +2104,19 @@ function atkRender(){const L=[],y=today.getFullYear(),m=today.getMonth(),add=(d,
   L.sort((a,b)=>a[0]-b[0]);const T=new Date(today.getFullYear(),today.getMonth(),today.getDate());
   $("atkBox").innerHTML=`<div class="scroll"><table class="amt2"><tr><th>Data</th><th>Çka</th><th>Edhe</th></tr>${L.slice(0,7).map(([d,t])=>{const n=Math.round((d-T)/864e5);return`<tr><td style="white-space:nowrap">${d.toLocaleDateString("de-DE")}</td><td>${t}</td><td style="${n<=3?"color:var(--red);font-weight:800":""}">${n===0?"sot":n+" ditë"}</td></tr>`}).join("")}</table></div>`}
 function bzInit(){const biz=(S.prof||"fam")==="biz";document.querySelectorAll(".bzOnly").forEach(x=>x.hidden=!biz);if(!biz)return;bzRender();hrRender();rgRender();atkRender()}
+
+/* Shiriti lart: transparent me blur kur lëviz */
+(function(){let on=false;const f=()=>{const v=scrollY>6;if(v!==on){on=v;document.documentElement.classList.toggle("scr",v)}};addEventListener("scroll",f,{passive:true});f()})();
+/* Sfondi nga telefoni */
+function wlApply(){const r=document.documentElement,u=uiGet();let w=null;try{w=localStorage.getItem("bx_wall")}catch(e){}
+  r.classList.toggle("wall",!!w);if(w){r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15)}else r.style.removeProperty("--wall");
+  $("wlDimW").hidden=!w;$("wlOff").hidden=!w;$("wlDim").value=Math.round((u.wd!=null?u.wd:.15)*100)}
+$("wlPick").onclick=()=>$("wlFile").click();
+$("wlFile").onchange=()=>{const f=$("wlFile").files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const M=1400,k=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    let q=.78,d=c.toDataURL("image/jpeg",q);while(d.length>900000&&q>.4){q-=.1;d=c.toDataURL("image/jpeg",q)}
+    try{localStorage.setItem("bx_wall",d);wlApply();toast("Sfondi u vendos")}catch(e){toast("Fotoja është shumë e madhe – provo një tjetër")}$("wlFile").value=""};img.onerror=()=>{URL.revokeObjectURL(url);toast("Kjo foto nuk mund të hapet")};img.src=url};
+$("wlOff").onclick=()=>{let old=null;try{old=localStorage.getItem("bx_wall");localStorage.removeItem("bx_wall")}catch(e){}wlApply();toast("Sfondi u hoq",old?()=>{try{localStorage.setItem("bx_wall",old)}catch(e){}wlApply()}:null)};
+$("wlDim").addEventListener("input",()=>{const u=uiGet();u.wd=+$("wlDim").value/100;try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}document.documentElement.style.setProperty("--wd",u.wd)});
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2115,7 +2138,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041847";
+<script>const APP_VER="202612041848";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

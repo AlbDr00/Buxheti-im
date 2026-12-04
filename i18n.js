@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["🖼️ Sfondi (wallpaper)", "🖼️ Wallpaper", "🖼️ Fond d'écran", "🖼️ Hintergrundbild"],
+["📷 Zgjidh foto nga telefoni", "📷 Choose a photo from your phone", "📷 Choisir une photo du téléphone", "📷 Foto vom Handy wählen"],
+["✕ Hiqe sfondin", "✕ Remove wallpaper", "✕ Retirer le fond", "✕ Hintergrund entfernen"],
+["Errësimi i fotos (që të lexohet teksti më lehtë)", "Darken the photo (easier to read)", "Assombrir la photo (lecture plus facile)", "Foto abdunkeln (besser lesbar)"],
+["Sfondi u vendos", "Wallpaper set", "Fond d'écran appliqué", "Hintergrund gesetzt"],
+["Sfondi u hoq", "Wallpaper removed", "Fond d'écran retiré", "Hintergrund entfernt"],
 ["💼 Kalkulime për biznes", "💼 Business calculators", "💼 Calculs pour entreprise", "💼 Geschäftsrechner"],
 ["TVSH, marzha, pika e barazimit dhe amortizimi.", "VAT, margin, break-even and depreciation.", "TVA, marge, seuil de rentabilité et amortissement.", "MwSt., Marge, Break-even und Abschreibung."],
 ["TVSH", "VAT", "TVA", "MwSt."],
