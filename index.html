@@ -355,6 +355,13 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <h2>🔁 Çdo muaj</h2><p class="sub" id="recSub"></p>
       <div id="recList"></div>
     </section>
+    <section class="card" style="grid-column:1/-1" id="shopCard">
+      <h2>🛒 Lista e pazarit</h2><p class="sub" id="shSub">Shkruaj çka të blesh, shëno çmimin kur e merr.</p>
+      <div class="uin" style="grid-template-columns:minmax(0,1fr) 70px 90px"><input class="fld" id="shN" maxlength="40" placeholder="p.sh. Bukë"><input class="fld" id="shQ" inputmode="decimal" placeholder="Sasia"><input class="fld" id="shP" inputmode="decimal" placeholder="€ copa"></div>
+      <button class="btn g" id="shAdd" style="width:100%;margin-top:8px">+ Shto në listë</button>
+      <div id="shList" style="margin-top:8px"></div>
+      <div class="row"><button class="btn p" id="shDone">Përfundo pazarin</button><button class="btn g" id="shClear">Pastro të marrat</button></div>
+    </section>
       <section class="card" id="wlCard" style="grid-column:1/-1">
       <h2>💳 Kartat e mia</h2><p class="sub">Kartat e besnikërisë së marketeve, karburanteve, farmacive. Prek kartën dhe tregoja arkës.</p>
       <div id="wlList" class="wlGrid"></div>
@@ -482,13 +489,6 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <div class="stats" id="dbtSum" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
       <div id="dbtList" style="margin-top:6px"></div>
       <div class="links"><button id="dbtAdd">+ Shto borxh / hua</button><button id="dbtShowClosed">Shfaq të mbyllurat</button></div>
-    </section>
-    <section class="card" style="grid-column:1/-1" id="shopCard">
-      <h2>🛒 Lista e pazarit</h2><p class="sub" id="shSub">Shkruaj çka të blesh, shëno çmimin kur e merr.</p>
-      <div class="uin" style="grid-template-columns:minmax(0,1fr) 70px 90px"><input class="fld" id="shN" maxlength="40" placeholder="p.sh. Bukë"><input class="fld" id="shQ" inputmode="decimal" placeholder="Sasia"><input class="fld" id="shP" inputmode="decimal" placeholder="€ copa"></div>
-      <button class="btn g" id="shAdd" style="width:100%;margin-top:8px">+ Shto në listë</button>
-      <div id="shList" style="margin-top:8px"></div>
-      <div class="row"><button class="btn p" id="shDone">Përfundo pazarin</button><button class="btn g" id="shClear">Pastro të marrat</button></div>
     </section>
     <section class="card" style="grid-column:1/-1" id="evCard">
       <h2>💍 Dasma, synet, aheng</h2><p class="sub">Planifiko buxhetin e festës: çka kushton, çka është paguar, sa mbetet.</p>
@@ -2440,7 +2440,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041957";
+<script>const APP_VER="202612042000";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
