@@ -633,7 +633,7 @@ html.scr.tabB .stick{border-radius:0}
         <p class="note">Profili ruhet vetëm në këtë pajisje dhe përfshihet në kopjen rezervë që e bën ti. Nuk dërgohet askund.</p>
       </details>
     </section>
-    <section class="card ivI" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: KRU, ATK, inspektorati, pasaporta…" aria-label="Kërko institucionin" style="margin:0">
+    <section class="card ivI" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: kurorëzim, certifikata, KRU, ATK, pasaporta…" aria-label="Kërko institucionin" style="margin:0">
       <p class="note">«🔗» hap faqen e institucionit. Te «Hap faqen» të çon drejt në rezultatin e parë të kërkimit – nëse s'është faqja e duhur, na shkruaj te «Na thuaj mendimin».</p></section>
     <div id="inList" class="ivI" style="display:contents"></div>
     <section class="card ivS" id="profCard" style="grid-column:1/-1">
@@ -1838,6 +1838,15 @@ $("wkOther").addEventListener("click",e=>{const b=e.target.closest("[data-wkx]")
 // ===== Institucionet =====
 const KS=s=>"https://www.google.com/search?btnI=1&q="+encodeURIComponent(s+" faqja zyrtare");
 const INST=[
+ ["📋 Dokumentet dhe procedurat",[
+  ["💍 Kurorëzimi (lidhja e martesës)","Ku: Zyra e Gjendjes Civile në komunë. Duhen: 1) ekstraktet e lindjes për të dy (origjinal) · 2) certifikatat e statusit martesor për të dy (origjinal) · 3) letërnjoftimet ose pasaportat valide të të dyve dhe të dëshmitarëve · nëse ke qenë i/e shkurorëzuar: aktgjykimi për prishjen e kurorës · nëse bashkëshorti i mëparshëm ka vdekur: certifikata e vdekjes · nëse njëri është i mitur: aktvendimi i gjykatës. Taksa ndryshon sipas komunës dhe është më e lartë për kurorëzim jashtë lokaleve të komunës.",[["Udhëzuesi i Prishtinës","https://www.prishtinaonline.com/uploads/dokumentacioni_i_nevojshem_per_certifikata.pdf"]]],
+  ["💍 Kurorëzimi me shtetas të huaj","Duhen: certifikatat e lindjes (për shtetasin e Kosovës: ekstrakti i lindjes) · vërtetimet për statusin martesor të të dyve (origjinal) · dokumentet e identifikimit. Dokumentet e huaja zakonisht duhet të jenë të përkthyera – pyet në Zyrën e Gjendjes Civile.",[["Udhëzuesi i Prishtinës","https://www.prishtinaonline.com/uploads/dokumentacioni_i_nevojshem_per_certifikata.pdf"]]],
+  ["📄 Certifikatat online (eKosova)","Pa shkuar në sportel: certifikata e lindjes, ekstrakti i lindjes, certifikata e martesës, e vdekjes, e vendbanimit, e shtetësisë, e statusit martesor dhe certifikata e bashkësisë familjare – edhe për anëtarët e familjes. Hyn me llogarinë tënde në eKosova.",[["ekosova.rks-gov.net","https://ekosova.rks-gov.net"]]],
+  ["👪 Certifikata e bashkësisë familjare","Merret online në eKosova ose në Zyrën e Gjendjes Civile në komunë.",[["ekosova.rks-gov.net","https://ekosova.rks-gov.net"]]],
+  ["👶 Regjistrimi i lindjes (fëmija i lindur në spital)","Ku: Zyra e Gjendjes Civile. Duhen: fletëlëshimi i spitalit · certifikata e kurorëzimit të prindërve (fotokopje) – prindërit pa kurorë duhet të jenë të dy prezentë. Për dokumentet e tjera pyet në Zyrën e Gjendjes Civile.",[["Udhëzuesi i Deçanit","https://decan.rks-gov.net/wp-content/uploads/2023/12/UDHEZUES-Administrata.pdf"]]],
+  ["⚖️ Vërtetimi se nuk je nën hetime","Kërkohet personalisht në gjykatë ose online në eKosova – edhe nga jashtë Kosovës.",[["ekosova.rks-gov.net","https://ekosova.rks-gov.net"]]],
+  ["🇽🇰 Shtetësia e Kosovës","Kërkesa bëhet te Departamenti për Shtetësi, Azil dhe Migrim (MPB). Në vitin 2026 doli ligji i ri për shtetësinë, prandaj kushtet dhe dokumentet kontrolloji drejt në MPB para se të aplikosh.",[["mpb.rks-gov.net","https://mpb.rks-gov.net"]]]
+ ]],
  ["🚨 Emergjencat",[["Emergjenca (numri i përgjithshëm)","",[["📞 112","tel:112"]]],["Policia","",[["📞 192","tel:192"],["kosovopolice.com","https://www.kosovopolice.com"]]],["Zjarrfikësit","",[["📞 193","tel:193"]]],["Ndihma e shpejtë","",[["📞 194","tel:194"]]]]],
  ["💧 Uji, rryma, ngrohja",[
   ["KRU «Bifurkacioni»","Uji dhe kanalizimi: Ferizaj, Kaçanik, Hani i Elezit, Shtërpcë · Rr. Enver Topalli 163, Ferizaj 70000",[["📞 0800 00 100","tel:080000100"],["bifurkacioni.com","https://bifurkacioni.com"]]],
@@ -2231,7 +2240,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041916";
+<script>const APP_VER="202612041918";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
