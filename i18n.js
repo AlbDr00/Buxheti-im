@@ -1,5 +1,10 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["📷 Fotografo barkodin e kartës", "📷 Photograph the card barcode", "📷 Photographier le code-barres", "📷 Barcode der Karte fotografieren"],
+["Automatik (e gjej vetë)", "Automatic (I detect it)", "Automatique (détecté)", "Automatisch (erkannt)"],
+["Fotoja e barkodit", "Barcode photo", "Photo du code-barres", "Foto des Barcodes"],
+["Po e lexoj barkodin…", "Reading the barcode…", "Lecture du code-barres…", "Barcode wird gelesen…"],
+["Do të ruhet fotoja e barkodit", "The barcode photo will be saved", "La photo du code-barres sera enregistrée", "Das Barcode-Foto wird gespeichert"],
 ["💳 Kartat e mia", "💳 My cards", "💳 Mes cartes", "💳 Meine Karten"],
 ["Kartat e besnikërisë së marketeve, karburanteve, farmacive. Prek kartën dhe tregoja arkës.", "Loyalty cards for shops, fuel stations, pharmacies. Tap a card and show it at the till.", "Cartes de fidélité (magasins, stations, pharmacies). Touchez une carte et montrez-la en caisse.", "Kundenkarten von Märkten, Tankstellen, Apotheken. Karte antippen und an der Kasse zeigen."],
 ["+ Shto kartë", "+ Add card", "+ Ajouter une carte", "+ Karte hinzufügen"],
