@@ -1716,7 +1716,7 @@ function p0(i){askAmt(`Çmimi: ${i.name}`,`Për ${nfmt(i.qty||1)} copë – shkr
 $("shDone").onclick=()=>{const L=(S.shop||[]).filter(i=>i.done&&i.price>0);if(!L.length){toast("Shëno të paktën një artikull me çmim");return}const tot=Math.round(L.reduce((s,i)=>s+i.price*(i.qty||1),0)*100)/100;
   S.ph=S.ph||[];L.forEach(i=>S.ph.push({n:i.name,p:Math.round(i.price*100)/100,d:ds(today)}));if(S.ph.length>3000)S.ph=S.ph.slice(-3000);const id="sh"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"ushqim",amt:tot,note:"Pazari: "+L.map(i=>i.name).slice(0,4).join(", ")+(L.length>4?"…":"")});const old=S.shop.slice();S.shop=S.shop.filter(i=>!(i.done&&i.price>0));persist();render();shRender();
   toast(`${eur(tot)} u shtua te shpenzimet`,()=>{S.tx=S.tx.filter(t=>t.id!==id);S.shop=old;persist();render();shRender()})};
-$("shClear").onclick=()=>{S.shop=(S.shop||[]).filter(i=>!i.done);persist();shRender()};
+$("shClear").onclick=()=>{const D=(S.shop||[]).filter(i=>i.done&&i.price>0);if(D.length){S.ph=S.ph||[];D.forEach(i=>S.ph.push({n:i.name,p:Math.round(i.price*100)/100,d:ds(today)}));if(S.ph.length>3000)S.ph=S.ph.slice(-3000)}S.shop=(S.shop||[]).filter(i=>!i.done);persist();shRender();if(typeof infRender==="function")infRender();if(D.length)toast(`Çmimet e ${D.length} artikujve u ruajtën te Inflacioni`)};
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -2454,7 +2454,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612042010";
+<script>const APP_VER="202612042012";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
