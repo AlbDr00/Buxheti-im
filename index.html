@@ -230,7 +230,7 @@ html.scr.tabB .stick{border-radius:0}
 </head>
 <body>
 <div class="stick">
-<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center"><button id="gearBtn" aria-label="Cilësimet" title="Cilësimet" style="background:#ffffff1a;color:inherit;border-radius:999px;min-height:36px;width:40px;font-size:18px">⚙️</button><select id="langSel" aria-label="Gjuha" style="background:#ffffff1a;color:#fff;border:0;border-radius:999px;padding:6px 8px;font-weight:800;font-size:13px"><option value="sq">SQ</option><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option></select><button id="tsWx" aria-label="Moti"></button></div></div>
+<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center"><select id="langSel" aria-label="Gjuha" style="background:#ffffff1a;color:#fff;border:0;border-radius:999px;padding:6px 8px;font-weight:800;font-size:13px"><option value="sq">SQ</option><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option></select><button id="tsWx" aria-label="Moti"></button></div></div>
 <div id="bxMini" class="bxMini" aria-live="polite"></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarP" hidden><h1>Plane dhe <span>afate</span></h1><p>Afatet, synimet, borxhet, pazari dhe festat.</p></header>
@@ -2198,7 +2198,7 @@ $("meSave").onclick=()=>{S.me=S.me||{};MEF.forEach(k=>{const f=$("me_"+k);const 
 $("meEd").addEventListener("change",e=>{const f=e.target;if(!f.id||!f.id.startsWith("me_"))return;S.me=S.me||{};const k=f.id.slice(3),v=f.value.trim();if(v)S.me[k]=v;else delete S.me[k];persist();meRender()});
 
 /* Cilësimet dhe grafikët */
-$("gearBtn").onclick=()=>{if(tab==="I"&&ivCur==="S"){showTab("B")}else{showTab("I");ivShow("S")}scrollTo(0,0)};
+
 function chShow(id){document.querySelectorAll("#chartsCard .cpane").forEach(p=>p.hidden=p.id!==id);document.querySelectorAll("#chSeg button").forEach(b=>b.classList.toggle("on",b.dataset.ch===id));try{localStorage.setItem("bx_ch",id)}catch(e){}}
 $("chSeg").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(b)chShow(b.dataset.ch)});
 chShow((()=>{try{return localStorage.getItem("bx_ch")}catch(e){}})()||"k_pamja_e_muajit");
@@ -2230,7 +2230,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041912";
+<script>const APP_VER="202612041913";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
