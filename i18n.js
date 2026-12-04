@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Fillo", "Start", "Commencer", "Los geht's"],
 ["Biznesi", "Business", "Entreprise", "Firma"],
 ["dhe pagat", "and wages", "et salaires", "und Löhne"],
 ["TVSH, HR, arka, faturat, afatet e ATK-së, pagat dhe kredia.", "VAT, HR, cash, invoices, tax deadlines, wages and loans.", "TVA, RH, caisse, factures, échéances fiscales, salaires et crédits.", "MwSt., Personal, Kasse, Rechnungen, Steuerfristen, Löhne und Kredite."],

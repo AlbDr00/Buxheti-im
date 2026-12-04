@@ -307,16 +307,6 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <p class="sub" id="bkRemTxt" style="font-size:15px;color:var(--ink)"></p>
       <div class="row" style="margin-top:6px"><button class="btn p" id="bkRemGo">Ruaj kopjen tani</button><button class="btn g" id="bkRemLater">Më vonë</button></div>
     </section>
-    <section class="card" id="welcome" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
-      <h2>Mirë se erdhe në Buxheti Im 👋</h2>
-      <p class="sub" style="font-size:15px;color:var(--ink)">🔒 <b>Të dhënat e tua mbeten vetëm në këtë telefon.</b> Nuk ka llogari, nuk ka server – askush, as ne, nuk i sheh shifrat e tua.</p>
-      <p class="sub" style="font-size:15px;color:var(--ink)">Fillo me tre hapa të thjeshtë:</p>
-      <div class="links" style="flex-direction:column;align-items:stretch;gap:4px;text-align:left">
-        <button id="w1" style="text-align:left">1. Vendos planin mujor (sa mendon të shpenzosh)</button>
-        <button id="w2" style="text-align:left">2. Shto pagën dhe shpenzimet e para</button>
-        <button id="w3" style="text-align:left">3. Vendos synimin e kursimit për këtë vit</button>
-      </div>
-    </section>
     <section class="card" id="k_shpenzimet_deri_tani" style="grid-column:1/-1">
       <h2>Shpenzimet deri tani</h2><p class="sub">Çdo shpenzim i ditës shtohet vetë te java, muaji dhe viti. Prek një kuti për ta parë.</p>
       <div class="sum4" id="sum4"></div>
@@ -858,6 +848,17 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
   <div class="lf"><label>Ngjyra</label><div id="wfCol" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
   <div class="row" style="margin-top:12px"><button class="btn g" data-close>Anulo</button><button class="btn p" id="wfSave">Ruaj</button></div>
   <div class="links"><button id="wfDel">🗑 Fshije kartën</button></div>
+</div></div>
+<div class="sheet" id="sh-wel" role="dialog" aria-modal="true" aria-labelledby="welh"><div class="pane">
+  <h2 id="welh">Mirë se erdhe në Buxheti Im 👋</h2>
+      <p class="sub" style="font-size:15px;color:var(--ink)">🔒 <b>Të dhënat e tua mbeten vetëm në këtë telefon.</b> Nuk ka llogari, nuk ka server – askush, as ne, nuk i sheh shifrat e tua.</p>
+      <p class="sub" style="font-size:15px;color:var(--ink)">Fillo me tre hapa të thjeshtë:</p>
+      <div class="links" style="flex-direction:column;align-items:stretch;gap:4px;text-align:left">
+        <button id="w1" style="text-align:left">1. Vendos planin mujor (sa mendon të shpenzosh)</button>
+        <button id="w2" style="text-align:left">2. Shto pagën dhe shpenzimet e para</button>
+        <button id="w3" style="text-align:left">3. Vendos synimin e kursimit për këtë vit</button>
+      </div>
+      <button class="btn p" data-close style="width:100%;margin-top:12px;min-height:50px">Fillo</button>
 </div></div>
 <div class="sheet" id="sh-add" role="dialog" aria-modal="true" aria-labelledby="addh"><div class="pane">
   <h2 id="addh">Shto lëvizje</h2>
@@ -1566,8 +1567,8 @@ $("fbSend").onclick=async()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){t
   catch(e){$("fbNote").textContent="Nuk u dërgua – kontrollo internetin dhe provo përsëri.";toast("Nuk u dërgua")}
   btn.disabled=false;btn.textContent="Dërgo mendimin"};
 fbRender();
-function welcome(){$("welcome").hidden=!!(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)}
-$("w1").onclick=()=>$("openPlan").click();$("w2").onclick=()=>$("add").click();$("w3").onclick=()=>$("openGoal").click();
+function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}if(seen)return;try{localStorage.setItem("bx_wel","1")}catch(e){}if(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)return;setTimeout(()=>open("sh-wel"),600)}
+$("w1").onclick=()=>{closeAll();setTimeout(()=>$("openPlan").click(),250)};$("w2").onclick=()=>{closeAll();setTimeout(()=>$("add").click(),250)};$("w3").onclick=()=>{closeAll();setTimeout(()=>$("openGoal").click(),250)};
 $("gtxt").onclick=()=>$("openGoal").click();
 
 // ===== Plane: afatet, borxhet, synimet; depozita; raporti =====
@@ -1999,7 +2000,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=32";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=33";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2141,7 +2142,7 @@ $("tpChk").addEventListener("change",e=>{const f=e.target.closest("[data-tpk]");
 
 /* ===== Pamja dhe menytë ===== */
 const UIP={pink:["Rozë","#ef8fa8","#d9678a","#2a1b2e"],blu:["Blu","#6fa8dc","#3d7ab8","#14243a"],gjelber:["E gjelbër","#6cc39a","#3f9a6b","#15302a"],portokalli:["Portokalli","#f0a25a","#d9772f","#33200f"],vjollce:["Vjollcë","#b39ddb","#8a6cc8","#231a3a"],gri:["Gri","#9aa5b1","#6b7785","#1f2429"],kuqe:["E kuqe", "#e57373", "#c62828", "#2b1212"],ari:["Ari", "#e0b341", "#a87b06", "#2a220c"],tirkiz:["Tirkiz", "#4dd0e1", "#00838f", "#0d2a2e"],kafe:["Kafe", "#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["Fuksia", "#f06292", "#c2185b", "#2a0f1d"],indigo:["Indigo", "#7986cb", "#3949ab", "#151a33"],lime:["Lime", "#9ccc65", "#558b2f", "#1a2610"],nate:["Nat\u00eb", "#90a4ae", "#546e7a", "#0d1117"]};
-const UIX=["instCard","welcome","dueRemind","bkRemind","wkCard","uiCard","k_kopja_rezerve"];
+const UIX=["instCard","dueRemind","bkRemind","wkCard","uiCard","k_kopja_rezerve"];
 const UIPG={pgBm:"Buxheti",pgK:"Paga dhe kursimet",pgP:"Planet",pgF:"Faturat",pgV:"Vetura",pgN:"Monedhat",pgI:"Info"};
 function uiGet(){try{return JSON.parse(localStorage.getItem("bx_ui")||"{}")}catch(e){return{}}}
 function uiSet(u){try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiApply();uiRender()}
@@ -2440,7 +2441,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612042000";
+<script>const APP_VER="202612042005";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
