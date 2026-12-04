@@ -229,6 +229,7 @@ html.scr.tabB .stick{border-radius:0}
 .card .stats4{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}.stats4 .note{display:block;font-size:11px;margin:0 0 2px;line-height:1.25}.stats4 b{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 html.wall :is(.hero,.tbar){-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
 html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-filter:none}
+.wlGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:6px}.wlC{min-height:84px;border-radius:14px;color:#fff;text-align:left;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 12px #0002}.wlC b{font-size:16px}.wlC small{opacity:.85;letter-spacing:1px}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -459,6 +460,12 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
     </section>
 </div></main>
 <main id="pgP" hidden><div class="cols">
+    <section class="card" id="wlCard" style="grid-column:1/-1">
+      <h2>💳 Kartat e mia</h2><p class="sub">Kartat e besnikërisë së marketeve, karburanteve, farmacive. Prek kartën dhe tregoja arkës.</p>
+      <div id="wlList" class="wlGrid"></div>
+      <button class="btn p" id="wlAdd" style="width:100%;margin-top:8px">+ Shto kartë</button>
+      <p class="note">Vetëm karta besnikërie/anëtarësie – mos ruaj këtu karta bankare ose PIN. Ruhen vetëm në telefon.</p>
+    </section>
     <section class="card" id="k_afatet_e_pagesave" style="grid-column:1/-1">
       <h2>📅 Afatet e pagesave</h2><p class="sub" id="dueSub">Faturat dhe këstet që duhen paguar çdo muaj.</p>
       <div id="dueList"></div>
@@ -834,6 +841,21 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
   <button data-tab="I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6"/></svg>Info</button>
 </nav>
 
+<div class="sheet" id="sh-wc" role="dialog" aria-modal="true" aria-labelledby="wcTitle"><div class="pane" style="text-align:center">
+  <h2 id="wcTitle">Karta</h2><div id="wcCode" style="background:#fff;border-radius:14px;padding:16px;margin:12px 0"></div>
+  <p style="font-size:20px;font-weight:800;letter-spacing:1px" id="wcNum"></p><p class="note">Rrite ndriçimin e ekranit që ta lexojë më lehtë skaneri.</p>
+  <div class="row"><button class="btn g" id="wcEdit">✏️ Ndrysho</button><button class="btn p" data-close>Mbyll</button></div>
+</div></div>
+<div class="sheet" id="sh-wf" role="dialog" aria-modal="true" aria-labelledby="wfh"><div class="pane">
+  <h2 id="wfh">Karta</h2>
+  <div class="lf"><label for="wfN">Emri (p.sh. Viva Fresh)</label><input class="fld" id="wfN" maxlength="30"></div>
+  <div class="lf"><label for="wfNum">Numri i kartës</label><input class="fld" id="wfNum" maxlength="60" autocomplete="off"></div>
+  <button class="btn g" id="wfScan" style="width:100%;margin-top:6px" hidden>📷 Lexo barkodin nga foto</button><input type="file" id="wfImg" accept="image/*" capture="environment" hidden>
+  <div class="lf"><label for="wfF">Lloji i kodit</label><select class="fld" id="wfF"><option value="c128">Barkod (Code 128)</option><option value="ean">Barkod EAN-13 (13 shifra)</option><option value="qr">Kod QR</option><option value="txt">Vetëm numri</option></select></div>
+  <div class="lf"><label>Ngjyra</label><div id="wfCol" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn g" data-close>Anulo</button><button class="btn p" id="wfSave">Ruaj</button></div>
+  <div class="links"><button id="wfDel">🗑 Fshije kartën</button></div>
+</div></div>
 <div class="sheet" id="sh-add" role="dialog" aria-modal="true" aria-labelledby="addh"><div class="pane">
   <h2 id="addh">Shto lëvizje</h2>
   <p class="sub">Prek kategoritë një nga një dhe shkruaj shumat. Ruaj të gjitha në fund.</p>
@@ -932,6 +954,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 </div></div>
 <div class="toast" id="toast"><span id="ttxt"></span><button id="undo" hidden>Kthe</button></div>
 
+<script src="qr.js?v=1"></script>
 <script>
 {
 const CATS=[["qira","Qiraja / Kredia","#7b5ea7"],["fatura","Rryma, uji, ngrohja","#4fa3ac"],["net","Internet dhe telefon","#5b9bd5"],["ushqim","Ushqimi dhe pazari","#e08a5b"],["transport","Transporti","#8e9aaf"],["pune","Në punë (ushqim, kafe)","#c27c4e"],["femijet","Fëmijët","#ef8fa8"],["shendet","Shëndeti","#3f9a6b"],["veshje","Veshmbathja","#c9a227"],["argetim","Argëtimi","#d9463b"],["kursim","Kursimet","#f2b134"],["tjera","Të tjera","#a5a5a5"]];
@@ -1771,7 +1794,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();evInit();ptRender();meRender();bpRender();meWhich((S.prof||"fam")==="biz"?"b":"p");bzInit();uiApply();uiRender();wlApply();uiFontApply();miniRender();chRender();infRender();shortcutGo()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();wlRender();wlGo();evInit();ptRender();meRender();bpRender();meWhich((S.prof||"fam")==="biz"?"b":"p");bzInit();uiApply();uiRender();wlApply();uiFontApply();miniRender();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1973,7 +1996,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=29";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=30";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2322,6 +2345,34 @@ function evInit(){const E=evGet();[["evC","c"],["evK","k"],["evH","h"],["evP","p
 $("evAdd").onclick=()=>{const k=num($("evL_k").value),e=num($("evL_e").value)||0;if(!(k>0)){toast("Shkruaj kWh e karikuara");return}const E=evGet();E.log=E.log||[];const id="ev"+Date.now().toString(36),d=$("evL_d").value||ds(today),w=$("evL_w").value;E.log.push({id,k,e,d,w});
   if(e>0)S.tx.push({id:id+"t",d,type:"out",cat:"transport",amt:Math.round(e*100)/100,note:`Karikim ${nfmt(k)} kWh`+(w==="p"?" (stacion)":"")});$("evL_k").value="";$("evL_e").value="";persist();render();evLogRender();toast(e>0?`U ruajt · ${e2(e)} te shpenzimet`:"Karikimi u ruajt")};
 $("evLog").addEventListener("click",e=>{const b=e.target.closest("[data-evd]");if(!b)return;const E=evGet(),i=E.log.findIndex(x=>x.id===b.dataset.evd);if(i<0)return;const[rm]=E.log.splice(i,1),tx=S.tx.find(t=>t.id===rm.id+"t");if(tx)S.tx=S.tx.filter(t=>t!==tx);persist();render();evLogRender();toast("Karikimi u fshi",()=>{E.log.push(rm);if(tx)S.tx.push(tx);persist();render();evLogRender()})});
+/* ===== Kartat e mia (wallet pa pagesa) ===== */
+const C128=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+function c128Bars(t){let codes;if(/^\d+$/.test(t)&&t.length%2===0&&t.length>=4){codes=[105];for(let i=0;i<t.length;i+=2)codes.push(+t.substr(i,2))}else{codes=[104];for(const ch of t){const c=ch.charCodeAt(0);if(c<32||c>126)return null;codes.push(c-32)}}
+  let sum=codes[0];for(let i=1;i<codes.length;i++)sum+=codes[i]*i;codes.push(sum%103);codes.push(106);return codes.map(c=>C128[c]).join("")}
+const EL=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],EPAR=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+function eanCheck(d12){let s=0;for(let i=0;i<12;i++)s+=(+d12[i])*(i%2?3:1);return(10-s%10)%10}
+function eanBits(t){if(!/^\d{12,13}$/.test(t))return null;const d=t.length===12?t+eanCheck(t):t;if(+d[12]!==eanCheck(d.slice(0,12)))return null;const p=EPAR[+d[0]];let b="101";for(let i=1;i<7;i++){const L=EL[+d[i]];b+=p[i-1]==="L"?L:L.split("").map(x=>x==="1"?"0":"1").reverse().join("")}
+  b+="01010";for(let i=7;i<13;i++)b+=EL[+d[i]].split("").map(x=>x==="1"?"0":"1").join("");return b+"101"}
+function widthsToBits(w){let b="",bar=true;for(const ch of w){b+=(bar?"1":"0").repeat(+ch);bar=!bar}return b}
+function barSvg(bits,h){const q=10,W=bits.length+2*q;let r="";for(let i=0;i<bits.length;){if(bits[i]==="1"){let j=i;while(bits[j]==="1")j++;r+=`<rect x="${i+q}" y="0" width="${j-i}" height="${h}"/>`;i=j}else i++}return`<svg viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" style="width:100%;height:120px;background:#fff" fill="#000" shape-rendering="crispEdges">${r}</svg>`}
+function qrSvg(t){try{const q=new BxQR(-1,BxQR.L.M);q.addData(unescape(encodeURIComponent(t)));q.make();const n=q.getModuleCount(),m=4;let r="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`<rect x="${x+m}" y="${y+m}" width="1" height="1"/>`;return`<svg viewBox="0 0 ${n+2*m} ${n+2*m}" style="width:min(80vw,300px);height:auto;background:#fff" fill="#000" shape-rendering="crispEdges">${r}</svg>`}catch(e){return null}}
+function cardCode(c){if(c.f==="qr")return qrSvg(c.num);if(c.f==="ean"){const b=eanBits(c.num);if(b)return barSvg(b,70)}if(c.f==="txt")return null;const w=c128Bars(c.num);return w?barSvg(widthsToBits(w),60):null}
+const WCOL=["#2a6fdb","#d9463b","#3f9a6b","#f2b134","#7b5ea7","#e08a5b","#1f2429","#c2185b"];
+function wlRender(){const L=S.cards||[];$("wlList").innerHTML=L.length?L.map(c=>`<button class="wlC" data-wc="${c.id}" style="background:${c.col||WCOL[0]}"><b>${esc(c.n)}</b><small>•••• ${esc(String(c.num).slice(-4))}</small></button>`).join(""):'<p class="note">Ende s\'ke karta. Shto kartat e marketeve, karburanteve ose farmacive – i tregon në arkë me një prekje.</p>'}
+function wlShow(id){const c=(S.cards||[]).find(x=>x.id===id);if(!c)return;const code=cardCode(c);$("wcTitle").textContent=c.n;$("wcCode").innerHTML=code||`<p style="font-size:30px;font-weight:800;letter-spacing:2px;color:#000;margin:20px 0">${esc(c.num)}</p>`;$("wcNum").textContent=c.num;$("wcEdit").dataset.id=id;open("sh-wc")}
+let wlEditId=null;
+function wlForm(c){wlEditId=c?c.id:null;$("wfN").value=c?c.n:"";$("wfNum").value=c?c.num:"";$("wfF").value=c?c.f:"c128";$("wfDel").hidden=!c;$("wfCol").innerHTML=WCOL.map(x=>`<button data-col="${x}" class="uiDot${(c?c.col:WCOL[0])===x?" on":""}" style="background:${x}" aria-label="Ngjyra"></button>`).join("");$("wfScan").hidden=!("BarcodeDetector" in window);open("sh-wf")}
+$("wlAdd").onclick=()=>wlForm(null);
+$("wlList").addEventListener("click",e=>{const b=e.target.closest("[data-wc]");if(b)wlShow(b.dataset.wc)});
+$("wcEdit").onclick=()=>{const c=(S.cards||[]).find(x=>x.id===$("wcEdit").dataset.id);closeAll();setTimeout(()=>wlForm(c),250)};
+$("wfCol").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;e.preventDefault();$("wfCol").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
+$("wfSave").onclick=()=>{const n=$("wfN").value.trim(),num=$("wfNum").value.trim().replace(/\s+/g,""),f=$("wfF").value,col=($("wfCol").querySelector(".on")||{}).dataset?.col||WCOL[0];if(!n||!num){toast("Shkruaj emrin dhe numrin e kartës");return}
+  if(f==="ean"&&!eanBits(num)){toast("Ky numër s'është EAN-13 i vlefshëm – zgjidh «Barkod (Code 128)»");return}if(f==="c128"&&!c128Bars(num)){toast("Numri ka shkronja që s'mund të bëhen barkod – zgjidh «Vetëm numri»");return}
+  S.cards=S.cards||[];if(wlEditId)Object.assign(S.cards.find(x=>x.id===wlEditId),{n,num,f,col});else S.cards.push({id:"w"+Date.now().toString(36),n,num,f,col});persist();closeAll();wlRender();toast("✔ Karta u ruajt")};
+$("wfDel").onclick=()=>{const i=(S.cards||[]).findIndex(x=>x.id===wlEditId);if(i<0)return;const[rm]=S.cards.splice(i,1);persist();closeAll();wlRender();toast("Karta u fshi",()=>{S.cards.push(rm);persist();wlRender()})};
+$("wfScan").onclick=()=>$("wfImg").click();
+$("wfImg").onchange=async()=>{const f=$("wfImg").files[0];if(!f)return;try{const bmp=await createImageBitmap(f),det=new BarcodeDetector(),r=await det.detect(bmp);if(!r.length){toast("S'u gjet barkod në foto – provo më afër dhe me dritë");return}const x=r[0];$("wfNum").value=x.rawValue;$("wfF").value=x.format==="qr_code"?"qr":x.format==="ean_13"?"ean":"c128";toast("✔ U lexua: "+x.rawValue)}catch(e){toast("Leximi s'punoi – shkruaje numrin me dorë")}$("wfImg").value=""};
+function wlGo(){if(/[?&]kartat=1/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(()=>{showTab("P");$("wlCard").scrollIntoView({block:"start"})},300)}}
 let tab="B";function showTab(t){document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2343,7 +2394,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041940";
+<script>const APP_VER="202612041945";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

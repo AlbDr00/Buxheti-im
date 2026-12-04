@@ -1,4 +1,4 @@
-const C="buxheti-im-v7";const A=["./","./index.html","./i18n.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+const C="buxheti-im-v8";const A=["./","./index.html","./i18n.js","./qr.js","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:"reload"})))));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=="bx-data").map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=="GET")return;
