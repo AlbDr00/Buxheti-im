@@ -355,7 +355,13 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <h2>🔁 Çdo muaj</h2><p class="sub" id="recSub"></p>
       <div id="recList"></div>
     </section>
-  </div>
+      <section class="card" id="wlCard" style="grid-column:1/-1">
+      <h2>💳 Kartat e mia</h2><p class="sub">Kartat e besnikërisë së marketeve, karburanteve, farmacive. Prek kartën dhe tregoja arkës.</p>
+      <div id="wlList" class="wlGrid"></div>
+      <button class="btn p" id="wlAdd" style="width:100%;margin-top:8px">+ Shto kartë</button>
+      <p class="note">Vetëm karta besnikërie/anëtarësie – mos ruaj këtu karta bankare ose PIN. Ruhen vetëm në telefon.</p>
+    </section>
+</div>
 </main>
 <main id="pgK" hidden><div class="cols">
     <section class="card bzOnly" id="bzCalc" style="grid-column:1/-1" hidden>
@@ -460,12 +466,6 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
     </section>
 </div></main>
 <main id="pgP" hidden><div class="cols">
-    <section class="card" id="wlCard" style="grid-column:1/-1">
-      <h2>💳 Kartat e mia</h2><p class="sub">Kartat e besnikërisë së marketeve, karburanteve, farmacive. Prek kartën dhe tregoja arkës.</p>
-      <div id="wlList" class="wlGrid"></div>
-      <button class="btn p" id="wlAdd" style="width:100%;margin-top:8px">+ Shto kartë</button>
-      <p class="note">Vetëm karta besnikërie/anëtarësie – mos ruaj këtu karta bankare ose PIN. Ruhen vetëm në telefon.</p>
-    </section>
     <section class="card" id="k_afatet_e_pagesave" style="grid-column:1/-1">
       <h2>📅 Afatet e pagesave</h2><p class="sub" id="dueSub">Faturat dhe këstet që duhen paguar çdo muaj.</p>
       <div id="dueList"></div>
@@ -586,7 +586,9 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       </details>
       <p class="note">Rryma në shtëpi: vendos çmimin nga fatura jote (me TVSH). Çmimi te stacionet publike ndryshon nga operatori – shkruaj atë që paguan. Krahasimi me naftën përdor 6 l/100 km dhe çmimin mesatar të sotëm.</p>
     </section>
-    <section class="card" id="k_sa_litra_harxhon" style="grid-column:1/-1">
+    <section class="card" id="vcCard" style="grid-column:1/-1">
+      <h2>🚗 Harxhimi dhe kostoja</h2><div class="seg" id="vcSeg"><button data-vc="k_sa_litra_harxhon" class="on">⛽ Harxhimi</button><button data-vc="k_mbushjet_e_mia">Mbushjet</button><button data-vc="k_te_dhenat_e_vetures">Të dhënat</button><button data-vc="k_sa_te_kushton_vetura">Kostoja</button></div>
+    <section class="cpane card" id="k_sa_litra_harxhon" style="grid-column:1/-1">
       <h2>Sa litra harxhon?</h2><p class="sub">Zgjidh veturën dhe shkruaj kilometrat – harxhimin e gjej unë.</p>
       <div class="lf">
         <div class="uin"><div><label for="cBr">Marka</label><select class="fld" id="cBr"></select></div><div><label for="cMo">Modeli dhe motori</label><select class="fld" id="cMo"></select></div></div>
@@ -599,13 +601,39 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 <label for="qKm">Kilometrat</label><input class="fld" id="qKm" inputmode="decimal" placeholder="p.sh. 350"></div>
       <div class="lres" style="margin-top:12px"><div class="lab" id="qLab">Litra të harxhuara</div><div class="big" id="qL">–</div><div class="lab" id="qCost"></div><div class="lab" id="qSrc" style="margin-top:6px"></div></div>
     </section>
-    <section class="card" id="k_mbushjet_e_mia" style="grid-column:1/-1">
+    <section class="cpane card" id="k_mbushjet_e_mia" style="grid-column:1/-1">
       <h2>Mbushjet e mia</h2><p class="sub">Për mesataren më të saktë: kur mbush rezervuarin plot, shkruaj litrat dhe km që ke bërë që nga mbushja e kaluar (te kilometrazhi ditor).</p>
       <div class="lf"><div class="uin"><div><label for="fL">Litra</label><input class="fld" id="fL" inputmode="decimal" placeholder="p.sh. 42"></div><div><label for="fK">Km nga mbushja e kaluar <small>– ose km totale poshtë</small></label><input class="fld" id="fK" inputmode="decimal" placeholder="p.sh. 710"></div></div>
       <div class="uin"><div><label for="fO">Km totale <small>– opsionale</small></label><input class="fld" id="fO" inputmode="numeric" placeholder="kilometrazhi"></div><div><label for="fD">Data</label><input class="fld" id="fD" type="date"></div></div>
       <label for="fE">Paguar (€) <small>– opsionale, shtohet te shpenzimet</small></label><input class="fld" id="fE" inputmode="decimal" placeholder="p.sh. 70"></div>
       <button class="btn p" id="fAdd" style="width:100%;margin-top:12px">Ruaj mbushjen</button>
       <p class="ufrom" id="fAvg" style="color:var(--ink);font-size:17px"></p><div id="fList"></div>
+    </section>
+    <section class="cpane card" id="k_te_dhenat_e_vetures">
+      <h2>Të dhënat e veturës</h2><p class="sub">Shkruaj shpenzimet e veturës tënde.</p>
+      <div class="lf">
+
+        <div class="uin"><div><label for="cKm">Kilometra</label><input class="fld" id="cKm" inputmode="decimal" placeholder="p.sh. 1200"></div>
+        <div><label for="cPerSel">Për</label><select class="fld" id="cPerSel"><option value="d">ditë</option><option value="w">javë</option><option value="m">muaj</option><option value="y">vit</option></select></div></div>
+        <label for="cPr">Çmimi yt i karburantit (€/l) <small>– bosh = mesatarja e sotme</small></label><input class="fld" id="cPr" inputmode="decimal">
+        <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">Shpenzimet e tjera</p>
+        <div class="uin"><div><label for="cIns">Sigurimi (€/vit)</label><input class="fld" id="cIns" inputmode="decimal" placeholder="0"></div><div><label for="cReg">Regjistrimi (€/vit)</label><input class="fld" id="cReg" inputmode="decimal" placeholder="0"></div></div>
+        <div class="uin"><div><label for="cSvc">Servisi (€/vit)</label><input class="fld" id="cSvc" inputmode="decimal" placeholder="0"></div><div><label for="cTyre">Gomat (€/vit)</label><input class="fld" id="cTyre" inputmode="decimal" placeholder="0"></div></div>
+        <div class="uin"><div><label for="cPark">Parkingu (€/muaj)</label><input class="fld" id="cPark" inputmode="decimal" placeholder="0"></div><div><label for="cWash">Larja (€/muaj)</label><input class="fld" id="cWash" inputmode="decimal" placeholder="0"></div></div>
+      </div>
+    </section>
+    <section class="cpane card" id="k_sa_te_kushton_vetura">
+      <h2>Sa të kushton vetura</h2>
+      <div class="lres" style="margin-top:8px"><div class="lab">Mesatarja në muaj</div><div class="big" id="cTot">–</div><div class="lab" id="cPerKm"></div>
+        <div class="lsplit" id="cSplit" style="margin-top:10px"></div><div id="cRows"></div>
+        <div class="stats4" id="cPer"></div>
+        <p class="lab" id="cLit" style="margin:8px 0 0"></p><p class="lab" id="cFuelP" style="margin:2px 0 0"></p>
+        <button class="btn" id="cUse">Vendose te plani: Transporti</button></div>
+      <p class="note" id="cReal"></p>
+      <h2 style="margin-top:16px;font-size:20px">Sa kushton një udhëtim</h2>
+      <div class="lf"><div class="uin"><div><label for="cTrip">Kilometrat</label><input class="fld" id="cTrip" inputmode="decimal" placeholder="p.sh. 70"></div><div><label for="cPpl">Persona</label><input class="fld" id="cPpl" inputmode="numeric" placeholder="1"></div></div></div>
+      <p class="ufrom" id="cTripR" style="color:var(--ink);font-size:18px"></p>
+    </section>
     </section>
     <section class="card" style="grid-column:1/-1" id="vehCard">
       <h2>🔧 Kilometrazhi, servisi, sigurimi, regjistrimi</h2><p class="sub" id="vehSub">Shkruaji njëherë, aplikacioni të tregon kur të vjen radha.</p>
@@ -627,31 +655,6 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <p class="note">Çmimet e sigurimit dhe regjistrimit janë të përafërta, sipas fuqisë së motorit. Sigurimi TPL kushton rreth 80–300 € në vit. Te regjistrimi hyjnë taksa rrugore (30–150 €), kontrolli teknik (25–40 €) dhe sigurimi. Shuma e saktë del te kompania e sigurimit dhe te qendra e regjistrimit. Kur e shkruan sa pagove, ajo shumë hyn te «Sa të kushton vetura».</p>
     </section>
 
-    <section class="card" id="k_te_dhenat_e_vetures">
-      <h2>Të dhënat e veturës</h2><p class="sub">Shkruaj shpenzimet e veturës tënde.</p>
-      <div class="lf">
-
-        <div class="uin"><div><label for="cKm">Kilometra</label><input class="fld" id="cKm" inputmode="decimal" placeholder="p.sh. 1200"></div>
-        <div><label for="cPerSel">Për</label><select class="fld" id="cPerSel"><option value="d">ditë</option><option value="w">javë</option><option value="m">muaj</option><option value="y">vit</option></select></div></div>
-        <label for="cPr">Çmimi yt i karburantit (€/l) <small>– bosh = mesatarja e sotme</small></label><input class="fld" id="cPr" inputmode="decimal">
-        <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">Shpenzimet e tjera</p>
-        <div class="uin"><div><label for="cIns">Sigurimi (€/vit)</label><input class="fld" id="cIns" inputmode="decimal" placeholder="0"></div><div><label for="cReg">Regjistrimi (€/vit)</label><input class="fld" id="cReg" inputmode="decimal" placeholder="0"></div></div>
-        <div class="uin"><div><label for="cSvc">Servisi (€/vit)</label><input class="fld" id="cSvc" inputmode="decimal" placeholder="0"></div><div><label for="cTyre">Gomat (€/vit)</label><input class="fld" id="cTyre" inputmode="decimal" placeholder="0"></div></div>
-        <div class="uin"><div><label for="cPark">Parkingu (€/muaj)</label><input class="fld" id="cPark" inputmode="decimal" placeholder="0"></div><div><label for="cWash">Larja (€/muaj)</label><input class="fld" id="cWash" inputmode="decimal" placeholder="0"></div></div>
-      </div>
-    </section>
-    <section class="card" id="k_sa_te_kushton_vetura">
-      <h2>Sa të kushton vetura</h2>
-      <div class="lres" style="margin-top:8px"><div class="lab">Mesatarja në muaj</div><div class="big" id="cTot">–</div><div class="lab" id="cPerKm"></div>
-        <div class="lsplit" id="cSplit" style="margin-top:10px"></div><div id="cRows"></div>
-        <div class="stats4" id="cPer"></div>
-        <p class="lab" id="cLit" style="margin:8px 0 0"></p><p class="lab" id="cFuelP" style="margin:2px 0 0"></p>
-        <button class="btn" id="cUse">Vendose te plani: Transporti</button></div>
-      <p class="note" id="cReal"></p>
-      <h2 style="margin-top:16px;font-size:20px">Sa kushton një udhëtim</h2>
-      <div class="lf"><div class="uin"><div><label for="cTrip">Kilometrat</label><input class="fld" id="cTrip" inputmode="decimal" placeholder="p.sh. 70"></div><div><label for="cPpl">Persona</label><input class="fld" id="cPpl" inputmode="numeric" placeholder="1"></div></div></div>
-      <p class="ufrom" id="cTripR" style="color:var(--ink);font-size:18px"></p>
-    </section>
 </div></main>
 <main id="pgI" hidden><div class="cols">
     <div class="seg" id="ivSeg" style="grid-column:1/-1;margin-bottom:-6px"><button data-iv="P" class="on">👤 Profili</button><button data-iv="S">⚙️ Cilësimet</button><button data-iv="I">🏛 Institucionet</button></div>
@@ -1794,7 +1797,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();wlRender();wlGo();evInit();ptRender();meRender();bpRender();meWhich((S.prof||"fam")==="biz"?"b":"p");bzInit();uiApply();uiRender();wlApply();uiFontApply();miniRender();chRender();infRender();shortcutGo()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();wlRender();wlGo();evInit();ptRender();meRender();bpRender();meWhich((S.prof||"fam")==="biz"?"b":"p");bzInit();uiApply();bzTabLabel();uiRender();wlApply();uiFontApply();miniRender();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1996,7 +1999,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=31";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=32";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2405,7 +2408,17 @@ $("wfImg").onchange=async()=>{const f=$("wfImg").files[0];if(!f)return;$("wfImg"
   if(!res)try{res=bxScan(img)}catch(e){}
   if(res){$("wfNum").value=res.v;$("wfF").value=res.f;wlPend=null;$("wfImgNote").hidden=true;toast("✔ U lexua: "+res.v+" ("+({ean:"EAN-13",c128:"Code 128",qr:"QR"})[res.f]+")");return}
   const M=1000,k=Math.min(1,M/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);wlPend=c.toDataURL("image/jpeg",.8);$("wfF").value="img";$("wfImgNote").hidden=false;$("wfImgNote").textContent="📷 S'e lexova numrin (mund të jetë kod QR ose foto e paqartë). Do të ruhet vetë fotoja e barkodit – në arkë tregon foton. Mund të provosh prapë më afër dhe me dritë.";toast("Do të ruhet fotoja e barkodit")};
-function wlGo(){if(/[?&]kartat=1/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(()=>{showTab("P");$("wlCard").scrollIntoView({block:"start"})},300)}}
+function wlGo(){if(/[?&]kartat=1/.test(location.search)){try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(()=>{showTab("B");$("wlCard").scrollIntoView({block:"start"})},300)}}
+
+/* Vetura: skedat */
+function vcShow(id){document.querySelectorAll("#vcCard .cpane").forEach(p=>p.hidden=p.id!==id);document.querySelectorAll("#vcSeg button").forEach(b=>b.classList.toggle("on",b.dataset.vc===id));try{localStorage.setItem("bx_vc",id)}catch(e){}}
+$("vcSeg").addEventListener("click",e=>{const b=e.target.closest("[data-vc]");if(b)vcShow(b.dataset.vc)});
+vcShow((()=>{try{return localStorage.getItem("bx_vc")}catch(e){}})()||"k_sa_litra_harxhon");
+/* Biznesi: emri i tabit dhe karta e punës */
+function bzTabLabel(){const biz=(S.prof||"fam")==="biz",b=document.querySelector('nav.tabs [data-tab="K"]');if(b){const t=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t)t.textContent=biz?"Biznesi":"Paga"}
+  const h=$("tbarK");if(h){h.querySelector("h1").innerHTML=biz?"Biznesi <span>dhe pagat</span>":"Paga, kredia, <span>kursimet</span>";h.querySelector("p").textContent=biz?"TVSH, HR, arka, faturat, afatet e ATK-së, pagat dhe kredia.":"Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë."}
+  UITN.K=biz?"Biznesi":"Paga";
+  try{if(biz&&!localStorage.getItem("bx_pwb")){const u=uiGet();u.h=u.h||[];if(!u.h.includes("pwCard"))u.h.push("pwCard");localStorage.setItem("bx_ui",JSON.stringify(u));localStorage.setItem("bx_pwb","1");uiApply()}if(!biz&&localStorage.getItem("bx_pwb")){const u=uiGet();u.h=(u.h||[]).filter(x=>x!=="pwCard");localStorage.setItem("bx_ui",JSON.stringify(u));localStorage.removeItem("bx_pwb");uiApply()}}catch(e){}}
 let tab="B";function showTab(t){document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2427,7 +2440,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041950";
+<script>const APP_VER="202612041957";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

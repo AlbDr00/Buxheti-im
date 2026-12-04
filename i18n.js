@@ -1,5 +1,13 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Biznesi", "Business", "Entreprise", "Firma"],
+["dhe pagat", "and wages", "et salaires", "und Löhne"],
+["TVSH, HR, arka, faturat, afatet e ATK-së, pagat dhe kredia.", "VAT, HR, cash, invoices, tax deadlines, wages and loans.", "TVA, RH, caisse, factures, échéances fiscales, salaires et crédits.", "MwSt., Personal, Kasse, Rechnungen, Steuerfristen, Löhne und Kredite."],
+["🚗 Harxhimi dhe kostoja", "🚗 Consumption and cost", "🚗 Consommation et coût", "🚗 Verbrauch und Kosten"],
+["⛽ Harxhimi", "⛽ Consumption", "⛽ Consommation", "⛽ Verbrauch"],
+["Mbushjet", "Fill-ups", "Pleins", "Tankfüllungen"],
+["Të dhënat", "Details", "Données", "Daten"],
+["Kostoja", "Cost", "Coût", "Kosten"],
 ["📷 Fotografo barkodin e kartës", "📷 Photograph the card barcode", "📷 Photographier le code-barres", "📷 Barcode der Karte fotografieren"],
 ["Automatik (e gjej vetë)", "Automatic (I detect it)", "Automatique (détecté)", "Automatisch (erkannt)"],
 ["Fotoja e barkodit", "Barcode photo", "Photo du code-barres", "Foto des Barcodes"],
