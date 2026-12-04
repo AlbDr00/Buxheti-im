@@ -679,7 +679,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
         <div class="links"><button id="bpDel">🗑 Fshije profilin e biznesit</button></div>
       </details>
       </div>
-      <div class="lf" style="margin-top:10px"><label>Në krye të raportit PDF del:</label><div class="seg" id="mePdf"><button data-mp="p">👤 Personal</button><button data-mp="b">🏢 Biznesi</button><button data-mp="n">Asnjë</button></div></div>
+      <div class="lf" style="margin-top:10px"><label>Profili në krye të raporteve</label><div class="seg" id="mePdf"><button data-mp="a">✔ Po</button><button data-mp="n">Jo</button></div><p class="note" style="margin-top:2px">Vetë sipas modalitetit: në Biznes del profili i biznesit, në Personal profili personal.</p></div>
       <p class="note">Të dy profilet ruhen vetëm në këtë pajisje dhe përfshihen në kopjen rezervë që e bën ti. Nuk dërgohen askund.</p>
     </section>
     <section class="card ivI" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: pasaporta, patentë, letërnjoftim, kurorëzim, KRU…" aria-label="Kërko institucionin" style="margin:0">
@@ -1229,6 +1229,8 @@ function schedule(){const L=S.loan,P=Math.max(0,L.P||0),r=Math.max(0,L.R||0)/120
   let bal=P;const rows=[];for(let k=1;k<=n;k++){const y=d0.getFullYear(),m=d0.getMonth()+k-1;const dd=new Date(y,m,1);dd.setDate(Math.min(day,dim(dd)));
     const i=bal*r;let p=M-i;if(k===n)p=bal;bal=Math.max(0,bal-p);rows.push({k,d:dd,pay:p+i,p,i,bal})}
   return{P,R:L.R||0,n,M,fee:P*Math.max(0,L.F||0)/100,rows}}
+function bxProf(){const use=typeof mePdfUse==="function"?mePdfUse():"p",PB=S.bp||{};if(use==="n")return{};if(use==="b")return{n:PB.n,ph:PB.lg,a:PB.a,k:PB.k,t:PB.t,e:PB.e,x:[PB.nui?"NUI: "+PB.nui:"",PB.tv?"TVSH: "+PB.tv:""].filter(Boolean).join(" · "),biz:1};return Object.assign({},S.me||{})}
+function pdfProf(ops,txt,plum,mute){const M=bxProf();if(!(M.n||M.ph))return;let px=555;if(M.ph){ops.push({t:"img",x:503,y:20,w:52,h:52,d:M.ph});px=495}let py=32;[[M.n,1,11],[M.x,0,8.5],[[M.a,M.k].filter(Boolean).join(", "),0,8.5],[M.t,0,8.5],[M.e,0,8.5]].forEach(([v,b,sz])=>{if(v){txt(String(v).slice(0,48),px,py,{s:sz,b,c:b?plum:mute,a:"r"});py+=sz+3.5}})}
 function loanPdf(){const s=schedule();const pages=[];let ops=[],y=0;
   const plum=[0.165,0.106,0.18],mute=[0.48,0.42,0.5],gold=[0.95,0.69,0.2],pinkL=[0.99,0.95,0.96],line=[0.9,0.86,0.88];
   const cols=[{h:"Nr.",x:46,a:"l"},{h:"Data",x:80,a:"l"},{h:"Kësti",x:250,a:"r"},{h:"Kryegjëja",x:340,a:"r"},{h:"Kamata",x:430,a:"r"},{h:"Mbetja e borxhit",x:549,a:"r"}];
@@ -1237,7 +1239,7 @@ function loanPdf(){const s=schedule();const pages=[];let ops=[],y=0;
   const newPage=()=>{if(ops.length)pages.push(ops);ops=[];y=50};
   newPage();
   ops.push({t:"rect",x:0,y:0,w:595.28,h:8,c:gold});
-  txt("Plani i pagesës së kredisë",40,y+10,{s:22,b:1,c:plum});y+=34;
+  txt("Plani i pagesës së kredisë",40,y+10,{s:20,b:1,c:plum});y+=34;pdfProf(ops,txt,plum,mute);
   txt("Krijuar me Buxheti Im më "+fmtD(today),40,y,{s:9,c:mute});y+=22;
   const sum=[["Shuma e kredisë",fmtE(s.P)],["Kamata vjetore",String(s.R).replace(".",",")+" %"],["Afati",s.n+" muaj"],["Shpenzimet administrative",fmtE(s.fee)],
     ["Kësti i parë",fmtD(s.rows[0].d)],["Kësti i fundit",fmtD(s.rows[s.n-1].d)],["Kamata gjithsej",fmtE(s.M*s.n-s.P)],["Paguan gjithsej",fmtE(s.M*s.n+s.fee)]];
@@ -1664,8 +1666,8 @@ function repData(v,r){v=v||"m";r=r||ref;const[a,b]=range(v,r);const tx=txIn(a,b)
   return{a,tx:tx.slice().sort((x,y)=>x.d.localeCompare(y.d)),s,ps,cats,label:v==="m"?MONTHS[a.getMonth()]+" "+a.getFullYear():v==="y"?String(a.getFullYear()):v==="d"?fmtD(a):"Java "+fmtD(a)+" – "+fmtD(new Date(b-864e5)),plabel:v==="m"?MONTHS[pa.getMonth()]:v==="y"?String(pa.getFullYear()):v==="d"?"Dita para":"Java para",v}}
 function repPdf(R){R=R||repData();const pages=[];let ops=[],y=50;const plum=[0.165,0.106,0.18],mute=[0.48,0.42,0.5],gold=[0.95,0.69,0.2],pinkL=[0.99,0.95,0.96],green=[0.25,0.6,0.42],red=[0.85,0.27,0.23];
   const txt=(v,x,yy,o={})=>{v=TR(v);const s2=o.s||10;ops.push({t:"text",v,x:o.a==="r"?x-tw(v,s2):x,y:yy,s:s2,b:o.b,c:o.c})};const np=()=>{pages.push(ops);ops=[];y=50};
-  ops.push({t:"rect",x:0,y:0,w:595.28,h:8,c:gold});txt("Raporti – "+R.label,40,y+10,{s:R.label.length>24?17:22,b:1,c:plum});y+=30;txt("Buxheti Im · krijuar më "+fmtD(today),40,y,{s:9,c:mute});y+=20;
-  const use=typeof mePdfUse==="function"?mePdfUse():"p",PB=S.bp||{},M=use==="b"?{n:PB.n,ph:PB.lg,a:PB.a,k:PB.k,t:PB.t,e:PB.e,x:[PB.nui?"NUI: "+PB.nui:"",PB.tv?"TVSH: "+PB.tv:""].filter(Boolean).join(" · ")}:use==="p"?(S.me||{}):{};if(M.n||M.ph){let px=555;if(M.ph){ops.push({t:"img",x:503,y:20,w:52,h:52,d:M.ph});px=495}let py=32;[[M.n,1,11],[M.x,0,8.5],[[M.a,M.k].filter(Boolean).join(", "),0,8.5],[M.t,0,8.5],[M.e,0,8.5]].forEach(([v,b,sz])=>{if(v){txt(String(v).slice(0,48),px,py,{s:sz,b,c:b?plum:mute,a:"r"});py+=sz+3.5}})}
+  ops.push({t:"rect",x:0,y:0,w:595.28,h:8,c:gold});const rT=((S.prof||"fam")==="biz"?"Raporti i biznesit – ":"Raporti – ")+R.label;txt(rT,40,y+10,{s:rT.length>30?16:R.label.length>24?17:20,b:1,c:plum});y+=30;txt("Buxheti Im · krijuar më "+fmtD(today),40,y,{s:9,c:mute});y+=20;
+  pdfProf(ops,txt,plum,mute);
   const bal=R.s.i-R.s.o-R.s.s,rate=R.s.i?(R.s.s+bal)/R.s.i:0;
   const boxes=[["Të ardhura",fmtE(R.s.i),green],["Shpenzime",fmtE(R.s.o),red],["Kursime",fmtE(R.s.s),gold],["Mbetja",fmtE(bal),plum]];
   boxes.forEach((b,i)=>{const x=40+i*130;ops.push({t:"rect",x,y,w:122,h:54,c:pinkL});txt(b[0],x+10,y+18,{s:9,c:mute});txt(b[1],x+10,y+40,{s:14,b:1,c:b[2]})});y+=70;
@@ -1695,7 +1697,7 @@ function repOpen(){const cnt=(v,r)=>{const[a,b]=range(v,r);return txIn(a,b).leng
   $("repOpts").innerHTML=O.map((o,i)=>`<button class="btn g" data-ro="${i}" style="width:100%;margin-top:6px;justify-content:space-between;display:flex"><span>${esc(o[2])}</span><small style="color:var(--mute)">${cnt(o[0],o[1])} lëvizje</small></button>`).join("");$("repOpts").onclick=e=>{const b=e.target.closest("[data-ro]");if(b){const o=O[+b.dataset.ro];repRun(o[0],o[1])}};$("reph").textContent=repAct==="pdf"?"Raporti PDF – cila periudhë?":"Excel (CSV) – cila periudhë?";open("sh-rep")}
 $("repCsv").onclick=()=>{repAct="csv";repOpen()};
 function repCsvRun(R,nm){const rows=[["Data","Lloji","Kategoria","Shuma","Shënim"].map(x=>TR(x))].concat(R.tx.map(t=>[fmtD(new Date(t.d+"T00:00")),TR(t.type==="in"?"Të ardhura":"Shpenzim"),TR(catOf(t.type,t.cat)[1]),String(t.amt).replace(".",","),(t.note||"").replace(/;/g,",")]));
-  rows.push([]);rows.push(["","",TR("Të ardhura"),String(R.s.i).replace(".",","),""]);rows.push(["","",TR("Shpenzime"),String(R.s.o).replace(".",","),""]);rows.push(["","",TR("Kursime"),String(R.s.s).replace(".",","),""]);
+  rows.push([]);rows.push(["","",TR("Të ardhura"),String(R.s.i).replace(".",","),""]);rows.push(["","",TR("Shpenzime"),String(R.s.o).replace(".",","),""]);rows.push(["","",TR("Kursime"),String(R.s.s).replace(".",","),""]);const PM=bxProf();if(PM.n){rows.push([]);rows.push([TR(PM.biz?"Biznesi":"Emri"),PM.n]);if(PM.x)rows.push([PM.x]);const ad=[PM.a,PM.k].filter(Boolean).join(", ");if(ad)rows.push([TR("Adresa"),ad]);if(PM.t)rows.push([TR("Telefoni"),PM.t]);if(PM.e)rows.push(["E-mail",PM.e])}
   saveFile(`Buxheti-${R.label.replace(" ","-")}.csv`,"﻿"+rows.map(r=>r.join(";")).join("\r\n"),"text/csv")};
 $("dueRemGo").onclick=()=>showTab("P");
 function planeInit(){$("dC").innerHTML=CATS.map(c=>`<option value="${c[0]}">${esc(c[1])}</option>`).join("");dueRender();dbtRender();glRender();depInit()}
@@ -2000,7 +2002,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=33";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=34";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2305,17 +2307,17 @@ $("glA").addEventListener("input",()=>{const u=uiGet();u.ga=+$("glA").value;try{
 
 /* ===== Profili i biznesit ===== */
 const BPF=["n","nui","tv","o","k","a","t","e","w"];
-function mePdfUse(){return S.mePdf||((S.prof||"fam")==="biz"&&S.bp&&S.bp.n?"b":"p")}
+function mePdfUse(){return S.mePdf==="n"?"n":((S.prof||"fam")==="biz"?"b":"p")}
 function bpRender(){const B=S.bp||{},has=BPF.some(k=>B[k])||!!B.lg;$("bpLgX").hidden=!B.lg;
   if(!$("bp_k").options.length)$("bp_k").innerHTML=$("me_k").innerHTML;
   BPF.forEach(k=>{const f=$("bp_"+k);if(f&&document.activeElement!==f)f.value=B[k]||""});
-  document.querySelectorAll("#mePdf [data-mp]").forEach(b=>b.classList.toggle("on",b.dataset.mp===mePdfUse()));
+  document.querySelectorAll("#mePdf [data-mp]").forEach(b=>b.classList.toggle("on",b.dataset.mp===(S.mePdf==="n"?"n":"a")));
   if(!has){$("bpView").innerHTML='<p class="note">Ende s\'ke profil biznesi. Hape «Plotëso profilin e biznesit», shkruaj të dhënat dhe shtyp «Ruaj».</p>';return}
   const row=(l,v)=>v?`<div style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)"><span class="note" style="min-width:110px">${l}</span><b style="flex:1;overflow-wrap:anywhere">${esc(v)}</b></div>`:"";
   $("bpView").innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">${B.lg?`<img src="${B.lg}" alt="" style="width:64px;height:64px;border-radius:14px;object-fit:contain;background:#fff;border:2px solid var(--line)">`:`<div style="width:64px;height:64px;border-radius:14px;background:var(--line);display:grid;place-items:center;font-size:28px">🏢</div>`}${B.n?`<p style="font-size:1.25em;font-weight:800;margin:0">${esc(B.n)}</p>`:""}</div>`+row("NUI",B.nui)+row("Nr. TVSH",B.tv)+row("Pronari",B.o)+row("Adresa",[B.a,B.k].filter(Boolean).join(", "))+row("Telefoni",B.t)+row("E-mail",B.e)+row("Uebfaqja",B.w)}
 function meWhich(w){document.querySelectorAll("#meWhich [data-mw]").forEach(b=>b.classList.toggle("on",b.dataset.mw===w));$("mePart").hidden=w!=="p";$("bpPart").hidden=w!=="b";if(w==="b")bpRender()}
 $("meWhich").addEventListener("click",e=>{const b=e.target.closest("[data-mw]");if(b)meWhich(b.dataset.mw)});
-$("mePdf").addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(!b)return;S.mePdf=b.dataset.mp;persist();bpRender();toast(b.dataset.mp==="n"?"Raporti del pa profil":"Raporti do të ketë profilin "+(b.dataset.mp==="b"?"e biznesit":"personal"))});
+$("mePdf").addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(!b)return;S.mePdf=b.dataset.mp==="n"?"n":"a";persist();bpRender();toast(b.dataset.mp==="n"?"Raportet dalin pa profil":"Raportet do të kenë profilin sipas modalitetit")});
 $("bpSave").onclick=()=>{S.bp=S.bp||{};BPF.forEach(k=>{const v=($("bp_"+k).value||"").trim();if(v)S.bp[k]=v;else delete S.bp[k]});persist();bpRender();$("bpEd").open=false;$("meCard").scrollIntoView({behavior:"smooth",block:"start"});toast(Object.keys(S.bp).length?"✔ Profili i biznesit u ruajt":"Plotëso të paktën një fushë")};
 $("bpDel").onclick=()=>{if(!S.bp||!Object.keys(S.bp).length){toast("Profili i biznesit është bosh");return}const old=S.bp;delete S.bp;persist();bpRender();toast("Profili i biznesit u fshi",()=>{S.bp=old;persist();bpRender()})};
 $("bpLgB").onclick=()=>$("bpLgF").click();
@@ -2441,7 +2443,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612042005";
+<script>const APP_VER="202612042009";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

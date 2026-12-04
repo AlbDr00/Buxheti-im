@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Profili në krye të raporteve", "Profile at the top of reports", "Profil en haut des rapports", "Profil oben in Berichten"],
+["✔ Po", "✔ Yes", "✔ Oui", "✔ Ja"],
+["Jo", "No", "Non", "Nein"],
+["Vetë sipas modalitetit: në Biznes del profili i biznesit, në Personal profili personal.", "Automatic by mode: Business shows the business profile, Personal shows your personal profile.", "Automatique selon le mode : Entreprise affiche le profil entreprise, Personnel le profil personnel.", "Automatisch je Modus: Firma zeigt das Firmenprofil, Persönlich das persönliche Profil."],
+["Raporti i biznesit – ", "Business report – ", "Rapport d'entreprise – ", "Firmenbericht – "],
+["Emri", "Name", "Nom", "Name"],
 ["Fillo", "Start", "Commencer", "Los geht's"],
 ["Biznesi", "Business", "Entreprise", "Firma"],
 ["dhe pagat", "and wages", "et salaires", "und Löhne"],
