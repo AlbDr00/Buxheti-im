@@ -633,7 +633,7 @@ html.scr.tabB .stick{border-radius:0}
         <p class="note">Profili ruhet vetëm në këtë pajisje dhe përfshihet në kopjen rezervë që e bën ti. Nuk dërgohet askund.</p>
       </details>
     </section>
-    <section class="card ivI" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: kurorëzim, certifikata, KRU, ATK, pasaporta…" aria-label="Kërko institucionin" style="margin:0">
+    <section class="card ivI" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: pasaporta, patentë, letërnjoftim, kurorëzim, KRU…" aria-label="Kërko institucionin" style="margin:0">
       <p class="note">«🔗» hap faqen e institucionit. Te «Hap faqen» të çon drejt në rezultatin e parë të kërkimit – nëse s'është faqja e duhur, na shkruaj te «Na thuaj mendimin».</p></section>
     <div id="inList" class="ivI" style="display:contents"></div>
     <section class="card ivS" id="profCard" style="grid-column:1/-1">
@@ -1839,6 +1839,9 @@ $("wkOther").addEventListener("click",e=>{const b=e.target.closest("[data-wkx]")
 const KS=s=>"https://www.google.com/search?btnI=1&q="+encodeURIComponent(s+" faqja zyrtare");
 const INST=[
  ["📋 Dokumentet dhe procedurat",[
+  ["🪪 Letërnjoftimi – i ri ose kur skadon","Ku: në çdo Qendër për Pajisje me Dokumente (QPD), në çdo qytet – personalisht. Duhet: letërnjoftimi i vjetër ose pasaporta për shikim (ose ekstrakti i lindjes) · nëse ka ndryshuar emri/adresa: dokumentet për ndryshimin · nëse ka humbur/vjedhur: raporti i policisë. Taksa: 10 € (pensionistët 5 €) · gati brenda 15 ditëve · urgjent brenda 72 orëve pune me +50 €. Të liruar nga pagesa: familjet e dëshmorëve, invalidët e luftës, ish-pjesëtarët e UÇK-së dhe personat me aftësi të kufizuara.",[["mpb.rks-gov.net","https://mpb.rks-gov.net/f/42"]]],
+  ["🛂 Pasaporta – e re ose kur skadon","Ku: në çdo QPD, personalisht. Për të rriturit duhet: letërnjoftimi valid (kopje) · pasaporta e vjetër (kur ka skaduar, është dëmtuar, i janë mbushur faqet ose ndryshojnë të dhënat) · nëse ka humbur/vjedhur: raporti i policisë · nëse është konfiskuar: vendimi i gjykatës. Taksa: 30 € (pensionistët 15 €, fëmijët 20 €) · gati brenda 15 ditëve · urgjent brenda 72 orëve pune me +50 €. Për fëmijët nën 18 vjeç duhet të vijnë edhe prindërit.",[["mpb.rks-gov.net","https://mpb.rks-gov.net/f/48"]]],
+  ["🚗 Patentë shoferi – vazhdimi","Ku: në çdo QPD. Me rastin e vazhdimit duhet ekzaminimi mjekësor: certifikata shëndetësore nga një institucion shëndetësor i licencuar nga Ministria e Shëndetësisë. Merr me vete patentën e vjetër dhe letërnjoftimin. Taksa: 15 € · gati brenda 15 ditëve · urgjent brenda 72 orëve pune me +50 €. Kontrollo afatin te karta e veturës në aplikacion.",[["mpb.rks-gov.net","https://mpb.rks-gov.net/f/68"]]],
   ["💍 Kurorëzimi (lidhja e martesës)","Ku: Zyra e Gjendjes Civile në komunë. Duhen: 1) ekstraktet e lindjes për të dy (origjinal) · 2) certifikatat e statusit martesor për të dy (origjinal) · 3) letërnjoftimet ose pasaportat valide të të dyve dhe të dëshmitarëve · nëse ke qenë i/e shkurorëzuar: aktgjykimi për prishjen e kurorës · nëse bashkëshorti i mëparshëm ka vdekur: certifikata e vdekjes · nëse njëri është i mitur: aktvendimi i gjykatës. Taksa ndryshon sipas komunës dhe është më e lartë për kurorëzim jashtë lokaleve të komunës.",[["Udhëzuesi i Prishtinës","https://www.prishtinaonline.com/uploads/dokumentacioni_i_nevojshem_per_certifikata.pdf"]]],
   ["💍 Kurorëzimi me shtetas të huaj","Duhen: certifikatat e lindjes (për shtetasin e Kosovës: ekstrakti i lindjes) · vërtetimet për statusin martesor të të dyve (origjinal) · dokumentet e identifikimit. Dokumentet e huaja zakonisht duhet të jenë të përkthyera – pyet në Zyrën e Gjendjes Civile.",[["Udhëzuesi i Prishtinës","https://www.prishtinaonline.com/uploads/dokumentacioni_i_nevojshem_per_certifikata.pdf"]]],
   ["📄 Certifikatat online (eKosova)","Pa shkuar në sportel: certifikata e lindjes, ekstrakti i lindjes, certifikata e martesës, e vdekjes, e vendbanimit, e shtetësisë, e statusit martesor dhe certifikata e bashkësisë familjare – edhe për anëtarët e familjes. Hyn me llogarinë tënde në eKosova.",[["ekosova.rks-gov.net","https://ekosova.rks-gov.net"]]],
@@ -2240,7 +2243,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041918";
+<script>const APP_VER="202612041920";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
