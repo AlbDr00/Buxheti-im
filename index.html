@@ -238,7 +238,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 <div id="bxMini" class="bxMini" aria-live="polite"></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarP" hidden><h1>Plane dhe <span>afate</span></h1><p>Afatet, synimet, borxhet, pazari dhe festat.</p></header>
-<header class="tbar" id="tbarF" hidden><h1>Faturat dhe <span>ngrohja</span></h1><p>Rryma dhe uji sipas tarifave zyrtare, dhe cila ngrohje del më lirë.</p></header>
+<header class="tbar" id="tbarF" hidden><h1>Faturat dhe <span>ngrohja</span></h1><p>Rryma dhe uji sipas tarifave zyrtare, tatimi në pronë dhe cila ngrohje del më lirë.</p></header>
 <header class="tbar" id="tbarV" hidden><h1>Vetura <span>ime</span></h1><p>Çmimet e karburantit dhe sa të kushton vetura në muaj.</p></header>
 <header class="tbar" id="tbarI" hidden><h1>Info <span>dhe cilësimet</span></h1><p>Profili yt, cilësimet e aplikacionit dhe institucionet publike.</p></header>
 <header class="tbar" id="tbarN" hidden><h1>Monedhat dhe <span>njësitë</span></h1><p>Valutat, paratë nga diaspora, ari dhe çdo njësi matëse.</p></header>
@@ -536,6 +536,18 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
         <button class="btn" id="wAdd">Shtoje te shpenzimet e sotme</button></div>
       <details class="am"><summary>Tarifat e plota të KRU-së së zgjedhur (pa TVSH)</summary><div class="scroll"><table class="amt2" id="wTab"></table></div></details>
       <p class="note" id="wSrc"></p>
+    </section>
+    <section class="card" style="grid-column:1/-1" id="ptCard">
+      <h2>🏠 Tatimi në pronë</h2><p class="sub">Shkruaj shumën vjetore nga fatura e komunës – të tregoj këstet, afatet dhe çka ke paguar.</p>
+      <div class="uin"><div><label for="ptA">Tatimi vjetor nga fatura (€)</label><input class="fld" id="ptA" inputmode="decimal" placeholder="p.sh. 120"></div><div><label for="ptY">Viti</label><input class="fld" id="ptY" inputmode="numeric"></div></div>
+      <div id="ptBox"></div>
+      <details class="am"><summary>🧮 Nuk e ke faturën? Llogarite përafërsisht</summary>
+        <div class="uin"><div><label for="ptV">Vlera e vlerësuar e pronës (€)</label><input class="fld" id="ptV" inputmode="decimal" placeholder="p.sh. 60000"></div><div><label for="ptD">Zbritjet nga fatura (€)</label><input class="fld" id="ptD" inputmode="decimal" placeholder="0"></div></div>
+        <div class="uin"><div><label for="ptR">Norma e komunës (%)</label><input class="fld" id="ptR" inputmode="decimal" placeholder="0,15"></div><div></div></div>
+        <div id="ptCalc"></div>
+        <p class="note">Tatimi = (vlera e vlerësuar − zbritjet) × norma. Normën dhe zbritjet i cakton komuna sipas zonës dhe kategorisë së pronës – i gjen në faturë. Shuma e saktë është ajo në faturën e komunës.</p>
+      </details>
+      <p class="note">Paguhet në dy këste: deri më 30 prill dhe deri më 30 shtator. Për pagesë me vonesë ka gjobë dhe kamatë. Fatura merret në komunë ose në eKosova.</p>
     </section>
     <section class="card" style="grid-column:1/-1" id="heatCard">
       <h2>🔥 Kalkulatori i ngrohjes</h2><p class="sub">Cila mënyrë ngrohjeje del më lirë për dimër, sipas shtëpisë tënde.</p>
@@ -1744,7 +1756,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();meRender();bpRender();meWhich((S.prof||"fam")==="biz"?"b":"p");bzInit();uiApply();uiRender();wlApply();uiFontApply();miniRender();chRender();infRender();shortcutGo()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();ptRender();meRender();bpRender();meWhich((S.prof||"fam")==="biz"?"b":"p");bzInit();uiApply();uiRender();wlApply();uiFontApply();miniRender();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1946,7 +1958,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=27";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=28";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2267,6 +2279,19 @@ $("bpDel").onclick=()=>{if(!S.bp||!Object.keys(S.bp).length){toast("Profili i bi
 $("bpLgB").onclick=()=>$("bpLgF").click();
 $("bpLgF").onchange=()=>{const f=$("bpLgF").files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const z=320,c=document.createElement("canvas");c.width=c.height=z;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,z,z);const k=Math.min(z/img.width,z/img.height),w=img.width*k,h=img.height*k;g.drawImage(img,(z-w)/2,(z-h)/2,w,h);URL.revokeObjectURL(url);S.bp=S.bp||{};S.bp.lg=c.toDataURL("image/jpeg",.85);persist();bpRender();toast("Logoja u vendos");$("bpLgF").value=""};img.onerror=()=>{URL.revokeObjectURL(url);toast("Kjo foto nuk mund të hapet")};img.src=url};
 $("bpLgX").onclick=()=>{if(!S.bp||!S.bp.lg)return;const old=S.bp.lg;delete S.bp.lg;persist();bpRender();toast("Logoja u hoq",()=>{S.bp.lg=old;persist();bpRender()})};
+
+/* ===== Tatimi në pronë ===== */
+function ptRender(){const P=S.ptax=S.ptax||{},y=+P.y||today.getFullYear(),a=num(P.a);if(document.activeElement!==$("ptA"))$("ptA").value=P.a||"";if(document.activeElement!==$("ptY"))$("ptY").value=P.y||today.getFullYear();
+  if(!(a>0)){$("ptBox").innerHTML="";return}const pd=(P.paid&&P.paid[y])||[0,0],half=Math.round(a/2*100)/100,T=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  const K=[[new Date(y,3,30),"Kësti 1",half],[new Date(y,8,30),"Kësti 2",Math.round((a-half)*100)/100]];
+  $("ptBox").innerHTML=`<div class="scroll"><table class="amt2"><tr><th>Kësti</th><th>Afati</th><th>Shuma</th><th></th></tr>${K.map((k,i)=>{const n=Math.round((k[0]-T)/864e5),late=!pd[i]&&n<0,soon=!pd[i]&&n>=0&&n<=15;return`<tr><td>${k[1]}</td><td style="${late?"color:var(--red);font-weight:800":soon?"color:#c98a10;font-weight:800":""}">${k[0].toLocaleDateString("de-DE")}<br><small class="note">${pd[i]?"":late?"ka kaluar afati":n===0?"sot":n+" ditë"}</small></td><td>${e2(k[2])}</td><td>${pd[i]?`✔ Paguar <button class="btn" data-ptu="${i}" style="min-height:30px;padding:0 8px" aria-label="Zhbëj">↺</button>`:`<button class="btn p" data-ptp="${i}" style="min-height:34px;padding:0 10px">Pagova</button>`}</td></tr>`}).join("")}</table></div>`+bzS([["Gjithsej "+y,e2(a)],["Paguar",e2(K.reduce((s,k,i)=>s+(pd[i]?k[2]:0),0))],["Mbetet",e2(K.reduce((s,k,i)=>s+(pd[i]?0:k[2]),0))]])+'<p class="note">«Pagova» e shton këstin vetë te shpenzimet (Rryma, uji, ngrohja → shënim «Tatimi në pronë»).</p>'}
+function ptCalc(){const v=num($("ptV").value),d=num($("ptD").value)||0,r=num($("ptR").value);if(v>0&&r>0){const t=Math.max(0,v-d)*r/100;$("ptCalc").innerHTML=bzS([["Tatimi vjetor ≈",e2(t)],["Për këst ≈",e2(t/2)]])+`<button class="btn" id="ptUse" style="width:100%;margin-top:6px">Përdore këtë shumë lart</button>`}else $("ptCalc").innerHTML=""}
+["ptA","ptY"].forEach(id=>$(id).addEventListener("input",()=>{S.ptax=S.ptax||{};S.ptax.a=$("ptA").value;S.ptax.y=$("ptY").value;persist();ptRender()}));
+["ptV","ptD","ptR"].forEach(id=>$(id).addEventListener("input",ptCalc));
+$("ptCalc").addEventListener("click",e=>{if(e.target.id!=="ptUse")return;const v=num($("ptV").value),d=num($("ptD").value)||0,r=num($("ptR").value);S.ptax=S.ptax||{};S.ptax.a=String(Math.round(Math.max(0,v-d)*r)/100).replace(".",",");persist();ptRender();$("ptA").scrollIntoView({behavior:"smooth",block:"center"})});
+$("ptBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const P=S.ptax,y=+P.y||today.getFullYear(),a=num(P.a),half=Math.round(a/2*100)/100;P.paid=P.paid||{};P.paid[y]=P.paid[y]||[0,0];
+  if(b.dataset.ptp!=null){const i=+b.dataset.ptp,amt=i?Math.round((a-half)*100)/100:half,id="ptax-"+y+"-"+i;P.paid[y][i]=1;S.tx.push({id,d:ds(today),type:"out",cat:"fatura",amt,note:`Tatimi në pronë ${y} – kësti ${i+1}`});persist();render();ptRender();toast(`U shtua te shpenzimet: ${e2(amt)}`,()=>{P.paid[y][i]=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();ptRender()})}
+  if(b.dataset.ptu!=null){const i=+b.dataset.ptu,id="ptax-"+y+"-"+i;P.paid[y][i]=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();ptRender();toast("Kësti u shënua si i papaguar")}});
 let tab="B";function showTab(t){document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2288,7 +2313,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041934";
+<script>const APP_VER="202612041935";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
