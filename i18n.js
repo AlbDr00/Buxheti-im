@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["🔍 Transparenca", "🔍 Transparency", "🔍 Transparence", "🔍 Transparenz"],
+["Shiriti lart gjatë scroll-it: majtas = më transparent, djathtas = më i mbyllur", "Top bar while scrolling: left = more transparent, right = more solid", "Barre du haut au défilement : gauche = plus transparente, droite = plus opaque", "Obere Leiste beim Scrollen: links = transparenter, rechts = deckender"],
+["Kartat mbi sfondin: majtas = më shumë sfond, djathtas = më shumë shënime", "Cards over wallpaper: left = more wallpaper, right = more content", "Cartes sur le fond : gauche = plus de fond, droite = plus de contenu", "Karten über Hintergrund: links = mehr Hintergrund, rechts = mehr Inhalt"],
+["Kartat bëhen transparente kur vendos një foto si sfond (më sipër).", "Cards become transparent once you set a wallpaper photo (above).", "Les cartes deviennent transparentes avec une photo de fond (ci-dessus).", "Karten werden transparent, sobald du ein Hintergrundfoto setzt (oben)."],
 ["Ruhet vetëm në këtë telefon – askush s'e sheh, as ne.", "Stored only on this phone – nobody sees it, not even us.", "Stocké uniquement sur ce téléphone – personne ne le voit, pas même nous.", "Nur auf diesem Handy gespeichert – niemand sieht es, auch wir nicht."],
 ["dhe cilësimet", "and settings", "et réglages", "und Einstellungen"],
 ["Profili yt, cilësimet e aplikacionit dhe institucionet publike.", "Your profile, app settings and public institutions.", "Votre profil, les réglages et les institutions publiques.", "Dein Profil, App-Einstellungen und öffentliche Behörden."],
