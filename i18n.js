@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Artikuj", "Items", "Articles", "Artikel"],
+["Mesatarja", "Average", "Moyenne", "Durchschnitt"],
+["Më shtrenjtë / më lirë", "Pricier / cheaper", "Plus cher / moins cher", "Teurer / günstiger"],
 ["Çdo blerje ruhet dhe krahasohet vetë: sa janë shtrenjtuar artikujt që i blen dhe si kanë ndryshuar shpenzimet sipas muajve.", "Every purchase is saved and compared automatically: how prices of what you buy changed, and your spending by month.", "Chaque achat est enregistré et comparé : évolution des prix de vos articles et de vos dépenses par mois.", "Jeder Einkauf wird gespeichert und verglichen: wie sich Preise deiner Artikel und deine Monatsausgaben verändert haben."],
 ["🛒 Çmimet e blerjeve të mia", "🛒 Prices of my purchases", "🛒 Prix de mes achats", "🛒 Preise meiner Einkäufe"],
 ["Artikuj të krahasuar", "Items compared", "Articles comparés", "Verglichene Artikel"],
