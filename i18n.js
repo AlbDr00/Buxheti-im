@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ruhet vetëm në këtë telefon – askush s'e sheh, as ne.", "Stored only on this phone – nobody sees it, not even us.", "Stocké uniquement sur ce téléphone – personne ne le voit, pas même nous.", "Nur auf diesem Handy gespeichert – niemand sieht es, auch wir nicht."],
+["dhe cilësimet", "and settings", "et réglages", "und Einstellungen"],
+["Profili yt, cilësimet e aplikacionit dhe institucionet publike.", "Your profile, app settings and public institutions.", "Votre profil, les réglages et les institutions publiques.", "Dein Profil, App-Einstellungen und öffentliche Behörden."],
+["Në ditë", "Per day", "Par jour", "Pro Tag"],
 ["👤 Profili", "👤 Profile", "👤 Profil", "👤 Profil"],
 ["⚙️ Cilësimet", "⚙️ Settings", "⚙️ Réglages", "⚙️ Einstellungen"],
 ["🏛 Institucionet", "🏛 Institutions", "🏛 Institutions", "🏛 Behörden"],
