@@ -194,6 +194,7 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .chips button .ct{background:var(--gold);color:#2a1b2e;border-radius:99px;font-size:12px;font-weight:800;padding:0 6px;margin-left:2px}
 .chI{border-top:1px solid rgba(127,127,127,.2);padding:10px 0}.chI:first-child{border-top:0}.chBar{height:10px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:6px 0}.chBar i{display:block;height:100%;background:var(--pink)}.chBar.over i{background:#d9463b}.chW{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:6px 0}.chW button{min-height:32px;border-radius:8px;border:1px solid rgba(127,127,127,.3);background:transparent;color:inherit;font:inherit;font-size:13px}.chW button.on{background:var(--pink);color:#fff;border-color:transparent}.chW button.cur{outline:2px solid var(--pink)}
 .uHide{display:none!important}.uiDot{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}.uiDot.on{border-color:var(--ink)}
+@keyframes bxUnf{0%{filter:blur(16px) saturate(1.3);opacity:.55;transform:scale(1.035)}60%{filter:blur(3px);opacity:.92}100%{filter:none;opacity:1;transform:none}}body.bxUnf>*:not(.sheet):not(#toast){animation:bxUnf .55s cubic-bezier(.2,.8,.2,1) both}@media(prefers-reduced-motion:reduce){body.bxUnf>*{animation:none!important}}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -1990,6 +1991,9 @@ $("uiMode").addEventListener("click",e=>{const b=e.target.closest("[data-um]");i
 $("uiFs").addEventListener("click",e=>{const b=e.target.closest("[data-uf]");if(!b)return;const u=uiGet();u.f=+b.dataset.uf;uiSet(u)});
 $("uiCards").addEventListener("change",e=>{const f=e.target.closest("[data-uk]");if(!f)return;const u=uiGet();u.h=(u.h||[]).filter(x=>x!==f.dataset.uk);if(!f.checked)u.h.push(f.dataset.uk);try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiApply();toast(f.checked?"Karta u shfaq":"Karta u fsheh – e kthen nga «Pamja dhe menytë»")});
 $("uiAll").onclick=()=>{const u=uiGet();u.h=[];uiSet(u);toast("U shfaqën të gjitha kartat")};
+
+/* Efekti i hapjes në telefonat që palosen (si iPhone Duo) */
+(function(){let w=innerWidth,tm=0;const wide=x=>x>=560;addEventListener("resize",()=>{const n=innerWidth;if(wide(n)!==wide(w)&&Math.abs(n-w)>120){document.body.classList.remove("bxUnf");void document.body.offsetWidth;document.body.classList.add("bxUnf");clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove("bxUnf"),650)}w=n})})();
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2011,7 +2015,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041841";
+<script>const APP_VER="202612041842";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
