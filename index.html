@@ -204,6 +204,19 @@ html.wall .card,html.wall .tabs{background:color-mix(in srgb,var(--card) 80%,tra
 html.wall .hero,html.wall .tbar,html.wall .tstrip,html.wall .stick{background:color-mix(in srgb,var(--plum) 55%,transparent)}
 html.wall .stick{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 html.wall .stick .tstrip,html.wall .stick .tbar,html.wall .stick .hero{background:transparent}
+:root[data-theme=light]{--hdr:color-mix(in srgb,var(--pink) 24%,var(--bg))}
+:root[data-theme=light] :is(.stick,.hero,.tbar,.tstrip){background:var(--hdr);color:var(--ink)}
+:root[data-theme=light] .stick :is(.tstrip,.tbar,.hero){background:transparent}
+:root[data-theme=light] :is(.hero,.tbar,.tstrip) :is(.lab,.goal,.figs small,.stats4 small,p,.dt span,.wc,.per button){color:var(--mute)}
+:root[data-theme=light] :is(.hero,.tbar,.tstrip) :is(.month,.per,.mini div,.stats4 div,#tsWx){background:rgba(0,0,0,.06)}
+:root[data-theme=light] :is(.hero,.tbar,.tstrip) .bar{background:rgba(0,0,0,.08)}
+:root[data-theme=light] :is(.month button,#tsWx,#langSel){color:var(--ink)!important}:root[data-theme=light] #langSel{background:rgba(0,0,0,.06)!important}
+:root[data-theme=light] :is(.hero,.tbar) .pos,:root[data-theme=light] :is(.hero,.tbar) .big.pos{color:#a8700a}:root[data-theme=light] :is(.hero,.tbar) .neg{color:var(--red)}
+:root[data-theme=light] :is(.hero,.tbar) h1 span,:root[data-theme=light] .top h1 span{color:var(--pinkd)}
+:root[data-theme=light] .per button.on{color:#2a1b2e}
+html.scr[data-theme=light] .stick,:root[data-theme=light].scr .stick{background:color-mix(in srgb,var(--hdr) 70%,transparent)}
+:root[data-theme=light].wall :is(.hero,.tbar,.tstrip,.stick){background:color-mix(in srgb,var(--hdr) 60%,transparent)}:root[data-theme=light].wall .stick :is(.tstrip,.tbar,.hero){background:transparent}
+:root[data-theme=light] #tsWx *{color:var(--ink)!important}:root[data-theme=light] #tsWx .wc{color:var(--mute)!important}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15)}}catch(e){}if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
