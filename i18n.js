@@ -1,5 +1,13 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["📊 Grafikët", "📊 Charts", "📊 Graphiques", "📊 Diagramme"],
+["Pamja", "Overview", "Aperçu", "Übersicht"],
+["Kategoritë", "Categories", "Catégories", "Kategorien"],
+["Ritmi", "Pace", "Rythme", "Tempo"],
+["6 muaj", "6 months", "6 mois", "6 Monate"],
+["Monedhat", "Currencies", "Devises", "Währungen"],
+["Cilësimet", "Settings", "Réglages", "Einstellungen"],
+["Pamja, njoftimet, kopja rezervë, privatësia dhe mendimi yt.", "Appearance, notifications, backup, privacy and your feedback.", "Apparence, notifications, sauvegarde, confidentialité et votre avis.", "Aussehen, Benachrichtigungen, Sicherung, Datenschutz und dein Feedback."],
 ["💾 Ruaj profilin", "💾 Save profile", "💾 Enregistrer le profil", "💾 Profil speichern"],
 ["✔ Profili u ruajt", "✔ Profile saved", "✔ Profil enregistré", "✔ Profil gespeichert"],
 ["Fonti (lloji i shkronjave)", "Font", "Police", "Schriftart"],
