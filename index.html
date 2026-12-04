@@ -219,10 +219,12 @@ html.scr[data-theme=light] .stick,:root[data-theme=light].scr .stick{background:
 :root[data-theme=light] #tsWx *{color:var(--ink)!important}:root[data-theme=light] #tsWx .wc{color:var(--mute)!important}
 .bxMini{display:none;grid-template-columns:1fr 1.3fr 1.2fr;gap:6px;padding:6px max(5vw,16px) 8px;color:#fff}.bxMini div{background:#ffffff14;border-radius:12px;padding:5px 8px;min-width:0}.bxMini small{display:block;font-size:10.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bxMini b{font-size:15px;white-space:nowrap}.bxMini .neg{color:#ff8a80}
 html.scr.tabB .bxMini{display:grid}:root[data-theme=light] .bxMini{color:var(--ink)}:root[data-theme=light] .bxMini div{background:rgba(0,0,0,.06)}:root[data-theme=light] .bxMini .neg{color:var(--red)}
-#pgB.heroTop{max-height:320px;transition:max-height .28s ease,opacity .2s ease,padding .28s ease}html.scr.tabB #pgB.heroTop{max-height:0;opacity:0;padding-top:0!important;padding-bottom:0!important;overflow:hidden;pointer-events:none}
 .cpane.card{border:0;padding:0;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-top:10px;box-shadow:none}.cpane[hidden]{display:none!important}#chSeg{margin-top:8px}#chSeg button{font-size:13px}
 #gearBtn{display:grid;place-items:center}:root[data-theme=light] #gearBtn{background:rgba(0,0,0,.06)!important}
 .ivOff{display:none!important}#ivSeg button{font-size:13px}
+.bxMini{position:absolute;left:0;right:0;top:100%;background:color-mix(in srgb,var(--plum) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 20px #0002;border-radius:0 0 18px 18px}
+:root[data-theme=light] .bxMini{background:color-mix(in srgb,var(--hdr) 75%,transparent)}
+html.scr.tabB .stick{border-radius:0}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -236,12 +238,12 @@ html.scr.tabB .bxMini{display:grid}:root[data-theme=light] .bxMini{color:var(--i
 <header class="tbar" id="tbarV" hidden><h1>Vetura <span>ime</span></h1><p>Çmimet e karburantit dhe sa të kushton vetura në muaj.</p></header>
 <header class="tbar" id="tbarI" hidden><h1>Institucionet <span>publike</span></h1><p>Vegzat zyrtare dhe kontaktet e institucioneve në Kosovë.</p></header>
 <header class="tbar" id="tbarN" hidden><h1>Monedhat dhe <span>njësitë</span></h1><p>Valutat, paratë nga diaspora, ari dhe çdo njësi matëse.</p></header>
+</div>
 <header class="hero heroTop" id="pgB">
   <div class="top"><h1>Buxheti <span>Im</span></h1>
     <div class="month"><button id="prev" aria-label="Periudha e kaluar">‹</button><b id="mlab">…</b><button id="next" aria-label="Periudha tjetër">›</button></div></div>
   <div class="per" role="tablist" aria-label="Periudha"><button data-v="d" class="on">Ditore</button><button data-v="w">Javore</button><button data-v="m">Mujore</button><button data-v="y">Vjetore</button></div>
 </header>
-</div>
 <header class="hero heroBody" id="pgB2">
   <div class="hgrid">
     <button id="figBtn" class="pig" aria-label="Ndrysho figurën e kursimeve" style="padding:0;min-height:0"><svg viewBox="0 0 240 190" id="figSvg" role="img" aria-label="Figura që mbushet me kursime" style="width:100%;display:block"></svg></button>
@@ -2228,7 +2230,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041909";
+<script>const APP_VER="202612041912";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
