@@ -655,6 +655,16 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
       <div class="links"><button id="rAdd">+ Shto ofertë</button></div>
       <p class="note">Tarifat dhe kurset janë tipike, sipas krahasimeve në internet (nëntor 2026). Dalin të ndryshme sipas shumës, mënyrës së pagesës dhe nëse merren në cash. Kursi i tregut përditësohet vetë. Për rezultat të saktë, shkruaj tarifën dhe kursin që të tregon aplikacioni i shërbimit para se të dërgosh.</p>
     </section>
+    <section class="card" style="grid-column:1/-1" id="tripCard">
+      <h2>✈️ Pushimet në Kosovë</h2><p class="sub">Sa kushton ardhja në vendlindje dhe sa duhet të kursesh çdo muaj deri në nisje. Shumat janë sugjerime – ndryshoji sipas vetes.</p>
+      <div class="uin"><div><label for="tpD">Ditë në Kosovë</label><input class="fld" id="tpD" inputmode="numeric" placeholder="21"></div><div><label for="tpN">Persona</label><input class="fld" id="tpN" inputmode="numeric" placeholder="4"></div></div>
+      <div class="uin"><div><label for="tpS">Data e nisjes</label><input class="fld" id="tpS" type="date"></div><div><label for="tpC">Monedha jote</label><select class="fld" id="tpC"></select></div></div>
+      <div class="lf"><label>Si vini?</label><div class="seg" id="tpM"><button data-tm="car" class="on">🚗 Me veturë</button><button data-tm="air">✈️ Me aeroplan</button></div></div>
+      <div id="tpRows"></div>
+      <div class="stats4" id="tpRes" style="margin-top:8px"></div>
+      <p class="note" id="tpSave"></p>
+      <details class="am"><summary>✅ Lista para nisjes</summary><div id="tpChk"></div></details>
+    </section>
     <section class="card" style="grid-column:1/-1">
       <h2>Ari, argjendi dhe metalet e çmuara</h2><p class="sub">Çmimi në euro dhe sa vlen stoli ose shufra jote.</p>
       <div class="scroll"><table class="amt2" id="mtTab"></table></div>
@@ -1620,7 +1630,7 @@ $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.re
 $("rList").addEventListener("click",e=>{const d=e.target.closest("[data-rd]");if(!d)return;remSave();S.rem.offers.splice(+d.dataset.rd,1);persist();remRender()});
 $("rAdd").onclick=()=>{remSave();S.rem.offers.push({n:"Ofertë tjetër",fee:"",mk:0,rate:""});persist();remRender()};
 function salInit(){const sl=S.sal;if(!sl||!sl.a)return;salMode=sl.m==="n"?"n":"g";document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x.dataset.sm===salMode));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";$("sAmt").value=sl.a;$("sEmp").value=sl.e||"p";salCalc()}
-function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();chRender();infRender();shortcutGo()}
+function moreInit(){gdRender();instShow();ntRender();ntSync().then(()=>{if(S.notif&&S.notif.on)ntRun()});qRender();pwRender();profRender();instRender();salInit();shRender();evRender();heatInit();trustInit();remInit();vehInit();$("fD").value=ds(today);histInit();tripInit();chRender();infRender();shortcutGo()}
 
 // ===== Kalendari (.ics) =====
 function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
@@ -1810,7 +1820,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=14";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=15";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -1927,6 +1937,28 @@ function infRender(){const B=$("infBox");if(!B)return;const A=[-3,-2,-1].map(chM
   <p class="note">Periudhat: ${P[0]} – ${P[2]} krahasuar me ${A[0]} – ${A[2]} (mesatare mujore).</p>`}
 /* Shkurtesa nga ikona: ?shto=1 */
 function shortcutGo(){if(!/[?&]shto=1/.test(location.search))return;try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(()=>{if(typeof showTab==="function")showTab("B");const q=$("qAmt");if(q){q.scrollIntoView({block:"center"});q.focus()}},300)}
+
+/* ===== Pushimet në Kosovë ===== */
+const TPR={car:[["fuel","⛽ Karburanti + autostradat (vajtje-ardhje)","t",450],["vin","🛣️ Vinjetat + sigurimi kufitar","t",80]],air:[["fly","✈️ Biletat (për person, vajtje-ardhje)","p",280],["rent","🚙 Vetura me qira (në ditë)","d",25]],all:[["gift","🎁 Dhuratat për familjen","t",400],["food","🍽️ Dalje, kafe, restorante (në ditë)","d",35],["loc","⛽ Lëvizjet nëpër Kosovë (në ditë)","d",10],["wed","💍 Dasma / synet (gjithsej për dhurata)","t",300],["oth","🧾 Të tjera (blerje, telefon, rezervë)","t",200]]};
+const TPCH=["Pasaportat / letërnjoftimet – a skadojnë?","Patenta dhe librezat e veturës","Sigurimi shëndetësor për udhëtim","Sigurimi kufitar i veturës (kontrollo kushtet aktuale)","Vinjetat për shtetet që kalon (kontrollo para nisjes)","Servisi i veturës para rrugës","Dhuratat dhe lista e familjarëve","Rezervimi i biletave / hotelit në rrugë","Paratë e gatshme në euro"];
+function tpRowsAll(){const T=S.trip||{};return TPR[T.m||"car"].concat(TPR.all)}
+function tpHtml(){const T=S.trip||{},v=T.v||{};$("tpRows").innerHTML=tpRowsAll().map(r=>`<div class="lf"><label for="tp_${r[0]}">${r[1]}</label><input class="fld" id="tp_${r[0]}" data-tp="${r[0]}" inputmode="decimal" placeholder="${r[3]} €" value="${v[r[0]]!=null?String(v[r[0]]).replace(".",","):""}"></div>`).join("")}
+function tpCalc(){const T=S.trip||{},v=T.v||{},D=parseInt(T.d)||21,N=parseInt(T.n)||4;let tot=0;
+  tpRowsAll().forEach(r=>{const a=v[r[0]]!=null&&!isNaN(v[r[0]])?v[r[0]]:r[3];tot+=r[2]==="d"?a*D:r[2]==="p"?a*N:a});
+  const c=T.c||"EUR",rt=(fxR().r[c]||1),loc=tot*rt,fmt=x=>c==="EUR"?e2(x):(Math.round(x)).toLocaleString("de-DE")+" "+c;
+  $("tpRes").innerHTML=`<div><span class="note">Gjithsej</span><b>${e2(tot)}</b></div>${c!=="EUR"?`<div><span class="note">Në ${c}</span><b>${fmt(loc)}</b></div>`:""}<div><span class="note">Në ditë</span><b>${e2(tot/D)}</b></div><div><span class="note">Për person</span><b>${e2(tot/N)}</b></div>`;
+  let msg="";if(T.s){const st=new Date(T.s+"T00:00"),mo=(st.getFullYear()-today.getFullYear())*12+st.getMonth()-today.getMonth();
+    msg=st<=today?"Data e nisjes ka kaluar – vendos datën e udhëtimit të ardhshëm.":mo<1?`Nisja është këtë muaj – duhen gati ${fmt(loc)}.`:`Deri në nisje ke <b>${mo} muaj</b>: kurse rreth <b>${fmt(loc/mo)}</b> në muaj${c!=="EUR"?` (${e2(tot/mo)})`:""}.`}
+  else msg="Vendos datën e nisjes dhe të tregoj sa duhet të kursesh çdo muaj.";
+  $("tpSave").innerHTML=msg+(c!=="EUR"?` <span class="note">Kursi: 1 EUR = ${rt.toFixed(4).replace(".",",")} ${c}.</span>`:"")}
+function tpChk(){const T=S.trip||{},k=T.k||[];$("tpChk").innerHTML=TPCH.map((t,i)=>`<label style="display:flex;gap:8px;align-items:center;padding:6px 0"><input type="checkbox" data-tpk="${i}"${k.includes(i)?" checked":""}> ${t}</label>`).join("")}
+function tripInit(){const T=S.trip=S.trip||{};$("tpC").innerHTML=["EUR","CHF","USD","GBP","SEK","NOK","DKK","CAD","AUD"].map(k=>`<option value="${k}">${esc(FXN[k]||k)}</option>`).join("");
+  $("tpC").value=T.c||((S.rem&&S.rem.c)||"EUR");$("tpD").value=T.d||"";$("tpN").value=T.n||"";$("tpS").value=T.s||"";
+  document.querySelectorAll("#tpM [data-tm]").forEach(b=>b.classList.toggle("on",b.dataset.tm===(T.m||"car")));tpHtml();tpChk();tpCalc()}
+["tpD","tpN","tpS","tpC"].forEach(id=>$(id).addEventListener("input",()=>{const T=S.trip=S.trip||{};T.d=$("tpD").value;T.n=$("tpN").value;T.s=$("tpS").value;T.c=$("tpC").value;persist();tpCalc()}));
+$("tpM").addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!b)return;S.trip=S.trip||{};S.trip.m=b.dataset.tm;persist();tripInit()});
+$("tpRows").addEventListener("input",e=>{const f=e.target.closest("[data-tp]");if(!f)return;const T=S.trip=S.trip||{};T.v=T.v||{};const n=num(f.value);if(f.value.trim()===""||isNaN(n))delete T.v[f.dataset.tp];else T.v[f.dataset.tp]=n;persist();tpCalc()});
+$("tpChk").addEventListener("change",e=>{const f=e.target.closest("[data-tpk]");if(!f)return;const T=S.trip=S.trip||{};const i=+f.dataset.tpk;T.k=(T.k||[]).filter(x=>x!==i);if(f.checked)T.k.push(i);persist()});
 let tab="B";function showTab(t){if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -1948,7 +1980,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612041832";
+<script>const APP_VER="202612041834";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
