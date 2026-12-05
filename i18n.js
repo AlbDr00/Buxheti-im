@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["🧭 Menyja poshtë – rregulloje vetë", "🧭 Bottom menu – customise it", "🧭 Menu du bas – personnalisez-le", "🧭 Unteres Menü – selbst anpassen"],
+["Hiq shenjën te faqet që s'i përdor (p.sh. Vetura), shto «Monedhat» si faqe më vete dhe lëviz me ↑ ↓. Buxheti dhe «Më shumë» mbeten gjithmonë. Këtu vjen edhe kur e mban gishtin mbi menynë poshtë.", "Untick pages you don't use (e.g. Car), add «Currencies» as its own page and move with ↑ ↓. Budget and «More» always stay. Long-press the bottom menu to come here.", "Décochez les pages inutiles (ex. Voiture), ajoutez «Devises» et déplacez avec ↑ ↓. Budget et «Plus» restent. Appui long sur le menu pour venir ici.", "Nicht genutzte Seiten abwählen (z. B. Auto), «Währungen» hinzufügen, mit ↑ ↓ ordnen. Budget und «Mehr» bleiben. Lange auf das Menü drücken, um hierher zu kommen."],
+["Rregullo menynë: lëviz me ↑ ↓ ose hiq shenjën", "Customise the menu: move with ↑ ↓ or untick", "Personnalisez le menu : ↑ ↓ ou décochez", "Menü anpassen: mit ↑ ↓ verschieben oder abwählen"],
 ["Analiza", "Analysis", "Analyse", "Analyse"],
 ["e parave", "of your money", "de votre argent", "deines Geldes"],
 ["Ku po shkojnë paret: grafikët, inflacioni yt dhe raportet.", "Where your money goes: charts, your inflation and reports.", "Où va votre argent : graphiques, inflation et rapports.", "Wohin dein Geld geht: Diagramme, deine Inflation und Berichte."],

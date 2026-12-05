@@ -727,7 +727,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
         <label for="wlA" class="note">Kartat mbi sfondin: majtas = më shumë sfond, djathtas = më shumë shënime</label><input type="range" id="wlA" min="10" max="100" step="5" style="width:100%"><p class="note" id="wlANote" style="margin-top:0">Kartat bëhen transparente kur vendos një foto si sfond (më sipër).</p></div>
       <div class="lf"><label for="uiFont">Fonti (lloji i shkronjave)</label><select class="fld" id="uiFont"><option value="">Klasik (Nunito + Baloo)</option><option value="sys">I telefonit</option><option value="poppins">Poppins – modern</option><option value="roboto">Roboto – i pastër</option><option value="lexend">Lexend – i lehtë për lexim</option><option value="quick">Quicksand – i rrumbullakët</option><option value="serif">Serif – klasik, si libër</option><option value="read">Atkinson – shumë i lexueshëm</option><option value="hand">Dorëshkrim (titujt)</option><option value="mono">Makinë shkrimi</option></select></div>
       <div class="lf"><label>Madhësia e shkronjave</label><div class="seg" id="uiFs"><button data-uf="1">A</button><button data-uf="1.1" style="font-size:1.1em">A</button><button data-uf="1.22" style="font-size:1.25em">A</button></div></div>
-      <details class="am"><summary>🧭 Renditja e menysë poshtë</summary><p class="note">Lëviz me ↑ ↓. Hiq shenjën te faqet që s'i përdor (Buxheti mbetet gjithmonë).</p><div id="uiTabs"></div></details>
+      <details class="am"><summary>🧭 Menyja poshtë – rregulloje vetë</summary><p class="note">Hiq shenjën te faqet që s'i përdor (p.sh. Vetura), shto «Monedhat» si faqe më vete dhe lëviz me ↑ ↓. Buxheti dhe «Më shumë» mbeten gjithmonë. Këtu vjen edhe kur e mban gishtin mbi menynë poshtë.</p><div id="uiTabs"></div></details>
       <details class="am"><summary>👁️ Çka do të shohësh (fshih ose rendit kartat)</summary><p class="note">Hiq shenjën për ta fshehur kartën. Me ↑ ↓ e ngre ose e ul në faqe.</p><div id="uiCards"></div><div class="links"><button id="uiAll">↺ Shfaqi të gjitha, renditja fillestare</button></div></details>
     </section>
     <section class="card ivS" id="ntCard" style="grid-column:1/-1">
@@ -858,6 +858,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
   <button data-tab="F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Faturat</button>
   <button data-tab="K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>Paga</button>
   <button data-tab="V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M5 12h14"/></svg>Vetura</button>
+  <button data-tab="N"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.3 0-2.4-.5-3-1.5M12 6v2M12 16v2"/></svg>Monedhat</button>
   <button data-tab="I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6"/></svg>Më shumë</button>
 </nav>
 
@@ -2061,7 +2062,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=43";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=44";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2242,18 +2243,18 @@ $("uiAll").onclick=()=>{const u=uiGet();u.h=[];u.o={};u.t=null;u.th=[];try{local
 /* Efekti i hapjes në telefonat që palosen (si iPhone Duo) */
 (function(){let w=innerWidth,tm=0;const wide=x=>x>=560;addEventListener("resize",()=>{const n=innerWidth;if(wide(n)!==wide(w)&&Math.abs(n-w)>120){document.body.classList.remove("bxUnf");void document.body.offsetWidth;document.body.classList.add("bxUnf");clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove("bxUnf"),650)}w=n})})();
 
-const UITN={B:"Buxheti",A:"Analiza",P:"Plane",K:"Paga",F:"Faturat",V:"Vetura",I:"Më shumë"};
-function uiTabsApply(u){const nav=document.querySelector("nav.tabs");if(!nav)return;const def=["B","A","P","F","K","V","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});
-  const th=(u.th||[]).filter(k=>k!=="B");o.forEach(k=>{const b=nav.querySelector(`[data-tab="${k}"]`);if(b){nav.appendChild(b);b.classList.toggle("uHide",th.includes(k))}});
+const UITN={N:"Monedhat",B:"Buxheti",A:"Analiza",P:"Plane",K:"Paga",F:"Faturat",V:"Vetura",I:"Më shumë"};
+function uiTabsApply(u){const nav=document.querySelector("nav.tabs");if(!nav)return;const def=["B","A","P","F","K","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});
+  const th=(u.th||["N"]).filter(k=>k!=="B"&&k!=="I");o.forEach(k=>{const b=nav.querySelector(`[data-tab="${k}"]`);if(b){nav.appendChild(b);b.classList.toggle("uHide",th.includes(k))}});
   nav.style.setProperty("--tabn",o.length-th.length);if(th.includes(typeof tab!=="undefined"?tab:"B")&&typeof showTab==="function")showTab("B")}
 function uiOrderApply(u){const O=u.o||{};Object.keys(O).forEach(pg=>{let prev=null;O[pg].forEach(id=>{const el=document.getElementById(id);if(!el||!el.closest("#"+pg))return;if(prev&&prev.parentElement===el.parentElement)prev.insertAdjacentElement("afterend",el);prev=el})})}
 function uiMove(id,d){const el=document.getElementById(id);if(!el)return;const pg=el.closest("main")&&el.closest("main").id;const sib=[...el.parentElement.children].filter(x=>x.matches("section.card[id]")&&!x.classList.contains("uHide")||x===el);const i=sib.indexOf(el),j=i+d;if(j<0||j>=sib.length)return;
   if(d<0)sib[j].insertAdjacentElement("beforebegin",el);else sib[j].insertAdjacentElement("afterend",el);
   const u=uiGet();u.o=u.o||{};u.o[pg]=[...document.querySelectorAll("#"+pg+" section.card[id]")].map(x=>x.id);try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiRender();const f=document.querySelector(`[data-um2="${id}"]`);if(f)f.focus()}
-function uiTabsRender(){const u=uiGet(),def=["B","A","P","F","K","V","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});const th=u.th||[];
-  $("uiTabs").innerHTML=o.map((k,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-ut="${k}"${th.includes(k)?"":" checked"}${k==="B"?" disabled":""}><span style="flex:1">${UITN[k]}</span><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="-1"${i===0?" disabled":""}>↑</button><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="1"${i===o.length-1?" disabled":""}>↓</button></div>`).join("")}
-$("uiTabs").addEventListener("click",e=>{const b=e.target.closest("[data-utm]");if(!b)return;const u=uiGet(),def=["B","A","P","F","K","V","I"],o=(u.t||def).slice();def.forEach(k=>{if(!o.includes(k))o.push(k)});const i=o.indexOf(b.dataset.utm),j=i+(+b.dataset.d);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];u.t=o;uiSet(u)});
-$("uiTabs").addEventListener("change",e=>{const f=e.target.closest("[data-ut]");if(!f)return;const u=uiGet();u.th=(u.th||[]).filter(k=>k!==f.dataset.ut);if(!f.checked)u.th.push(f.dataset.ut);uiSet(u)});
+function uiTabsRender(){const u=uiGet(),def=["B","A","P","F","K","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});const th=u.th||["N"];
+  $("uiTabs").innerHTML=o.map((k,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-ut="${k}"${th.includes(k)?"":" checked"}${k==="B"||k==="I"?" disabled":""}><span style="flex:1">${UITN[k]}</span><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="-1"${i===0?" disabled":""}>↑</button><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="1"${i===o.length-1?" disabled":""}>↓</button></div>`).join("")}
+$("uiTabs").addEventListener("click",e=>{const b=e.target.closest("[data-utm]");if(!b)return;const u=uiGet(),def=["B","A","P","F","K","V","N","I"],o=(u.t||def).slice();def.forEach(k=>{if(!o.includes(k))o.push(k)});const i=o.indexOf(b.dataset.utm),j=i+(+b.dataset.d);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];u.t=o;uiSet(u)});
+$("uiTabs").addEventListener("change",e=>{const f=e.target.closest("[data-ut]");if(!f)return;const u=uiGet();u.th=(u.th||["N"]).filter(k=>k!==f.dataset.ut);if(!f.checked)u.th.push(f.dataset.ut);uiSet(u)});
 $("uiCards").addEventListener("click",e=>{const b=e.target.closest("[data-um2]");if(!b)return;e.preventDefault();uiMove(b.dataset.um2,+b.dataset.d)});
 
 /* ===== Biznesi ===== */
@@ -2569,10 +2570,14 @@ $("mlE").addEventListener("input",()=>{mlG().e=$("mlE").value;persist();mlRender
 document.querySelectorAll("[data-mla]").forEach(b=>b.onclick=()=>{mlT=b.dataset.mla;$("mlh").textContent=mlT==="v"?"Pushim vjetor":"Pushim mjekësor";$("ml_a").value=ds(today);$("ml_b").value=ds(today);$("ml_h").value="";$("ml_n").value="";open("sh-mlv")});
 $("mlSave").onclick=()=>{const a=$("ml_a").value,b=$("ml_b").value||a;if(!a||b<a){toast("Zgjidh datat");return}let n=emWD(a,b)-(num($("ml_h").value)||0);if(n<1)n=1;const M=mlG();M.list=M.list||[];M.list.push({id:"l"+Date.now().toString(36),t:mlT,a,b,n,note:$("ml_n").value.trim()});persist();closeAll();mlRender();toast(`U shtua: ${n} ditë pune`)};
 $("mlBox").addEventListener("click",e=>{const b=e.target.closest("[data-mlx]");if(!b)return;const M=mlG(),i=M.list.findIndex(l=>l.id===b.dataset.mlx);if(i<0)return;const[rm]=M.list.splice(i,1);persist();mlRender();toast("Pushimi u fshi",()=>{M.list.push(rm);persist();mlRender()})});
-let tab="B";function showTab(t){if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+
+/* Mbaj gishtin mbi menynë → rregullo menynë */
+(function(){const nav=document.querySelector("nav.tabs");let tm=0;const go=()=>{showTab("I");ivShow("S");const d=$("uiTabs").closest("details");if(d)d.open=true;setTimeout(()=>d&&d.scrollIntoView({behavior:"smooth",block:"center"}),150);toast("Rregullo menynë: lëviz me ↑ ↓ ose hiq shenjën")};
+  nav.addEventListener("touchstart",()=>{tm=setTimeout(go,650)},{passive:true});["touchend","touchmove","touchcancel"].forEach(ev=>nav.addEventListener(ev,()=>clearTimeout(tm),{passive:true}));nav.addEventListener("contextmenu",e=>{e.preventDefault();go()})})();
+let tab="B";function showTab(t){let navT=t;if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgA").hidden=$("tbarA").hidden=t!=="A";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="I"&&typeof ivShow==="function"&&ivCur==="M"&&!document.querySelector('nav.tabs [data-tab="N"]').classList.contains("uHide"))ivShow("P");showTab(b.dataset.tab)});
 
 document.addEventListener("focusin",e=>{const t=e.target;if(t.tagName==="INPUT"&&(t.inputMode==="decimal"||t.inputMode==="numeric")&&t.value){setTimeout(()=>{try{t.select();t.setSelectionRange(0,t.value.length)}catch(_){}},0)}});
 document.addEventListener("mouseup",e=>{const t=e.target;if(t.tagName==="INPUT"&&(t.inputMode==="decimal"||t.inputMode==="numeric")&&t.dataset.sel!=="1"){t.dataset.sel="1";e.preventDefault()}},true);
@@ -2590,7 +2595,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612050944";
+<script>const APP_VER="202612050946";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
