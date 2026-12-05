@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Para nga jashtë", "Money from abroad", "Argent de l'étranger", "Geld aus dem Ausland"],
 ["➖ Shto shpenzim", "➖ Add expense", "➖ Ajouter une dépense", "➖ Ausgabe hinzufügen"],
 ["➕ Shto të ardhura", "➕ Add income", "➕ Ajouter un revenu", "➕ Einnahme hinzufügen"],
 ["Shkruaj çdo gjë që paguan – aplikacioni llogarit vetë sa të ka mbetur.", "Enter everything you pay – the app works out what you have left.", "Saisis tout ce que tu paies – l'app calcule ce qu'il te reste.", "Trage alles ein, was du bezahlst – die App rechnet aus, was übrig bleibt."],
@@ -25,7 +26,7 @@ window.I18N=[
 ["Analiza: grafikët e shpenzimeve dhe raportet PDF/Excel.", "Analysis: spending charts and PDF/Excel reports.", "Analyse : graphiques des dépenses et rapports PDF/Excel.", "Analyse: Ausgabendiagramme und PDF/Excel-Berichte."],
 ["Plane: sa mendon të shpenzosh për çdo gjë, pagesat që skadojnë dhe synimet.", "Plans: what you plan to spend, upcoming payments and goals.", "Plans : budget prévu, paiements à venir et objectifs.", "Pläne: geplante Ausgaben, fällige Zahlungen und Ziele."],
 ["Faturat: kalkulatorët e rrymës, ujit, naftës etj.", "Bills: calculators for electricity, water, fuel etc.", "Factures : calculateurs d'électricité, d'eau, de carburant…", "Rechnungen: Rechner für Strom, Wasser, Kraftstoff usw."],
-["Paga: llogarit pagën neto dhe kartat e besnikërisë.", "Salary: net pay calculator and loyalty cards.", "Salaire : calcul du net et cartes de fidélité.", "Gehalt: Nettorechner und Kundenkarten."],
+["Paga: kalkulatori i pagës neto, Trusti, kredia dhe depozita.", "Salary: net pay, pension (Trust), loan and deposit calculators.", "Salaire : calcul du net, pension (Trust), crédit et dépôt.", "Gehalt: Netto-, Renten- (Trust), Kredit- und Sparrechner."],
 ["Vetura: karburanti, servisi dhe regjistrimi.", "Car: fuel, service and registration.", "Voiture : carburant, entretien et immatriculation.", "Auto: Kraftstoff, Service und Zulassung."],
 ["Më shumë: profili, cilësimet, ngjyrat dhe kopja e të dhënave.", "More: profile, settings, colours and data backup.", "Plus : profil, réglages, couleurs et sauvegarde.", "Mehr: Profil, Einstellungen, Farben und Datensicherung."],
 ["Po përgatitet…", "Getting ready…", "Préparation…", "Wird vorbereitet…"],
