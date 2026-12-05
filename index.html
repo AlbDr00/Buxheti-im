@@ -1189,7 +1189,7 @@ body.dzOn #syncCard{display:none!important}
 {
 const CATS=[["qira","Qiraja / Kredia","#7b5ea7"],["fatura","Rryma, uji, ngrohja","#4fa3ac"],["net","Internet dhe telefon","#5b9bd5"],["ushqim","Ushqimi dhe pazari","#e08a5b"],["transport","Transporti","#8e9aaf"],["pune","Në punë (ushqim, kafe)","#c27c4e"],["femijet","Fëmijët","#ef8fa8"],["shendet","Shëndeti","#3f9a6b"],["veshje","Veshmbathja","#c9a227"],["argetim","Argëtimi","#d9463b"],["kursim","Kursimet","#f2b134"],["tjera","Të tjera","#a5a5a5"]];
 const INC=[["paga","Paga","#3f9a6b"],["shtese","Të ardhura shtesë","#7bc47f"],["jashte","Para nga jashtë","#5b9bd5"],["tjera_i","Të tjera","#a5a5a5"]];
-try{const _st=JSON.parse(localStorage.getItem("kumbara")||"{}");if(_st.prof==="biz"||(_st.tx||[]).some(t=>/^(pun_|biz_)/.test(t.cat||""))){CATS.push(["biz_mall","Mallra / furnitorët","#b5651d"],["biz_lokali","Qiraja e lokalit","#6d4c41"],["pun_paga","Pagat e punëtorëve","#2e7d6b"],["pun_ushqim","Ushqimi i punëtorëve","#d4884a"],["pun_tjera","Punëtorët – të tjera","#9c7bb5"],["biz_tatime","Tatimet (TVSH, tatimi)","#c0504d"],["biz_reklama","Reklama dhe marketingu","#e0a3c2"]);INC.push(["biz_shitje","Shitjet","#2f8f5b"],["biz_sherbime","Shërbimet","#56a77a"])}}catch(e){}
+try{const _st=JSON.parse(localStorage.getItem("kumbara")||"{}");if(_st.prof==="biz"||((_st.tx||[]).concat((_st.txs&&_st.txs.biz)||[])).some(t=>/^(pun_|biz_)/.test(t.cat||""))){CATS.push(["biz_mall","Mallra / furnitorët","#b5651d"],["biz_lokali","Qiraja e lokalit","#6d4c41"],["pun_paga","Pagat e punëtorëve","#2e7d6b"],["pun_ushqim","Ushqimi i punëtorëve","#d4884a"],["pun_tjera","Punëtorët – të tjera","#9c7bb5"],["biz_tatime","Tatimet (TVSH, tatimi)","#c0504d"],["biz_reklama","Reklama dhe marketingu","#e0a3c2"]);INC.push(["biz_shitje","Shitjet","#2f8f5b"],["biz_sherbime","Shërbimet","#56a77a"])}}catch(e){}
 const MONTHS=["Janar","Shkurt","Mars","Prill","Maj","Qershor","Korrik","Gusht","Shtator","Tetor","Nëntor","Dhjetor"];
 const WD=["Die","Hën","Mar","Mër","Enj","Pre","Sht"];
 const $=id=>document.getElementById(id);
@@ -1271,14 +1271,19 @@ const OLDPL={qira:250,fatura:120,net:35,ushqim:380,transport:120,femijet:80,shen
 const DEF={loan:{P:0,R:0,N:0,F:0,D:""},fig:"pig",plans:{qira:0,fatura:0,net:0,ushqim:0,transport:0,femijet:0,shendet:0,veshje:0,argetim:0,kursim:0,tjera:0},goal:0,tx:[]};
 let S=JSON.parse(JSON.stringify(DEF)),docRef=null,saveT=null;
 try{const v=localStorage.getItem("kumbara");if(v)S=Object.assign({},DEF,JSON.parse(v))}catch(e){}
-if(!S.tx)S.tx=[];
-function migrate(){if((S.v||1)>=3)return;if((S.v||1)>=2){if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}return}S.tx=(S.tx||[]).filter(t=>!t.sample);
+/* Buxhete të ndara: personal (fam) dhe biznes (biz). S.txs ruhet; S.tx tregon listën e profilit aktiv */
+function txFix(o){o=o||S;if(!o||typeof o!=="object")return o;if(!o.txs||typeof o.txs!=="object")o.txs={};o.txs.fam=Array.isArray(o.txs.fam)?o.txs.fam:[];o.txs.biz=Array.isArray(o.txs.biz)?o.txs.biz:[];
+  const d=Object.getOwnPropertyDescriptor(o,"tx");if(d&&d.get)return o;const old=d&&Array.isArray(d.value)?d.value:[];delete o.tx;
+  const have=new Set(o.txs.fam.concat(o.txs.biz).map(t=>t&&t.id));old.forEach(t=>{if(!t||have.has(t.id))return;(/^(biz_|pun_)/.test(t.cat||"")?o.txs.biz:o.txs.fam).push(t)});
+  Object.defineProperty(o,"tx",{configurable:true,enumerable:false,get(){return this.txs[(this.prof||"fam")==="biz"?"biz":"fam"]},set(v){this.txs[(this.prof||"fam")==="biz"?"biz":"fam"]=Array.isArray(v)?v:[]}});return o}
+txFix(S);
+function migrate(){txFix(S);if((S.v||1)>=3)return;if((S.v||1)>=2){if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}return}S.tx=(S.tx||[]).filter(t=>!t.sample);
   if(S.plans&&Object.keys(OLDPL).every(k=>S.plans[k]===OLDPL[k]))S.plans=Object.assign({},DEF.plans);
   if(S.goal===2000)S.goal=0;if(S.loan&&S.loan.P===10000&&S.loan.R===6.5&&S.loan.N===60)S.loan={P:0,R:0,N:0,F:0,D:S.loan.D||""};
   if(S.car&&S.car.ins===180&&S.car.svc===250&&S.car.km===1200)Object.assign(S.car,{km:"",ins:"",reg:"",svc:"",tyre:"",park:"",wash:""});
   if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 migrate();
-function persist(){try{if(typeof dzTag==="function")dzTag()}catch(e){}try{if(typeof phFuel==="function")phFuel()}catch(e){}try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
+function persist(){try{txFix(S)}catch(e){}try{if(typeof dzTag==="function")dzTag()}catch(e){}try{if(typeof phFuel==="function")phFuel()}catch(e){}try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
   if(typeof gdAutoKick==="function")gdAutoKick();
   if(typeof dzKick==="function")dzKick();
   if(typeof ntSync==="function"){clearTimeout(window.__ntT);window.__ntT=setTimeout(()=>{ntSync()},800)}
@@ -2368,7 +2373,7 @@ function dzM3(b,l,r,k){const J=JSON.stringify,jl=J(l),jr=J(r),jb=J(b);if(jl===jr
     if(idd(l)&&idd(r)&&idd(ba)&&(l.length||r.length)){const M=a=>{const m=new Map();a.forEach(x=>m.set(String(x.id),x));return m},bm=M(ba),lm=M(l),rm=M(r),ids=[...lm.keys()];rm.forEach((v,id)=>{if(!lm.has(id))ids.push(id)});
       const out=[];ids.forEach(id=>{const x=dzM3(bm.get(id),lm.get(id),rm.get(id));if(x!==undefined)out.push(x)});return out}
     const K=a=>new Set(a.map(x=>J(x))),bs=K(ba),ls=K(l),rs=K(r);return l.filter(x=>!(bs.has(J(x))&&!rs.has(J(x)))).concat(r.filter(x=>!ls.has(J(x))&&!bs.has(J(x))))}
-  if(isO(l)&&isO(r)){const bo=isO(b)?b:{},o={};new Set([...Object.keys(l),...Object.keys(r)]).forEach(key=>{const v=dzM3(bo[key],l[key],r[key],key);if(v!==undefined)o[key]=v});return o}
+  if(isO(l)&&isO(r)){const bo=isO(b)?b:{},o={};new Set([...Object.keys(l),...Object.keys(r)]).forEach(key=>{const v=key==="tx"&&l.tx===undefined&&Array.isArray(r.tx)&&!k?r.tx:dzM3(bo[key],l[key],r[key],key);if(v!==undefined)o[key]=v});return o}
   return l}
 async function dzFind(){const c=dzCfg()||{};const _r=await dzFind0(c);if(_r&&_r!==c.fid)dzSet(Object.assign(dzCfg()||{},{fid:_r}));return _r}
 async function dzFind0(c){if(c.fid){try{await gdApi(`https://www.googleapis.com/drive/v3/files/${c.fid}?fields=id,trashed`);return c.fid}catch(e){}}
@@ -3179,7 +3184,7 @@ $("lbkK").onchange=()=>{lbkSave(Object.assign(lbkCfg(),{keep:+$("lbkK").value||3
 $("lbkOff").onclick=async()=>{if(!confirm(TR("Ta ndal kopjen në kompjuter? Kopjet që janë ruajtur mbeten në dosje.")))return;await lbkSetH(null);lbkSave({t:lbkCfg().t,keep:lbkCfg().keep});lbkRender("")};
 $("lbkRes").onclick=()=>$("lbkFile").click();$("lbkRes2").onclick=()=>$("lbkFile").click();$("lbkDl").onclick=lbkDownload;
 $("lbkFile").onchange=async()=>{const f=$("lbkFile").files[0];$("lbkFile").value="";if(!f)return;try{const j=JSON.parse(await f.text());let R;if(j.open)R=j.S;else{const code=(dzCfg()||{}).code||prompt(TR("Kodi i mbrojtjes:"));if(!code)return;R=(await dzDec(j,code)).S}
-  if(!R||!Array.isArray(R.tx))throw 0;if(!confirm(TR("Të dhënat në këtë pajisje zëvendësohen me kopjen rezervë. Vazhdo?")))return;S=R;try{migrate()}catch(e){}persist();render();toast(TR("U rikthye nga kopja rezervë"))}catch(e){toast(TR("Ky skedar nuk është kopje e Buxheti Im ose kodi është gabim"))}};
+  if(!R||!(Array.isArray(R.tx)||R.txs))throw 0;if(!confirm(TR("Të dhënat në këtë pajisje zëvendësohen me kopjen rezervë. Vazhdo?")))return;S=R;try{migrate()}catch(e){}persist();render();toast(TR("U rikthye nga kopja rezervë"))}catch(e){toast(TR("Ky skedar nuk është kopje e Buxheti Im ose kodi është gabim"))}};
 setInterval(()=>{try{frCheck();if(!bxIdle())return;if(lbkDue())lbkRun(false);const k=dzCfg()||{};if(k.bk&&bxDue(k.bkLast))bkRun(false)}catch(e){}},60000);setTimeout(()=>{try{lbkRender("");frCheck()}catch(e){}},3000);
 $("frGo").onclick=async()=>{const k=dzCfg()||{};if(!lbkCfg().on&&!k.on){closeAll();setTimeout(()=>open("sh-sync"),300);return}closeAll();toast(TR("Po ruhen kopjet…"));const R=await bxAll(true);toast(TR("Kopjet u ruajtën")+" ("+R.length+")")};
 $("bxT").onchange=()=>{lbkSave(Object.assign(lbkCfg(),{t:$("bxT").value||"17:00",tc:1}));lbkRender()};$("bxD").onchange=()=>{lbkSave(Object.assign(lbkCfg(),{days:$("bxD").value,tdc:1}));lbkRender()};
@@ -3330,7 +3335,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051950";
+<script>const APP_VER="202612051955";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
