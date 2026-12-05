@@ -2332,7 +2332,7 @@ $("hrBox").addEventListener("input",()=>{bzSave("hr_"+hrTab,[...$("hrBox").query
 function rgRender(){const B=$("rgBox"),R=S.reg=S.reg||{inv:[],stk:[],cash:{}};R.inv=R.inv||[];R.stk=R.stk||[];R.cash=R.cash||{};const td=ds(today);
   if(rgTab==="cash"){const T=S.tx.filter(t=>t.d===td),i=T.filter(t=>t.type==="in").reduce((a,t)=>a+t.amt,0),o=T.filter(t=>t.type==="out").reduce((a,t)=>a+t.amt,0),c=R.cash[td]||{},op=bzN(c.o),exp=op+i-o,ac=c.a!=null&&c.a!==""?bzN(c.a):null;
     B.innerHTML=`<div class="uin">${bzF("cO","Paratë në arkë në mëngjes (€)","0",c.o)}${bzF("cA","Numërimi në mbrëmje (€)","",c.a)}</div>`+bzS([["Hyrje sot",e2(i)],["Dalje sot",e2(o)],["Duhet të jenë",e2(exp)]])+(ac!=null?`<p class="note" style="font-weight:800;color:${Math.abs(ac-exp)<.01?"var(--ok)":"var(--red)"}">${Math.abs(ac-exp)<.01?"✔ Arka përputhet":(ac>exp?"Tepricë ":"Mungesë ")+e2(Math.abs(ac-exp))}</p>`:"")+'<p class="note">Hyrjet dhe daljet merren nga lëvizjet e sotme të shënuara te Buxheti.</p>'}
-  if(rgTab==="inv"){R.inb=R.inb||[];const T=ds(today),mon=ivM,inMon=x=>x.d.startsWith(mon),net=x=>x.a/(1+(+x.vr||0)/100),vat=x=>x.a-net(x),dd=d=>d?d.split("-").reverse().join("."):"–";
+  if(rgTab==="inv"){R.inb=R.inb||[];const T=ds(today),mon=ivM,inMon=x=>x.d.startsWith(mon),net=x=>x.a-ivVat(x),vat=x=>ivVat(x),dd=d=>d?d.split("-").reverse().join("."):"–";
     const warn=R.inb.filter(x=>!x.p&&x.due&&x.due<=ds(new Date(today.getTime()+3*864e5))).map(x=>`${x.due<T?"⚠️ Me vonesë":"⏰ Afati "+dd(x.due)}: <b>${esc(x.s)}</b> ${e2(x.a)}`).concat(R.inv.filter(x=>!x.p&&x.due&&x.due<T).map(x=>`⚠️ Klienti s'ka paguar: <b>${esc(x.c)}</b> ${e2(x.a)}`));
     let h=(warn.length?`<div class="emW">${warn.map(w=>`<div>${w}</div>`).join("")}</div>`:"")+`<div class="seg" id="ivS"><button data-ivs="out" class="${ivSub==="out"?"on":""}">📤 Dalëse</button><button data-ivs="in" class="${ivSub==="in"?"on":""}">📥 Hyrëse</button><button data-ivs="vat" class="${ivSub==="vat"?"on":""}">🧾 TVSH</button></div>
       <div class="emMon" style="margin-top:8px"><button class="btn" data-ivm="-1">‹</button><b>${emMN(mon)}</b><button class="btn" data-ivm="1">›</button></div>`;
@@ -2711,7 +2711,8 @@ $("wsPay").onclick=()=>{const W=S.waste=S.waste||{},a=num($("wsA").value),m=ds(t
   const id="ws-"+m;W.a=a;W.paid.push(m);W.paid=W.paid.slice(-24);S.tx.push({id,d:ds(today),type:"out",cat:"fatura",amt:a,note:"Mbeturinat"});phAdd("Mbeturinat (€/muaj)",a);render();wsRender();toast(`${e2(a)} u shtua te shpenzimet`,()=>{S.tx=S.tx.filter(t=>t.id!==id);W.paid=W.paid.filter(x=>x!==m);S.ph=S.ph.filter(x=>!(x.n==="Mbeturinat (€/muaj)"&&x.d===ds(today)));persist();render();wsRender();infRender()})};
 
 let ivSub="out",ivM=ds(today).slice(0,7);
-function ivRows(){const R=S.reg||{},mon=ivM,net=x=>x.a/(1+(+x.vr||0)/100);return{O:(R.inv||[]).filter(x=>x.d.startsWith(mon)).sort((a,b)=>a.d.localeCompare(b.d)),I:(R.inb||[]).filter(x=>x.d.startsWith(mon)).sort((a,b)=>a.d.localeCompare(b.d)),net}}
+function ivVat(x){const r=+x.vr||0;return Math.round((x.a-x.a/(1+r/100))*100)/100}
+function ivRows(){const R=S.reg||{},mon=ivM,net=x=>x.a-ivVat(x);return{O:(R.inv||[]).filter(x=>x.d.startsWith(mon)).sort((a,b)=>a.d.localeCompare(b.d)),I:(R.inb||[]).filter(x=>x.d.startsWith(mon)).sort((a,b)=>a.d.localeCompare(b.d)),net}}
 function ivCsvGo(){const{O,I,net}=ivRows(),r=[[TR("Lloji"),TR("Data"),TR("Nr. i faturës"),TR("Klienti / Furnitori"),TR("Pa TVSH"),TR("TVSH %"),TR("TVSH"),TR("Me TVSH"),TR("Afati"),TR("Paguar")]],f=v=>String(Math.round(v*100)/100).replace(".",",");
   O.forEach(x=>r.push([TR("Dalëse"),x.d,x.no||"",x.c,f(net(x)),x.vr||0,f(x.a-net(x)),f(x.a),x.due||"",x.p?"Po":"Jo"]));I.forEach(x=>r.push([TR("Hyrëse"),x.d,x.no||"",x.s,f(net(x)),x.vr||0,f(x.a-net(x)),f(x.a),x.due||"",x.p?"Po":"Jo"]));
   const vo=O.reduce((s,x)=>s+x.a-net(x),0),vi=I.reduce((s,x)=>s+x.a-net(x),0);r.push([]);r.push([TR("TVSH e mbledhur"),f(vo)]);r.push([TR("TVSH e zbritshme"),f(vi)]);r.push([vo>=vi?TR("Për pagesë në ATK"):TR("Për bartje"),f(Math.abs(vo-vi))]);
@@ -2748,7 +2749,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051633";
+<script>const APP_VER="202612051655";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
