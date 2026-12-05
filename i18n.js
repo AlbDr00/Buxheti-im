@@ -1,5 +1,12 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Biznesi: paneli me shitjet, fitimin, faturat e papaguara dhe afatet në ATK.", "Business: dashboard with sales, profit, unpaid invoices and tax deadlines.", "Entreprise : ventes, résultat, factures impayées et échéances fiscales.", "Geschäft: Umsatz, Gewinn, offene Rechnungen und Steuerfristen."],
+["Faturat: dalëse, hyrëse, TVSH, borxhet dhe partnerët – plus PDF dhe printim.", "Invoices: issued, received, VAT, debts and partners – plus PDF and printing.", "Factures : émises, reçues, TVA, dettes et partenaires – PDF et impression.", "Rechnungen: Aus-/Eingang, MwSt., Schulden, Partner – mit PDF und Druck."],
+["📤 Faturat dalëse", "📤 Issued invoices", "📤 Factures émises", "📤 Ausgangsrechnungen"],
+["📥 Faturat hyrëse", "📥 Received invoices", "📥 Factures reçues", "📥 Eingangsrechnungen"],
+["🧾 TVSH – përmbledhja mujore", "🧾 VAT – monthly summary", "🧾 TVA – récapitulatif mensuel", "🧾 MwSt. – Monatsübersicht"],
+["👥 Borxhet", "👥 Debts", "👥 Dettes", "👥 Schulden"],
+["📇 Partnerët", "📇 Partners", "📇 Partenaires", "📇 Partner"],
 ["Ruaj PDF", "Save PDF", "Enregistrer le PDF", "PDF speichern"],
 ["Printo", "Print", "Imprimer", "Drucken"],
 ["🖨️ Printo", "🖨️ Print", "🖨️ Imprimer", "🖨️ Drucken"],

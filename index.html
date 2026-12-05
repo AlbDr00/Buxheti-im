@@ -255,7 +255,11 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 #lockScr{position:fixed;inset:0;z-index:99999;background:var(--bg,#fff);display:grid;place-items:center;padding:24px}#lockScr[hidden]{display:none}.lkIn{width:100%;max-width:340px;text-align:center}
 .tsR{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex:0 1 auto;min-width:0;max-width:70%;margin-left:auto}.tstrip{box-sizing:border-box;width:100%}#tsWx{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:0 1 auto}
 body.dzOn #syncCard{display:none!important}
-#ivS{display:flex;flex-wrap:wrap;gap:4px}#ivS button{flex:1 1 30%;white-space:nowrap}
+#ivS{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:transparent!important;padding:0!important;border:0!important}
+#ivS button{border:2px solid var(--line)!important;border-radius:12px!important;min-height:46px;background:var(--card)!important;color:var(--ink)!important;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none!important}
+#ivS button.on{background:var(--gold)!important;border-color:var(--gold)!important;color:#2a1b2e!important;font-weight:800}
+@media(max-width:700px){#ivS{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.ivTitle{margin:14px 0 2px;padding:8px 12px;border-left:5px solid var(--gold);background:var(--line);border-radius:8px;font-size:17px;font-weight:800}
 @media(min-width:1100px){main{max-width:min(1680px,96vw)!important}.cols{grid-template-columns:1fr 1fr!important;align-items:start}.cols>.card[style*="1/-1"],.cols>.card{grid-column:auto!important}.cols>#bzDash,.cols>#bzInvCard,.cols>#bzEmp,.cols>.card.wide,.cols>.card.ccOn:not(.cc){grid-column:1/-1!important}#bzDash{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:24px}#bzDash>h2,#bzDash>.sub{grid-column:1/-1}#bzDash>#bdBox{grid-column:1;grid-row:3/6}#bzDash>.smBtns{grid-column:2;align-self:start}}
 .smOnly{display:none}body.bxSimple .smOnly{display:block}body.bxSimple .smHide{display:none!important}
 .smBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smBtns .btn{min-height:64px;font-size:17px;font-weight:800}
@@ -1850,7 +1854,7 @@ $("smExp").onclick=()=>{$("add").click();setTimeout(()=>$("tExp").click(),30)};$
 $("uiSm").onclick=e=>{const b=e.target.closest("[data-sm]");if(!b)return;const u=uiGet();u.sm=+b.dataset.sm;uiSet(u);uiTabsApply(u)};
 $("smMore").onclick=()=>{const u=uiGet();u.sm=0;uiSet(u);uiTabsApply(u);toast("Tash i sheh të gjitha pjesët poshtë – mund ta kthesh te Më shumë › Cilësimet")};
 const TIPS={B:"Këtu e sheh sa të ka mbetur këtë muaj. Prek «+ Shto» sa herë që paguan diçka.",A:"Analiza: grafikët e shpenzimeve dhe raportet PDF/Excel.",P:"Plane: sa mendon të shpenzosh për çdo gjë, pagesat që skadojnë dhe synimet.",F:"Faturat: kalkulatorët e rrymës, ujit, naftës etj.",K:"Paga: kalkulatori i pagës neto, Trusti, kredia dhe depozita.",V:"Vetura: karburanti, servisi dhe regjistrimi.",I:"Më shumë: profili, cilësimet, ngjyrat dhe kopja e të dhënave."};
-function tipShow(t){let seen={};try{seen=JSON.parse(localStorage.getItem("bx_tips")||"{}")}catch(e){}if(seen[t]||!TIPS[t]||document.querySelector(".sheet.on"))return;seen[t]=1;try{localStorage.setItem("bx_tips",JSON.stringify(seen))}catch(e){}$("tipT").textContent=TR(TIPS[t]);$("tipB").hidden=false;clearTimeout(tipShow.t);tipShow.t=setTimeout(()=>$("tipB").hidden=true,12000)}
+function tipShow(t){let seen={};try{seen=JSON.parse(localStorage.getItem("bx_tips")||"{}")}catch(e){}if(seen[t]||!TIPS[t]||document.querySelector(".sheet.on"))return;seen[t]=1;try{localStorage.setItem("bx_tips",JSON.stringify(seen))}catch(e){}$("tipT").textContent=TR(((S.prof||"fam")==="biz"&&{K:"Biznesi: paneli me shitjet, fitimin, faturat e papaguara dhe afatet në ATK.",F:"Faturat: dalëse, hyrëse, TVSH, borxhet dhe partnerët – plus PDF dhe printim."}[t])||TIPS[t]);$("tipB").hidden=false;clearTimeout(tipShow.t);tipShow.t=setTimeout(()=>$("tipB").hidden=true,12000)}
 $("tipOk").onclick=()=>$("tipB").hidden=true;
 $("gtxt").onclick=()=>$("openGoal").click();
 
@@ -2297,7 +2301,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=79";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=80";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2646,7 +2650,7 @@ function rgRender0(){const B=rgTab==="inv"&&rgBiz()?$("ivHost"):$("rgBox"),R=S.r
   if(rgTab==="inv"){R.inb=R.inb||[];const T=ds(today),mon=ivM,inMon=x=>x.d.startsWith(mon),net=x=>x.a-ivVat(x),vat=x=>ivVat(x),dd=d=>d?d.split("-").reverse().join("."):"–";
     const warn=R.inb.filter(x=>!x.p&&x.due&&x.due<=ds(new Date(today.getTime()+3*864e5))).map(x=>`${x.due<T?"⚠️ Me vonesë":"⏰ Afati "+dd(x.due)}: <b>${esc(x.s)}</b> ${e2(x.a)}`).concat(R.inv.filter(x=>!x.p&&x.due&&x.due<T).map(x=>`⚠️ Klienti s'ka paguar: <b>${esc(x.c)}</b> ${e2(x.a)}`));
     let h=(warn.length?`<div class="emW">${warn.map(w=>`<div>${w}</div>`).join("")}</div>`:"")+`<div class="seg" id="ivS"><button data-ivs="out" class="${ivSub==="out"?"on":""}">📤 Dalëse</button><button data-ivs="in" class="${ivSub==="in"?"on":""}">📥 Hyrëse</button><button data-ivs="vat" class="${ivSub==="vat"?"on":""}">🧾 TVSH</button><button data-ivs="dbt" class="${ivSub==="dbt"?"on":""}">👥 Borxhet</button><button data-ivs="par" class="${ivSub==="par"?"on":""}">📇 Partnerët</button></div>
-      <div class="emMon" style="margin-top:8px${ivSub==="dbt"||ivSub==="par"?";display:none":""}"><button class="btn" data-ivm="-1">‹</button><b>${emMN(mon)}</b><button class="btn" data-ivm="1">›</button></div>`;
+      <div class="ivTitle">${TR({out:"📤 Faturat dalëse",in:"📥 Faturat hyrëse",vat:"🧾 TVSH – përmbledhja mujore",dbt:"👥 Borxhet",par:"📇 Partnerët"}[ivSub]||"")}</div><div class="emMon" style="margin-top:8px${ivSub==="dbt"||ivSub==="par"?";display:none":""}"><button class="btn" data-ivm="-1">‹</button><b>${emMN(mon)}</b><button class="btn" data-ivm="1">›</button></div>`;
     const vrSel=id=>`<div><label for="${id}">TVSH</label><select class="fld" id="${id}"><option value="18">18%</option><option value="8">8%</option><option value="0">0% / pa TVSH</option></select></div>`;
     const row=(x,who,pk,dk)=>`<div class="phR"><div class="phN"><b>${esc(who)}</b><small class="note">${x.no?"Nr. "+esc(x.no)+" · ":""}${dd(x.d)}${x.due?" · afati "+dd(x.due):""} · TVSH ${+x.vr||0}%: ${e2(vat(x))}</small></div><div class="phV"><b style="${!x.p&&x.due&&x.due<T?"color:var(--red)":""}">${e2(x.a)}</b><label style="display:flex;gap:6px;align-items:center;font-weight:800;font-size:14px;cursor:pointer;color:${x.p?"var(--ok)":"inherit"}"><input type="checkbox" data-pc="${pk==="data-ip"?"o":"i"}|${x.id}"${x.p?" checked":""} style="width:22px;height:22px;accent-color:var(--ok)">${TR("Paguar")}</label><button class="btn" ${dk}="${x.id}" style="min-height:28px;padding:0 8px" aria-label="Fshij">✕</button></div></div>`;
     if(ivSub==="out"){const L=R.inv.filter(inMon).sort((a,b)=>b.d.localeCompare(a.d)),un=R.inv.filter(x=>!x.p);
@@ -3434,7 +3438,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612052026";
+<script>const APP_VER="202612052029";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
