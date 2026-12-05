@@ -253,6 +253,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 #tsSync.ok i{background:#4cd08a}#tsSync.bad i{background:#ff6b5e}#tsSync.busy svg{animation:tsSpin 1s linear infinite}@keyframes tsSpin{to{transform:rotate(360deg)}}
 :root[data-eff=light] #tsSync{background:rgba(0,0,0,.06);color:var(--ink)}
 #lockScr{position:fixed;inset:0;z-index:99999;background:var(--bg,#fff);display:grid;place-items:center;padding:24px}#lockScr[hidden]{display:none}.lkIn{width:100%;max-width:340px;text-align:center}
+.tsR{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex:0 1 auto;min-width:0;max-width:70%;margin-left:auto}.tstrip{box-sizing:border-box;width:100%}#tsWx{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:0 1 auto}
 .smOnly{display:none}body.bxSimple .smOnly{display:block}body.bxSimple .smHide{display:none!important}
 .smBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smBtns .btn{min-height:64px;font-size:17px;font-weight:800}
 #tipB{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--plum);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;font-size:15px;line-height:1.35}
@@ -267,7 +268,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
   <button id="lkForgot" style="margin-top:14px;color:var(--mute);text-decoration:underline;font-size:14px">Harrova PIN-in</button></div></div>
 <script>try{if(localStorage.getItem("bx_lock"))document.getElementById("lockScr").hidden=false}catch(e){}</script>
 <div class="stick">
-<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:62%;min-width:0;margin-left:auto"><button id="tsSync" aria-label="Cloud dhe sinkronizimi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.7"/><path d="M4 12A8 8 0 0 1 17.7 6.3"/><path d="M17.5 2.5v4h-4"/><path d="M6.5 21.5v-4h4"/></svg><i></i></button><button id="tsWx" aria-label="Moti"></button></div></div>
+<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div class="tsR"><button id="tsSync" aria-label="Cloud dhe sinkronizimi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.7"/><path d="M4 12A8 8 0 0 1 17.7 6.3"/><path d="M17.5 2.5v4h-4"/><path d="M6.5 21.5v-4h4"/></svg><i></i></button><button id="tsWx" aria-label="Moti"></button></div></div>
 <div id="bxMini" class="bxMini" aria-live="polite"></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarA" hidden><h1>Analiza <span>e parave</span></h1><p>Ku po shkojnë paret: grafikët, inflacioni yt dhe raportet.</p></header>
@@ -871,7 +872,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
         <button class="btn p" id="bkPasteGo" style="width:100%;margin-top:8px">Rikthe nga kodi</button></details>
       <div id="cloudBox" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
         <p class="sub" style="font-weight:800;color:var(--ink);margin:0 0 6px">☁️ Lidhe me cloud-in tënd</p>
-        <div class="row" style="margin-top:0"><button class="btn g" id="gdBtn">Google Drive</button><button class="btn g" id="icBtn">iCloud</button></div>
+        <button class="btn p" id="clOpen" style="width:100%;min-height:52px">☁️ Kyçu: Google, Microsoft ose Dropbox</button><p class="note" style="margin-top:4px">Ruhet dhe sinkronizohet vetë. Në PC mund të ruash kopje edhe në diskun e kompanisë.</p><div hidden><button id="gdBtn"></button><button id="icBtn"></button></div>
         <div id="gdBox" hidden style="margin-top:8px">
           <p class="note" id="gdInfo" style="margin:4px 0"></p>
           <div class="row" style="margin-top:4px"><button class="btn p" id="gdSave">⬆ Ruaj tani në Drive</button><button class="btn g" id="gdLoad">⬇ Rikthe nga Drive</button></div>
@@ -1805,7 +1806,7 @@ $("fbSend").onclick=async()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){t
   catch(e){$("fbNote").textContent="Nuk u dërgua – kontrollo internetin dhe provo përsëri.";toast("Nuk u dërgua")}
   btn.disabled=false;btn.textContent="Dërgo mendimin"};
 fbRender();
-function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}if(seen)return;try{localStorage.setItem("bx_wel","1")}catch(e){}if(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)return;const u=uiGet();u.sm=1;uiSet(u);uiTabsApply(u);setTimeout(()=>open("sh-wel"),600)}
+function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}if(seen)return;try{localStorage.setItem("bx_wel","1")}catch(e){}if(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)return;const u=uiGet();if(innerWidth<760){u.sm=1;uiSet(u);uiTabsApply(u)}setTimeout(()=>open("sh-wel"),600)}
 let wPf="fam";$("wProf").onclick=e=>{const b=e.target.closest("[data-wp]");if(!b)return;wPf=b.dataset.wp;$("wProf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("wIncL").textContent=TR(wPf==="biz"?"2. Sa janë të hyrat mujore (afërsisht)?":"2. Sa është paga jote mujore?")};
 function welDone(go){const a=num($("wInc").value);if(a>0){S.tx.push({id:Date.now().toString(36),d:ds(today),type:"in",cat:wPf==="biz"?"biz_shitje":"paga",amt:Math.round(a*100)/100,note:""})}const ch=(S.prof||"fam")!==wPf;S.prof=wPf;persist();closeAll();
   if(ch){try{localStorage.setItem("bx_welgo",go?"1":"")}catch(e){}toast("Po përgatitet…");return setTimeout(()=>location.reload(),300)}render();if(go)setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},250);else setTimeout(()=>tipShow("B"),400)}
@@ -2310,7 +2311,7 @@ var gdTok=null,gdExp=0,gdTC=null,gdResolve=null,gdTimer=null;
 function gdCfg(){try{return JSON.parse(localStorage.getItem("bx_gd")||"null")}catch(e){return null}}
 function gdSet(o){try{o?localStorage.setItem("bx_gd",JSON.stringify(o)):localStorage.removeItem("bx_gd")}catch(e){}}
 function gdLib(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=()=>ok();sc.onerror=()=>no(new Error("lib"));document.head.appendChild(sc)})}
-const gdIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),GD_REDIR=location.origin+location.pathname.replace(/index\.html$/,"");
+const gdIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||/^((?!chrome|chromium|crios|android|edg|opr).)*safari/i.test(navigator.userAgent)||/firefox|fxios/i.test(navigator.userAgent),GD_REDIR=location.origin+location.pathname.replace(/index\.html$/,"");
 function gdKeep(){try{localStorage.setItem("bx_gtok",JSON.stringify({t:gdTok,e:gdExp}))}catch(e){}}
 try{const k=JSON.parse(localStorage.getItem("bx_gtok")||"null");if(k&&k.t&&Date.now()<k.e-60000){gdTok=k.t;gdExp=k.e}}catch(e){}
 function gdRedirect(silent){const st=Math.random().toString(36).slice(2);try{localStorage.setItem("bx_oas",st)}catch(e){}
@@ -3106,7 +3107,7 @@ function clShow(){const c=dzCfg();let off=0;try{off=+localStorage.getItem("bx_cl
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cl]");if(b)dzStart(b.dataset.cl)});
 $("clLater").onclick=()=>{try{localStorage.setItem("bx_cldis",String(Date.now()))}catch(e){}$("cloudCard").hidden=true};
 setTimeout(clShow,0);
-$("tsSync").onclick=()=>{open("sh-sync");try{lbkRender()}catch(e){}};
+$("tsSync").onclick=()=>{open("sh-sync");try{lbkRender()}catch(e){}};$("clOpen").onclick=()=>{closeAll();setTimeout(()=>{open("sh-sync");try{lbkRender()}catch(e){}},150)};
 function clGo(p){open("sh-sync")}
 
 /* Kopja rezervë në një cloud të dytë (një herë në ditë) */
@@ -3321,7 +3322,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051926";
+<script>const APP_VER="202612051938";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
