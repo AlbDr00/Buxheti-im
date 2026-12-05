@@ -238,6 +238,10 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 :root{accent-color:var(--pink)}input[type=range]{accent-color:var(--pink)}#uiMode button{font-size:13px}
 .emW{background:color-mix(in srgb,var(--gold) 16%,transparent);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:13px;display:grid;gap:4px}.emMon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.emMon .btn{min-height:34px;padding:0 14px}
 .bcCard{background:linear-gradient(135deg,#2a2f3a,#11141a);color:#fff;border-radius:16px;padding:16px;margin-top:6px}.bcCard small{display:block;opacity:.75;font-size:11px}
+.smOnly{display:none}body.bxSimple .smOnly{display:block}body.bxSimple .smHide{display:none!important}
+.smBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smBtns .btn{min-height:64px;font-size:17px;font-weight:800}
+#tipB{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--plum);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;font-size:15px;line-height:1.35}
+#tipB[hidden]{display:none}#tipB button{background:#fff;color:var(--plum);border-radius:10px;font-weight:800;padding:0 14px;min-height:40px;flex:none}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -282,6 +286,10 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <div id="instAnd" hidden><p class="sub">Instaloje në telefon – hapet si aplikacion, pa shiritin e adresës.</p><button class="btn p" id="instGo" style="width:100%;margin-top:6px">📲 Instalo aplikacionin</button></div>
       <div class="links"><button id="instNo" style="color:var(--mute)">Jo tani</button></div>
     </section>
+    <section class="card smOnly" id="smCard" style="grid-column:1/-1">
+      <div class="smBtns"><button class="btn p" id="smExp">➖ Shto shpenzim</button><button class="btn g" id="smInc">➕ Shto të ardhura</button></div>
+      <p class="note" style="margin:10px 0 0">Shkruaj çdo gjë që paguan – aplikacioni llogarit vetë sa të ka mbetur. <button id="smMore" style="padding:0;min-height:0;color:var(--pinkd);font-weight:700;text-decoration:underline">⚙️ Më shumë mundësi</button></p>
+    </section>
     <section class="card" id="qCard" style="grid-column:1/-1;border:2px solid var(--pink)">
       <h2>✍️ Shpenzimi i sotëm</h2><p class="sub" id="qSub">Shkruaj shumën, zgjidh kategorinë, shto.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><input class="fld" id="qAmt" inputmode="decimal" placeholder="0,00 €" aria-label="Shuma"><input class="fld" id="qNote" maxlength="40" placeholder="Shënim (opsional)" aria-label="Shënim" style="font-size:16px;font-family:var(--ff,Nunito);font-weight:700"></div>
@@ -289,7 +297,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <button class="btn p" id="qGo" style="width:100%;margin-top:8px;min-height:50px">+ Shto shpenzimin</button>
       <div id="qToday" style="margin-top:6px"></div>
     </section>
-    <section class="card" id="pwCard" style="grid-column:1/-1">
+    <section class="smHide card" id="pwCard" style="grid-column:1/-1">
       <h2>☕ Sa shpenzoj në punë</h2><p class="sub">Prek atë që e bleve, shtohet menjëherë.</p>
       <div class="chips" id="pwBtns" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
       <div id="pwDoneW" hidden><p class="note" style="margin:6px 0">Prek një artikull për t'i ndryshuar çmimin (0 = hiqe).</p><button class="btn p" id="pwDone" style="width:100%;min-height:50px;font-size:17px">✔ Mbaro me ndryshimet</button></div>
@@ -297,7 +305,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <div class="stats4" id="pwStats" style="margin-top:8px"></div>
       <p class="note" id="pwNote"></p>
     </section>
-    <section class="card" id="wkCard" style="grid-column:1/-1" hidden>
+    <section class="smHide card" id="wkCard" style="grid-column:1/-1" hidden>
       <h2>👷 Punëtorët</h2><p class="sub" id="wkSub">Shto punëtorët dhe sa kushton ushqimi i tyre në ditë.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><input class="fld" id="wkN" maxlength="30" placeholder="Emri" style="font-size:16px;font-family:var(--ff,Nunito);font-weight:700"><input class="fld" id="wkF" inputmode="decimal" placeholder="Ushqimi €/ditë"></div>
       <button class="btn g" id="wkAdd" style="width:100%;margin-top:8px">+ Shto punëtor</button>
@@ -323,12 +331,12 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <div id="cats"></div>
       <div class="links"><button id="openPlan">Ndrysho planin mujor</button><button id="openGoal">Synimi i kursimit</button></div>
     </section>
-    <section class="cpane card pace" id="paceCard" style="grid-column:1/-1">
+    <section class="cpane card pace smHide" id="paceCard" style="grid-column:1/-1">
       <h2>Ritmi i shpenzimeve</h2><p class="sub" id="pacesub">Sa ke shpenzuar ditë pas dite, kundrejt planit</p>
       <svg viewBox="0 0 340 150" id="pace" role="img" aria-label="Shpenzimet kumulative gjatë periudhës"></svg>
       <div class="stats" id="stats"></div>
     </section>
-    <section class="cpane card" id="k_6_muajt_e_fundit">
+    <section class="smHide cpane card" id="k_6_muajt_e_fundit">
       <h2 id="m6h">6 muajt e fundit</h2><p class="sub" id="m6sub">Të ardhura kundrejt shpenzimeve</p>
       <div class="m6" id="m6"></div>
       <div class="key"><span><span class="dot" style="background:var(--ok)"></span>Të ardhura</span><span><span class="dot" style="background:var(--pink)"></span>Shpenzime</span><span><span class="dot" style="background:var(--gold)"></span>Mbetja</span></div>
@@ -341,18 +349,18 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <div class="links"><button id="clearSample" hidden>Fshi shembujt</button><button id="openReset">Rifillo buxhetin</button></div>
       <p class="note" id="store">🔒 Të dhënat ruhen vetëm në këtë pajisje – askush tjetër nuk i sheh.</p>
     </section>
-    <section class="card" id="k_cdo_muaj">
+    <section class="smHide card" id="k_cdo_muaj">
       <h2>🔁 Çdo muaj</h2><p class="sub" id="recSub"></p>
       <div id="recList"></div>
     </section>
-    <section class="card" style="grid-column:1/-1" id="shopCard">
+    <section class="smHide card" style="grid-column:1/-1" id="shopCard">
       <h2>🛒 Lista e pazarit</h2><p class="sub" id="shSub">Shkruaj çka të blesh, shëno çmimin kur e merr.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1fr) 70px 90px"><input class="fld" id="shN" maxlength="40" placeholder="p.sh. Bukë"><input class="fld" id="shQ" inputmode="decimal" placeholder="Sasia"><input class="fld" id="shP" inputmode="decimal" placeholder="€ copa"></div>
       <button class="btn g" id="shAdd" style="width:100%;margin-top:8px">+ Shto në listë</button>
       <div id="shList" style="margin-top:8px"></div>
       <div class="row"><button class="btn p" id="shDone">Përfundo pazarin</button><button class="btn g" id="shClear">Pastro të marrat</button></div>
     </section>
-      <section class="card" id="wlCard" style="grid-column:1/-1">
+      <section class="smHide card" id="wlCard" style="grid-column:1/-1">
       <h2>💳 Kartat e mia</h2><p class="sub">Kartat e besnikërisë (prek dhe tregoja arkës) dhe kartelat bankare të koduara për pagesa online.</p>
       <div id="wlList" class="wlGrid"></div>
       <button class="btn p" id="wlAdd" style="width:100%;margin-top:8px">+ Shto kartë</button>
@@ -729,6 +737,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
     </section>
     <section class="card ivS" id="uiCard" style="grid-column:1/-1">
       <h2>🎨 Pamja dhe menytë</h2><p class="sub">Zgjidh ngjyrat, madhësinë e shkronjave dhe çka do të shohësh në secilën faqe.</p>
+      <div class="lf"><label>Mënyra e përdorimit</label><div class="seg" id="uiSm"><button data-sm="1">🙂 E thjeshtë</button><button data-sm="0">🧰 E plotë</button></div><p class="note" style="margin-top:4px">E thjeshtë: vetëm Buxheti me butonat për shpenzime e të ardhura. E plotë: të gjitha pjesët (Analiza, Plane, Faturat, Kartat…).</p></div>
       <div class="lf"><label>Ngjyra</label><div class="chips" id="uiCol" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
       <div class="lf"><label>Ndriçimi</label><div class="seg" id="uiMode"><button data-um="">Automatik</button><button data-um="light">☀️ I ndritshëm</button><button data-um="dark">🌙 I errët</button></div></div>
       <div class="lf"><label>🖼️ Sfondi (wallpaper)</label><div class="links" style="margin-top:0"><button id="wlPick">📷 Zgjidh foto nga telefoni</button><button id="wlOff">✕ Hiqe sfondin</button></div><input type="file" id="wlFile" accept="image/*" hidden><div id="wlDimW" hidden><label for="wlDim" class="note">Errësimi i fotos (që të lexohet teksti më lehtë)</label><input type="range" id="wlDim" min="0" max="60" step="5" style="width:100%"></div></div>
@@ -861,6 +870,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 </div></main>
 
 <button class="fab" id="add">+ Shto</button>
+<div id="tipB" role="status" hidden><span id="tipT"></span><button id="tipOk">Në rregull</button></div>
 <nav class="tabs" aria-label="Seksionet">
   <button data-tab="B" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3"/><circle cx="16" cy="13" r="1.5"/></svg>Buxheti</button>
   <button data-tab="A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analiza</button>
@@ -889,14 +899,14 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 </div></div>
 <div class="sheet" id="sh-wel" role="dialog" aria-modal="true" aria-labelledby="welh"><div class="pane">
   <h2 id="welh">Mirë se erdhe në Buxheti Im 👋</h2>
-      <p class="sub" style="font-size:15px;color:var(--ink)">🔒 <b>Të dhënat e tua mbeten vetëm në këtë telefon.</b> Nuk ka llogari, nuk ka server – askush, as ne, nuk i sheh shifrat e tua.</p>
-      <p class="sub" style="font-size:15px;color:var(--ink)">Fillo me tre hapa të thjeshtë:</p>
-      <div class="links" style="flex-direction:column;align-items:stretch;gap:4px;text-align:left">
-        <button id="w1" style="text-align:left">1. Vendos planin mujor (sa mendon të shpenzosh)</button>
-        <button id="w2" style="text-align:left">2. Shto pagën dhe shpenzimet e para</button>
-        <button id="w3" style="text-align:left">3. Vendos synimin e kursimit për këtë vit</button>
-      </div>
-      <button class="btn p" data-close style="width:100%;margin-top:12px;min-height:50px">Fillo</button>
+  <p class="sub" style="font-size:15px;color:var(--ink)">🔒 <b>Të dhënat e tua mbeten vetëm në këtë telefon.</b> Askush, as ne, nuk i sheh.</p>
+  <p class="sub" style="font-weight:800;color:var(--ink);margin-bottom:6px">1. Për çka do ta përdorësh?</p>
+  <div class="seg" id="wProf"><button data-wp="fam" class="on">👨‍👩‍👧 Për veten / familjen</button><button data-wp="biz">🏪 Për biznesin</button></div>
+  <p class="sub" style="font-weight:800;color:var(--ink);margin:14px 0 6px" id="wIncL">2. Sa është paga jote mujore?</p>
+  <input class="fld" id="wInc" inputmode="decimal" placeholder="p.sh. 600 € (mund ta lësh bosh)">
+  <p class="sub" style="font-weight:800;color:var(--ink);margin:14px 0 6px">3. Shto shpenzimin e parë</p>
+  <button class="btn p" id="wGo" style="width:100%;min-height:54px;font-size:17px">➖ Shto shpenzimin e parë</button>
+  <button class="btn g" id="wSkip" style="width:100%;margin-top:8px">Vetëm hape aplikacionin</button>
 </div></div>
 <div class="sheet" id="sh-emp" role="dialog" aria-modal="true" aria-labelledby="efh"><div class="pane">
   <h2 id="efh">Punëtori</h2>
@@ -1662,8 +1672,18 @@ $("fbSend").onclick=async()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){t
   catch(e){$("fbNote").textContent="Nuk u dërgua – kontrollo internetin dhe provo përsëri.";toast("Nuk u dërgua")}
   btn.disabled=false;btn.textContent="Dërgo mendimin"};
 fbRender();
-function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}if(seen)return;try{localStorage.setItem("bx_wel","1")}catch(e){}if(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)return;setTimeout(()=>open("sh-wel"),600)}
-$("w1").onclick=()=>{closeAll();setTimeout(()=>$("openPlan").click(),250)};$("w2").onclick=()=>{closeAll();setTimeout(()=>$("add").click(),250)};$("w3").onclick=()=>{closeAll();setTimeout(()=>$("openGoal").click(),250)};
+function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}if(seen)return;try{localStorage.setItem("bx_wel","1")}catch(e){}if(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)return;const u=uiGet();u.sm=1;uiSet(u);uiTabsApply(u);setTimeout(()=>open("sh-wel"),600)}
+let wPf="fam";$("wProf").onclick=e=>{const b=e.target.closest("[data-wp]");if(!b)return;wPf=b.dataset.wp;$("wProf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("wIncL").textContent=TR(wPf==="biz"?"2. Sa janë të hyrat mujore (afërsisht)?":"2. Sa është paga jote mujore?")};
+function welDone(go){const a=num($("wInc").value);if(a>0){S.tx.push({id:Date.now().toString(36),d:ds(today),type:"in",cat:wPf==="biz"?"biz_shitje":"paga",amt:Math.round(a*100)/100,note:""})}const ch=(S.prof||"fam")!==wPf;S.prof=wPf;persist();closeAll();
+  if(ch){try{localStorage.setItem("bx_welgo",go?"1":"")}catch(e){}toast("Po përgatitet…");return setTimeout(()=>location.reload(),300)}render();if(go)setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},250);else setTimeout(()=>tipShow("B"),400)}
+$("wGo").onclick=()=>welDone(1);$("wSkip").onclick=()=>welDone(0);
+try{if(localStorage.getItem("bx_welgo")){localStorage.removeItem("bx_welgo");setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},900)}}catch(e){}
+$("smExp").onclick=()=>{$("add").click();setTimeout(()=>$("tExp").click(),30)};$("smInc").onclick=()=>{$("add").click();setTimeout(()=>$("tInc").click(),30)};
+$("uiSm").onclick=e=>{const b=e.target.closest("[data-sm]");if(!b)return;const u=uiGet();u.sm=+b.dataset.sm;uiSet(u);uiTabsApply(u)};
+$("smMore").onclick=()=>{const u=uiGet();u.sm=0;uiSet(u);uiTabsApply(u);toast("Tash i sheh të gjitha pjesët poshtë – mund ta kthesh te Më shumë › Cilësimet")};
+const TIPS={B:"Këtu e sheh sa të ka mbetur këtë muaj. Prek «+ Shto» sa herë që paguan diçka.",A:"Analiza: grafikët e shpenzimeve dhe raportet PDF/Excel.",P:"Plane: sa mendon të shpenzosh për çdo gjë, pagesat që skadojnë dhe synimet.",F:"Faturat: kalkulatorët e rrymës, ujit, naftës etj.",K:"Paga: llogarit pagën neto dhe kartat e besnikërisë.",V:"Vetura: karburanti, servisi dhe regjistrimi.",I:"Më shumë: profili, cilësimet, ngjyrat dhe kopja e të dhënave."};
+function tipShow(t){let seen={};try{seen=JSON.parse(localStorage.getItem("bx_tips")||"{}")}catch(e){}if(seen[t]||!TIPS[t]||document.querySelector(".sheet.on"))return;seen[t]=1;try{localStorage.setItem("bx_tips",JSON.stringify(seen))}catch(e){}$("tipT").textContent=TR(TIPS[t]);$("tipB").hidden=false;clearTimeout(tipShow.t);tipShow.t=setTimeout(()=>$("tipB").hidden=true,12000)}
+$("tipOk").onclick=()=>$("tipB").hidden=true;
 $("gtxt").onclick=()=>$("openGoal").click();
 
 // ===== Plane: afatet, borxhet, synimet; depozita; raporti =====
@@ -2112,7 +2132,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=54";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=55";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2275,7 +2295,7 @@ const UIX=["instCard","dueRemind","bkRemind","wkCard","uiCard","k_kopja_rezerve"
 const UIPG={pgBm:"Buxheti",pgK:"Paga dhe kursimet",pgP:"Planet",pgF:"Faturat",pgV:"Vetura",pgA:"Analiza",pgI:"Më shumë"};
 function uiGet(){try{return JSON.parse(localStorage.getItem("bx_ui")||"{}")}catch(e){return{}}}
 function uiSet(u){try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiApply();uiRender()}
-function uiApply(){const u=uiGet(),c=UIP[u.c]||UIP.pink,r=document.documentElement;r.style.setProperty("--pink",c[1]);r.style.setProperty("--pinkd",c[2]);r.style.setProperty("--plum",c[3]);
+function uiApply(){const u=uiGet();document.body.classList.toggle("bxSimple",!!u.sm);document.querySelectorAll("#uiSm [data-sm]").forEach(b=>b.classList.toggle("on",+b.dataset.sm===(u.sm?1:0)));const c=UIP[u.c]||UIP.pink,r=document.documentElement;r.style.setProperty("--pink",c[1]);r.style.setProperty("--pinkd",c[2]);r.style.setProperty("--plum",c[3]);
   const UIT={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,UIT[u.c]||UIT.pink);if(u.m)r.dataset.theme=u.m;else delete r.dataset.theme;r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.style.zoom=u.f&&u.f!=1?u.f:"";const mt=document.querySelector("meta[name=theme-color]");if(mt)mt.content=c[3];
   uiTabsApply(u);uiOrderApply(u);const H=u.h||[];document.querySelectorAll("main section.card[id]:not(.cpane)").forEach(x=>x.classList.toggle("uHide",H.includes(x.id)))}
 function uiRender(){const u=uiGet(),H=u.h||[];
@@ -2296,7 +2316,7 @@ $("uiAll").onclick=()=>{const u=uiGet();u.h=[];u.o={};u.t=null;u.th=[];try{local
 
 const UITN={N:"Monedhat",B:"Buxheti",A:"Analiza",P:"Plane",K:"Paga",F:"Faturat",V:"Vetura",I:"Më shumë"};
 function uiTabsApply(u){const nav=document.querySelector("nav.tabs");if(!nav)return;const def=["B","A","P","F","K","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});
-  const th=(u.th||["N"]).filter(k=>k!=="B"&&k!=="I");o.forEach(k=>{const b=nav.querySelector(`[data-tab="${k}"]`);if(b){nav.appendChild(b);b.classList.toggle("uHide",th.includes(k))}});
+  const th=(u.sm?["A","P","F","K","V","N"]:(u.th||["N"])).filter(k=>k!=="B"&&k!=="I");o.forEach(k=>{const b=nav.querySelector(`[data-tab="${k}"]`);if(b){nav.appendChild(b);b.classList.toggle("uHide",th.includes(k))}});
   nav.style.setProperty("--tabn",o.length-th.length);if(th.includes(typeof tab!=="undefined"?tab:"B")&&typeof showTab==="function")showTab("B")}
 function uiOrderApply(u){const O=u.o||{};Object.keys(O).forEach(pg=>{let prev=null;O[pg].forEach(id=>{const el=document.getElementById(id);if(!el||!el.closest("#"+pg))return;if(prev&&prev.parentElement===el.parentElement)prev.insertAdjacentElement("afterend",el);prev=el})})}
 function uiMove(id,d){const el=document.getElementById(id);if(!el)return;const pg=el.closest("main")&&el.closest("main").id;const sib=[...el.parentElement.children].filter(x=>x.matches("section.card[id]")&&!x.classList.contains("uHide")||x===el);const i=sib.indexOf(el),j=i+d;if(j<0||j>=sib.length)return;
@@ -2745,7 +2765,7 @@ function ivPdfGo(){const{O,I,net}=ivRows(),pages=[];let ops=[],y=50;const plum=[
   const To=block("Faturat dalëse",O,"c"),Ti=block("Faturat hyrëse",I,"s"),d=To[1]-Ti[1];np();
   txt("TVSH e mbledhur: "+fmtE(To[1])+"   ·   TVSH e zbritshme: "+fmtE(Ti[1]),40,y,{s:10});y+=16;txt((d>=0?"Për pagesë në ATK: ":"Për bartje: ")+fmtE(Math.abs(d))+(d>=0?" – afati: 20 i muajit pasues":""),40,y,{s:11,b:1,c:plum});y+=16;txt("Llogaritje informative. Kontrollo me kontabilistin para deklarimit.",40,y,{s:8,c:mute});
   pages.push(ops);const bytes=makePdf(pages);saveFile(`Faturat-${ivM}.pdf`,bytes,"application/pdf");return bytes}
-let tab="B";function showTab(t){let navT=t;if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
+let tab="B";function showTab(t){let navT=t;setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgA").hidden=$("tbarA").hidden=t!=="A";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="I"&&typeof ivShow==="function"&&ivCur==="M"&&!document.querySelector('nav.tabs [data-tab="N"]').classList.contains("uHide"))ivShow("P");showTab(b.dataset.tab)});
@@ -2766,7 +2786,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051701";
+<script>const APP_VER="202612051706";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
