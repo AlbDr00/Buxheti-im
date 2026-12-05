@@ -396,6 +396,11 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
     <section class="card bzOnly" id="bzAtk" style="grid-column:1/-1" hidden>
       <h2>🏛️ Afatet në ATK</h2><p class="sub">Afatet e ardhshme për deklarim dhe pagesë.</p>
       <div id="atkBox"></div>
+      <h3 style="margin:16px 0 4px">🧮 Kësti tremujor – biznes i vogël</h3>
+      <p class="note" style="margin-top:0">Për biznese me të hyra vjetore bruto deri 30.000 € që nuk janë në TVSH.</p>
+      <div class="emMon"><button class="btn" data-qq="-1">‹</button><b id="qtL"></b><button class="btn" data-qq="1">›</button></div>
+      <div class="uin"><div><label for="qtR">Veprimtaria</label><select class="fld" id="qtR"><option value="3">3% – tregti, transport, bujqësi</option><option value="9">9% – shërbime, zanate, profesione</option><option value="10">10% – qira</option></select></div><div><label for="qtG">Të hyrat bruto të tremujorit (€)</label><input class="fld" id="qtG" inputmode="decimal"></div></div>
+      <div id="qtOut"></div>
       <p class="note">Afatet e përgjithshme sipas ATK-së. Kontrollo gjithmonë në edeklarimi.atk-ks.org ose me kontabilistin – mund të ndryshojnë dhe kur afati bie në ditë pushimi kalon në ditën e parë të punës.</p>
     </section>
     <section class="card" id="k_kalkulatori_i_pages" style="grid-column:1/-1">
@@ -2132,7 +2137,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=56";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=57";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2371,8 +2376,8 @@ function rgRender(){const B=$("rgBox"),R=S.reg=S.reg||{inv:[],stk:[],cash:{}};R.
     B.innerHTML=`<div class="uin">${bzF("cO","Paratë në arkë në mëngjes (€)","0",c.o)}${bzF("cA","Numërimi në mbrëmje (€)","",c.a)}</div>`+bzS([["Hyrje sot",e2(i)],["Dalje sot",e2(o)],["Duhet të jenë",e2(exp)]])+(ac!=null?`<p class="note" style="font-weight:800;color:${Math.abs(ac-exp)<.01?"var(--ok)":"var(--red)"}">${Math.abs(ac-exp)<.01?"✔ Arka përputhet":(ac>exp?"Tepricë ":"Mungesë ")+e2(Math.abs(ac-exp))}</p>`:"")+'<p class="note">Hyrjet dhe daljet merren nga lëvizjet e sotme të shënuara te Buxheti.</p>'}
   if(rgTab==="inv"){R.inb=R.inb||[];const T=ds(today),mon=ivM,inMon=x=>x.d.startsWith(mon),net=x=>x.a-ivVat(x),vat=x=>ivVat(x),dd=d=>d?d.split("-").reverse().join("."):"–";
     const warn=R.inb.filter(x=>!x.p&&x.due&&x.due<=ds(new Date(today.getTime()+3*864e5))).map(x=>`${x.due<T?"⚠️ Me vonesë":"⏰ Afati "+dd(x.due)}: <b>${esc(x.s)}</b> ${e2(x.a)}`).concat(R.inv.filter(x=>!x.p&&x.due&&x.due<T).map(x=>`⚠️ Klienti s'ka paguar: <b>${esc(x.c)}</b> ${e2(x.a)}`));
-    let h=(warn.length?`<div class="emW">${warn.map(w=>`<div>${w}</div>`).join("")}</div>`:"")+`<div class="seg" id="ivS"><button data-ivs="out" class="${ivSub==="out"?"on":""}">📤 Dalëse</button><button data-ivs="in" class="${ivSub==="in"?"on":""}">📥 Hyrëse</button><button data-ivs="vat" class="${ivSub==="vat"?"on":""}">🧾 TVSH</button></div>
-      <div class="emMon" style="margin-top:8px"><button class="btn" data-ivm="-1">‹</button><b>${emMN(mon)}</b><button class="btn" data-ivm="1">›</button></div>`;
+    let h=(warn.length?`<div class="emW">${warn.map(w=>`<div>${w}</div>`).join("")}</div>`:"")+`<div class="seg" id="ivS"><button data-ivs="out" class="${ivSub==="out"?"on":""}">📤 Dalëse</button><button data-ivs="in" class="${ivSub==="in"?"on":""}">📥 Hyrëse</button><button data-ivs="vat" class="${ivSub==="vat"?"on":""}">🧾 TVSH</button><button data-ivs="dbt" class="${ivSub==="dbt"?"on":""}">👥 Borxhet</button></div>
+      <div class="emMon" style="margin-top:8px${ivSub==="dbt"?";display:none":""}"><button class="btn" data-ivm="-1">‹</button><b>${emMN(mon)}</b><button class="btn" data-ivm="1">›</button></div>`;
     const vrSel=id=>`<div><label for="${id}">TVSH</label><select class="fld" id="${id}"><option value="18">18%</option><option value="8">8%</option><option value="0">0% / pa TVSH</option></select></div>`;
     const row=(x,who,pk,dk)=>`<div class="phR"><div class="phN"><b>${esc(who)}</b><small class="note">${x.no?"Nr. "+esc(x.no)+" · ":""}${dd(x.d)}${x.due?" · afati "+dd(x.due):""} · TVSH ${+x.vr||0}%: ${e2(vat(x))}</small></div><div class="phV"><b style="${!x.p&&x.due&&x.due<T?"color:var(--red)":""}">${e2(x.a)}</b>${x.p?'<small class="note">✔ Paguar</small>':`<button class="btn" ${pk}="${x.id}" style="min-height:30px;padding:0 10px">Paguar</button>`}<button class="btn" ${dk}="${x.id}" style="min-height:28px;padding:0 8px" aria-label="Fshij">✕</button></div></div>`;
     if(ivSub==="out"){const L=R.inv.filter(inMon).sort((a,b)=>b.d.localeCompare(a.d)),un=R.inv.filter(x=>!x.p);
@@ -2385,6 +2390,11 @@ function rgRender(){const B=$("rgBox"),R=S.reg=S.reg||{inv:[],stk:[],cash:{}};R.
       h+=bzS([["TVSH e mbledhur (dalëse)",e2(vo)],["TVSH e zbritshme (hyrëse)",e2(vi)],[d>=0?"Për pagesë në ATK":"Për bartje",`<span style="color:${d>=0?"var(--red)":"var(--ok)"}">${e2(Math.abs(d))}</span>`]])+
        `<p class="note">${d>=0?`Deklarohet dhe paguhet deri më <b>${dl.toLocaleDateString("de-DE")}</b>.`:"TVSH e zbritshme është më e madhe – teprica bartet në periudhën tjetër ose kërkohet rimbursim sipas rregullave të ATK-së."} Vlen vetëm për biznese të regjistruara në TVSH. Kontrollo me kontabilistin.</p>`+
        bzS([["Shitje pa TVSH",e2(O.reduce((s,x)=>s+net(x),0))],["Blerje pa TVSH",e2(I.reduce((s,x)=>s+net(x),0))],["Fatura",O.length+" dalëse · "+I.length+" hyrëse"]])}
+    if(ivSub==="dbt"){const grp=(L,k)=>{const m={};L.filter(x=>!x.p).forEach(x=>{const n=x[k];(m[n]=m[n]||{n,a:0,c:0,od:0,old:x.d}).a+=x.a;m[n].c++;if(x.due&&x.due<T)m[n].od+=x.a;if(x.d<m[n].old)m[n].old=x.d});return Object.values(m).sort((a,b)=>b.od-a.od||b.a-a.a)};
+      const C=grp(R.inv,"c"),P=grp(R.inb,"s"),tc=C.reduce((s,x)=>s+x.a,0),tp=P.reduce((s,x)=>s+x.a,0);
+      const li=(L,rk)=>L.length?`<div class="phL">${L.map(x=>`<div class="phR"><div class="phN"><b>${esc(x.n)}</b><small class="note">${x.c} ${x.c===1?"faturë":"fatura"} · që nga ${dd(x.old)}${x.od?` · <span style="color:var(--red)">me vonesë ${e2(x.od)}</span>`:""}</small></div><div class="phV"><b>${e2(x.a)}</b>${rk?`<button class="btn" data-rk="${esc(x.n)}" style="min-height:30px;padding:0 10px">📨 Rikujto</button>`:""}</div></div>`).join("")}</div>`:'<p class="note">Asnjë.</p>';
+      h+=bzS([["Më kanë borxh",`<span style="color:var(--ok)">${e2(tc)}</span>`],["U kam borxh",`<span style="color:var(--red)">${e2(tp)}</span>`],["Bilanci",e2(tc-tp)]])+
+        `<h3 style="margin:14px 0 4px">📥 Kush më ka borxh (klientët)</h3>${li(C,1)}<h3 style="margin:14px 0 4px">📤 Kujt i kam borxh (furnitorët)</h3>${li(P,0)}<p class="note">Llogaritet nga faturat e papaguara. Kur shënon «Paguar», del vetë nga lista. «Rikujto» përgatit një mesazh për klientin – ti zgjedh ku e dërgon.</p>`}
     h+=`<div class="links"><button id="ivPdf">📄 Raporti i faturave (PDF)</button><button id="ivCsv">📊 Excel</button></div>`;B.innerHTML=h;
     ["iV","bV"].forEach(id=>{const el=$(id);if(el)el.value=String((S.reg.lastVr!=null?S.reg.lastVr:18))})}
   if(rgTab==="stk"){const v=R.stk.reduce((a,x)=>a+x.q*x.c,0),low=R.stk.filter(x=>x.m>0&&x.q<=x.m);
@@ -2399,6 +2409,8 @@ $("rgBox").addEventListener("click",e=>{const R=S.reg,b=e.target.closest("button
   if(b.id==="bAdd"){const c=$("bS").value.trim(),a=bzN($("bA").value),vr=+$("bV").value;if(!c||!(a>0)){toast("Shkruaj furnitorin dhe shumën");return}S.reg.lastVr=vr;R.inb=R.inb||[];R.inb.push({id:nid(),s:c,no:$("bNo").value.trim(),a:Math.round(a*100)/100,vr,d:$("bD").value||ds(today),due:$("bDu").value,p:0});persist();rgRender();toast("Fatura hyrëse u shtua")}
   if(b.dataset.bp){const x=R.inb.find(v=>v.id===b.dataset.bp);if(!x)return;x.p=1;const id=x.id+"inb";S.tx.push({id,d:ds(today),type:"out",cat:CATS.find(c=>c[0]==="biz_mall")?"biz_mall":"tjera",amt:x.a,note:"Fatura hyrëse – "+x.s+(x.no?" nr. "+x.no:"")});persist();render();rgRender();toast(`−${e2(x.a)} te shpenzimet`,()=>{x.p=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();rgRender()})}
   if(b.dataset.bd){const i=R.inb.findIndex(v=>v.id===b.dataset.bd);if(i<0)return;const[rm]=R.inb.splice(i,1);persist();rgRender();toast("Fatura u fshi",()=>{R.inb.push(rm);persist();rgRender()})}
+  if(b.dataset.rk){const n=b.dataset.rk,L=R.inv.filter(x=>!x.p&&x.c===n),a=L.reduce((s,x)=>s+x.a,0),bn=(S.bp||{}).n||"";const msg=`Përshëndetje ${n},\n\nJu rikujtojmë me mirësjellje për ${L.length===1?"faturën e papaguar":L.length+" fatura të papaguara"}${L.some(x=>x.no)?" (nr. "+L.map(x=>x.no).filter(Boolean).join(", ")+")":""} në shumë prej ${e2(a)}.\n\nJu faleminderit!${bn?"\n"+bn:""}`;
+    if(navigator.share){navigator.share({text:msg}).catch(()=>{})}else{try{navigator.clipboard.writeText(msg);toast("Mesazhi u kopjua – ngjite ku të duash")}catch(e){prompt("Kopjo mesazhin:",msg)}}return}
   if(b.id==="ivPdf")return ivPdfGo();
   if(b.id==="ivCsv")return ivCsvGo();
   if(b.dataset.ip){const x=R.inv.find(v=>v.id===b.dataset.ip);if(!x)return;x.p=1;const id=x.id+"inv";S.tx.push({id,d:ds(today),type:"in",cat:INC.find(c=>c[0]==="biz_shitje")?"biz_shitje":"tjera",amt:x.a,note:"Fatura – "+x.c});persist();render();rgRender();toast(`+${e2(x.a)} te hyrjet`,()=>{x.p=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();rgRender()})}
@@ -2407,7 +2419,16 @@ $("rgBox").addEventListener("click",e=>{const R=S.reg,b=e.target.closest("button
   if(b.dataset.sq){const x=R.stk.find(v=>v.id===b.dataset.sq);if(!x)return;x.q=Math.max(0,x.q+(+b.dataset.d));persist();rgRender()}
   if(b.dataset.sd){const i=R.stk.findIndex(v=>v.id===b.dataset.sd);if(i<0)return;const[rm]=R.stk.splice(i,1);persist();rgRender();toast("Artikulli u fshi",()=>{R.stk.push(rm);persist();rgRender()})}});
 /* ATK */
-function atkRender(){const L=[],y=today.getFullYear(),m=today.getMonth(),add=(d,t)=>{if(d>=new Date(today.getFullYear(),today.getMonth(),today.getDate()))L.push([d,t])};
+
+let qtOff=0,qtEd=null;function qtQ(){const y0=today.getFullYear(),q0=Math.floor(today.getMonth()/3)+qtOff,y=y0+Math.floor(q0/4),q=((q0%4)+4)%4;return{y,q,a:new Date(y,q*3,1),b:new Date(y,q*3+3,1)}}
+function qtRender(){if(!$("qtOut"))return;const Q=qtQ(),R=["I","II","III","IV"][Q.q];$("qtL").textContent=TR("Tremujori")+" "+R+" "+Q.y;
+  const inc=S.tx.filter(t=>t.type==="in"&&new Date(t.d+"T00:00")>=Q.a&&new Date(t.d+"T00:00")<Q.b).reduce((s,t)=>s+(+t.amt||0),0),yr=S.tx.filter(t=>t.type==="in"&&t.d.startsWith(String(Q.y))).reduce((s,t)=>s+(+t.amt||0),0);
+  if(qtEd===null)$("qtG").value=inc?String(Math.round(inc*100)/100).replace(".",","):"";const r=+((S.bp||{}).qr||3);$("qtR").value=String(r);
+  const g=num($("qtG").value)||0,raw=g*r/100,min=r===9?37.5:0,tax=Math.round(Math.max(raw,g>0?min:0)*100)/100,due=new Date(Q.b.getFullYear(),Q.b.getMonth(),15);
+  $("qtOut").innerHTML=bzS([["Të hyrat",e2(g)],["Norma",r+"%"],["Për pagesë",`<span style="color:var(--red)">${e2(tax)}</span>`]])+`<p class="note">Afati: <b>${due.toLocaleDateString("de-DE")}</b>${min&&raw<min&&g>0?" · zbatohet minimumi 37,50 €":""}. Të hyrat merren vetë nga lëvizjet e tremujorit – mund t'i ndryshosh.${yr>30000?` <b style="color:var(--red)">Këtë vit ke ${e2(yr)} të hyra – mbi 30.000 € vlen regjimi i rregullt (me libra) dhe mund të duhet regjistrimi në TVSH. Pyet kontabilistin.</b>`:""}</p>`}
+$("bzAtk").addEventListener("click",e=>{const b=e.target.closest("[data-qq]");if(!b)return;qtOff+=+b.dataset.qq;qtEd=null;qtRender()});
+$("qtG").addEventListener("input",()=>{qtEd=1;qtRender()});$("qtR").addEventListener("change",()=>{S.bp=S.bp||{};S.bp.qr=+$("qtR").value;persist();qtRender()});
+function atkRender(){setTimeout(qtRender,0);const L=[],y=today.getFullYear(),m=today.getMonth(),add=(d,t)=>{if(d>=new Date(today.getFullYear(),today.getMonth(),today.getDate()))L.push([d,t])};
   for(let k=0;k<3;k++){const pm=new Date(y,m+k-1,1),mn=["janar","shkurt","mars","prill","maj","qershor","korrik","gusht","shtator","tetor","nëntor","dhjetor"][pm.getMonth()];add(new Date(y,m+k,15),`Tatimi në paga dhe Trusti për ${mn}`);add(new Date(y,m+k,20),`TVSH për ${mn} (për të regjistruarit në TVSH)`)}
   [[0,"I"],[3,"II"],[6,"III"],[9,"IV"]].forEach(([qm,q])=>{for(const yy of[y,y+1]){const d=new Date(yy,qm+3,15);add(d,`Kësti tremujor (tremujori ${q} ${yy}) – biznese të vogla`)}});
   add(new Date(y,2,31),"Deklarata vjetore për vitin "+(y-1));add(new Date(y+1,2,31),"Deklarata vjetore për vitin "+y);
@@ -2786,7 +2807,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051711";
+<script>const APP_VER="202612051713";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
