@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["📈 Çmimi për kWh ruhet vetë te Inflacioni", "📈 The price per kWh is saved to Inflation automatically", "📈 Le prix au kWh est enregistré automatiquement", "📈 Der kWh-Preis wird automatisch gespeichert"],
+["📈 Çmimi për m³ ruhet vetë te Inflacioni", "📈 The price per m³ is saved to Inflation automatically", "📈 Le prix au m³ est enregistré automatiquement", "📈 Der m³-Preis wird automatisch gespeichert"],
+["Tarifa mujore e mbeturinave – kur e shënon si të paguar, shtohet te shpenzimet dhe çmimi ruhet vetë te Inflacioni.", "Monthly waste fee – when marked as paid it's added to expenses and saved to Inflation automatically.", "Taxe mensuelle des déchets – une fois payée, ajoutée aux dépenses et à l'Inflation.", "Monatliche Müllgebühr – als bezahlt markiert, wird sie zu den Ausgaben und zur Inflation hinzugefügt."],
 ["📈 Ruaje çmimin te Inflacioni", "📈 Save the price to Inflation", "📈 Enregistrer le prix (Inflation)", "📈 Preis in Inflation speichern"],
 ["🗑️ Mbeturinat", "🗑️ Waste collection", "🗑️ Déchets", "🗑️ Müllabfuhr"],
 ["Tarifa mujore e mbeturinave – shëno kur e paguan dhe krahasohet te Inflacioni.", "Monthly waste fee – mark it when paid and it's compared in Inflation.", "Taxe mensuelle des déchets – notez le paiement, comparée dans Inflation.", "Monatliche Müllgebühr – bei Zahlung markieren, wird in Inflation verglichen."],
