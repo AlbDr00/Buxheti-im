@@ -2375,7 +2375,7 @@ function dzHdr(st){const b=$("tsSync");if(!b)return;const c=dzCfg(),on=!!(c&&c.o
 function dzStatus(st){dzState=st;try{dzHdr(st)}catch(e){}const c=dzCfg();if(!$("dzInfo"))return;$("dzAsk").hidden=!(st==="needcode"||st==="badcode");const t=c&&c.last?new Date(c.last):null;
   const pn=c&&PV[c.p||"g"]?" · "+PV[c.p||"g"].n:"";$("dzInfo").innerHTML=st==="ok"&&t?`✔ ${TR("Sinkronizuar")}${pn} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:st==="busy"?"⏳ "+TR("Po sinkronizohet…")+pn:st==="needauth"?"🔑 "+(c&&c.p&&c.p!=="g"?TR("Prek «Sinkronizo tash» për t'u kyçur.")+pn:TR(gdIOS?"Prek «Sinkronizo tash» për t'u kyçur me Google.":"Prek kudo në aplikacion për t'u lidhur me Google – pastaj sinkronizohet vetë.")):st==="needcode"?"🔒 "+TR("Të dhënat në cloud janë të mbrojtura me kod. Shkruaje kodin:"):st==="badcode"?`<span style="color:var(--red)">⚠️ ${TR("Kodi nuk përputhet. Shkruaj kodin e saktë:")}</span>`:st==="err"?"⚠️ "+TR("S'u sinkronizua (pa internet?) – provohet prapë vetë.")+` <small style="opacity:.6">(${esc(String(window.__dzErr||""))})</small>`:(t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
 /* Ofruesit e cloud-it: Google Drive (g), OneDrive (o), Dropbox (d) – pa server, me PKCE */
-const DB_CLIENT="",MS_CLIENT="";
+const DB_CLIENT="6uea9xsl2ginq6c",MS_CLIENT="";
 const pvErr=(r,m)=>{const e=new Error(m||("http"+r.status));e.status=r.status;return e};
 const pvB64u=b=>dzB64(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function pvTokGet(p){try{return JSON.parse(localStorage.getItem("bx_ptok_"+p)||"null")}catch(e){return null}}
@@ -3321,7 +3321,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051905";
+<script>const APP_VER="202612051926";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
