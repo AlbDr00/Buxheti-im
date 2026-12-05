@@ -1093,14 +1093,14 @@ body.dzOn #syncCard{display:none!important}
 </div></div>
 <div class="sheet" id="sh-elv" role="dialog" aria-modal="true" aria-labelledby="elh"><div class="pane">
   <h2 id="elh">Pushim</h2>
-  <div class="uin"><div><label for="el_a">Nga</label><input class="fld" id="el_a" type="date"></div><div><label for="el_b">Deri</label><input class="fld" id="el_b" type="date"></div></div>
-  <div class="lf"><label for="el_h">Festa zyrtare brenda pushimit (ditë)</label><input class="fld" id="el_h" inputmode="numeric" placeholder="0"></div>
+  <div class="uin"><div><label for="el_a">Nga</label><input class="fld" id="el_a" type="date"></div><div><label for="el_b">Deri</label><input class="fld" id="el_b" type="date"><div id="el_hp" class="note" style="margin-top:4px"></div></div></div>
+  <div class="lf"><label for="el_h">Ditë të tjera pa punë (opsionale)</label><input class="fld" id="el_h" inputmode="numeric" placeholder="0"></div>
   <div class="row" style="margin-top:12px"><button class="btn g" data-close>Anulo</button><button class="btn p" id="elSave">Ruaj</button></div>
 </div></div>
 <div class="sheet" id="sh-mlv" role="dialog" aria-modal="true" aria-labelledby="mlh"><div class="pane">
   <h2 id="mlh">Pushim</h2>
-  <div class="uin"><div><label for="ml_a">Nga</label><input class="fld" id="ml_a" type="date"></div><div><label for="ml_b">Deri</label><input class="fld" id="ml_b" type="date"></div></div>
-  <div class="uin"><div><label for="ml_h">Festa zyrtare brenda (ditë)</label><input class="fld" id="ml_h" inputmode="numeric" placeholder="0"></div><div><label for="ml_n">Shënim</label><input class="fld" id="ml_n" maxlength="40" placeholder="opsional"></div></div>
+  <div class="uin"><div><label for="ml_a">Nga</label><input class="fld" id="ml_a" type="date"></div><div><label for="ml_b">Deri</label><input class="fld" id="ml_b" type="date"><div id="ml_hp" class="note" style="margin-top:4px"></div></div></div>
+  <div class="uin"><div><label for="ml_h">Ditë të tjera pa punë (opsionale)</label><input class="fld" id="ml_h" inputmode="numeric" placeholder="0"></div><div><label for="ml_n">Shënim</label><input class="fld" id="ml_n" maxlength="40" placeholder="opsional"></div></div>
   <div class="row" style="margin-top:12px"><button class="btn g" data-close>Anulo</button><button class="btn p" id="mlSave">Ruaj</button></div>
 </div></div>
 <div class="sheet" id="sh-vpw" role="dialog" aria-modal="true" aria-labelledby="vpT"><div class="pane">
@@ -2312,7 +2312,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=81";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=82";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2914,7 +2914,18 @@ const emDD=d=>d?d.split("-").reverse().join("."):"–";
 function emL(){return S.emp=S.emp||[]}
 function ibanOk(i){if(!/^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/.test(i))return false;if(i.startsWith("XK")&&i.length!==20)return false;const r=(i.slice(4)+i.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);let m=0;for(const d of r)m=(m*10+ +d)%97;return m===1}
 const ibanF=i=>i?i.replace(/(.{4})/g,"$1 ").trim():"";const maskE=v=>v?"•••• "+String(v).slice(-4):"";
-function emWD(a,b){let n=0;const d=new Date(a+"T00:00"),e=new Date(b+"T00:00");while(d<=e){const w=d.getDay();if(w&&w!==6)n++;d.setDate(d.getDate()+1)}return n}
+/* Festat zyrtare të Kosovës (Ligji 03/L-064) + 28 Nëntori; kur bien në fundjavë, pushimi kalon të hënën / ditën e parë të punës */
+function khEaster(y,orth){if(orth){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),day=(d+e+114)%31+1;const t=new Date(y,m-1,day);t.setDate(t.getDate()+13);return t}
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)}
+const KH_EID={2025:["03-30","06-06"],2026:["03-20","05-27"],2027:["03-09","05-16"],2028:["02-26","05-04"],2029:["02-14","04-24"],2030:["02-04","04-13"],2031:["01-24","04-02"],2032:["01-14","03-22"]};
+const khC={};function khol(y){if(khC[y])return khC[y];const L=[],fx=(m,d,n)=>L.push([new Date(y,m-1,d),n]);fx(1,1,"Viti i Ri");fx(1,2,"Viti i Ri (dita e dytë)");fx(1,7,"Krishtlindjet Ortodokse");fx(2,17,"Dita e Pavarësisë");fx(4,9,"Dita e Kushtetutës");fx(5,1,"Dita e Punëtorëve");fx(5,9,"Dita e Evropës");fx(11,28,"Dita e Flamurit (28 Nëntori)");fx(12,25,"Krishtlindjet Katolike");
+  L.push([khEaster(y,0),"Pashkët Katolike"]);L.push([khEaster(y,1),"Pashkët Ortodokse"]);const E=KH_EID[y];if(E){L.push([new Date(y+"-"+E[0]+"T00:00"),"Fitër Bajrami"]);L.push([new Date(y+"-"+E[1]+"T00:00"),"Kurban Bajrami"])}
+  const M=new Map(),k=d=>ds(d);L.sort((a,b)=>a[0]-b[0]).forEach(([d,n])=>{const x=new Date(d);if(x.getDay()===0||x.getDay()===6||M.has(k(x))){while(x.getDay()===0||x.getDay()===6||M.has(k(x)))x.setDate(x.getDate()+1);M.set(k(x),n+(+x!==+d?" – pushim":""))}else M.set(k(x),n)});return khC[y]=M}
+function khIs(d){return khol(d.getFullYear()).get(ds(d))}
+function khIn(a,b){const R=[],d=new Date(a+"T00:00"),e=new Date(b+"T00:00");while(d<=e){const n=khIs(d);if(n&&d.getDay()&&d.getDay()!==6)R.push([ds(d),n]);d.setDate(d.getDate()+1)}return R}
+function khNext(n){const R=[],t=new Date(today.getFullYear(),today.getMonth(),today.getDate());[t.getFullYear(),t.getFullYear()+1].forEach(y=>khol(y).forEach((v,k)=>{const d=new Date(k+"T00:00");if(d>=t)R.push([d,v])}));return R.sort((a,b)=>a[0]-b[0]).slice(0,n||6)}
+function khHtml(){return`<details class="am" style="margin-top:8px"><summary>🇽🇰 ${TR("Festat zyrtare të ardhshme")}</summary><div class="phL" style="margin-top:6px">${khNext(8).map(([d,n])=>`<div class="phR"><div class="phN"><b>${esc(TR(n))}</b></div><div class="phV"><b>${d.toLocaleDateString("de-DE")}</b><small class="note">${["E diel","E hënë","E martë","E mërkurë","E enjte","E premte","E shtunë"][d.getDay()]}</small></div></div>`).join("")}</div><p class="note">${TR("Bajramet caktohen çdo vit nga Qeveria – datat mund të ndryshojnë për një ditë.")}</p></details>`}
+function emWD(a,b){let n=0;const d=new Date(a+"T00:00"),e=new Date(b+"T00:00");while(d<=e){const w=d.getDay();if(w&&w!==6&&!khIs(d))n++;d.setDate(d.getDate()+1)}return n}
 function emEnt(e){const y=today.getFullYear(),st=e.st?new Date(e.st+"T00:00"):null,yrs=(+e.yx||0)+(st?Math.max(0,(today-st)/864e5/365.25):0);return 20+Math.floor(yrs/5)}
 function emUsed(e,y){return(e.lv||[]).filter(l=>l.a.startsWith(String(y))).reduce((s,l)=>s+l.n,0)}
 function emOT(e,m){return(e.ot||{})[m]||{}}
@@ -2929,7 +2940,7 @@ function emRender(){const B=$("emBox");if(!B)return;const L=emL(),W=emWarn();let
     h+=L.length?bzS([["Neto për punëtorët",e2(t("net"))],["Tatimi + Trusti (ATK)",e2(t("tax")+t("pen"))],["Kosto gjithsej",e2(t("cost"))]])+`<div class="phL">${P.map(({e,p})=>{const o=emOT(e,emMonth),oh=OTR.reduce((s,r)=>s+(+o[r[0]]||0),0);return`<div class="phR"><div class="phN"><b>${esc(e.n)}</b><small class="note">Bruto ${e2(p.g)}${p.ex>0?` + orë shtesë ${e2(p.ex)} (${nfmt(oh)} orë)`:""}</small><button class="btn" data-emo="${e.id}" style="min-height:30px;padding:0 10px;margin-top:4px">⏱ Orë shtesë</button></div><div class="phV"><span>Neto <b>${e2(p.net)}</b></span><small class="note">Tatimi ${e2(p.tax)} · Trusti ${e2(p.pen)}${p.sh?" · Shujta "+e2(p.sh):""}${p.si?" · Sigurimi "+e2(p.si):""} · Kosto ${e2(p.cost)}</small></div></div>`}).join("")}</div>`+
       (paid?`<p class="note" style="font-weight:800;color:var(--ok)">✔ Pagat e ${emMN(emMonth)} janë shënuar si të paguara. <button class="btn" id="emUnpay" style="min-height:30px;padding:0 10px">↺ Zhbëj</button></p>`:`<button class="btn p" id="emPayB" style="width:100%;margin-top:8px">💶 Paguaj pagat e ${emMN(emMonth)}</button>`)+
       `<p class="note">Tatimi në paga dhe Trusti deklarohen dhe paguhen në ATK deri më 15 të muajit pasues. «Paguaj pagat» shton dy shpenzime: pagat neto dhe tatimi + Trusti.</p><div class="links"><button id="emPdf">📄 Lista e pagave (PDF)</button><button id="emCsv">📊 Excel</button></div>`:'<p class="note">Shto punëtorët te «Lista» që të llogariten pagat.</p>'}
-  if(emTab==="lv"){const y=today.getFullYear();h+=L.length?`<div class="phL">${L.map(e=>{const ent=emEnt(e),u=emUsed(e,y);return`<div class="phR"><div class="phN"><b>${esc(e.n)}</b><small class="note">${(e.lv||[]).filter(l=>l.a.startsWith(String(y))).map(l=>`${emDD(l.a)}–${emDD(l.b)} (${l.n} d) <a href="#" data-emlx="${e.id}|${l.a}" aria-label="Fshij">✕</a>`).join(" · ")||"Asnjë pushim këtë vit"}</small><button class="btn" data-eml="${e.id}" style="min-height:30px;padding:0 10px;margin-top:4px">+ Pushim</button></div><div class="phV"><span>Mbetur <b>${ent-u}</b> ditë</span><small class="note">${u} marrë nga ${ent}</small></div></div>`}).join("")}</div><p class="note">Minimumi ligjor: 20 ditë pune + 1 ditë për çdo 5 vjet përvojë. Ditët llogariten pa shtunë dhe të diel; festat zyrtare zbriti vetë nëse bien brenda pushimit.</p>`:'<p class="note">Shto punëtorët te «Lista».</p>'}
+  if(emTab==="lv"){const y=today.getFullYear();h+=L.length?`<div class="phL">${L.map(e=>{const ent=emEnt(e),u=emUsed(e,y);return`<div class="phR"><div class="phN"><b>${esc(e.n)}</b><small class="note">${(e.lv||[]).filter(l=>l.a.startsWith(String(y))).map(l=>`${emDD(l.a)}–${emDD(l.b)} (${l.n} d) <a href="#" data-emlx="${e.id}|${l.a}" aria-label="Fshij">✕</a>`).join(" · ")||"Asnjë pushim këtë vit"}</small><button class="btn" data-eml="${e.id}" style="min-height:30px;padding:0 10px;margin-top:4px">+ Pushim</button></div><div class="phV"><span>Mbetur <b>${ent-u}</b> ditë</span><small class="note">${u} marrë nga ${ent}</small></div></div>`}).join("")}</div><p class="note">Minimumi ligjor: 20 ditë pune + 1 ditë për çdo 5 vjet përvojë. Ditët llogariten pa shtunë dhe të diel; festat zyrtare (dhe 28 Nëntori) zbriten vetë.</p>${khHtml()}`:'<p class="note">Shto punëtorët te «Lista».</p>'}
   B.innerHTML=h}
 function emForm(e){emEdit=e?e.id:null;["n","pos","st","g","ce","yx","pn","bk","ib","sh","si"].forEach(k=>$("ef_"+k).value=e?(e[k]!=null?String(e[k]).replace(".",","):""):"");$("ef_ct").value=e?e.ct||"pa":"pa";$("ef_ceW").hidden=$("ef_ct").value!=="cak";$("efDel").hidden=!e;open("sh-emp")}
 $("ef_ct").onchange=()=>{$("ef_ceW").hidden=$("ef_ct").value!=="cak"};
@@ -3428,6 +3439,11 @@ function docPrint(D){const c=docCalc(D.it),PB=S.bp||{},E=v=>esc(String(v==null?"
   let fr=$("prtFrame");if(fr)fr.remove();fr=document.createElement("iframe");fr.id="prtFrame";fr.setAttribute("aria-hidden","true");fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";document.body.appendChild(fr);
   const w=fr.contentWindow;w.document.open();w.document.write(h);w.document.close();const go=()=>{try{w.focus();w.print()}catch(e){const u=URL.createObjectURL(new Blob([h],{type:"text/html"}));window.open(u,"_blank")}};const im=w.document.images;if(im.length&&!im[0].complete)im[0].onload=im[0].onerror=()=>setTimeout(go,100);else setTimeout(go,250)}
 $("dcPrt").onclick=()=>{const D=docCur();if(!D.c||!D.it.length){toast(TR("Shkruaj klientin dhe të paktën një artikull"));return}docPrint(D)};
+
+/* Paraqitja e festave brenda periudhës së pushimit */
+function khPrev(pa,pb,out){const a=$(pa).value,b=$(pb).value||a,o=$(out);if(!o)return;if(!a||b<a){o.textContent="";return}const H=khIn(a,b);o.innerHTML=`${TR("Ditë pune")}: <b>${emWD(a,b)}</b>`+(H.length?` · 🇽🇰 ${TR("pa festat")}: ${H.map(([d,n])=>esc(TR(n))+" ("+d.split("-").reverse().slice(0,2).join(".")+")").join(", ")}`:"")}
+setTimeout(()=>{try{const c=$("myLvCard");if(c&&!$("khBox1")){const d=document.createElement("div");d.id="khBox1";d.innerHTML=khHtml();c.appendChild(d)}}catch(e){}},0);
+["el_a","el_b"].forEach(i=>{if($(i))$(i).addEventListener("change",()=>khPrev("el_a","el_b","el_hp"))});["ml_a","ml_b"].forEach(i=>{if($(i))$(i).addEventListener("change",()=>khPrev("ml_a","ml_b","ml_hp"))});
 let tab="B";function showTab(t){let navT=t;try{if(t==="A")binfRender()}catch(e){}try{if(t==="K")bdRender()}catch(e){}try{if(t==="F"&&rgBiz())rgRender()}catch(e){}try{if(t==="K")plRender()}catch(e){}try{if(t==="P"){splRender();smRender()}}catch(e){}try{if(t==="K")mpRender()}catch(e){}try{if(t==="B")clShow()}catch(e){}try{if(t==="P")acRender();if(t==="A")yrRender()}catch(e){}setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=!(t==="B"||((S.prof||"fam")==="biz"&&(t==="K"||t==="F")));$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgA").hidden=$("tbarA").hidden=t!=="A";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -3449,7 +3465,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612052034";
+<script>const APP_VER="202612052038";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
