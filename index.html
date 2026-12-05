@@ -2315,7 +2315,7 @@ const gdIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="M
 function gdKeep(){try{localStorage.setItem("bx_gtok",JSON.stringify({t:gdTok,e:gdExp}))}catch(e){}}
 try{const k=JSON.parse(localStorage.getItem("bx_gtok")||"null");if(k&&k.t&&Date.now()<k.e-60000){gdTok=k.t;gdExp=k.e}}catch(e){}
 function gdRedirect(silent){const st=Math.random().toString(36).slice(2);try{localStorage.setItem("bx_oas",st)}catch(e){}
-  location.href="https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:GD_CLIENT,redirect_uri:GD_REDIR,response_type:"token",scope:GD_SCOPE,include_granted_scopes:"true",state:st,...(silent?{prompt:"none"}:{})}).toString()}
+  location.href="https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:GD_CLIENT,redirect_uri:GD_REDIR,response_type:"token",scope:GD_SCOPE,include_granted_scopes:"true",state:st,prompt:silent?"none":"select_account"}).toString()}
 (function(){const h=location.hash;if(!/access_token=|error=/.test(h))return;const p=new URLSearchParams(h.slice(1));let st=null;try{st=localStorage.getItem("bx_oas");localStorage.removeItem("bx_oas")}catch(e){}
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(!st||p.get("state")!==st)return;
   if(p.get("access_token")){gdTok=p.get("access_token");gdExp=Date.now()+(+p.get("expires_in")||3600)*1000;gdKeep();window.__gdBack="ok"}else{window.__gdBack=p.get("error")||"err";try{localStorage.setItem("bx_gsil",String(Date.now()))}catch(e){}}})();
@@ -2323,7 +2323,7 @@ async function gdToken(interactive){if(gdTok&&Date.now()<gdExp-60000)return gdTo
   if(gdIOS){gdRedirect(false);return new Promise(()=>{})}
   if(!(window.google&&google.accounts&&google.accounts.oauth2))await gdLib();
   if(!gdTC)gdTC=google.accounts.oauth2.initTokenClient({client_id:GD_CLIENT,scope:GD_SCOPE,callback:r=>{const f=gdResolve;gdResolve=null;if(r&&r.access_token){gdTok=r.access_token;gdExp=Date.now()+(+r.expires_in||3600)*1000;gdKeep();f&&f.ok(gdTok)}else f&&f.no(new Error(r&&r.error||"auth"))},error_callback:e=>{const f=gdResolve;gdResolve=null;f&&f.no(new Error(e&&e.type||"auth"))}});
-  return new Promise((ok,no)=>{gdResolve={ok,no};gdTC.requestAccessToken({prompt:gdCfg()?"":"consent"})})}
+  return new Promise((ok,no)=>{gdResolve={ok,no};gdTC.requestAccessToken({prompt:"select_account"})})}
 async function gdApi(url,opt){const t=await gdToken(false);const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+t},(opt||{}).headers||{})}));if(!r.ok){const e=new Error("http"+r.status);e.status=r.status;throw e}return r}
 async function gdFind(){const c=gdCfg()||{};if(c.id){try{await gdApi(`https://www.googleapis.com/drive/v3/files/${c.id}?fields=id,trashed`);return c.id}catch(e){}}
   const q=encodeURIComponent(`name='${GD_FILE}' and trashed=false`);const r=await gdApi(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id,modifiedTime)&orderBy=modifiedTime desc`);const j=await r.json();return j.files&&j.files[0]?j.files[0].id:null}
@@ -2383,8 +2383,8 @@ const pvErr=(r,m)=>{const e=new Error(m||("http"+r.status));e.status=r.status;re
 const pvB64u=b=>dzB64(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function pvTokGet(p){try{return JSON.parse(localStorage.getItem("bx_ptok_"+p)||"null")}catch(e){return null}}
 function pvTokSet(p,o){try{o?localStorage.setItem("bx_ptok_"+p,JSON.stringify(o)):localStorage.removeItem("bx_ptok_"+p)}catch(e){}}
-const PVA={d:{auth:"https://www.dropbox.com/oauth2/authorize",tok:"https://api.dropboxapi.com/oauth2/token",cid:()=>DB_CLIENT,extra:{token_access_type:"offline"}},
-  o:{auth:"https://login.microsoftonline.com/common/oauth2/v2.0/authorize",tok:"https://login.microsoftonline.com/common/oauth2/v2.0/token",cid:()=>MS_CLIENT,extra:{scope:"Files.ReadWrite.AppFolder offline_access",response_mode:"query"}}};
+const PVA={d:{auth:"https://www.dropbox.com/oauth2/authorize",tok:"https://api.dropboxapi.com/oauth2/token",cid:()=>DB_CLIENT,extra:{token_access_type:"offline",force_reauthentication:"true"}},
+  o:{auth:"https://login.microsoftonline.com/common/oauth2/v2.0/authorize",tok:"https://login.microsoftonline.com/common/oauth2/v2.0/token",cid:()=>MS_CLIENT,extra:{scope:"Files.ReadWrite.AppFolder offline_access",response_mode:"query",prompt:"select_account"}}};
 async function pvStart(p){const A=PVA[p],v=pvB64u(crypto.getRandomValues(new Uint8Array(48))),ch=pvB64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v))),st=Math.random().toString(36).slice(2);
   try{localStorage.setItem("bx_pk",JSON.stringify({p,v,st}))}catch(e){}
   location.href=A.auth+"?"+new URLSearchParams(Object.assign({client_id:A.cid(),response_type:"code",redirect_uri:GD_REDIR,code_challenge:ch,code_challenge_method:"S256",state:st},A.extra)).toString()}
@@ -3324,7 +3324,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051938";
+<script>const APP_VER="202612051942";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
