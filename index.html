@@ -2279,7 +2279,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=73";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=74";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2569,15 +2569,15 @@ $("uiAll").onclick=()=>{const u=uiGet();u.h=[];u.o={};u.t=null;u.th=[];try{local
 (function(){let w=innerWidth,tm=0;const wide=x=>x>=560;addEventListener("resize",()=>{const n=innerWidth;if(wide(n)!==wide(w)&&Math.abs(n-w)>120){document.body.classList.remove("bxUnf");void document.body.offsetWidth;document.body.classList.add("bxUnf");clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove("bxUnf"),650)}w=n})})();
 
 const UITN={N:"Monedhat",B:"Buxheti",A:"Analiza",P:"Plane",K:"Paga",F:"Faturat",V:"Vetura",I:"Më shumë"};
-function uiTabsApply(u){const nav=document.querySelector("nav.tabs");if(!nav)return;const def=["B","A","P","F","K","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});
-  const th=(u.sm?["A","P","F","K","V","N"]:(u.th||["N"])).filter(k=>k!=="B"&&k!=="I");o.forEach(k=>{const b=nav.querySelector(`[data-tab="${k}"]`);if(b){nav.appendChild(b);b.classList.toggle("uHide",th.includes(k))}});
+function uiTabsApply(u){const nav=document.querySelector("nav.tabs");if(!nav)return;const def=["B","A","P","F","K","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});if((S.prof||"fam")==="biz"){o.splice(o.indexOf("K"),1);o.unshift("K")}
+  const th=(u.sm?["A","P","F","K","V","N"]:(u.th||["N"])).filter(k=>k!=="B"&&k!=="I"&&!(k==="K"&&(S.prof||"fam")==="biz"));o.forEach(k=>{const b=nav.querySelector(`[data-tab="${k}"]`);if(b){nav.appendChild(b);b.classList.toggle("uHide",th.includes(k))}});
   nav.style.setProperty("--tabn",o.length-th.length);if(th.includes(typeof tab!=="undefined"?tab:"B")&&typeof showTab==="function")showTab("B")}
 function uiOrderApply(u){const O=u.o||{};Object.keys(O).forEach(pg=>{let prev=null;O[pg].forEach(id=>{const el=document.getElementById(id);if(!el||!el.closest("#"+pg))return;if(prev&&prev.parentElement===el.parentElement)prev.insertAdjacentElement("afterend",el);prev=el})})}
 function uiMove(id,d){const el=document.getElementById(id);if(!el)return;const pg=el.closest("main")&&el.closest("main").id;const sib=[...el.parentElement.children].filter(x=>x.matches("section.card[id]")&&!x.classList.contains("uHide")||x===el);const i=sib.indexOf(el),j=i+d;if(j<0||j>=sib.length)return;
   if(d<0)sib[j].insertAdjacentElement("beforebegin",el);else sib[j].insertAdjacentElement("afterend",el);
   const u=uiGet();u.o=u.o||{};u.o[pg]=[...document.querySelectorAll("#"+pg+" section.card[id]")].map(x=>x.id);try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiRender();const f=document.querySelector(`[data-um2="${id}"]`);if(f)f.focus()}
-function uiTabsRender(){const u=uiGet(),def=["B","A","P","F","K","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});const th=u.th||["N"];
-  $("uiTabs").innerHTML=o.map((k,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-ut="${k}"${th.includes(k)?"":" checked"}${k==="B"||k==="I"?" disabled":""}><span style="flex:1">${UITN[k]}</span><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="-1"${i===0?" disabled":""}>↑</button><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="1"${i===o.length-1?" disabled":""}>↓</button></div>`).join("")}
+function uiTabsRender(){const u=uiGet(),def=["B","A","P","F","K","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});if((S.prof||"fam")==="biz"){o.splice(o.indexOf("K"),1);o.unshift("K")}const th=u.th||["N"];
+  $("uiTabs").innerHTML=o.map((k,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-ut="${k}"${th.includes(k)?"":" checked"}${k==="B"||k==="I"||(k==="K"&&(S.prof||"fam")==="biz")?" disabled":""}><span style="flex:1">${UITN[k]}${k==="K"&&(S.prof||"fam")==="biz"?" <small class=\"note\">(gjithmonë e para)</small>":""}</span><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="-1"${i===0||(i===1&&(S.prof||"fam")==="biz")||(k==="K"&&(S.prof||"fam")==="biz")?" disabled":""}>↑</button><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="1"${i===o.length-1||(k==="K"&&(S.prof||"fam")==="biz")?" disabled":""}>↓</button></div>`).join("")}
 $("uiTabs").addEventListener("click",e=>{const b=e.target.closest("[data-utm]");if(!b)return;const u=uiGet(),def=["B","A","P","F","K","V","N","I"],o=(u.t||def).slice();def.forEach(k=>{if(!o.includes(k))o.push(k)});const i=o.indexOf(b.dataset.utm),j=i+(+b.dataset.d);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];u.t=o;uiSet(u)});
 $("uiTabs").addEventListener("change",e=>{const f=e.target.closest("[data-ut]");if(!f)return;const u=uiGet();if(u.sm){u.sm=0;toast(TR("Kaloi në mënyrën e plotë – menytë shfaqen sipas zgjedhjes tënde"))}u.th=(u.th||["N"]).filter(k=>k!==f.dataset.ut);if(!f.checked)u.th.push(f.dataset.ut);uiSet(u)});
 $("uiCards").addEventListener("click",e=>{const b=e.target.closest("[data-um2]");if(!b)return;e.preventDefault();uiMove(b.dataset.um2,+b.dataset.d)});
@@ -3350,7 +3350,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612052005";
+<script>const APP_VER="202612052006";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

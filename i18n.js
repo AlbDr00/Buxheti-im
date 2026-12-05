@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["gjithmonë e para", "always first", "toujours en premier", "immer zuerst"],
 ["🧾 Faturat e biznesit", "🧾 Business invoices", "🧾 Factures de l'entreprise", "🧾 Geschäftsrechnungen"],
 ["Dalëse dhe hyrëse, TVSH-ja për ATK, kush të ka borxh dhe partnerët.", "Issued and received, VAT for the tax office, who owes you and partners.", "Émises et reçues, TVA, débiteurs et partenaires.", "Aus- und Eingang, MwSt., Schuldner und Partner."],
 ["➕ Faturë dalëse", "➕ Issued invoice", "➕ Facture émise", "➕ Ausgangsrechnung"],
