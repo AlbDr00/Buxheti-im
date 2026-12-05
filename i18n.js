@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["PIN (4–6 shifra)", "PIN (4–6 digits)", "PIN (4–6 chiffres)", "PIN (4–6 Ziffern)"],
+["Zgjidh PIN-in e kasafortës (4–6 shifra)", "Choose the vault PIN (4–6 digits)", "Choisissez le PIN (4–6 chiffres)", "Tresor-PIN wählen (4–6 Ziffern)"],
+["PIN-i duhet të ketë 4 deri 6 shifra", "The PIN must have 4 to 6 digits", "Le PIN doit avoir 4 à 6 chiffres", "Die PIN muss 4 bis 6 Ziffern haben"],
 ["PIN (6 shifra)", "PIN (6 digits)", "PIN (6 chiffres)", "PIN (6 Ziffern)"],
 ["Përsërite PIN-in", "Repeat the PIN", "Répétez le PIN", "PIN wiederholen"],
 ["Zgjidh PIN-in e kasafortës (6 shifra)", "Choose the vault PIN (6 digits)", "Choisissez le PIN (6 chiffres)", "Tresor-PIN wählen (6 Ziffern)"],
