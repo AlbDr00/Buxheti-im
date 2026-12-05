@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["➕ Çka do të shtosh?", "➕ What do you want to add?", "➕ Que veux-tu ajouter ?", "➕ Was möchtest du hinzufügen?"],
+["💶 Shitje / të hyra", "💶 Sale / income", "💶 Vente / revenu", "💶 Verkauf / Einnahme"],
+["📤 Faturë dalëse", "📤 Issued invoice", "📤 Facture émise", "📤 Ausgangsrechnung"],
+["🧾 Faturë ose ofertë me artikuj (PDF)", "🧾 Invoice or quote with items (PDF)", "🧾 Facture ou devis détaillé (PDF)", "🧾 Rechnung oder Angebot mit Positionen (PDF)"],
+["📥 Faturë hyrëse (nga furnitori)", "📥 Received invoice (from supplier)", "📥 Facture reçue (fournisseur)", "📥 Eingangsrechnung (vom Lieferanten)"],
+["👷 Pagat e punëtorëve", "👷 Staff payroll", "👷 Salaires du personnel", "👷 Mitarbeiterlöhne"],
 ["📊 Paneli i biznesit", "📊 Business dashboard", "📊 Tableau de bord", "📊 Geschäfts-Übersicht"],
 ["Gjendja e", "Status for", "Situation de", "Stand"],
 ["Shitjet sot", "Sales today", "Ventes du jour", "Umsatz heute"],
