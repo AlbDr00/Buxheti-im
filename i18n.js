@@ -1,5 +1,7 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Blerjet e ruajtura (", "Saved purchases (", "Achats enregistrés (", "Gespeicherte Einkäufe ("],
+[") – krahasohen sapo t'i blesh prapë", ") – compared once you buy them again", ") – comparés dès le prochain achat", ") – Vergleich beim nächsten Kauf"],
 ["✔ Mbaro me ndryshimet", "✔ Done editing", "✔ Terminer", "✔ Fertig"],
 ["Prek një artikull për t'i ndryshuar çmimin (0 = hiqe).", "Tap an item to change its price (0 = remove).", "Touchez un article pour changer son prix (0 = retirer).", "Artikel antippen, um den Preis zu ändern (0 = entfernen)."],
 ["✔ Çmimet u ruajtën", "✔ Prices saved", "✔ Prix enregistrés", "✔ Preise gespeichert"],
