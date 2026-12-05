@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ruaj PDF", "Save PDF", "Enregistrer le PDF", "PDF speichern"],
+["Printo", "Print", "Imprimer", "Drucken"],
+["🖨️ Printo", "🖨️ Print", "🖨️ Imprimer", "🖨️ Drucken"],
+["⬇️ PDF", "⬇️ PDF", "⬇️ PDF", "⬇️ PDF"],
 ["Paguar", "Paid", "Payé", "Bezahlt"],
 ["Klienti e ka paguar tashmë", "The client has already paid", "Le client a déjà payé", "Der Kunde hat bereits bezahlt"],
 ["E kam paguar tashmë", "I've already paid it", "Je l'ai déjà payée", "Bereits bezahlt"],
