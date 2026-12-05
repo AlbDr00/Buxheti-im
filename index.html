@@ -255,6 +255,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 #lockScr{position:fixed;inset:0;z-index:99999;background:var(--bg,#fff);display:grid;place-items:center;padding:24px}#lockScr[hidden]{display:none}.lkIn{width:100%;max-width:340px;text-align:center}
 .tsR{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex:0 1 auto;min-width:0;max-width:70%;margin-left:auto}.tstrip{box-sizing:border-box;width:100%}#tsWx{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:0 1 auto}
 body.dzOn #syncCard{display:none!important}
+#ivS{display:flex;flex-wrap:wrap;gap:4px}#ivS button{flex:1 1 30%;white-space:nowrap}
 .smOnly{display:none}body.bxSimple .smOnly{display:block}body.bxSimple .smHide{display:none!important}
 .smBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smBtns .btn{min-height:64px;font-size:17px;font-weight:800}
 #tipB{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--plum);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;font-size:15px;line-height:1.35}
@@ -274,7 +275,7 @@ body.dzOn #syncCard{display:none!important}
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarA" hidden><h1>Analiza <span>e parave</span></h1><p>Ku po shkojnë paret: grafikët, inflacioni yt dhe raportet.</p></header>
 <header class="tbar" id="tbarP" hidden><h1>Plane dhe <span>afate</span></h1><p>Synimet, sfidat, borxhet, festat dhe pushimet.</p></header>
-<header class="tbar" id="tbarF" hidden><h1>Faturat dhe <span>afatet</span></h1><p>Afatet e pagesave, rryma, uji, tatimi në pronë dhe ngrohja.</p></header>
+<header class="tbar" id="tbarF" hidden><h1>Faturat dhe <span>afatet</span></h1><p class="famOnly">Afatet e pagesave, rryma, uji, tatimi në pronë dhe ngrohja.</p><p class="bzOnly" hidden>Faturat e biznesit, TVSH-ja, borxhet, afatet dhe shërbimet.</p></header>
 <header class="tbar" id="tbarV" hidden><h1>Vetura <span>ime</span></h1><p>Çmimet e karburantit dhe sa të kushton vetura në muaj.</p></header>
 <header class="tbar" id="tbarI" hidden><h1>Më <span>shumë</span></h1><p>Profili, cilësimet, institucionet dhe monedhat.</p></header>
 <header class="tbar" id="tbarN" hidden><h1>Monedhat dhe <span>njësitë</span></h1><p>Valutat, paratë nga diaspora, ari dhe çdo njësi matëse.</p></header>
@@ -420,8 +421,8 @@ body.dzOn #syncCard{display:none!important}
       <p class="note">Të dhënat e punëtorëve (edhe numri personal dhe IBAN-i) ruhen vetëm në këtë telefon dhe në kopjen rezervë që e bën ti. Mbaje telefonin me kod dhe kopjen rezervë në vend të sigurt. Në listë shfaqen vetëm 4 shifrat e fundit.</p>
     </section>
     <section class="card bzOnly" id="bzReg" style="grid-column:1/-1" hidden>
-      <h2>📒 Regjistrat</h2><p class="sub">Arka e ditës, faturat e lëshuara dhe stoku.</p>
-      <div class="seg" id="rgT"><button data-rg="cash" class="on">Arka</button><button data-rg="inv">Faturat</button><button data-rg="stk">Stoku</button></div>
+      <h2>📒 Regjistrat</h2><p class="sub">Arka e ditës dhe stoku. Faturat janë te faqja «Faturat».</p>
+      <div class="seg" id="rgT"><button data-rg="cash" class="on">Arka</button><button data-rg="inv" class="famOnly">Faturat</button><button data-rg="stk">Stoku</button></div>
       <div id="rgBox" style="margin-top:8px"></div>
     </section>
     <section class="card bzOnly" id="plCard" style="grid-column:1/-1" hidden>
@@ -609,6 +610,11 @@ body.dzOn #syncCard{display:none!important}
     </section>
 </div></main>
 <main id="pgF" hidden><div class="cols">
+    <section class="card bzOnly" id="bzInvCard" style="grid-column:1/-1" hidden>
+      <h2>🧾 Faturat e biznesit</h2><p class="sub">Dalëse dhe hyrëse, TVSH-ja për ATK, kush të ka borxh dhe partnerët.</p>
+      <div class="smBtns" style="grid-template-columns:1fr 1fr 1fr"><button class="btn p" id="ivqOut">➕ Faturë dalëse</button><button class="btn p" id="ivqDoc">🧾 Me artikuj (PDF)</button><button class="btn g" id="ivqIn">📥 Faturë hyrëse</button></div>
+      <div id="ivHost" style="margin-top:10px"></div>
+    </section>
     <section class="card" id="k_afatet_e_pagesave" style="grid-column:1/-1">
       <h2>📅 Afatet e pagesave</h2><p class="sub" id="dueSub">Faturat dhe këstet që duhen paguar çdo muaj.</p>
       <div id="dueList"></div>
@@ -2273,7 +2279,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=72";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=73";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2614,7 +2620,9 @@ function hrRun(){
 $("hrT").addEventListener("click",e=>{const b=e.target.closest("[data-hr]");if(!b)return;hrTab=b.dataset.hr;document.querySelectorAll("#hrT button").forEach(x=>x.classList.toggle("on",x===b));hrRender()});
 $("hrBox").addEventListener("input",()=>{bzSave("hr_"+hrTab,[...$("hrBox").querySelectorAll("input")].map(x=>x.id));hrRun()});
 /* Regjistrat */
-function rgRender(){const B=$("rgBox"),R=S.reg=S.reg||{inv:[],stk:[],cash:{}};R.inv=R.inv||[];R.stk=R.stk||[];R.cash=R.cash||{};const td=ds(today);
+function rgBiz(){return(S.prof||"fam")==="biz"&&!!$("ivHost")}
+function rgRender(){if(rgBiz()){const t=rgTab==="inv"?"cash":rgTab;rgTab="inv";rgRender0();rgTab=t;rgRender0()}else rgRender0()}
+function rgRender0(){const B=rgTab==="inv"&&rgBiz()?$("ivHost"):$("rgBox"),R=S.reg=S.reg||{inv:[],stk:[],cash:{}};R.inv=R.inv||[];R.stk=R.stk||[];R.cash=R.cash||{};const td=ds(today);
   if(rgTab==="cash"){const T=S.tx.filter(t=>t.d===td),i=T.filter(t=>t.type==="in").reduce((a,t)=>a+t.amt,0),o=T.filter(t=>t.type==="out").reduce((a,t)=>a+t.amt,0),c=R.cash[td]||{},op=bzN(c.o),exp=op+i-o,ac=c.a!=null&&c.a!==""?bzN(c.a):null;
     B.innerHTML=`<div class="uin">${bzF("cO","Paratë në arkë në mëngjes (€)","0",c.o)}${bzF("cA","Numërimi në mbrëmje (€)","",c.a)}</div>`+bzS([["Hyrje sot",e2(i)],["Dalje sot",e2(o)],["Duhet të jenë",e2(exp)]])+(ac!=null?`<p class="note" style="font-weight:800;color:${Math.abs(ac-exp)<.01?"var(--ok)":"var(--red)"}">${Math.abs(ac-exp)<.01?"✔ Arka përputhet":(ac>exp?"Tepricë ":"Mungesë ")+e2(Math.abs(ac-exp))}</p>`:"")+'<p class="note">Hyrjet dhe daljet merren nga lëvizjet e sotme të shënuara te Buxheti.</p>'}
   if(rgTab==="inv"){R.inb=R.inb||[];const T=ds(today),mon=ivM,inMon=x=>x.d.startsWith(mon),net=x=>x.a-ivVat(x),vat=x=>ivVat(x),dd=d=>d?d.split("-").reverse().join("."):"–";
@@ -2650,7 +2658,7 @@ function rgRender(){const B=$("rgBox"),R=S.reg=S.reg||{inv:[],stk:[],cash:{}};R.
     (R.stk.length?`<div class="scroll"><table class="amt2"><tr><th>Artikulli</th><th>Sasia</th><th>Vlera</th><th></th></tr>${R.stk.map(x=>`<tr><td style="${x.m>0&&x.q<=x.m?"color:var(--red);font-weight:800":""}">${esc(x.n)}${x.m>0&&x.q<=x.m?" ⚠️":""}</td><td style="white-space:nowrap"><button class="btn" data-sq="${x.id}" data-d="-1" style="min-height:32px;padding:0 10px">−</button> ${nfmt(x.q)} <button class="btn" data-sq="${x.id}" data-d="1" style="min-height:32px;padding:0 10px">+</button></td><td>${e2(x.q*x.c)}</td><td><button class="btn" data-sd="${x.id}" style="min-height:32px;padding:0 8px" aria-label="Fshij">✕</button></td></tr>`).join("")}</table></div>`:'<p class="note">Ende s\'ke artikuj.</p>')}}
 $("rgT").addEventListener("click",e=>{const b=e.target.closest("[data-rg]");if(!b)return;rgTab=b.dataset.rg;document.querySelectorAll("#rgT button").forEach(x=>x.classList.toggle("on",x===b));rgRender()});
 $("rgBox").addEventListener("change",e=>{if(rgTab!=="cash"||!["cO","cA"].includes(e.target.id))return;const td=ds(today);S.reg.cash[td]={o:$("cO").value,a:$("cA").value};const ks=Object.keys(S.reg.cash).sort();while(ks.length>60)delete S.reg.cash[ks.shift()];persist();rgRender()});
-$("rgBox").addEventListener("click",e=>{const R=S.reg,b=e.target.closest("button");if(!b)return;const nid=()=>Date.now().toString(36);
+function rgClick(e){const R=S.reg,b=e.target.closest("button");if(!b)return;const nid=()=>Date.now().toString(36);
   if(b.dataset.ivs){ivSub=b.dataset.ivs;return rgRender()}
   if(b.dataset.ivm){const[y,m]=ivM.split("-").map(Number);ivM=ds(new Date(y,m-1+(+b.dataset.ivm),1)).slice(0,7);return rgRender()}
   if(b.id==="iAdd"){const c=$("iC").value.trim(),a=bzN($("iA").value),vr=+$("iV").value;if(!c||!(a>0)){toast("Shkruaj klientin dhe shumën");return}S.reg.lastVr=vr;R.inv.push({id:nid(),c,no:$("iNo").value.trim(),a:Math.round(a*100)/100,vr,d:$("iD").value||ds(today),due:$("iDu").value,p:0});persist();rgRender();toast("Fatura dalëse u shtua")}
@@ -2669,7 +2677,8 @@ $("rgBox").addEventListener("click",e=>{const R=S.reg,b=e.target.closest("button
   if(b.dataset.id2){const i=R.inv.findIndex(v=>v.id===b.dataset.id2);if(i<0)return;const[rm]=R.inv.splice(i,1);persist();rgRender();toast("Fatura u fshi",()=>{R.inv.push(rm);persist();rgRender()})}
   if(b.id==="sAdd"){const n=$("sN").value.trim();if(!n){toast("Shkruaj emrin e artikullit");return}R.stk.push({id:nid(),n,q:bzN($("sQ").value),c:bzN($("sC").value),m:bzN($("sM").value)});persist();rgRender()}
   if(b.dataset.sq){const x=R.stk.find(v=>v.id===b.dataset.sq);if(!x)return;x.q=Math.max(0,x.q+(+b.dataset.d));persist();rgRender()}
-  if(b.dataset.sd){const i=R.stk.findIndex(v=>v.id===b.dataset.sd);if(i<0)return;const[rm]=R.stk.splice(i,1);persist();rgRender();toast("Artikulli u fshi",()=>{R.stk.push(rm);persist();rgRender()})}});
+  if(b.dataset.sd){const i=R.stk.findIndex(v=>v.id===b.dataset.sd);if(i<0)return;const[rm]=R.stk.splice(i,1);persist();rgRender();toast("Artikulli u fshi",()=>{R.stk.push(rm);persist();rgRender()})}}
+$("rgBox").addEventListener("click",rgClick);$("ivHost").addEventListener("click",rgClick);
 /* ATK */
 
 let qtOff=0,qtEd=null;function qtQ(){const y0=today.getFullYear(),q0=Math.floor(today.getMonth()/3)+qtOff,y=y0+Math.floor(q0/4),q=((q0%4)+4)%4;return{y,q,a:new Date(y,q*3,1),b:new Date(y,q*3+3,1)}}
@@ -3316,7 +3325,11 @@ $("lkBioAdd").onclick=async()=>{const c=lkCfg();if(!c)return;try{const cr=await 
 $("lkNow").onclick=()=>lkShow();
 $("lkDis").onclick=async()=>{const p=prompt(TR("Shkruaj PIN-in për ta çaktivizuar kyçjen:"));const c=lkCfg();if(!p||!c)return;if(await lkHash(p,c.s)!==c.h){toast(TR("PIN i gabuar"));return}lkSave(null);lkRender();toast(TR("Kyçja u çaktivizua"))};
 setTimeout(()=>{try{lkRender();if(lkCfg())lkShow()}catch(e){}},0);
-let tab="B";function showTab(t){let navT=t;try{if(t==="K")plRender()}catch(e){}try{if(t==="P"){splRender();smRender()}}catch(e){}try{if(t==="K")mpRender()}catch(e){}try{if(t==="B")clShow()}catch(e){}try{if(t==="P")acRender();if(t==="A")yrRender()}catch(e){}setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
+
+$("ivqOut").onclick=()=>{ivSub="out";rgRender();setTimeout(()=>{const f=$("iC");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});f.focus()}},50)};
+$("ivqIn").onclick=()=>{ivSub="in";rgRender();setTimeout(()=>{const f=$("bS");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});f.focus()}},50)};
+$("ivqDoc").onclick=()=>docOpen();
+let tab="B";function showTab(t){let navT=t;try{if(t==="F"&&rgBiz())rgRender()}catch(e){}try{if(t==="K")plRender()}catch(e){}try{if(t==="P"){splRender();smRender()}}catch(e){}try{if(t==="K")mpRender()}catch(e){}try{if(t==="B")clShow()}catch(e){}try{if(t==="P")acRender();if(t==="A")yrRender()}catch(e){}setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgA").hidden=$("tbarA").hidden=t!=="A";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="I"&&typeof ivShow==="function"&&ivCur==="M"&&!document.querySelector('nav.tabs [data-tab="N"]').classList.contains("uHide"))ivShow("P");showTab(b.dataset.tab)});
@@ -3337,7 +3350,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612052000";
+<script>const APP_VER="202612052005";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

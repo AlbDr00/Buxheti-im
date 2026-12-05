@@ -1,5 +1,12 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["🧾 Faturat e biznesit", "🧾 Business invoices", "🧾 Factures de l'entreprise", "🧾 Geschäftsrechnungen"],
+["Dalëse dhe hyrëse, TVSH-ja për ATK, kush të ka borxh dhe partnerët.", "Issued and received, VAT for the tax office, who owes you and partners.", "Émises et reçues, TVA, débiteurs et partenaires.", "Aus- und Eingang, MwSt., Schuldner und Partner."],
+["➕ Faturë dalëse", "➕ Issued invoice", "➕ Facture émise", "➕ Ausgangsrechnung"],
+["🧾 Me artikuj (PDF)", "🧾 With items (PDF)", "🧾 Avec articles (PDF)", "🧾 Mit Positionen (PDF)"],
+["📥 Faturë hyrëse", "📥 Received invoice", "📥 Facture reçue", "📥 Eingangsrechnung"],
+["Faturat e biznesit, TVSH-ja, borxhet, afatet dhe shërbimet.", "Business invoices, VAT, debts, due dates and utilities.", "Factures, TVA, dettes, échéances et charges.", "Rechnungen, MwSt., Schulden, Fristen und Nebenkosten."],
+["Arka e ditës dhe stoku. Faturat janë te faqja «Faturat».", "Daily cash and stock. Invoices are on the «Bills» page.", "Caisse et stock. Les factures sont sur la page «Factures».", "Kasse und Lager. Rechnungen sind auf der Seite «Rechnungen»."],
 ["Qiraja", "Rent", "Loyer", "Miete"],
 ["Kredia", "Loan", "Crédit", "Kredit"],
 ["Rryma", "Electricity", "Électricité", "Strom"],
