@@ -152,9 +152,9 @@ details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;col
 .sum4b small{display:block;color:var(--mute);font-size:12px;font-weight:700}.sum4b b{display:block;font-family:var(--fh,"Baloo 2");font-size:clamp(17px,5vw,22px)}.sum4b em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
 .stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.stats4 div{background:#ffffff14;border-radius:12px;padding:6px}.stats4 small{display:block;font-size:11px;color:#e9d7e4}.stats4 b{font-size:13px;white-space:nowrap}
 @media(max-width:370px){.seg button{font-size:13px;padding-left:4px;padding-right:4px}.fld{font-size:15px}}@media(max-width:380px){.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tstrip{background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 0}
+.tstrip{background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(2vw,8px) 0 max(5vw,16px)}
 #langSel option{color:#2a1b2e}.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-weight:700;font-size:15px;line-height:1.3}.ck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--pinkd)}.tstrip .dt{display:flex;flex-direction:column;line-height:1.15;min-width:0}.tstrip .dt b{font-family:var(--fh,"Baloo 2");font-size:22px}.tstrip .dt span{font-size:12px;color:#e9d7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tsWx{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:999px;padding:0 14px 0 10px;color:#fff;min-height:44px;max-width:60%}
+#tsWx{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:999px;padding:0 14px 0 10px;color:#fff;min-height:44px;max-width:100%}
 #tsWx .wi{font-size:22px}#tsWx b{font-size:18px;font-family:var(--fh,"Baloo 2")}#tsWx .wc{font-size:12px;color:#e9d7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero,.tbar{padding-top:12px!important}
 .wxd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
@@ -249,7 +249,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 </head>
 <body>
 <div class="stick">
-<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center"><button id="tsWx" aria-label="Moti"></button></div></div>
+<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:62%;min-width:0;margin-left:auto"><button id="tsWx" aria-label="Moti"></button></div></div>
 <div id="bxMini" class="bxMini" aria-live="polite"></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarA" hidden><h1>Analiza <span>e parave</span></h1><p>Ku po shkojnë paret: grafikët, inflacioni yt dhe raportet.</p></header>
@@ -2954,7 +2954,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051741";
+<script>const APP_VER="202612051744";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
