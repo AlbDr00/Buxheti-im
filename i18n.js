@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kaloje këtë hap – e bëj më vonë", "Skip this step – I'll do it later", "Passer cette étape – plus tard", "Schritt überspringen – später"],
+["Kaloje – e bëj më vonë", "Skip – later", "Passer – plus tard", "Überspringen – später"],
+["Mund ta bësh kur të duash te ikona me shigjeta lart", "You can do it anytime via the arrows icon at the top", "Tu peux le faire quand tu veux via l'icône en haut", "Jederzeit über das Pfeil-Symbol oben möglich"],
 ["Kyçu me", "Sign in with", "Se connecter avec", "Anmelden mit"],
 ["Kyçu me email-in dhe fjalëkalimin e llogarisë – hapet faqja zyrtare e saj.", "Sign in with your account's email and password – its official page opens.", "Connecte-toi avec l'e-mail et le mot de passe du compte – sa page officielle s'ouvre.", "Melde dich mit E-Mail und Passwort an – die offizielle Seite öffnet sich."],
 ["👨‍👩‍👧 Buxhet i përbashkët (opsional)", "👨‍👩‍👧 Shared budget (optional)", "👨‍👩‍👧 Budget partagé (facultatif)", "👨‍👩‍👧 Gemeinsames Budget (optional)"],
