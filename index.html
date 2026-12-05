@@ -783,11 +783,11 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
       <p class="note" id="ntNote">Njoftimet krijohen në telefonin tënd: asgjë nuk dërgohet te ne. Në Android punojnë edhe kur aplikacioni është i mbyllur. Në iPhone dalin kur e hap aplikacionin; për kujtesa të sigurta në iPhone përdor «📅 kalendar».</p>
     </section>
     <section class="card ivS" id="dzSec">
-      <h2>🔄 Sinkronizimi mes pajisjeve</h2><p class="sub">Telefoni, tableti dhe programi në PC mbahen njësoj vetë, përmes Google Drive-it tënd. Të dhënat kodohen me kodin tënd – as Google, as ne nuk i lexojmë.</p>
-      <div id="dzOffBox"><div class="lf"><label for="dzCode">Kodi i sinkronizimit (i njëjti në të gjitha pajisjet, të paktën 8 shenja)</label><input class="fld" id="dzCode" type="password" autocomplete="new-password" maxlength="64"></div>
+      <h2>🔄 Sinkronizimi mes pajisjeve</h2><p class="sub">Telefoni, tableti dhe programi në PC mbahen njësoj vetë, përmes cloud-it tënd. Të dhënat kodohen me kodin tënd – as kompania e cloud-it, as ne nuk i lexojmë.</p>
+      <div id="dzOffBox"><div class="lf"><label>Ku të ruhen? (zgjidh të njëjtin në të gjitha pajisjet)</label><div class="seg" id="dzProv"><button data-pv="g" class="on">Google Drive</button><button data-pv="o">OneDrive</button><button data-pv="d">Dropbox</button></div></div><div class="lf"><label for="dzCode">Kodi i sinkronizimit (i njëjti në të gjitha pajisjet, të paktën 8 shenja)</label><input class="fld" id="dzCode" type="password" autocomplete="new-password" maxlength="64"></div>
         <button class="btn p" id="dzOn" style="width:100%">🔄 Aktivizo sinkronizimin</button>
-        <p class="note">👨‍👩‍👧 <b>Buxheti i përbashkët (familja ose ortakët):</b> hapni një llogari Google të përbashkët për buxhetin (p.sh. buxheti.familja@gmail.com), lidhuni me të në të gjitha telefonat dhe përdorni të njëjtin kod. Secili e shkruan emrin e vet dhe te lëvizjet shihet kush e shtoi.</p>
-        <p class="note">Në çdo pajisje: lidhu me të njëjtën llogari Google dhe shkruaj të njëjtin kod. Kodin mbaje mend – pa të, të dhënat në Drive nuk hapen, as ne s'mund ta rikthejmë.</p></div>
+        <p class="note">👨‍👩‍👧 <b>Buxheti i përbashkët (familja ose ortakët):</b> hapni një llogari të përbashkët për buxhetin (p.sh. buxheti.familja@gmail.com ose në Outlook/Dropbox), lidhuni me të në të gjitha telefonat dhe përdorni të njëjtin kod. Secili e shkruan emrin e vet dhe te lëvizjet shihet kush e shtoi.</p>
+        <p class="note">Në çdo pajisje: zgjidh të njëjtin cloud, lidhu me të njëjtën llogari dhe shkruaj të njëjtin kod. Kodin mbaje mend – pa të, të dhënat në Drive nuk hapen, as ne s'mund ta rikthejmë.</p></div>
       <div id="dzOnBox" hidden><p id="dzInfo" style="font-weight:700;margin:4px 0 8px"></p><div class="row" style="margin-top:0"><button class="btn g" id="dzNowB">Sinkronizo tash</button><button class="btn g" id="dzOffB">Ndalo</button></div>
         <div class="lf" style="margin-top:10px"><label for="dzDev">Emri yt në këtë pajisje (del te lëvizjet: «👤 Alban»)</label><input class="fld" id="dzDev" maxlength="20" placeholder="p.sh. Alban, Teuta, Zyra"></div>
         <p class="note">Ndryshimet dërgohen vetë pas pak sekondash dhe merren vetë kur hap aplikacionin. Pa internet ruhen këtu dhe dërgohen kur kthehet interneti.</p></div>
@@ -2175,7 +2175,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=61";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=62";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2283,34 +2283,65 @@ async function dzFind(){const c=dzCfg()||{};if(c.fid){try{await gdApi(`https://w
   const q=encodeURIComponent(`name='${SY_FILE}' and trashed=false`);const j=await(await gdApi(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id)&orderBy=modifiedTime desc`)).json();return j.files&&j.files[0]?j.files[0].id:null}
 async function dzVer(id){return(await(await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?fields=version`)).json()).version}
 function dzStatus(st){dzState=st;const c=dzCfg();if(!$("dzInfo"))return;const t=c&&c.last?new Date(c.last):null;
-  $("dzInfo").innerHTML=st==="ok"&&t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:st==="busy"?"⏳ "+TR("Po sinkronizohet…"):st==="needauth"?"🔑 "+TR(gdIOS?"Prek «Sinkronizo tash» për t'u kyçur me Google.":"Prek kudo në aplikacion për t'u lidhur me Google – pastaj sinkronizohet vetë."):st==="badcode"?`<span style="color:var(--red)">⚠️ ${TR("Kodi nuk përputhet me kodin e pajisjeve të tjera. Ndalo dhe shkruaj kodin e saktë.")}</span>`:st==="err"?"⚠️ "+TR("S'u sinkronizua (pa internet?) – provohet prapë vetë.")+` <small style="opacity:.6">(${esc(String(window.__dzErr||""))})</small>`:(t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
-async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on||!c.code)return false;if(dzBusy){dzAgain=true;return false}dzBusy=true;tries=tries||0;
-  try{await gdToken(interactive);if(!gdTok){dzStatus("needauth");return false}dzStatus("busy");
-    let fid=await dzFind(),remote=null,salt=c.salt,ver=null;
-    if(fid){ver=await dzVer(fid);const j=await(await gdApi(`https://www.googleapis.com/drive/v3/files/${fid}?alt=media`)).json();salt=j.salt;try{remote=(await dzDec(j,c.code)).S}catch(e){dzStatus("badcode");return false}}
+  const pn=c&&PV[c.p||"g"]?" · "+PV[c.p||"g"].n:"";$("dzInfo").innerHTML=st==="ok"&&t?`✔ ${TR("Sinkronizuar")}${pn} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:st==="busy"?"⏳ "+TR("Po sinkronizohet…"):st==="needauth"?"🔑 "+(c&&c.p&&c.p!=="g"?TR("Prek «Sinkronizo tash» për t'u kyçur.")+pn:TR(gdIOS?"Prek «Sinkronizo tash» për t'u kyçur me Google.":"Prek kudo në aplikacion për t'u lidhur me Google – pastaj sinkronizohet vetë.")):st==="badcode"?`<span style="color:var(--red)">⚠️ ${TR("Kodi nuk përputhet me kodin e pajisjeve të tjera. Ndalo dhe shkruaj kodin e saktë.")}</span>`:st==="err"?"⚠️ "+TR("S'u sinkronizua (pa internet?) – provohet prapë vetë.")+` <small style="opacity:.6">(${esc(String(window.__dzErr||""))})</small>`:(t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
+/* Ofruesit e cloud-it: Google Drive (g), OneDrive (o), Dropbox (d) – pa server, me PKCE */
+const DB_CLIENT="",MS_CLIENT="";
+const pvErr=(r,m)=>{const e=new Error(m||("http"+r.status));e.status=r.status;return e};
+const pvB64u=b=>dzB64(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function pvTokGet(p){try{return JSON.parse(localStorage.getItem("bx_ptok_"+p)||"null")}catch(e){return null}}
+function pvTokSet(p,o){try{o?localStorage.setItem("bx_ptok_"+p,JSON.stringify(o)):localStorage.removeItem("bx_ptok_"+p)}catch(e){}}
+const PVA={d:{auth:"https://www.dropbox.com/oauth2/authorize",tok:"https://api.dropboxapi.com/oauth2/token",cid:()=>DB_CLIENT,extra:{token_access_type:"offline"}},
+  o:{auth:"https://login.microsoftonline.com/common/oauth2/v2.0/authorize",tok:"https://login.microsoftonline.com/common/oauth2/v2.0/token",cid:()=>MS_CLIENT,extra:{scope:"Files.ReadWrite.AppFolder offline_access",response_mode:"query"}}};
+async function pvStart(p){const A=PVA[p],v=pvB64u(crypto.getRandomValues(new Uint8Array(48))),ch=pvB64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v))),st=Math.random().toString(36).slice(2);
+  try{localStorage.setItem("bx_pk",JSON.stringify({p,v,st}))}catch(e){}
+  location.href=A.auth+"?"+new URLSearchParams(Object.assign({client_id:A.cid(),response_type:"code",redirect_uri:GD_REDIR,code_challenge:ch,code_challenge_method:"S256",state:st},A.extra)).toString()}
+async function pvExchange(p,body){const A=PVA[p];const r=await fetch(A.tok,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(Object.assign({client_id:A.cid()},body,p==="o"?{scope:PVA.o.extra.scope}:{})).toString()});
+  if(!r.ok)throw pvErr(r,"auth");const j=await r.json(),old=pvTokGet(p)||{};pvTokSet(p,{at:j.access_token,exp:Date.now()+(+j.expires_in||3600)*1000,rt:j.refresh_token||old.rt});return true}
+var pvBack=null;(function(){const q=new URLSearchParams(location.search);if(!q.get("state")||!(q.get("code")||q.get("error")))return;let k=null;try{k=JSON.parse(localStorage.getItem("bx_pk")||"null");localStorage.removeItem("bx_pk")}catch(e){}
+  try{history.replaceState(null,"",location.pathname)}catch(e){}if(!k||k.st!==q.get("state"))return;
+  if(q.get("code"))pvBack=pvExchange(k.p,{grant_type:"authorization_code",code:q.get("code"),code_verifier:k.v,redirect_uri:GD_REDIR}).then(()=>"ok",e=>{window.__dzErr=e.message;return"err"});else pvBack=Promise.resolve("err")})();
+async function pvToken(p,interactive){const t=pvTokGet(p);if(t&&t.at&&Date.now()<t.exp-60000)return t.at;
+  if(t&&t.rt){try{await pvExchange(p,{grant_type:"refresh_token",refresh_token:t.rt});return pvTokGet(p).at}catch(e){if(e.status===400||e.status===401)pvTokSet(p,null)}}
+  if(interactive){await pvStart(p);return new Promise(()=>{})}return null}
+async function pvF(p,url,opt){const t=await pvToken(p,false);if(!t){const e=new Error("auth");e.status=401;throw e}const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+t},(opt||{}).headers||{})}));if(r.status===401){const o=pvTokGet(p)||{};pvTokSet(p,o.rt?{rt:o.rt}:null)}return r}
+const PV={
+  g:{n:"Google Drive",ok:()=>!!GD_CLIENT,async ready(i){await gdToken(i);return!!gdTok},
+    async get(){const id=await dzFind();if(!id)return null;const ver=await dzVer(id);return{t:await(await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).text(),ver,id}},
+    async put(body,cur){if(cur){if((await dzVer(cur.id))!==cur.ver)throw{conflict:1};await gdApi(`https://www.googleapis.com/upload/drive/v3/files/${cur.id}?uploadType=media`,{method:"PATCH",headers:{"Content-Type":"application/octet-stream"},body});return}
+      const b="bx"+Date.now(),meta={name:SY_FILE,mimeType:"application/octet-stream",description:"Buxheti Im – sinkronizimi (i koduar)"},mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${body}\r\n--${b}--`;
+      const id=(await(await gdApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":`multipart/related; boundary=${b}`},body:mp})).json()).id;dzSet(Object.assign(dzCfg()||{},{fid:id}))}},
+  d:{n:"Dropbox",ok:()=>!!DB_CLIENT,async ready(i){return!!(await pvToken("d",i))},
+    async get(){const r=await pvF("d","https://content.dropboxapi.com/2/files/download",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+SY_FILE})}});if(r.status===409)return null;if(!r.ok)throw pvErr(r);let m={};try{m=JSON.parse(r.headers.get("Dropbox-API-Result")||"{}")}catch(e){}return{t:await r.text(),ver:m.rev}},
+    async put(body,cur){const mode=cur&&cur.ver?{".tag":"update",update:cur.ver}:{".tag":"add"};const r=await pvF("d","https://content.dropboxapi.com/2/files/upload",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+SY_FILE,mode,mute:true}),"Content-Type":"application/octet-stream"},body});if(r.status===409)throw{conflict:1};if(!r.ok)throw pvErr(r)}},
+  o:{n:"OneDrive",ok:()=>!!MS_CLIENT,async ready(i){return!!(await pvToken("o",i))},
+    async get(){const u=`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${SY_FILE}`;const r=await pvF("o",u);if(r.status===404)return null;if(!r.ok)throw pvErr(r);const m=await r.json();const c=await pvF("o",u+":/content");if(!c.ok)throw pvErr(c);return{t:await c.text(),ver:m.eTag}},
+    async put(body,cur){const r=await pvF("o",`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${SY_FILE}:/content`,{method:"PUT",headers:Object.assign({"Content-Type":"application/octet-stream"},cur&&cur.ver?{"If-Match":cur.ver}:{"If-None-Match":"*"}),body});if(r.status===412||r.status===409)throw{conflict:1};if(!r.ok)throw pvErr(r)}}};
+async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on||!c.code)return false;if(dzBusy){dzAgain=true;return false}dzBusy=true;tries=tries||0;const P=PV[c.p||"g"];
+  try{if(!(await P.ready(interactive))){dzStatus("needauth");return false}dzStatus("busy");
+    const cur=await P.get();let remote=null,salt=c.salt;
+    if(cur){const j=JSON.parse(cur.t);salt=j.salt;try{remote=(await dzDec(j,c.code)).S}catch(e){dzStatus("badcode");return false}}
     if(!salt)salt=dzB64(crypto.getRandomValues(new Uint8Array(16)));
     let base=null;try{base=JSON.parse(localStorage.getItem("bx_sbase")||"null")}catch(e){}
     const J=JSON.stringify,local=JSON.parse(J(S)),merged=remote?dzM3(base||{},local,remote):local;
     if(J(merged)!==J(local)){dzApplying=true;S=merged;try{if(dzKnown)(S.tx||[]).forEach(t=>dzKnown.add(t.id))}catch(e){}try{migrate()}catch(e){}persist();dzApplying=false;try{render();if(typeof tab!=="undefined"&&tab!=="B")showTab(tab)}catch(e){}}
-    if(!remote||J(merged)!==J(remote)){const body=await dzEnc({S:merged},c.code,salt);
-      if(fid){if(ver!=null&&(await dzVer(fid))!==ver&&tries<3){dzBusy=false;return dzNow(false,tries+1)}await gdApi(`https://www.googleapis.com/upload/drive/v3/files/${fid}?uploadType=media`,{method:"PATCH",headers:{"Content-Type":"application/octet-stream"},body})}
-      else{const b="bx"+Date.now(),meta={name:SY_FILE,mimeType:"application/octet-stream",description:"Buxheti Im – sinkronizimi (i koduar)"};const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${J(meta)}\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${body}\r\n--${b}--`;
-        fid=(await(await gdApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":`multipart/related; boundary=${b}`},body:mp})).json()).id}}
-    try{localStorage.setItem("bx_sbase",J(merged))}catch(e){}dzSet(Object.assign(dzCfg()||c,{fid,salt,last:new Date().toISOString()}));dzStatus("ok");return true}
-  catch(e){window.__dzErr=(e&&(e.status||e.message))||"?";if(e&&e.status===401){gdTok=null;gdExp=0;try{localStorage.removeItem("bx_gtok")}catch(x){}dzStatus("needauth")}else dzStatus(e&&/popup|access_denied|auth/.test(e.message)?"needauth":"err");return false}
+    if(!remote||J(merged)!==J(remote)){const body=await dzEnc({S:merged},c.code,salt);try{await P.put(body,cur)}catch(e){if(e&&e.conflict&&tries<3){dzBusy=false;return dzNow(false,tries+1)}throw e}}
+    try{localStorage.setItem("bx_sbase",J(merged))}catch(e){}dzSet(Object.assign(dzCfg()||c,{salt,last:new Date().toISOString()}));dzStatus("ok");return true}
+  catch(e){window.__dzErr=(e&&(e.status||e.message))||"?";if(e&&e.status===401){if((c.p||"g")==="g"){gdTok=null;gdExp=0;try{localStorage.removeItem("bx_gtok")}catch(x){}}dzStatus("needauth")}else dzStatus(e&&/popup|access_denied|auth/.test(e.message)?"needauth":"err");return false}
   finally{dzBusy=false;if(dzAgain){dzAgain=false;dzKick(2000)}}}
 function dzKick(ms){const c=dzCfg();if(!c||!c.on||dzApplying)return;clearTimeout(dzT);dzT=setTimeout(()=>dzNow(false),ms==null?4000:ms)}
-document.addEventListener("click",()=>{const c=dzCfg();if(gdIOS||!c||!c.on||(gdTok&&Date.now()<gdExp-60000)||Date.now()-dzAuthAt<90000||!navigator.onLine)return;dzAuthAt=Date.now();dzNow(true)},true);
+document.addEventListener("click",()=>{const c=dzCfg();if(gdIOS||!c||!c.on||(c.p&&c.p!=="g")||(gdTok&&Date.now()<gdExp-60000)||Date.now()-dzAuthAt<90000||!navigator.onLine)return;dzAuthAt=Date.now();dzNow(true)},true);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dzKick(600);else if(dzT){clearTimeout(dzT);dzT=null;dzNow(false)}});
 addEventListener("online",()=>dzKick(800));setInterval(()=>{if(document.visibilityState==="visible")dzNow(false)},45000);
 function dzRender(){const c=dzCfg(),on=!!(c&&c.on);$("dzOffBox").hidden=on;$("dzOnBox").hidden=!on;if(on)dzStatus(dzState||(gdTok?"ok":"needauth"))}
+let dzPv="g";$("dzProv").onclick=e=>{const b=e.target.closest("[data-pv]");if(!b)return;dzPv=b.dataset.pv;$("dzProv").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};
 $("dzOn").onclick=async()=>{const code=$("dzCode").value;if(code.length<8){toast("Kodi duhet të ketë të paktën 8 shenja");return}
-  if(!GD_CLIENT){toast("Lidhja me Google Drive aktivizohet së shpejti");return}dzSet({on:1,code});$("dzCode").value="";dzRender();
+  if(!PV[dzPv].ok()){toast(PV[dzPv].n+" – "+TR("aktivizohet së shpejti. Provo Google Drive."));return}dzSet({on:1,code,p:dzPv});$("dzCode").value="";dzRender();
   const ok=await dzNow(true);if(!ok&&dzState==="badcode"){dzSet(null);dzRender();toast("Kodi nuk përputhet me atë të pajisjeve të tjera");return}if(ok)toast("🔄 Sinkronizimi u aktivizua")};
 $("dzNowB").onclick=()=>dzNow(true);
-$("dzOffB").onclick=()=>{if(!confirm("Ta ndal sinkronizimin në këtë pajisje? Të dhënat mbeten këtu dhe në Drive."))return;dzSet(null);try{localStorage.removeItem("bx_sbase")}catch(e){}dzRender();toast("Sinkronizimi u ndal në këtë pajisje")};
+$("dzOffB").onclick=()=>{if(!confirm("Ta ndal sinkronizimin në këtë pajisje? Të dhënat mbeten këtu dhe në cloud."))return;["d","o"].forEach(p=>pvTokSet(p,null));dzSet(null);try{localStorage.removeItem("bx_sbase")}catch(e){}dzRender();toast("Sinkronizimi u ndal në këtë pajisje")};
 dzRender();
-(function(){const c=dzCfg();if(!c||!c.on)return;if(!gdIOS){gdLib().catch(()=>{})}
+(function(){const c=dzCfg();if(!c||!c.on)return;if(pvBack){dzStatus("busy");pvBack.then(r=>{if(r==="ok")dzNow(false);else dzStatus("needauth")});return}
+  if(c.p&&c.p!=="g"){setTimeout(()=>dzNow(false),1200);return}if(!gdIOS){gdLib().catch(()=>{})}
   if(window.__gdBack&&window.__gdBack!=="ok"){dzStatus("needauth");return}
   if(!gdTok&&gdIOS&&navigator.onLine){let t=0;try{t=+localStorage.getItem("bx_gsil")||0}catch(e){}if(Date.now()-t>15*60000){try{localStorage.setItem("bx_gsil",String(Date.now()))}catch(e){}setTimeout(()=>gdRedirect(true),600);return}}
   setTimeout(()=>dzNow(false),window.__gdBack==="ok"?300:1500)})();
@@ -2986,7 +3017,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051755";
+<script>const APP_VER="202612051805";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
