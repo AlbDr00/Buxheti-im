@@ -2175,7 +2175,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=60";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=61";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2223,8 +2223,18 @@ var gdTok=null,gdExp=0,gdTC=null,gdResolve=null,gdTimer=null;
 function gdCfg(){try{return JSON.parse(localStorage.getItem("bx_gd")||"null")}catch(e){return null}}
 function gdSet(o){try{o?localStorage.setItem("bx_gd",JSON.stringify(o)):localStorage.removeItem("bx_gd")}catch(e){}}
 function gdLib(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=()=>ok();sc.onerror=()=>no(new Error("lib"));document.head.appendChild(sc)})}
-async function gdToken(interactive){if(gdTok&&Date.now()<gdExp-60000)return gdTok;if(!interactive)return null;if(!GD_CLIENT)throw new Error("noclient");await gdLib();
-  if(!gdTC)gdTC=google.accounts.oauth2.initTokenClient({client_id:GD_CLIENT,scope:GD_SCOPE,callback:r=>{const f=gdResolve;gdResolve=null;if(r&&r.access_token){gdTok=r.access_token;gdExp=Date.now()+(+r.expires_in||3600)*1000;f&&f.ok(gdTok)}else f&&f.no(new Error(r&&r.error||"auth"))},error_callback:e=>{const f=gdResolve;gdResolve=null;f&&f.no(new Error(e&&e.type||"auth"))}});
+const gdIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),GD_REDIR=location.origin+location.pathname;
+function gdKeep(){try{localStorage.setItem("bx_gtok",JSON.stringify({t:gdTok,e:gdExp}))}catch(e){}}
+try{const k=JSON.parse(localStorage.getItem("bx_gtok")||"null");if(k&&k.t&&Date.now()<k.e-60000){gdTok=k.t;gdExp=k.e}}catch(e){}
+function gdRedirect(silent){const st=Math.random().toString(36).slice(2);try{localStorage.setItem("bx_oas",st)}catch(e){}
+  location.href="https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:GD_CLIENT,redirect_uri:GD_REDIR,response_type:"token",scope:GD_SCOPE,include_granted_scopes:"true",state:st,...(silent?{prompt:"none"}:{})}).toString()}
+(function(){const h=location.hash;if(!/access_token=|error=/.test(h))return;const p=new URLSearchParams(h.slice(1));let st=null;try{st=localStorage.getItem("bx_oas");localStorage.removeItem("bx_oas")}catch(e){}
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(!st||p.get("state")!==st)return;
+  if(p.get("access_token")){gdTok=p.get("access_token");gdExp=Date.now()+(+p.get("expires_in")||3600)*1000;gdKeep();window.__gdBack="ok"}else{window.__gdBack=p.get("error")||"err";try{localStorage.setItem("bx_gsil",String(Date.now()))}catch(e){}}})();
+async function gdToken(interactive){if(gdTok&&Date.now()<gdExp-60000)return gdTok;if(!interactive)return null;if(!GD_CLIENT)throw new Error("noclient");
+  if(gdIOS){gdRedirect(false);return new Promise(()=>{})}
+  if(!(window.google&&google.accounts&&google.accounts.oauth2))await gdLib();
+  if(!gdTC)gdTC=google.accounts.oauth2.initTokenClient({client_id:GD_CLIENT,scope:GD_SCOPE,callback:r=>{const f=gdResolve;gdResolve=null;if(r&&r.access_token){gdTok=r.access_token;gdExp=Date.now()+(+r.expires_in||3600)*1000;gdKeep();f&&f.ok(gdTok)}else f&&f.no(new Error(r&&r.error||"auth"))},error_callback:e=>{const f=gdResolve;gdResolve=null;f&&f.no(new Error(e&&e.type||"auth"))}});
   return new Promise((ok,no)=>{gdResolve={ok,no};gdTC.requestAccessToken({prompt:gdCfg()?"":"consent"})})}
 async function gdApi(url,opt){const t=await gdToken(false);const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+t},(opt||{}).headers||{})}));if(!r.ok){const e=new Error("http"+r.status);e.status=r.status;throw e}return r}
 async function gdFind(){const c=gdCfg()||{};if(c.id){try{await gdApi(`https://www.googleapis.com/drive/v3/files/${c.id}?fields=id,trashed`);return c.id}catch(e){}}
@@ -2273,7 +2283,7 @@ async function dzFind(){const c=dzCfg()||{};if(c.fid){try{await gdApi(`https://w
   const q=encodeURIComponent(`name='${SY_FILE}' and trashed=false`);const j=await(await gdApi(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id)&orderBy=modifiedTime desc`)).json();return j.files&&j.files[0]?j.files[0].id:null}
 async function dzVer(id){return(await(await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?fields=version`)).json()).version}
 function dzStatus(st){dzState=st;const c=dzCfg();if(!$("dzInfo"))return;const t=c&&c.last?new Date(c.last):null;
-  $("dzInfo").innerHTML=st==="ok"&&t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:st==="busy"?"⏳ "+TR("Po sinkronizohet…"):st==="needauth"?"🔑 "+TR("Prek kudo në aplikacion për t'u lidhur me Google – pastaj sinkronizohet vetë."):st==="badcode"?`<span style="color:var(--red)">⚠️ ${TR("Kodi nuk përputhet me kodin e pajisjeve të tjera. Ndalo dhe shkruaj kodin e saktë.")}</span>`:st==="err"?"⚠️ "+TR("S'u sinkronizua (pa internet?) – provohet prapë vetë."):(t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
+  $("dzInfo").innerHTML=st==="ok"&&t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:st==="busy"?"⏳ "+TR("Po sinkronizohet…"):st==="needauth"?"🔑 "+TR(gdIOS?"Prek «Sinkronizo tash» për t'u kyçur me Google.":"Prek kudo në aplikacion për t'u lidhur me Google – pastaj sinkronizohet vetë."):st==="badcode"?`<span style="color:var(--red)">⚠️ ${TR("Kodi nuk përputhet me kodin e pajisjeve të tjera. Ndalo dhe shkruaj kodin e saktë.")}</span>`:st==="err"?"⚠️ "+TR("S'u sinkronizua (pa internet?) – provohet prapë vetë.")+` <small style="opacity:.6">(${esc(String(window.__dzErr||""))})</small>`:(t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
 async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on||!c.code)return false;if(dzBusy){dzAgain=true;return false}dzBusy=true;tries=tries||0;
   try{await gdToken(interactive);if(!gdTok){dzStatus("needauth");return false}dzStatus("busy");
     let fid=await dzFind(),remote=null,salt=c.salt,ver=null;
@@ -2287,10 +2297,10 @@ async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on||!c.code)re
       else{const b="bx"+Date.now(),meta={name:SY_FILE,mimeType:"application/octet-stream",description:"Buxheti Im – sinkronizimi (i koduar)"};const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${J(meta)}\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${body}\r\n--${b}--`;
         fid=(await(await gdApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":`multipart/related; boundary=${b}`},body:mp})).json()).id}}
     try{localStorage.setItem("bx_sbase",J(merged))}catch(e){}dzSet(Object.assign(dzCfg()||c,{fid,salt,last:new Date().toISOString()}));dzStatus("ok");return true}
-  catch(e){if(e&&e.status===401){gdTok=null;gdExp=0;dzStatus("needauth")}else dzStatus(e&&/popup|access_denied|auth/.test(e.message)?"needauth":"err");return false}
+  catch(e){window.__dzErr=(e&&(e.status||e.message))||"?";if(e&&e.status===401){gdTok=null;gdExp=0;try{localStorage.removeItem("bx_gtok")}catch(x){}dzStatus("needauth")}else dzStatus(e&&/popup|access_denied|auth/.test(e.message)?"needauth":"err");return false}
   finally{dzBusy=false;if(dzAgain){dzAgain=false;dzKick(2000)}}}
 function dzKick(ms){const c=dzCfg();if(!c||!c.on||dzApplying)return;clearTimeout(dzT);dzT=setTimeout(()=>dzNow(false),ms==null?4000:ms)}
-document.addEventListener("click",()=>{const c=dzCfg();if(!c||!c.on||(gdTok&&Date.now()<gdExp-60000)||Date.now()-dzAuthAt<90000||!navigator.onLine)return;dzAuthAt=Date.now();dzNow(true)},true);
+document.addEventListener("click",()=>{const c=dzCfg();if(gdIOS||!c||!c.on||(gdTok&&Date.now()<gdExp-60000)||Date.now()-dzAuthAt<90000||!navigator.onLine)return;dzAuthAt=Date.now();dzNow(true)},true);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dzKick(600);else if(dzT){clearTimeout(dzT);dzT=null;dzNow(false)}});
 addEventListener("online",()=>dzKick(800));setInterval(()=>{if(document.visibilityState==="visible")dzNow(false)},45000);
 function dzRender(){const c=dzCfg(),on=!!(c&&c.on);$("dzOffBox").hidden=on;$("dzOnBox").hidden=!on;if(on)dzStatus(dzState||(gdTok?"ok":"needauth"))}
@@ -2299,7 +2309,12 @@ $("dzOn").onclick=async()=>{const code=$("dzCode").value;if(code.length<8){toast
   const ok=await dzNow(true);if(!ok&&dzState==="badcode"){dzSet(null);dzRender();toast("Kodi nuk përputhet me atë të pajisjeve të tjera");return}if(ok)toast("🔄 Sinkronizimi u aktivizua")};
 $("dzNowB").onclick=()=>dzNow(true);
 $("dzOffB").onclick=()=>{if(!confirm("Ta ndal sinkronizimin në këtë pajisje? Të dhënat mbeten këtu dhe në Drive."))return;dzSet(null);try{localStorage.removeItem("bx_sbase")}catch(e){}dzRender();toast("Sinkronizimi u ndal në këtë pajisje")};
-dzRender();setTimeout(()=>dzNow(false),1500);
+dzRender();
+(function(){const c=dzCfg();if(!c||!c.on)return;if(!gdIOS){gdLib().catch(()=>{})}
+  if(window.__gdBack&&window.__gdBack!=="ok"){dzStatus("needauth");return}
+  if(!gdTok&&gdIOS&&navigator.onLine){let t=0;try{t=+localStorage.getItem("bx_gsil")||0}catch(e){}if(Date.now()-t>15*60000){try{localStorage.setItem("bx_gsil",String(Date.now()))}catch(e){}setTimeout(()=>gdRedirect(true),600);return}}
+  setTimeout(()=>dzNow(false),window.__gdBack==="ok"?300:1500)})();
+$("dzCode").addEventListener("focus",()=>{if(!gdIOS)gdLib().catch(()=>{})});
 $("icBtn").onclick=()=>{$("gdBox").hidden=true;$("icBox").hidden=!$("icBox").hidden};
 $("icSave").onclick=()=>$("bkSave").click();
 
@@ -2971,7 +2986,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051748";
+<script>const APP_VER="202612051755";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

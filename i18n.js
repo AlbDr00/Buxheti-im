@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Prek «Sinkronizo tash» për t'u kyçur me Google.", "Tap «Sync now» to sign in with Google.", "Touche «Synchroniser» pour te connecter à Google.", "Tippe «Jetzt synchronisieren», um dich bei Google anzumelden."],
 ["shpenzuar", "spent", "dépensé", "ausgegeben"],
 ["merr", "takes", "représente", "macht"],
 ["të shpenzimeve", "of spending", "des dépenses", "der Ausgaben aus"],
