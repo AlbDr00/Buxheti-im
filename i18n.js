@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kyçu me", "Sign in with", "Se connecter avec", "Anmelden mit"],
+["Kyçu me email-in dhe fjalëkalimin e llogarisë – hapet faqja zyrtare e saj.", "Sign in with your account's email and password – its official page opens.", "Connecte-toi avec l'e-mail et le mot de passe du compte – sa page officielle s'ouvre.", "Melde dich mit E-Mail und Passwort an – die offizielle Seite öffnet sich."],
+["👨‍👩‍👧 Buxhet i përbashkët (opsional)", "👨‍👩‍👧 Shared budget (optional)", "👨‍👩‍👧 Budget partagé (facultatif)", "👨‍👩‍👧 Gemeinsames Budget (optional)"],
+["☁️ Kyçu: Google, Microsoft ose Dropbox", "☁️ Sign in: Google, Microsoft or Dropbox", "☁️ Connexion : Google, Microsoft ou Dropbox", "☁️ Anmelden: Google, Microsoft oder Dropbox"],
 ["👷 Paga ime dhe orët shtesë", "👷 My pay and overtime", "👷 Mon salaire et heures sup.", "👷 Mein Lohn und Überstunden"],
 ["Shëno orët shtesë çdo ditë dhe fletëpagesën – aplikacioni kontrollon a të është paguar saktë.", "Log overtime daily and your payslip – the app checks whether you were paid correctly.", "Note tes heures sup. et ta fiche de paie – l'app vérifie si tu as été bien payé.", "Überstunden und Lohnzettel eintragen – die App prüft, ob richtig bezahlt wurde."],
 ["⏱️ Orët shtesë", "⏱️ Overtime", "⏱️ Heures sup.", "⏱️ Überstunden"],
