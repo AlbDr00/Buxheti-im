@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Paguar", "Paid", "Payé", "Bezahlt"],
+["Klienti e ka paguar tashmë", "The client has already paid", "Le client a déjà payé", "Der Kunde hat bereits bezahlt"],
+["E kam paguar tashmë", "I've already paid it", "Je l'ai déjà payée", "Bereits bezahlt"],
+["te hyrjet", "to income", "aux revenus", "zu Einnahmen"],
+["U shënua e paguar", "Marked as paid", "Marquée payée", "Als bezahlt markiert"],
+["U shënua e papaguar", "Marked as unpaid", "Marquée impayée", "Als unbezahlt markiert"],
 ["📈 Inflacioni i biznesit", "📈 Business inflation", "📈 Inflation de l'entreprise", "📈 Geschäftsinflation"],
 ["Si ndryshojnë çmimet e artikujve – nga çdo faturë që regjistron (hyrëse me artikull dhe sasi, dalëse me artikuj).", "How item prices change – from every invoice you record (received with item and quantity, issued with items).", "Évolution des prix des articles – à partir de chaque facture enregistrée.", "Wie sich Artikelpreise ändern – aus jeder erfassten Rechnung."],
 ["📥 Çmimet e blerjes", "📥 Purchase prices", "📥 Prix d'achat", "📥 Einkaufspreise"],
