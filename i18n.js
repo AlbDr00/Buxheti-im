@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Numri personal", "Personal number", "Numéro personnel", "Persönliche Nummer"],
+["Banka", "Bank", "Banque", "Bank"],
+["Numri i llogarisë (IBAN)", "Account number (IBAN)", "Numéro de compte (IBAN)", "Kontonummer (IBAN)"],
+["Numri personal ka 10 shifra", "The personal number has 10 digits", "Le numéro personnel a 10 chiffres", "Die persönliche Nummer hat 10 Ziffern"],
+["IBAN-i s'është i saktë – kontrolloje", "The IBAN is not valid – check it", "IBAN invalide – vérifiez", "IBAN ungültig – bitte prüfen"],
+["Të dhënat e punëtorëve (edhe numri personal dhe IBAN-i) ruhen vetëm në këtë telefon dhe në kopjen rezervë që e bën ti. Mbaje telefonin me kod dhe kopjen rezervë në vend të sigurt. Në listë shfaqen vetëm 4 shifrat e fundit.", "Employee data (including personal number and IBAN) is stored only on this phone and in your own backup. Keep your phone locked and the backup safe. The list shows only the last 4 digits.", "Les données (y compris n° personnel et IBAN) restent sur ce téléphone et dans votre sauvegarde. Verrouillez le téléphone. La liste n'affiche que les 4 derniers chiffres.", "Daten (auch persönliche Nummer und IBAN) bleiben nur auf diesem Handy und in deiner Sicherung. Handy sperren, Sicherung sicher aufbewahren. Die Liste zeigt nur die letzten 4 Ziffern."],
 ["📁 Regjistri i punëtorëve", "📁 Employee register", "📁 Registre du personnel", "📁 Mitarbeiterverzeichnis"],
 ["Punëtorët, pagat e muajit, orët shtesë dhe pushimet – për secilin veç e veç.", "Employees, monthly payroll, overtime and leave – for each person.", "Salariés, paie du mois, heures sup. et congés – pour chacun.", "Mitarbeiter, Monatslöhne, Überstunden und Urlaub – für jeden einzeln."],
 ["Lista", "List", "Liste", "Liste"],
