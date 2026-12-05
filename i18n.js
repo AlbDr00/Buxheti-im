@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["NUI / Nr. i biznesit", "Business ID / No.", "N° d'entreprise", "Unternehmens-Nr."],
+["NUI / Nr. i biznesit (klienti)", "Client's business ID / No.", "N° d'entreprise du client", "Unternehmens-Nr. des Kunden"],
+["E-mail i klientit", "Client e-mail", "E-mail du client", "E-Mail des Kunden"],
 ["Biznesi: paneli me shitjet, fitimin, faturat e papaguara dhe afatet në ATK.", "Business: dashboard with sales, profit, unpaid invoices and tax deadlines.", "Entreprise : ventes, résultat, factures impayées et échéances fiscales.", "Geschäft: Umsatz, Gewinn, offene Rechnungen und Steuerfristen."],
 ["Faturat: dalëse, hyrëse, TVSH, borxhet dhe partnerët – plus PDF dhe printim.", "Invoices: issued, received, VAT, debts and partners – plus PDF and printing.", "Factures : émises, reçues, TVA, dettes et partenaires – PDF et impression.", "Rechnungen: Aus-/Eingang, MwSt., Schulden, Partner – mit PDF und Druck."],
 ["📤 Faturat dalëse", "📤 Issued invoices", "📤 Factures émises", "📤 Ausgangsrechnungen"],
