@@ -474,6 +474,13 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <details class="am"><summary>Përmbledhje sipas viteve</summary><div class="scroll"><table class="amt2" id="lTab"></table></div></details>
       <p class="note">Llogaritja është për këste të barabarta (si zakonisht në banka). Shuma e saktë mund të ndryshojë pak sipas bankës.</p>
     </section>
+    <section class="card famOnly" id="myLvCard" style="grid-column:1/-1">
+      <h2>🏖️ Pushimi im në punë</h2><p class="sub">Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.</p>
+      <div class="uin"><div><label for="mlY">Vite përvojë pune</label><input class="fld" id="mlY" inputmode="decimal" placeholder="0"></div><div><label for="mlE">Ditë pushim vjetor që të takojnë</label><input class="fld" id="mlE" inputmode="numeric"></div></div>
+      <div id="mlBox"></div>
+      <div class="row" style="margin-top:8px"><button class="btn p" data-mla="v">+ Pushim vjetor</button><button class="btn g" data-mla="s">+ Pushim mjekësor</button></div>
+      <p class="note">Sipas Ligjit të Punës: pushimi vjetor të paktën 20 ditë pune, plus 1 ditë për çdo 5 vjet përvojë; pushimi mjekësor deri në 20 ditë pune në vit me pagë të plotë nga punëdhënësi. Kontrata jote mund të japë më shumë – ndrysho numrin lart.</p>
+    </section>
 </div></main>
 <main id="pgP" hidden><div class="cols">
     <section class="card" id="k_afatet_e_pagesave" style="grid-column:1/-1">
@@ -895,6 +902,12 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
   <div class="uin"><div><label for="el_a">Nga</label><input class="fld" id="el_a" type="date"></div><div><label for="el_b">Deri</label><input class="fld" id="el_b" type="date"></div></div>
   <div class="lf"><label for="el_h">Festa zyrtare brenda pushimit (ditë)</label><input class="fld" id="el_h" inputmode="numeric" placeholder="0"></div>
   <div class="row" style="margin-top:12px"><button class="btn g" data-close>Anulo</button><button class="btn p" id="elSave">Ruaj</button></div>
+</div></div>
+<div class="sheet" id="sh-mlv" role="dialog" aria-modal="true" aria-labelledby="mlh"><div class="pane">
+  <h2 id="mlh">Pushim</h2>
+  <div class="uin"><div><label for="ml_a">Nga</label><input class="fld" id="ml_a" type="date"></div><div><label for="ml_b">Deri</label><input class="fld" id="ml_b" type="date"></div></div>
+  <div class="uin"><div><label for="ml_h">Festa zyrtare brenda (ditë)</label><input class="fld" id="ml_h" inputmode="numeric" placeholder="0"></div><div><label for="ml_n">Shënim</label><input class="fld" id="ml_n" maxlength="40" placeholder="opsional"></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn g" data-close>Anulo</button><button class="btn p" id="mlSave">Ruaj</button></div>
 </div></div>
 <div class="sheet" id="sh-add" role="dialog" aria-modal="true" aria-labelledby="addh"><div class="pane">
   <h2 id="addh">Shto lëvizje</h2>
@@ -2041,7 +2054,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=41";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=42";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2210,7 +2223,7 @@ function uiRender(){const u=uiGet(),H=u.h||[];
   $("uiCol").innerHTML=Object.entries(UIP).map(([k,v])=>`<button class="uiDot${(u.c||"pink")===k?" on":""}" data-uc="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:linear-gradient(135deg,${v[1]} 50%,${v[3]} 50%)"></button>`).join("");
   document.querySelectorAll("#uiMode [data-um]").forEach(b=>b.classList.toggle("on",b.dataset.um===(u.m||"")));
   document.querySelectorAll("#uiFs [data-uf]").forEach(b=>b.classList.toggle("on",+b.dataset.uf===(+u.f||1)));
-  let h="";Object.entries(UIPG).forEach(([pg,nm])=>{const L=[...document.querySelectorAll("#"+pg+" section.card[id]")].filter(x=>!UIX.includes(x.id)&&!x.classList.contains("cpane")&&!(x.hidden&&x.classList.contains("bzOnly")));if(!L.length)return;
+  let h="";Object.entries(UIPG).forEach(([pg,nm])=>{const L=[...document.querySelectorAll("#"+pg+" section.card[id]")].filter(x=>!UIX.includes(x.id)&&!x.classList.contains("cpane")&&!(x.hidden&&(x.classList.contains("bzOnly")||x.classList.contains("famOnly"))));if(!L.length)return;
     h+=`<p class="note" style="margin:10px 0 2px"><b>${nm}</b></p>`+L.map(x=>{const t=(x.querySelector("h2")||{}).textContent||x.id;return`<div style="display:flex;gap:6px;align-items:center;padding:3px 0"><label style="display:flex;gap:8px;align-items:center;flex:1;min-width:0"><input type="checkbox" data-uk="${x.id}"${H.includes(x.id)?"":" checked"}> <span style="overflow:hidden;text-overflow:ellipsis">${esc(t.trim())}</span></label><button class="btn" style="min-height:32px;padding:0 10px" data-um2="${x.id}" data-d="-1">↑</button><button class="btn" style="min-height:32px;padding:0 10px" data-um2="${x.id}" data-d="1">↓</button></div>`}).join("")});
   $("uiCards").innerHTML=h;uiTabsRender()}
 $("uiCol").addEventListener("click",e=>{const b=e.target.closest("[data-uc]");if(!b)return;const u=uiGet();u.c=b.dataset.uc;uiSet(u)});
@@ -2299,7 +2312,7 @@ function atkRender(){const L=[],y=today.getFullYear(),m=today.getMonth(),add=(d,
   add(new Date(y,2,31),"Deklarata vjetore për vitin "+(y-1));add(new Date(y+1,2,31),"Deklarata vjetore për vitin "+y);
   L.sort((a,b)=>a[0]-b[0]);const T=new Date(today.getFullYear(),today.getMonth(),today.getDate());
   $("atkBox").innerHTML=`<div class="scroll"><table class="amt2"><tr><th>Data</th><th>Çka</th><th>Edhe</th></tr>${L.slice(0,7).map(([d,t])=>{const n=Math.round((d-T)/864e5);return`<tr><td style="white-space:nowrap">${d.toLocaleDateString("de-DE")}</td><td>${t}</td><td style="${n<=3?"color:var(--red);font-weight:800":""}">${n===0?"sot":n+" ditë"}</td></tr>`}).join("")}</table></div>`}
-function bzInit(){const biz=(S.prof||"fam")==="biz";document.querySelectorAll(".bzOnly").forEach(x=>x.hidden=!biz);if(!biz)return;bzRender();hrRender();rgRender();atkRender();emRender()}
+function bzInit(){const biz=(S.prof||"fam")==="biz";document.querySelectorAll(".bzOnly").forEach(x=>x.hidden=!biz);document.querySelectorAll(".famOnly").forEach(x=>x.hidden=biz);if(!biz)mlRender();if(!biz)return;bzRender();hrRender();rgRender();atkRender();emRender()}
 
 /* Shiriti lart: transparent me blur kur lëviz */
 (function(){let on=false;const f=()=>{const v=on?scrollY>2:scrollY>40;if(v!==on){on=v;document.documentElement.classList.toggle("scr",v)}};addEventListener("scroll",f,{passive:true});f()})();
@@ -2533,6 +2546,22 @@ function emPdfGo(){const pages=[];let ops=[],y=50;const plum=[0.165,0.106,0.18],
   ops.push({t:"rect",x:40,y,w:515,h:22,c:[0.95,0.92,0.94]});txt("Gjithsej",cols[0].x,y+15,{s:10,b:1});[T.g,T.ex,T.tax,T.pen,T.net,T.cost].forEach((v,j)=>txt(fmtE(v),cols[j+1].x,y+15,{s:9,a:"r",b:1}));y+=36;
   txt("Për ATK (tatimi + Trusti 5% + 5%): "+fmtE(T.tax+T.pen)+" – afati: 15 i muajit pasues.",40,y,{s:10,b:1,c:plum});y+=16;txt("Llogaritje informative sipas tarifave në fuqi. Kontrollo me kontabilistin para deklarimit.",40,y,{s:8,c:mute});
   pages.push(ops);const bytes=makePdf(pages);saveFile(`Lista-e-pagave-${emMonth}.pdf`,bytes,"application/pdf");return bytes}
+
+/* ===== Pushimi im në punë (personal) ===== */
+let mlT="v";
+function mlG(){return S.myLv=S.myLv||{list:[]}}
+function mlRender(){const M=mlG(),y=String(today.getFullYear()),def=20+Math.floor((+M.y||0)/5),ent=+M.e>0?+M.e:def,sick=20;
+  if(document.activeElement!==$("mlY"))$("mlY").value=M.y||"";$("mlE").placeholder=String(def);if(document.activeElement!==$("mlE"))$("mlE").value=M.e||"";
+  const L=(M.list||[]).filter(l=>l.a.startsWith(y)).sort((a,b)=>a.a.localeCompare(b.a)),uv=L.filter(l=>l.t==="v").reduce((s,l)=>s+l.n,0),us=L.filter(l=>l.t==="s").reduce((s,l)=>s+l.n,0);
+  const bar=(u,t)=>`<span class="fcBar" style="height:8px"><i style="width:${Math.min(100,u/t*100).toFixed(1)}%;${u>t?"background:var(--red)":""}"></i></span>`;
+  $("mlBox").innerHTML=`<p class="sub" style="margin:8px 0 4px;font-weight:800;color:var(--ink)">🌴 Pushimi vjetor ${y}</p>`+bzS([["Të takojnë",ent+" ditë"],["Marrë",uv+" ditë"],["Mbetur",`<span style="${ent-uv<0?"color:var(--red)":""}">${ent-uv} ditë</span>`]])+bar(uv,ent)+
+   `<p class="sub" style="margin:12px 0 4px;font-weight:800;color:var(--ink)">🩺 Pushimi mjekësor ${y}</p>`+bzS([["Me pagë të plotë",sick+" ditë"],["Marrë",us+" ditë"],["Mbetur",`<span style="${sick-us<0?"color:var(--red)":""}">${Math.max(0,sick-us)} ditë</span>`]])+bar(us,sick)+(us>sick?`<p class="note" style="color:var(--red);font-weight:800">Ke kaluar 20 ditët – për ditët e tjera pyet punëdhënësin ose sigurimin shëndetësor.</p>`:"")+
+   (L.length?`<div class="phL">${L.slice().reverse().map(l=>`<div class="phR"><div class="phN"><b>${l.t==="v"?"🌴 Vjetor":"🩺 Mjekësor"}${l.note?" · "+esc(l.note):""}</b><small class="note">${l.a.split("-").reverse().join(".")} – ${l.b.split("-").reverse().join(".")}</small></div><div class="phV"><b>${l.n} ditë</b><button class="btn" data-mlx="${l.id}" style="min-height:30px;padding:0 10px" aria-label="Fshij">✕</button></div></div>`).join("")}</div>`:'<p class="note">Ende s\'ke shënuar pushime këtë vit.</p>')}
+$("mlY").addEventListener("input",()=>{mlG().y=$("mlY").value;persist();mlRender()});
+$("mlE").addEventListener("input",()=>{mlG().e=$("mlE").value;persist();mlRender()});
+document.querySelectorAll("[data-mla]").forEach(b=>b.onclick=()=>{mlT=b.dataset.mla;$("mlh").textContent=mlT==="v"?"Pushim vjetor":"Pushim mjekësor";$("ml_a").value=ds(today);$("ml_b").value=ds(today);$("ml_h").value="";$("ml_n").value="";open("sh-mlv")});
+$("mlSave").onclick=()=>{const a=$("ml_a").value,b=$("ml_b").value||a;if(!a||b<a){toast("Zgjidh datat");return}let n=emWD(a,b)-(num($("ml_h").value)||0);if(n<1)n=1;const M=mlG();M.list=M.list||[];M.list.push({id:"l"+Date.now().toString(36),t:mlT,a,b,n,note:$("ml_n").value.trim()});persist();closeAll();mlRender();toast(`U shtua: ${n} ditë pune`)};
+$("mlBox").addEventListener("click",e=>{const b=e.target.closest("[data-mlx]");if(!b)return;const M=mlG(),i=M.list.findIndex(l=>l.id===b.dataset.mlx);if(i<0)return;const[rm]=M.list.splice(i,1);persist();mlRender();toast("Pushimi u fshi",()=>{M.list.push(rm);persist();mlRender()})});
 let tab="B";function showTab(t){document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -2554,7 +2583,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612050644";
+<script>const APP_VER="202612050858";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
