@@ -1,5 +1,18 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kur kthehem në punë?", "When do I return to work?", "Quand je reprends le travail ?", "Wann bin ich zurück?"],
+["Pushimi fillon", "Leave starts", "Début du congé", "Urlaubsbeginn"],
+["Ditë pushimi (ditë pune)", "Leave days (working days)", "Jours de congé (ouvrés)", "Urlaubstage (Arbeitstage)"],
+["Dita e fundit e pushimit", "Last day of leave", "Dernier jour de congé", "Letzter Urlaubstag"],
+["Kthehesh në punë", "Back to work", "Reprise du travail", "Zurück am"],
+["Nuk numërohen", "Not counted", "Non comptés", "Nicht gezählt"],
+["e diel", "Sunday", "dimanche", "Sonntag"],
+["e hënë", "Monday", "lundi", "Montag"],
+["e martë", "Tuesday", "mardi", "Dienstag"],
+["e mërkurë", "Wednesday", "mercredi", "Mittwoch"],
+["e enjte", "Thursday", "jeudi", "Donnerstag"],
+["e premte", "Friday", "vendredi", "Freitag"],
+["e shtunë", "Saturday", "samedi", "Samstag"],
 ["Festat zyrtare të ardhshme", "Upcoming public holidays", "Prochains jours fériés", "Nächste Feiertage"],
 ["Bajramet caktohen çdo vit nga Qeveria – datat mund të ndryshojnë për një ditë.", "Bajram dates are set by the Government each year – they may shift by a day.", "Les dates des Bayrams sont fixées chaque année par le gouvernement.", "Die Bayram-Termine legt die Regierung jährlich fest."],
 ["Ditë pune", "Working days", "Jours ouvrés", "Arbeitstage"],
