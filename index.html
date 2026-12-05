@@ -223,7 +223,7 @@ html.scr[data-theme=light] .stick,:root[data-eff=light].scr .stick{background:co
 html.scr.tabB .bxMini{display:grid}:root[data-eff=light] .bxMini{color:var(--ink)}:root[data-eff=light] .bxMini div{background:rgba(0,0,0,.06)}:root[data-eff=light] .bxMini .neg{color:var(--red)}
 .cpane.card{border:0;padding:0;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-top:10px;box-shadow:none}.cpane[hidden]{display:none!important}#chSeg{margin-top:8px}#chSeg button{font-size:13px}
 #gearBtn{display:grid;place-items:center}:root[data-eff=light] #gearBtn{background:rgba(0,0,0,.06)!important}
-.ivOff{display:none!important}#ivSeg button{font-size:13px}
+.ivOff{display:none!important}#ivSeg button{font-size:12px}
 .bxMini{position:absolute;left:0;right:0;top:100%;background:color-mix(in srgb,var(--plum) 96%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 20px #0002;border-radius:0 0 18px 18px}
 :root[data-eff=light] .bxMini{background:color-mix(in srgb,var(--hdr) 97%,transparent)}
 html.scr.tabB .stick{border-radius:0}
@@ -245,10 +245,11 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 <div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center"><select id="langSel" aria-label="Gjuha" style="background:#ffffff1a;color:#fff;border:0;border-radius:999px;padding:6px 8px;font-weight:800;font-size:13px"><option value="sq">SQ</option><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option></select><button id="tsWx" aria-label="Moti"></button></div></div>
 <div id="bxMini" class="bxMini" aria-live="polite"></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
-<header class="tbar" id="tbarP" hidden><h1>Plane dhe <span>afate</span></h1><p>Afatet, synimet, borxhet, pazari dhe festat.</p></header>
-<header class="tbar" id="tbarF" hidden><h1>Faturat dhe <span>ngrohja</span></h1><p>Rryma dhe uji sipas tarifave zyrtare, tatimi në pronë dhe cila ngrohje del më lirë.</p></header>
+<header class="tbar" id="tbarA" hidden><h1>Analiza <span>e parave</span></h1><p>Ku po shkojnë paret: grafikët, inflacioni yt dhe raportet.</p></header>
+<header class="tbar" id="tbarP" hidden><h1>Plane dhe <span>afate</span></h1><p>Synimet, sfidat, borxhet, festat dhe pushimet.</p></header>
+<header class="tbar" id="tbarF" hidden><h1>Faturat dhe <span>afatet</span></h1><p>Afatet e pagesave, rryma, uji, tatimi në pronë dhe ngrohja.</p></header>
 <header class="tbar" id="tbarV" hidden><h1>Vetura <span>ime</span></h1><p>Çmimet e karburantit dhe sa të kushton vetura në muaj.</p></header>
-<header class="tbar" id="tbarI" hidden><h1>Info <span>dhe cilësimet</span></h1><p>Profili yt, cilësimet e aplikacionit dhe institucionet publike.</p></header>
+<header class="tbar" id="tbarI" hidden><h1>Më <span>shumë</span></h1><p>Profili, cilësimet, institucionet dhe monedhat.</p></header>
 <header class="tbar" id="tbarN" hidden><h1>Monedhat dhe <span>njësitë</span></h1><p>Valutat, paratë nga diaspora, ari dhe çdo njësi matëse.</p></header>
 </div>
 <header class="hero heroTop" id="pgB">
@@ -314,16 +315,6 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <p class="sub" id="bkRemTxt" style="font-size:15px;color:var(--ink)"></p>
       <div class="row" style="margin-top:6px"><button class="btn p" id="bkRemGo">Ruaj kopjen tani</button><button class="btn g" id="bkRemLater">Më vonë</button></div>
     </section>
-    <section class="card" id="k_shpenzimet_deri_tani" style="grid-column:1/-1">
-      <h2>Shpenzimet deri tani</h2><p class="sub">Çdo shpenzim i ditës shtohet vetë te java, muaji dhe viti. Prek një kuti për ta parë.</p>
-      <div class="sum4" id="sum4"></div>
-    </section>
-    <section class="card" id="chartsCard" style="grid-column:1/-1">
-      <h2>📊 Grafikët</h2><div class="seg" id="chSeg"><button data-ch="k_pamja_e_muajit" class="on">Pamja</button><button data-ch="k_ku_shkojne_paret">Kategoritë</button><button data-ch="paceCard">Ritmi</button><button data-ch="k_6_muajt_e_fundit">6 muaj</button></div>
-    <section class="cpane card" id="k_pamja_e_muajit">
-      <h2 id="dnh">Pamja e muajit</h2><p class="sub">Si u ndanë shpenzimet</p>
-      <div class="dn"><svg viewBox="0 0 150 150" id="donut" role="img" aria-label="Shpenzimet sipas kategorive"></svg><div class="leg" id="leg"></div></div>
-    </section>
     <section class="cpane card" id="k_ku_shkojne_paret">
       <h2>Ku shkojnë paret</h2>
       <p class="sub" id="catsub">Shpenzimet kundrejt planit</p>
@@ -345,7 +336,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <h2>Lëvizjet</h2>
       <p class="sub" id="txsub">Të gjitha hyrjet dhe daljet</p>
       <div id="txs"></div>
-      <div class="links"><button id="repPdf">📄 Raporti (PDF)</button><button id="repCsv">📊 Excel (CSV)</button><button id="copyCsv">Kopjo si tabelë</button><button id="clearSample" hidden>Fshi shembujt</button><button id="openReset">Rifillo buxhetin</button></div>
+      <div class="links"><button id="clearSample" hidden>Fshi shembujt</button><button id="openReset">Rifillo buxhetin</button></div>
       <p class="note" id="store">🔒 Të dhënat ruhen vetëm në këtë pajisje – askush tjetër nuk i sheh.</p>
     </section>
     <section class="card" id="k_cdo_muaj">
@@ -475,13 +466,28 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <p class="note">Llogaritja është për këste të barabarta (si zakonisht në banka). Shuma e saktë mund të ndryshojë pak sipas bankës.</p>
     </section>
 </div></main>
-<main id="pgP" hidden><div class="cols">
-    <section class="card" id="k_afatet_e_pagesave" style="grid-column:1/-1">
-      <h2>📅 Afatet e pagesave</h2><p class="sub" id="dueSub">Faturat dhe këstet që duhen paguar çdo muaj.</p>
-      <div id="dueList"></div>
-      <div class="links"><button id="dueAdd">+ Shto afat pagese</button><button id="dueCalAll">📅 Të gjitha në kalendar</button></div>
-      <p class="note" style="margin-top:6px">Me «📅 kalendar» telefoni të njofton një ditë para dhe në ditën e pagesës, edhe kur aplikacioni është i mbyllur.</p>
+<main id="pgA" hidden><div class="cols">
+    <section class="card" id="k_shpenzimet_deri_tani" style="grid-column:1/-1">
+      <h2>Shpenzimet deri tani</h2><p class="sub">Çdo shpenzim i ditës shtohet vetë te java, muaji dhe viti. Prek një kuti për ta parë.</p>
+      <div class="sum4" id="sum4"></div>
     </section>
+    <section class="card" id="chartsCard" style="grid-column:1/-1">
+      <h2>📊 Grafikët</h2><div class="seg" id="chSeg"><button data-ch="k_pamja_e_muajit" class="on">Pamja</button><button data-ch="k_ku_shkojne_paret">Kategoritë</button><button data-ch="paceCard">Ritmi</button><button data-ch="k_6_muajt_e_fundit">6 muaj</button></div>
+    <section class="cpane card" id="k_pamja_e_muajit">
+      <h2 id="dnh">Pamja e muajit</h2><p class="sub">Si u ndanë shpenzimet</p>
+      <div class="dn"><svg viewBox="0 0 150 150" id="donut" role="img" aria-label="Shpenzimet sipas kategorive"></svg><div class="leg" id="leg"></div></div>
+    </section>
+    <section class="card" id="infCard" style="grid-column:1/-1">
+      <h2>📈 Inflacioni im</h2><p class="sub">Çdo blerje ruhet dhe krahasohet vetë: sa janë shtrenjtuar artikujt që i blen dhe si kanë ndryshuar shpenzimet sipas muajve.</p>
+      <div id="infBox"></div>
+      <p class="note">Ky nuk është inflacioni zyrtar – tregon si kanë ndryshuar shpenzimet e tua (çmimet + sa blen).</p>
+    </section>
+    <section class="card" id="repCard" style="grid-column:1/-1">
+      <h2>📄 Raportet</h2><p class="sub">Shkarko raportin për ditën, javën, muajin ose vitin – me profilin tënd në krye.</p>
+      <div class="links"><button id="repPdf">📄 Raporti (PDF)</button><button id="repCsv">📊 Excel (CSV)</button><button id="copyCsv">Kopjo si tabelë</button></div>
+    </section>
+</div></main>
+<main id="pgP" hidden><div class="cols">
     <section class="card" id="k_synimet_e_kursimit">
       <h2>🎯 Synimet e kursimit</h2><p class="sub" id="glSub">Kurse për disa gjëra njëherësh.</p>
       <div id="glList" class="glgrid"></div>
@@ -503,11 +509,6 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <h2>🎯 Sfidat e kursimit</h2><p class="sub">Zgjidh një sfidë. Ecuria llogaritet vetë nga shpenzimet që shënon.</p>
       <div id="chBox"></div>
     </section>
-    <section class="card" id="infCard" style="grid-column:1/-1">
-      <h2>📈 Inflacioni im</h2><p class="sub">Çdo blerje ruhet dhe krahasohet vetë: sa janë shtrenjtuar artikujt që i blen dhe si kanë ndryshuar shpenzimet sipas muajve.</p>
-      <div id="infBox"></div>
-      <p class="note">Ky nuk është inflacioni zyrtar – tregon si kanë ndryshuar shpenzimet e tua (çmimet + sa blen).</p>
-    </section>
     <section class="card famOnly" id="myLvCard" style="grid-column:1/-1">
       <h2>🏖️ Pushimi im në punë</h2><p class="sub">Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.</p>
       <div class="uin"><div><label for="mlY">Vite përvojë pune</label><input class="fld" id="mlY" inputmode="decimal" placeholder="0"></div><div><label for="mlE">Ditë pushim vjetor që të takojnë</label><input class="fld" id="mlE" inputmode="numeric"></div></div>
@@ -527,6 +528,12 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
     </section>
 </div></main>
 <main id="pgF" hidden><div class="cols">
+    <section class="card" id="k_afatet_e_pagesave" style="grid-column:1/-1">
+      <h2>📅 Afatet e pagesave</h2><p class="sub" id="dueSub">Faturat dhe këstet që duhen paguar çdo muaj.</p>
+      <div id="dueList"></div>
+      <div class="links"><button id="dueAdd">+ Shto afat pagese</button><button id="dueCalAll">📅 Të gjitha në kalendar</button></div>
+      <p class="note" style="margin-top:6px">Me «📅 kalendar» telefoni të njofton një ditë para dhe në ditën e pagesës, edhe kur aplikacioni është i mbyllur.</p>
+    </section>
     <section class="card" id="k_fatura_e_rrymes">
       <h2>Fatura e rrymës</h2><p class="sub">Shkruaj kWh nga fatura ose njehsori (A1 = dita, A2 = nata).</p>
       <div class="lf"><label for="eA">Tarifa e lartë – dita (kWh)</label><input class="fld" id="eA" inputmode="decimal" placeholder="p.sh. 380">
@@ -667,7 +674,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 
 </div></main>
 <main id="pgI" hidden><div class="cols">
-    <div class="seg" id="ivSeg" style="grid-column:1/-1;margin-bottom:-6px"><button data-iv="P" class="on">👤 Profili</button><button data-iv="S">⚙️ Cilësimet</button><button data-iv="I">🏛 Institucionet</button></div>
+    <div class="seg" id="ivSeg" style="grid-column:1/-1;margin-bottom:-6px"><button data-iv="P" class="on">👤 Profili</button><button data-iv="S">⚙️ Cilësimet</button><button data-iv="I">🏛 Institucionet</button><button data-iv="M">💱 Monedhat</button></div>
     <section class="card ivP" id="meCard" style="grid-column:1/-1">
       <h2>👤 Profili im</h2><p class="sub">Ruhet vetëm në këtë telefon – askush s'e sheh, as ne.</p>
       <div class="seg" id="meWhich"><button data-mw="p" class="on">👤 Personal</button><button data-mw="b">🏢 Biznesi</button></div>
@@ -802,9 +809,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <p class="note" id="fbNote">Mendimi dërgohet pa emër, pa kontakt dhe pa të dhëna nga buxheti yt. Mos shkruaj aty të dhëna personale apo financiare.</p>
     </section>
 
-</div></main>
-<main id="pgN" hidden><div class="cols">
-    <section class="card" id="k_konvertuesi_i_monedh" style="grid-column:1/-1">
+    <section class="card ivM" id="k_konvertuesi_i_monedh" style="grid-column:1/-1">
       <h2>Konvertuesi i monedhave</h2>
       <div class="uin"><input class="fld" id="fxV" inputmode="decimal" value="100" aria-label="Shuma"><select class="fld" id="fxF" aria-label="Nga monedha"></select></div>
       <div style="display:flex;justify-content:center;margin:6px 0"><button id="fxSw" aria-label="Ndërro monedhat" style="width:44px;font-size:22px;color:var(--pinkd)">⇅</button></div>
@@ -814,7 +819,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <p class="note" id="fxInfo"></p>
       <details class="am"><summary>Shiko të gjitha monedhat</summary><div id="fxList"></div></details>
     </section>
-    <section class="card" style="grid-column:1/-1" id="remCard">
+    <section class="card ivM" style="grid-column:1/-1" id="remCard">
       <h2>✈️ Paratë nga diaspora</h2><p class="sub">Krahaso ofertat e dërgimit: sa merr familja në Kosovë, me tarifë dhe kurs.</p>
       <div class="lf"><div class="uin"><div><label for="rA">Shuma që dërgon</label><input class="fld" id="rA" inputmode="decimal" placeholder="p.sh. 500"></div><div><label for="rC">Monedha</label><select class="fld" id="rC"></select></div></div></div>
       <p class="ufrom" id="rMid" style="color:var(--ink)"></p>
@@ -822,7 +827,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <div class="links"><button id="rAdd">+ Shto ofertë</button></div>
       <p class="note">Tarifat dhe kurset janë tipike, sipas krahasimeve në internet (nëntor 2026). Dalin të ndryshme sipas shumës, mënyrës së pagesës dhe nëse merren në cash. Kursi i tregut përditësohet vetë. Për rezultat të saktë, shkruaj tarifën dhe kursin që të tregon aplikacioni i shërbimit para se të dërgosh.</p>
     </section>
-    <section class="card" id="k_ari_argjendi_dhe_met" style="grid-column:1/-1">
+    <section class="card ivM" id="k_ari_argjendi_dhe_met" style="grid-column:1/-1">
       <h2>Ari, argjendi dhe metalet e çmuara</h2><p class="sub">Çmimi në euro dhe sa vlen stoli ose shufra jote.</p>
       <div class="scroll"><table class="amt2" id="mtTab"></table></div>
       <div class="lf" style="margin-top:10px"><div class="uin"><div><label for="mtM">Metali</label><select class="fld" id="mtM"></select></div><div><label for="mtP">Pastërtia</label><select class="fld" id="mtP"></select></div></div>
@@ -831,10 +836,10 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <button class="btn p" id="mtGo" style="width:100%;margin-top:12px;min-height:50px">Përditëso çmimet</button>
       <p class="note" id="mtInfo"></p>
     </section>
-    <section class="card" style="grid-column:1/-1">
+    <section class="card ivM" style="grid-column:1/-1">
       <div class="ucats" id="ucats"></div>
     </section>
-    <section class="card" id="k_gjatesia" style="grid-column:1/-1">
+    <section class="card ivM" id="k_gjatesia" style="grid-column:1/-1">
       <h2 id="uTitle">Gjatësia</h2>
       <div class="uin"><input class="fld" id="uVal" inputmode="decimal" value="1" aria-label="Vlera"><select class="fld" id="uFrom" aria-label="Nga njësia"></select></div>
       <p class="ufrom" id="uFromLab"></p>
@@ -842,16 +847,18 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <p class="note">Prek një rresht për ta bërë njësi fillestare.</p>
     </section>
 </div></main>
+<main id="pgN" hidden><div class="cols">
+</div></main>
 
 <button class="fab" id="add">+ Shto</button>
 <nav class="tabs" aria-label="Seksionet">
   <button data-tab="B" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3"/><circle cx="16" cy="13" r="1.5"/></svg>Buxheti</button>
+  <button data-tab="A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analiza</button>
   <button data-tab="P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>Plane</button>
-  <button data-tab="K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>Paga</button>
   <button data-tab="F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Faturat</button>
+  <button data-tab="K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>Paga</button>
   <button data-tab="V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M5 12h14"/></svg>Vetura</button>
-  <button data-tab="N"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>Monedhat</button>
-  <button data-tab="I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6"/></svg>Info</button>
+  <button data-tab="I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6"/></svg>Më shumë</button>
 </nav>
 
 <div class="sheet" id="sh-wc" role="dialog" aria-modal="true" aria-labelledby="wcTitle"><div class="pane" style="text-align:center">
@@ -1873,7 +1880,7 @@ function calDebt(b){const left=dbtLeft(b);const title=b.dir==="out"?`${b.name} d
   icsSave("borxhi-"+fname(b.name)+".ics",[icsEv({uid:"debt-"+b.id,date:new Date(b.due+"T00:00"),title,desc:"Kujtesë nga Buxheti Im."+(b.note?" "+b.note:"")})])}
 // ===== Pastrimi i kalkulatorëve + historiku =====
 var CALCF={K:["sAmt","tAge","tRet","tG","tB","tX","tR","tGr","pP","pM","pR","pN","pT","lP","lR","lN","lF"],F:["eA","eN","wM","hA"],V:["qKm","cTrip","cPpl"],N:["fxV","rA","mtW"]};
-function calcClear(t){const L=CALCF[t];if(!L)return;L.forEach(id=>{const el=$(id);if(!el||el.value===el.defaultValue)return;el.value=el.defaultValue;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))});
+function calcClear(t){const L=t==="I"?CALCF.N:CALCF[t];if(!L)return;L.forEach(id=>{const el=$(id);if(!el||el.value===el.defaultValue)return;el.value=el.defaultValue;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))});
   if(t==="N"&&S.rem&&S.rem.offers){S.rem.offers.forEach(o=>{o.fee=o.df!==undefined?o.df:"";if(o.dmk!==undefined)o.mk=o.dmk;o.rate=""});remRender()}
   if(t==="K")delete S.sal;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 const HC=[["sal","K","sNet","Paga"],["trust","K","tTot","Trusti"],["dep","K","pTot","Depozita"],["loan","K","lM","Kredia"],["el","F","eTot","Rryma"],["wat","F","wTot","Uji"],["heat","F","hList","Ngrohja"],["lit","V","qL","Litrat e karburantit"],["car","V","cTot","Kostoja e veturës"],["fx","N","fxR","Monedhat"],["rem","N","rList","Paratë nga diaspora"],["mt","N","mtV","Ari dhe metalet"]];
@@ -2054,7 +2061,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=42";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=43";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2213,7 +2220,7 @@ $("tpChk").addEventListener("change",e=>{const f=e.target.closest("[data-tpk]");
 /* ===== Pamja dhe menytë ===== */
 const UIP={pink:["Rozë","#ef8fa8","#d9678a","#2a1b2e"],blu:["Blu","#6fa8dc","#3d7ab8","#14243a"],gjelber:["E gjelbër","#6cc39a","#3f9a6b","#15302a"],portokalli:["Portokalli","#f0a25a","#d9772f","#33200f"],vjollce:["Vjollcë","#b39ddb","#8a6cc8","#231a3a"],gri:["Gri","#9aa5b1","#6b7785","#1f2429"],kuqe:["E kuqe", "#e57373", "#c62828", "#2b1212"],ari:["Ari", "#e0b341", "#a87b06", "#2a220c"],tirkiz:["Tirkiz", "#4dd0e1", "#00838f", "#0d2a2e"],kafe:["Kafe", "#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["Fuksia", "#f06292", "#c2185b", "#2a0f1d"],indigo:["Indigo", "#7986cb", "#3949ab", "#151a33"],lime:["Lime", "#9ccc65", "#558b2f", "#1a2610"],nate:["Nat\u00eb", "#90a4ae", "#546e7a", "#0d1117"]};
 const UIX=["instCard","dueRemind","bkRemind","wkCard","uiCard","k_kopja_rezerve"];
-const UIPG={pgBm:"Buxheti",pgK:"Paga dhe kursimet",pgP:"Planet",pgF:"Faturat",pgV:"Vetura",pgN:"Monedhat",pgI:"Info"};
+const UIPG={pgBm:"Buxheti",pgK:"Paga dhe kursimet",pgP:"Planet",pgF:"Faturat",pgV:"Vetura",pgA:"Analiza",pgI:"Më shumë"};
 function uiGet(){try{return JSON.parse(localStorage.getItem("bx_ui")||"{}")}catch(e){return{}}}
 function uiSet(u){try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiApply();uiRender()}
 function uiApply(){const u=uiGet(),c=UIP[u.c]||UIP.pink,r=document.documentElement;r.style.setProperty("--pink",c[1]);r.style.setProperty("--pinkd",c[2]);r.style.setProperty("--plum",c[3]);
@@ -2235,17 +2242,17 @@ $("uiAll").onclick=()=>{const u=uiGet();u.h=[];u.o={};u.t=null;u.th=[];try{local
 /* Efekti i hapjes në telefonat që palosen (si iPhone Duo) */
 (function(){let w=innerWidth,tm=0;const wide=x=>x>=560;addEventListener("resize",()=>{const n=innerWidth;if(wide(n)!==wide(w)&&Math.abs(n-w)>120){document.body.classList.remove("bxUnf");void document.body.offsetWidth;document.body.classList.add("bxUnf");clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove("bxUnf"),650)}w=n})})();
 
-const UITN={B:"Buxheti",P:"Plane",K:"Paga",F:"Faturat",V:"Vetura",N:"Monedhat",I:"Info"};
-function uiTabsApply(u){const nav=document.querySelector("nav.tabs");if(!nav)return;const def=["B","P","K","F","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});
+const UITN={B:"Buxheti",A:"Analiza",P:"Plane",K:"Paga",F:"Faturat",V:"Vetura",I:"Më shumë"};
+function uiTabsApply(u){const nav=document.querySelector("nav.tabs");if(!nav)return;const def=["B","A","P","F","K","V","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});
   const th=(u.th||[]).filter(k=>k!=="B");o.forEach(k=>{const b=nav.querySelector(`[data-tab="${k}"]`);if(b){nav.appendChild(b);b.classList.toggle("uHide",th.includes(k))}});
   nav.style.setProperty("--tabn",o.length-th.length);if(th.includes(typeof tab!=="undefined"?tab:"B")&&typeof showTab==="function")showTab("B")}
 function uiOrderApply(u){const O=u.o||{};Object.keys(O).forEach(pg=>{let prev=null;O[pg].forEach(id=>{const el=document.getElementById(id);if(!el||!el.closest("#"+pg))return;if(prev&&prev.parentElement===el.parentElement)prev.insertAdjacentElement("afterend",el);prev=el})})}
 function uiMove(id,d){const el=document.getElementById(id);if(!el)return;const pg=el.closest("main")&&el.closest("main").id;const sib=[...el.parentElement.children].filter(x=>x.matches("section.card[id]")&&!x.classList.contains("uHide")||x===el);const i=sib.indexOf(el),j=i+d;if(j<0||j>=sib.length)return;
   if(d<0)sib[j].insertAdjacentElement("beforebegin",el);else sib[j].insertAdjacentElement("afterend",el);
   const u=uiGet();u.o=u.o||{};u.o[pg]=[...document.querySelectorAll("#"+pg+" section.card[id]")].map(x=>x.id);try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiRender();const f=document.querySelector(`[data-um2="${id}"]`);if(f)f.focus()}
-function uiTabsRender(){const u=uiGet(),def=["B","P","K","F","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});const th=u.th||[];
+function uiTabsRender(){const u=uiGet(),def=["B","A","P","F","K","V","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});const th=u.th||[];
   $("uiTabs").innerHTML=o.map((k,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-ut="${k}"${th.includes(k)?"":" checked"}${k==="B"?" disabled":""}><span style="flex:1">${UITN[k]}</span><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="-1"${i===0?" disabled":""}>↑</button><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="1"${i===o.length-1?" disabled":""}>↓</button></div>`).join("")}
-$("uiTabs").addEventListener("click",e=>{const b=e.target.closest("[data-utm]");if(!b)return;const u=uiGet(),def=["B","P","K","F","V","N","I"],o=(u.t||def).slice();def.forEach(k=>{if(!o.includes(k))o.push(k)});const i=o.indexOf(b.dataset.utm),j=i+(+b.dataset.d);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];u.t=o;uiSet(u)});
+$("uiTabs").addEventListener("click",e=>{const b=e.target.closest("[data-utm]");if(!b)return;const u=uiGet(),def=["B","A","P","F","K","V","I"],o=(u.t||def).slice();def.forEach(k=>{if(!o.includes(k))o.push(k)});const i=o.indexOf(b.dataset.utm),j=i+(+b.dataset.d);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];u.t=o;uiSet(u)});
 $("uiTabs").addEventListener("change",e=>{const f=e.target.closest("[data-ut]");if(!f)return;const u=uiGet();u.th=(u.th||[]).filter(k=>k!==f.dataset.ut);if(!f.checked)u.th.push(f.dataset.ut);uiSet(u)});
 $("uiCards").addEventListener("click",e=>{const b=e.target.closest("[data-um2]");if(!b)return;e.preventDefault();uiMove(b.dataset.um2,+b.dataset.d)});
 
@@ -2364,7 +2371,7 @@ function chShow(id){document.querySelectorAll("#chartsCard .cpane").forEach(p=>p
 $("chSeg").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(b)chShow(b.dataset.ch)});
 chShow((()=>{try{return localStorage.getItem("bx_ch")}catch(e){}})()||"k_pamja_e_muajit");
 
-let ivCur="P";function ivShow(v){ivCur=v;document.querySelectorAll("#ivSeg [data-iv]").forEach(b=>b.classList.toggle("on",b.dataset.iv===v));["P","S","I"].forEach(k=>document.querySelectorAll("#pgI .iv"+k).forEach(x=>x.classList.toggle("ivOff",k!==v)))}
+let ivCur="P";function ivShow(v){ivCur=v;document.querySelectorAll("#ivSeg [data-iv]").forEach(b=>b.classList.toggle("on",b.dataset.iv===v));["P","S","I","M"].forEach(k=>document.querySelectorAll("#pgI .iv"+k).forEach(x=>x.classList.toggle("ivOff",k!==v)))}
 $("ivSeg").addEventListener("click",e=>{const b=e.target.closest("[data-iv]");if(b)ivShow(b.dataset.iv)});ivShow("P");
 
 $("mePhB").onclick=()=>$("mePhF").click();
@@ -2562,8 +2569,8 @@ $("mlE").addEventListener("input",()=>{mlG().e=$("mlE").value;persist();mlRender
 document.querySelectorAll("[data-mla]").forEach(b=>b.onclick=()=>{mlT=b.dataset.mla;$("mlh").textContent=mlT==="v"?"Pushim vjetor":"Pushim mjekësor";$("ml_a").value=ds(today);$("ml_b").value=ds(today);$("ml_h").value="";$("ml_n").value="";open("sh-mlv")});
 $("mlSave").onclick=()=>{const a=$("ml_a").value,b=$("ml_b").value||a;if(!a||b<a){toast("Zgjidh datat");return}let n=emWD(a,b)-(num($("ml_h").value)||0);if(n<1)n=1;const M=mlG();M.list=M.list||[];M.list.push({id:"l"+Date.now().toString(36),t:mlT,a,b,n,note:$("ml_n").value.trim()});persist();closeAll();mlRender();toast(`U shtua: ${n} ditë pune`)};
 $("mlBox").addEventListener("click",e=>{const b=e.target.closest("[data-mlx]");if(!b)return;const M=mlG(),i=M.list.findIndex(l=>l.id===b.dataset.mlx);if(i<0)return;const[rm]=M.list.splice(i,1);persist();mlRender();toast("Pushimi u fshi",()=>{M.list.push(rm);persist();mlRender()})});
-let tab="B";function showTab(t){document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&CALCF[tab])calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
-  $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgN").hidden=$("tbarN").hidden=t!=="N";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
+let tab="B";function showTab(t){if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgA").hidden=$("tbarA").hidden=t!=="A";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
@@ -2583,7 +2590,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612050928";
+<script>const APP_VER="202612050933";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

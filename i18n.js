@@ -1,5 +1,18 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Analiza", "Analysis", "Analyse", "Analyse"],
+["e parave", "of your money", "de votre argent", "deines Geldes"],
+["Ku po shkojnë paret: grafikët, inflacioni yt dhe raportet.", "Where your money goes: charts, your inflation and reports.", "Où va votre argent : graphiques, inflation et rapports.", "Wohin dein Geld geht: Diagramme, deine Inflation und Berichte."],
+["📄 Raportet", "📄 Reports", "📄 Rapports", "📄 Berichte"],
+["Shkarko raportin për ditën, javën, muajin ose vitin – me profilin tënd në krye.", "Download a report for the day, week, month or year – with your profile on top.", "Téléchargez un rapport du jour, de la semaine, du mois ou de l'année.", "Bericht für Tag, Woche, Monat oder Jahr herunterladen – mit deinem Profil."],
+["Më shumë", "More", "Plus", "Mehr"],
+["Më ", "More ", "Plus ", "Mehr "],
+["shumë", "", "", " "],
+["Profili, cilësimet, institucionet dhe monedhat.", "Profile, settings, institutions and currencies.", "Profil, réglages, institutions et devises.", "Profil, Einstellungen, Behörden und Währungen."],
+["💱 Monedhat", "💱 Currencies", "💱 Devises", "💱 Währungen"],
+["Synimet, sfidat, borxhet, festat dhe pushimet.", "Goals, challenges, debts, celebrations and holidays.", "Objectifs, défis, dettes, fêtes et vacances.", "Ziele, Challenges, Schulden, Feiern und Urlaub."],
+["afatet", "due dates", "échéances", "Fristen"],
+["Afatet e pagesave, rryma, uji, tatimi në pronë dhe ngrohja.", "Payment due dates, electricity, water, property tax and heating.", "Échéances, électricité, eau, taxe foncière et chauffage.", "Zahlungsfristen, Strom, Wasser, Grundsteuer und Heizung."],
 ["🏖️ Pushimi im në punë", "🏖️ My leave at work", "🏖️ Mes congés", "🏖️ Mein Urlaub"],
 ["Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.", "How many annual and sick leave days you have this year, used and remaining.", "Vos jours de congé annuel et maladie cette année : pris et restants.", "Wie viele Urlaubs- und Krankheitstage du dieses Jahr hast, genommen und übrig."],
 ["Vite përvojë pune", "Years of work experience", "Années d'expérience", "Berufsjahre"],
