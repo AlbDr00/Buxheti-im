@@ -2230,7 +2230,7 @@ var gdTok=null,gdExp=0,gdTC=null,gdResolve=null,gdTimer=null;
 function gdCfg(){try{return JSON.parse(localStorage.getItem("bx_gd")||"null")}catch(e){return null}}
 function gdSet(o){try{o?localStorage.setItem("bx_gd",JSON.stringify(o)):localStorage.removeItem("bx_gd")}catch(e){}}
 function gdLib(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=()=>ok();sc.onerror=()=>no(new Error("lib"));document.head.appendChild(sc)})}
-const gdIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),GD_REDIR=location.origin+location.pathname;
+const gdIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),GD_REDIR=location.origin+location.pathname.replace(/index\.html$/,"");
 function gdKeep(){try{localStorage.setItem("bx_gtok",JSON.stringify({t:gdTok,e:gdExp}))}catch(e){}}
 try{const k=JSON.parse(localStorage.getItem("bx_gtok")||"null");if(k&&k.t&&Date.now()<k.e-60000){gdTok=k.t;gdExp=k.e}}catch(e){}
 function gdRedirect(silent){const st=Math.random().toString(36).slice(2);try{localStorage.setItem("bx_oas",st)}catch(e){}
@@ -3030,7 +3030,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051826";
+<script>const APP_VER="202612051827";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
