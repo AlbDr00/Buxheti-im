@@ -254,6 +254,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 :root[data-eff=light] #tsSync{background:rgba(0,0,0,.06);color:var(--ink)}
 #lockScr{position:fixed;inset:0;z-index:99999;background:var(--bg,#fff);display:grid;place-items:center;padding:24px}#lockScr[hidden]{display:none}.lkIn{width:100%;max-width:340px;text-align:center}
 .tsR{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex:0 1 auto;min-width:0;max-width:70%;margin-left:auto}.tstrip{box-sizing:border-box;width:100%}#tsWx{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:0 1 auto}
+body.dzOn #syncCard{display:none!important}
 .smOnly{display:none}body.bxSimple .smOnly{display:block}body.bxSimple .smHide{display:none!important}
 .smBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smBtns .btn{min-height:64px;font-size:17px;font-weight:800}
 #tipB{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--plum);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;font-size:15px;line-height:1.35}
@@ -2432,7 +2433,7 @@ function dzKick(ms){const c=dzCfg();if(!c||!c.on||dzApplying)return;clearTimeout
 document.addEventListener("click",()=>{const c=dzCfg();if(gdIOS||!c||!c.on||(c.p&&c.p!=="g")||(gdTok&&Date.now()<gdExp-60000)||Date.now()-dzAuthAt<90000||!navigator.onLine)return;dzAuthAt=Date.now();dzNow(true)},true);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dzKick(600);else if(dzT){clearTimeout(dzT);dzT=null;dzNow(false)}});
 addEventListener("online",()=>dzKick(800));setInterval(()=>{if(document.visibilityState==="visible"&&navigator.onLine)dzNow(false)},10000);
-function dzRender(){const c=dzCfg(),on=!!(c&&c.on);try{dzHdr(dzState)}catch(e){}try{bkRender()}catch(e){}$("dzOffBox").hidden=on;$("dzOnBox").hidden=!on;try{clShow()}catch(e){}if(on)dzStatus(dzState||(gdTok?"ok":"needauth"))}
+function dzRender(){const c=dzCfg(),on=!!(c&&c.on);document.body.classList.toggle("dzOn",on||!!(c&&c.bk));try{dzHdr(dzState)}catch(e){}try{bkRender()}catch(e){}$("dzOffBox").hidden=on;$("dzOnBox").hidden=!on;try{clShow()}catch(e){}if(on)dzStatus(dzState||(gdTok?"ok":"needauth"))}
 async function dzStart(p){if(!PV[p].ok()){toast(PV[p].n+" – "+TR("aktivizohet së shpejti. Provo Google Drive."));return}const code=($("dzCode").value||"").trim();if(code&&code.length<6){toast("Kodi duhet të ketë të paktën 6 shenja");return}
   dzSet({on:1,code,p});$("dzCode").value="";dzRender();const ok=await dzNow(true);if(ok){toast("☁️ "+TR("U lidh – pajisjet sinkronizohen vetë"));try{bkRender();const k=dzCfg()||{};if(!k.bk){open("sh-sync");setTimeout(()=>{const e=$("bkCloud");if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},300)}}catch(e){}}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dzgo]");if(b)dzStart(b.dataset.dzgo)});
@@ -3326,7 +3327,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051944";
+<script>const APP_VER="202612051945";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
