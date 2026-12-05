@@ -249,7 +249,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 </head>
 <body>
 <div class="stick">
-<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center"><select id="langSel" aria-label="Gjuha" style="background:#ffffff1a;color:#fff;border:0;border-radius:999px;padding:6px 8px;font-weight:800;font-size:13px"><option value="sq">SQ</option><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option></select><button id="tsWx" aria-label="Moti"></button></div></div>
+<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center"><button id="tsWx" aria-label="Moti"></button></div></div>
 <div id="bxMini" class="bxMini" aria-live="polite"></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarA" hidden><h1>Analiza <span>e parave</span></h1><p>Ku po shkojnë paret: grafikët, inflacioni yt dhe raportet.</p></header>
@@ -290,13 +290,15 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
     </section>
     <section class="card smOnly" id="smCard" style="grid-column:1/-1">
       <div class="smBtns"><button class="btn p" id="smExp">➖ Shto shpenzim</button><button class="btn g" id="smInc">➕ Shto të ardhura</button></div>
+      <div class="smBtns" style="margin-top:8px"><button class="btn g" data-vc>🎤 Thuaje me zë</button><button class="btn g" data-qrs>📷 Skano kuponin</button></div>
       <p class="note" style="margin:10px 0 0">Shkruaj çdo gjë që paguan – aplikacioni llogarit vetë sa të ka mbetur. <button id="smMore" style="padding:0;min-height:0;color:var(--pinkd);font-weight:700;text-decoration:underline">⚙️ Më shumë mundësi</button></p>
     </section>
-    <section class="card" id="qCard" style="grid-column:1/-1;border:2px solid var(--pink)">
+    <section class="card" id="qCard" style="grid-column:1/-1">
       <h2>✍️ Shpenzimi i sotëm</h2><p class="sub" id="qSub">Shkruaj shumën, zgjidh kategorinë, shto.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><input class="fld" id="qAmt" inputmode="decimal" placeholder="0,00 €" aria-label="Shuma"><input class="fld" id="qNote" maxlength="40" placeholder="Shënim (opsional)" aria-label="Shënim" style="font-size:16px;font-family:var(--ff,Nunito);font-weight:700"></div>
       <div class="chips" id="qCats" style="margin-top:8px"></div>
       <button class="btn p" id="qGo" style="width:100%;margin-top:8px;min-height:50px">+ Shto shpenzimin</button>
+      <div class="links" style="margin-top:6px"><button data-vc>🎤 Shto me zë</button><button data-qrs>📷 Skano kuponin</button></div>
       <div id="qToday" style="margin-top:6px"></div>
     </section>
     <section class="smHide card" id="pwCard" style="grid-column:1/-1">
@@ -504,8 +506,9 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
     </section>
     <section class="card" id="repCard" style="grid-column:1/-1">
       <h2>📄 Raportet</h2><p class="sub">Shkarko raportin për ditën, javën, muajin ose vitin – me profilin tënd në krye.</p>
-      <div class="links"><button id="repPdf">📄 Raporti (PDF)</button><button id="repCsv">📊 Excel</button><button id="copyCsv">Kopjo si tabelë</button></div>
+      <div class="links"><button id="repPdf">📄 Raporti (PDF)</button><button id="repCsv">📊 Excel</button><button id="copyCsv">Kopjo si tabelë</button><button id="mrBtn">📊 Përmbledhja e muajit</button></div>
     </section>
+    <section class="card" id="yrCard" style="grid-column:1/-1"><h2 id="yrH">🗓️ Viti në një vështrim</h2><div id="yrBox"></div><div class="links"><button id="yrShare">📤 Ndaje</button></div></section>
 </div></main>
 <main id="pgP" hidden><div class="cols">
     <section class="card" id="k_synimet_e_kursimit">
@@ -529,6 +532,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
       <h2>🎯 Sfidat e kursimit</h2><p class="sub">Zgjidh një sfidë. Ecuria llogaritet vetë nga shpenzimet që shënon.</p>
       <div id="chBox"></div>
     </section>
+    <section class="card" id="acCard" style="grid-column:1/-1"><h2>🏅 Arritjet</h2><p class="sub">Fitohen vetë sa më rregullisht që e mban buxhetin.</p><div id="acBox"></div></section>
     <section class="card famOnly" id="myLvCard" style="grid-column:1/-1">
       <h2>🏖️ Pushimi im në punë</h2><p class="sub">Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.</p>
       <div class="uin"><div><label for="mlY">Vite përvojë pune</label><input class="fld" id="mlY" inputmode="decimal" placeholder="0"></div><div><label for="mlE">Ditë pushim vjetor që të takojnë</label><input class="fld" id="mlE" inputmode="numeric"></div></div>
@@ -744,6 +748,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
     </section>
     <section class="card ivS" id="uiCard" style="grid-column:1/-1">
       <h2>🎨 Pamja dhe menytë</h2><p class="sub">Zgjidh ngjyrat, madhësinë e shkronjave dhe çka do të shohësh në secilën faqe.</p>
+      <div class="lf"><label for="langSel">🌐 Gjuha / Language</label><select class="fld" id="langSel"><option value="sq">🇦🇱 Shqip</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></div>
       <div class="lf"><label>Mënyra e përdorimit</label><div class="seg" id="uiSm"><button data-sm="1">🙂 E thjeshtë</button><button data-sm="0">🧰 E plotë</button></div><p class="note" style="margin-top:4px">E thjeshtë: vetëm Buxheti me butonat për shpenzime e të ardhura. E plotë: të gjitha pjesët (Analiza, Plane, Faturat, Kartat…).</p></div>
       <div class="lf"><label>Ngjyra</label><div class="chips" id="uiCol" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
       <div class="lf"><label>Ndriçimi</label><div class="seg" id="uiMode"><button data-um="">Automatik</button><button data-um="light">☀️ I ndritshëm</button><button data-um="dark">🌙 I errët</button></div></div>
@@ -772,8 +777,10 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
       <h2>🔄 Sinkronizimi mes pajisjeve</h2><p class="sub">Telefoni, tableti dhe programi në PC mbahen njësoj vetë, përmes Google Drive-it tënd. Të dhënat kodohen me kodin tënd – as Google, as ne nuk i lexojmë.</p>
       <div id="dzOffBox"><div class="lf"><label for="dzCode">Kodi i sinkronizimit (i njëjti në të gjitha pajisjet, të paktën 8 shenja)</label><input class="fld" id="dzCode" type="password" autocomplete="new-password" maxlength="64"></div>
         <button class="btn p" id="dzOn" style="width:100%">🔄 Aktivizo sinkronizimin</button>
+        <p class="note">👨‍👩‍👧 <b>Buxheti i përbashkët (familja ose ortakët):</b> hapni një llogari Google të përbashkët për buxhetin (p.sh. buxheti.familja@gmail.com), lidhuni me të në të gjitha telefonat dhe përdorni të njëjtin kod. Secili e shkruan emrin e vet dhe te lëvizjet shihet kush e shtoi.</p>
         <p class="note">Në çdo pajisje: lidhu me të njëjtën llogari Google dhe shkruaj të njëjtin kod. Kodin mbaje mend – pa të, të dhënat në Drive nuk hapen, as ne s'mund ta rikthejmë.</p></div>
       <div id="dzOnBox" hidden><p id="dzInfo" style="font-weight:700;margin:4px 0 8px"></p><div class="row" style="margin-top:0"><button class="btn g" id="dzNowB">Sinkronizo tash</button><button class="btn g" id="dzOffB">Ndalo</button></div>
+        <div class="lf" style="margin-top:10px"><label for="dzDev">Emri yt në këtë pajisje (del te lëvizjet: «👤 Alban»)</label><input class="fld" id="dzDev" maxlength="20" placeholder="p.sh. Alban, Teuta, Zyra"></div>
         <p class="note">Ndryshimet dërgohen vetë pas pak sekondash dhe merren vetë kur hap aplikacionin. Pa internet ruhen këtu dhe dërgohen kur kthehet interneti.</p></div>
     </section>
     <section class="card ivS" id="syncCard">
@@ -885,6 +892,10 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 </div></main>
 
 <button class="fab" id="add">+ Shto</button>
+<input type="file" id="qrFile" accept="image/*" capture="environment" hidden>
+<div class="sheet" id="sh-mr" role="dialog" aria-modal="true" aria-label="Përmbledhja e muajit"><div class="pane"><div id="mrBody"></div>
+  <div class="row"><button class="btn g" id="mrPrev">‹ Muaji para</button><button class="btn g" id="mrNext">Muaji pas ›</button></div>
+  <div class="row"><button class="btn g" id="mrShare">📤 Ndaje</button><button class="btn p" data-close>Në rregull</button></div></div></div>
 <div id="tipB" role="status" hidden><span id="tipT"></span><button id="tipOk">Në rregull</button></div>
 <nav class="tabs" aria-label="Seksionet">
   <button data-tab="B" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3"/><circle cx="16" cy="13" r="1.5"/></svg>Buxheti</button>
@@ -1167,7 +1178,7 @@ function migrate(){if((S.v||1)>=3)return;if((S.v||1)>=2){if(S.rem)delete S.rem.o
   if(S.car&&S.car.ins===180&&S.car.svc===250&&S.car.km===1200)Object.assign(S.car,{km:"",ins:"",reg:"",svc:"",tyre:"",park:"",wash:""});
   if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 migrate();
-function persist(){try{if(typeof phFuel==="function")phFuel()}catch(e){}try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
+function persist(){try{if(typeof dzTag==="function")dzTag()}catch(e){}try{if(typeof phFuel==="function")phFuel()}catch(e){}try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
   if(typeof gdAutoKick==="function")gdAutoKick();
   if(typeof dzKick==="function")dzKick();
   if(typeof ntSync==="function"){clearTimeout(window.__ntT);window.__ntT=setTimeout(()=>{ntSync()},800)}
@@ -1208,7 +1219,7 @@ function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeou
     return `<div class="cat${over?" over":""}"><span class="dot" style="background:${r.c[2]}"></span><span class="nm">${esc(r.c[1])}</span><span class="am">${eur(r.sp)} <small>/ ${eur(Math.round(r.pl))}</small></span><span class="tr"><i style="width:${w}%;background:${over?"var(--red)":r.c[2]}"></i></span></div>`}).join("")||`<p class="empty">Asnjë shpenzim në këtë periudhë.</p>`;
   $("txsub").textContent=tx.length?`${tx.length} lëvizje`:"Të gjitha hyrjet dhe daljet";
   $("txs").innerHTML=tx.map(t=>{const c=catOf(t.type,t.cat);const[,mm,dd]=t.d.split("-");
-    return `<div class="tx"><span class="dot" style="background:${c[2]}"></span><div><div class="t">${esc(t.note||c[1])}</div><div class="d">${esc(dd+"."+mm)} · ${esc(c[1])}</div></div><span class="v ${t.type==="in"?"in":""}">${t.type==="in"?"+":"−"}${eur(t.amt)}</span><button class="x" data-del="${esc(t.id)}" aria-label="Fshi">×</button></div>`}).join("")||`<p class="empty">Asnjë lëvizje këtu.<br>Shtyp «+ Shto» për të filluar.</p>`;
+    return `<div class="tx"><span class="dot" style="background:${c[2]}"></span><div><div class="t">${esc(t.note||c[1])}</div><div class="d">${esc(dd+"."+mm)} · ${esc(c[1])}${t.by?" · 👤 "+esc(t.by):""}</div></div><span class="v ${t.type==="in"?"in":""}">${t.type==="in"?"+":"−"}${eur(t.amt)}</span><button class="x" data-del="${esc(t.id)}" aria-label="Fshi">×</button></div>`}).join("")||`<p class="empty">Asnjë lëvizje këtu.<br>Shtyp «+ Shto» për të filluar.</p>`;
   const hasS=S.tx.some(t=>t.sample);$("clearSample").hidden=!hasS;if(hasS&&tx.some(t=>t.sample))$("txsub").textContent+=" · disa janë shembuj";
   charts(tx,a,b,CATS.filter(c=>c[0]!=="kursim").reduce((q,c)=>q+(S.plans[c[0]]||0)*fac,0));
   const T=[["d","Sot"],["w","Kjo javë"],["m","Ky muaj"],["y","Ky vit"]];
@@ -2148,7 +2159,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=58";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=59";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2254,7 +2265,7 @@ async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on||!c.code)re
     if(!salt)salt=dzB64(crypto.getRandomValues(new Uint8Array(16)));
     let base=null;try{base=JSON.parse(localStorage.getItem("bx_sbase")||"null")}catch(e){}
     const J=JSON.stringify,local=JSON.parse(J(S)),merged=remote?dzM3(base||{},local,remote):local;
-    if(J(merged)!==J(local)){dzApplying=true;S=merged;try{migrate()}catch(e){}persist();dzApplying=false;try{render();if(typeof tab!=="undefined"&&tab!=="B")showTab(tab)}catch(e){}}
+    if(J(merged)!==J(local)){dzApplying=true;S=merged;try{if(dzKnown)(S.tx||[]).forEach(t=>dzKnown.add(t.id))}catch(e){}try{migrate()}catch(e){}persist();dzApplying=false;try{render();if(typeof tab!=="undefined"&&tab!=="B")showTab(tab)}catch(e){}}
     if(!remote||J(merged)!==J(remote)){const body=await dzEnc({S:merged},c.code,salt);
       if(fid){if(ver!=null&&(await dzVer(fid))!==ver&&tries<3){dzBusy=false;return dzNow(false,tries+1)}await gdApi(`https://www.googleapis.com/upload/drive/v3/files/${fid}?uploadType=media`,{method:"PATCH",headers:{"Content-Type":"application/octet-stream"},body})}
       else{const b="bx"+Date.now(),meta={name:SY_FILE,mimeType:"application/octet-stream",description:"Buxheti Im – sinkronizimi (i koduar)"};const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${J(meta)}\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${body}\r\n--${b}--`;
@@ -2851,7 +2862,78 @@ function ivPdfGo(){const{O,I,net}=ivRows(),pages=[];let ops=[],y=50;const plum=[
 function ccInit(){const u=uiGet(),C=u.cc||{};["pgK","pgF"].forEach(pid=>{const L=[...document.querySelectorAll(`#${pid} section.card[id]`)].filter(x=>x.firstElementChild&&x.firstElementChild.tagName==="H2");let first=true;L.forEach(x=>{x.classList.add("ccOn");const vis=!x.hidden&&!x.classList.contains("uHide");const st=C[x.id];x.classList.toggle("cc",st!=null?!!st:(vis&&!first));if(vis)first=false;
   if(!x.dataset.ccb){x.dataset.ccb=1;x.firstElementChild.addEventListener("click",e=>{if(e.target.closest("button,a,input,select"))return;const k=uiGet();k.cc=k.cc||{};const c=!x.classList.contains("cc");x.classList.toggle("cc",c);k.cc[x.id]=c?1:0;try{localStorage.setItem("bx_ui",JSON.stringify(k))}catch(e){}})}})})}
 setTimeout(ccInit,0);
-let tab="B";function showTab(t){let navT=t;setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
+/* ===== Shto me zë, skano kuponin, përmbledhja e muajit, arritjet, viti, kush e shtoi ===== */
+const vcN=s=>s.toLowerCase().replace(/ë/g,"e").replace(/ç/g,"c");
+const VC_CAT=[["pune",["kafe","kafen","drek","burek","pic","sanduic","makiat","caj","pije"]],["ushqim",["buk","ushqim","market","pazar","mish","qumesht","vez","pem","perim","djath","miell","sheqer","vaj"]],["transport",["naft","benzin","karburant","gaz per vetur","taksi","autobus","parking","servis","gom","lavazh"]],
+  ["fatura",["rrym","kek","uji","ujit","ujë","ngrohj","mbeturin","dru","pellet"]],["net",["internet","telefon","ipko","vala","mbushj","kartel"]],["qira",["qira","kest","kredi"]],["femijet",["femij","lodr","cerdh","shkoll","libr","fletor"]],
+  ["shendet",["ilac","barnator","doktor","mjek","spital","analiz","dentist","stomatolog"]],["veshje",["rrob","kepuc","xhaket","pantallon","bluz","fustan","patika"]],["argetim",["kinema","restorant","ndeshj","pushim","udhetim","dalje","lojer"]],["kursim",["kursim","kumbar"]]];
+const VC_IN=[["jashte",["nga jashte","diaspor","dergese","dergesa","western","moneygram"]],["paga",["paga","pagen","rroga","rrogen"]],["shtese",["mora","fitova","bonus","shtese","shitje"]]];
+const VC_W={"zero":0,"nje":1,"dy":2,"tre":3,"kater":4,"pese":5,"gjashte":6,"shtate":7,"tete":8,"nente":9,"dhjete":10,"njembedhjete":11,"dymbedhjete":12,"trembedhjete":13,"katermbedhjete":14,"pesembedhjete":15,"gjashtembedhjete":16,"shtatembedhjete":17,"tetembedhjete":18,"nentembedhjete":19,"njezet":20,"tridhjete":30,"dyzet":40,"pesedhjete":50,"gjashtedhjete":60,"shtatedhjete":70,"tetedhjete":80,"nentedhjete":90,"njeqind":100,"qind":100,"dyqind":200,"treqind":300,"katerqind":400,"peseqind":500,"gjashteqind":600,"shtateqind":700,"teteqind":800,"nenteqind":900,"njemije":1000,"mije":1000};
+function vcParse(raw){const t=vcN(raw).replace(/€/g," euro ");let amt=null;const m=t.match(/(\d+(?:[.,]\d{1,2})?)/);if(m)amt=parseFloat(m[1].replace(",","."));
+  else{let tot=0,cur=0,hit=false;t.split(/[\s-]+/).forEach(w=>{if(w in VC_W){hit=true;const v=VC_W[w];if(v===1000){cur=(cur||1)*1000;tot+=cur;cur=0}else if(v>=100&&cur&&cur<10)cur=cur*100;else cur+=v}else if(w==="e"||w==="dhe"){}});if(hit)amt=tot+cur;if(/gjysm/.test(t)&&amt!=null)amt+=.5}
+  let type="out",cat=null;for(const[c,ks]of VC_IN)if(ks.some(k=>t.includes(k))){type="in";cat=c;break}
+  if(!cat)for(const[c,ks]of VC_CAT)if(ks.some(k=>t.includes(k))){cat=c;break}
+  if(type==="out"&&cat&&!CATS.some(c=>c[0]===cat))cat=null;if(!cat)cat=type==="in"?"tjera_i":"tjera";
+  const note=raw.split(/\s+/).filter(w=>!(vcN(w).replace(/[^a-z]/g,"") in VC_W)).join(" ").replace(/(^|\s)e gjysm\S*/i," ").trim().replace(/^(e|dhe)\s+/i,"").replace(/\d+(?:[.,]\d{1,2})?/g," ").replace(/\b(euro|eur|€|cent[a-z]*|e gjysm[eë]|shpenzim|shpenzova|pagova|bleva|për|per)\b/gi," ").replace(/\s+/g," ").trim();
+  return{amt:amt&&amt>0?Math.round(amt*100)/100:null,type,cat,note:note?note.charAt(0).toUpperCase()+note.slice(1,40):""}}
+function vcSave(raw){const p=vcParse(raw);if(!p.amt){toast(TR("S'e kuptova shumën – provo: «5 euro kafe»"));return}const id=Date.now().toString(36)+"v";
+  S.tx.push({id,d:ds(today),type:p.type,cat:p.cat,amt:p.amt,note:p.note});persist();render();const c=catOf(p.type,p.cat);
+  toast(`✔ ${p.type==="in"?"+":"−"}${e2(p.amt)} · ${c[1]}${p.note?" · "+p.note:""}`,()=>{S.tx=S.tx.filter(x=>x.id!==id);persist();render()})}
+function vcGo(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){const t=prompt(TR("Shkruaj ose thuaj me mikrofonin e tastierës, p.sh. «5 euro kafe» ose «paga 600»:"));if(t)vcSave(t);return}
+  const r=new SR();r.lang="sq-AL";r.interimResults=false;r.maxAlternatives=1;let got=false;toast("🎤 "+TR("Po dëgjoj… thuaj p.sh. «pesë euro kafe»"));
+  r.onresult=e=>{got=true;const t=e.results[0][0].transcript;vcSave(t)};r.onerror=e=>{if(e.error==="not-allowed")toast(TR("Lejo mikrofonin te cilësimet e shfletuesit"));else if(!got){const t=prompt(TR("S'u dëgjua mirë. Shkruaje këtu, p.sh. «5 euro kafe»:"));if(t)vcSave(t)}};try{r.start()}catch(e){const t=prompt(TR("Shkruaj, p.sh. «5 euro kafe»:"));if(t)vcSave(t)}}
+async function qrScan(file){if(!("BarcodeDetector" in window)){toast(TR("Skanimi i QR punon në Android dhe PC (Chrome/Edge). Në iPhone shto me zë ose me dorë."));return}
+  try{const bmp=await createImageBitmap(file);const r=await new BarcodeDetector({formats:["qr_code"]}).detect(bmp);if(!r.length){toast(TR("S'u gjet kod QR – fotografoje kuponin më afër dhe me dritë"));return}
+    const raw=r[0].rawValue||"";let amt=null,shop="";try{const u=new URL(raw);const q=u.searchParams;for(const k of["tot","total","amount","shuma","vlera","iznos","sum","prc","price"]){const v=q.get(k)||q.get(k.toUpperCase());if(v&&!isNaN(parseFloat(v.replace(",","."))))(amt=parseFloat(v.replace(",",".")));if(amt)break}shop=q.get("nui")||q.get("NUI")||q.get("tin")||""}catch(e){}
+    if(!amt){const m=raw.match(/(?:tot(?:al)?|shuma|amount)[^0-9]{0,3}(\d+(?:[.,]\d{1,2})?)/i);if(m)amt=parseFloat(m[1].replace(",","."))}
+    if(amt&&amt>0){const id=Date.now().toString(36)+"q";S.tx.push({id,d:ds(today),type:"out",cat:"tjera",amt:Math.round(amt*100)/100,note:TR("Kupon fiskal")+(shop?" "+shop:"")});persist();render();toast(`✔ −${e2(amt)} · ${TR("Kupon fiskal")} – ${TR("ndrysho kategorinë te Lëvizjet")}`,()=>{S.tx=S.tx.filter(x=>x.id!==id);persist();render()})}
+    else{try{localStorage.setItem("bx_lastqr",raw.slice(0,500))}catch(e){}toast(TR("Kodi u lexua, por nuk ka shumën – shkruaje me dorë"));setTimeout(()=>$("add").click(),400)}}
+  catch(e){toast(TR("Skanimi nuk u krye – provo prapë"))}}
+document.addEventListener("click",e=>{if(e.target.closest("[data-vc]")){vcGo()}else if(e.target.closest("[data-qrs]")){$("qrFile").click()}});
+$("qrFile").onchange=()=>{const f=$("qrFile").files[0];$("qrFile").value="";if(f)qrScan(f)};
+/* Përmbledhja e muajit */
+function mrData(y,m){const a=new Date(y,m,1),b=new Date(y,m+1,1),pa=new Date(y,m-1,1),tx=txIn(a,b),pt=txIn(pa,a),s=sums(tx),ps=sums(pt);
+  const byC=L=>{const o={};L.filter(t=>t.type!=="in"&&t.cat!=="kursim").forEach(t=>o[t.cat]=(o[t.cat]||0)+t.amt);return o},c=byC(tx),pc=byC(pt);
+  const top=Object.entries(c).sort((x,z)=>z[1]-x[1]).slice(0,3),ch=Object.keys(c).filter(k=>pc[k]>=10).map(k=>[k,(c[k]-pc[k])/pc[k]]).sort((x,z)=>Math.abs(z[1])-Math.abs(x[1]))[0];
+  const pl=Object.values(S.plans||{}).reduce((q,v)=>q+(+v||0),0);return{y,m,s,ps,n:tx.length,top,ch,pl,kept:s.i-s.o,pkept:ps.i-ps.o}}
+function mrHtml(D){const L=[],nm=MONTHS[D.m]+" "+D.y;
+  if(D.s.i)L.push(`💶 ${TR("Të ardhura")}: <b>${e2(D.s.i)}</b> · ${TR("Shpenzime")}: <b>${e2(D.s.o)}</b>`);
+  L.push(D.kept>=0?`✅ ${TR("Të mbetën")} <b>${e2(D.kept)}</b>${D.s.i?` (${Math.round(D.kept/D.s.i*100)}% ${TR("e të ardhurave")})`:""}`:`⚠️ ${TR("Shpenzove")} <b>${e2(-D.kept)}</b> ${TR("më shumë se sa fitove")}`);
+  if(D.ps.i||D.ps.o){const d=D.kept-D.pkept;L.push(d>=0?`📈 <b>${e2(d)}</b> ${TR("më mirë se muaji i kaluar")}`:`📉 <b>${e2(-d)}</b> ${TR("më dobët se muaji i kaluar")}`)}
+  if(D.pl)L.push(D.s.o<=D.pl?`🎯 ${TR("Brenda planit")} (${e2(D.s.o)} / ${e2(D.pl)})`:`🎯 ${TR("Mbi plan me")} <b>${e2(D.s.o-D.pl)}</b>`);
+  if(D.top.length)L.push(`🧾 ${TR("Më së shumë")}: `+D.top.map(([k,v])=>`${esc(catOf("out",k)[1])} ${e2(v)}`).join(" · "));
+  if(D.ch&&Math.abs(D.ch[1])>=.1)L.push(`${D.ch[1]>0?"🔺":"🔻"} ${esc(catOf("out",D.ch[0])[1])} ${D.ch[1]>0?"+":""}${Math.round(D.ch[1]*100)}% ${TR("krahasuar me muajin e kaluar")}`);
+  if(D.s.s)L.push(`🐷 ${TR("Kursime")}: <b>${e2(D.s.s)}</b>`);L.push(`✍️ ${D.n} ${TR("regjistrime")}`);
+  return`<h2>📊 ${esc(nm)}</h2><div style="display:grid;gap:8px;margin:8px 0 12px;font-size:16px;line-height:1.35">${L.map(x=>`<div>${x}</div>`).join("")}</div>`}
+let mrCur=null;function mrOpen(y,m){mrCur=[y,m];$("mrBody").innerHTML=mrHtml(mrData(y,m));open("sh-mr")}
+$("mrPrev").onclick=()=>{const[y,m]=mrCur;const d=new Date(y,m-1,1);mrOpen(d.getFullYear(),d.getMonth())};$("mrNext").onclick=()=>{const[y,m]=mrCur;const d=new Date(y,m+1,1);if(d<=today)mrOpen(d.getFullYear(),d.getMonth())};
+$("mrShare").onclick=()=>{const t=$("mrBody").innerText.trim()+"\n\n— Buxheti Im";if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast(TR("U kopjua"))}catch(e){}}};
+$("mrBtn").onclick=()=>{const d=new Date(today.getFullYear(),today.getMonth()-(today.getDate()<5?1:0),1);mrOpen(d.getFullYear(),d.getMonth())};
+setTimeout(()=>{try{const p=new Date(today.getFullYear(),today.getMonth()-1,1),k=p.getFullYear()+"-"+p.getMonth();if(localStorage.getItem("bx_mr")===k||document.querySelector(".sheet.on"))return;if(txIn(p,new Date(today.getFullYear(),today.getMonth(),1)).length<5)return;localStorage.setItem("bx_mr",k);mrOpen(p.getFullYear(),p.getMonth())}catch(e){}},2500);
+/* Arritjet */
+function acRender(){if(!$("acBox"))return;const T=S.tx||[],days=new Set(T.map(t=>t.d));let st=0;const d=new Date(today);if(!days.has(ds(d)))d.setDate(d.getDate()-1);while(days.has(ds(d))){st++;d.setDate(d.getDate()-1)}
+  const pl=Object.values(S.plans||{}).reduce((q,v)=>q+(+v||0),0),ms={};T.forEach(t=>{const k=t.d.slice(0,7);const o=ms[k]=ms[k]||{i:0,o:0,s:0};if(t.type==="in")o.i+=t.amt;else if(t.cat==="kursim")o.s+=t.amt;else o.o+=t.amt});
+  const cur=ds(today).slice(0,7),past=Object.entries(ms).filter(([k])=>k<cur),sav=T.filter(t=>t.cat==="kursim").reduce((q,t)=>q+t.amt,0);
+  const B=[["👣","Hapi i parë","Regjistrimi i parë",T.length>=1],["🔥","Javë e plotë","7 ditë rresht me regjistrime",st>=7],["🏆","Muaj i plotë","30 ditë rresht",st>=30],["💯","100 regjistrime","",T.length>=100],
+    ["🎯","Brenda planit","Një muaj i plotë nën plan",pl>0&&past.some(([,o])=>o.o>0&&o.o<=pl)],["🐷","Kursimtar","Një muaj me ≥10% kursim",past.some(([,o])=>o.i>0&&(o.i-o.o)/o.i>=.1)],["⭐","Synimi","Arrite synimin vjetor të kursimit",S.goal>0&&sav>=S.goal],["📅","3 muaj","Buxhet i mbajtur 3 muaj",Object.keys(ms).length>=3]];
+  const n=B.filter(b=>b[3]).length;$("acBox").innerHTML=`<p style="font-size:17px;font-weight:800;margin:0 0 10px">🔥 ${st} ${TR(st===1?"ditë rresht":"ditë rresht")} · 🏅 ${n}/${B.length}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px">${B.map(b=>`<div style="border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;${b[3]?"":"opacity:.38;filter:grayscale(1)"}"><div style="font-size:28px">${b[0]}</div><b style="font-size:14px">${TR(b[1])}</b>${b[2]?`<div class="note" style="margin:2px 0 0;font-size:12px">${TR(b[2])}</div>`:""}</div>`).join("")}</div>`}
+/* Viti në një vështrim */
+function yrRender(){if(!$("yrBox"))return;const y=today.getMonth()===0&&today.getDate()<20?today.getFullYear()-1:today.getFullYear(),T=(S.tx||[]).filter(t=>t.d.startsWith(String(y)));$("yrH").textContent=`🗓️ ${TR("Viti")} ${y} ${TR("në një vështrim")}`;
+  if(T.length<3){$("yrBox").innerHTML=`<p class="note">${TR("Shto lëvizje gjatë vitit dhe këtu del përmbledhja.")}</p>`;return}const s=sums(T),M=Array.from({length:12},()=>0),c={};T.forEach(t=>{if(t.type!=="in"&&t.cat!=="kursim"){M[+t.d.slice(5,7)-1]+=t.amt;c[t.cat]=(c[t.cat]||0)+t.amt}});
+  const act=M.map((v,i)=>[i,v]).filter(x=>x[1]>0&&!(y===today.getFullYear()&&x[0]===today.getMonth())),hi=act.slice().sort((a,b)=>b[1]-a[1])[0],lo=act.slice().sort((a,b)=>a[1]-b[1])[0],top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $("yrBox").innerHTML=bzS([["Të ardhura",e2(s.i)],["Shpenzime",e2(s.o)],["Të mbetura",e2(s.i-s.o)]])+`<div style="display:grid;gap:6px;margin-top:10px;font-size:15px">
+    ${top.length?`<div>🧾 ${TR("Më së shumë")}: ${top.map(([k,v])=>`<b>${esc(catOf("out",k)[1])}</b> ${e2(v)}`).join(" · ")}</div>`:""}
+    ${hi?`<div>📈 ${TR("Muaji më i shtrenjtë")}: <b>${MONTHS[hi[0]]}</b> (${e2(hi[1])})</div>`:""}${lo&&act.length>1?`<div>📉 ${TR("Muaji më i lirë")}: <b>${MONTHS[lo[0]]}</b> (${e2(lo[1])})</div>`:""}
+    ${act.length?`<div>📊 ${TR("Mesatarja mujore e shpenzimeve")}: <b>${e2(s.o/act.length)}</b></div>`:""}${s.s?`<div>🐷 ${TR("Kursime")}: <b>${e2(s.s)}</b></div>`:""}<div>✍️ ${T.length} ${TR("regjistrime")}</div></div>`}
+$("yrShare").onclick=()=>{const t=$("yrH").textContent+"\n"+$("yrBox").innerText.trim()+"\n\n— Buxheti Im";if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast(TR("U kopjua"))}catch(e){}}};
+/* Kush e shtoi (buxhet i përbashkët) */
+var dzKnown=null;setTimeout(()=>{dzKnown=new Set((S.tx||[]).map(t=>t.id))},0);
+function dzDev(){try{return localStorage.getItem("bx_dev")||""}catch(e){return""}}
+function dzTag(){if(!dzKnown)return;const c=dzCfg(),nm=dzDev();(S.tx||[]).forEach(t=>{if(!dzKnown.has(t.id)){dzKnown.add(t.id);if(c&&c.on&&nm&&!t.by)t.by=nm}})}
+$("dzDev").value=dzDev();$("dzDev").onchange=()=>{try{localStorage.setItem("bx_dev",$("dzDev").value.trim().slice(0,20))}catch(e){}toast(TR("U ruajt"))};
+setTimeout(()=>{try{acRender();yrRender()}catch(e){}},0);
+let tab="B";function showTab(t){let navT=t;try{if(t==="P")acRender();if(t==="A")yrRender()}catch(e){}setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgA").hidden=$("tbarA").hidden=t!=="A";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="I"&&typeof ivShow==="function"&&ivCur==="M"&&!document.querySelector('nav.tabs [data-tab="N"]').classList.contains("uHide"))ivShow("P");showTab(b.dataset.tab)});
@@ -2872,7 +2954,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051733";
+<script>const APP_VER="202612051741";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
