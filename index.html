@@ -474,13 +474,6 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <details class="am"><summary>Përmbledhje sipas viteve</summary><div class="scroll"><table class="amt2" id="lTab"></table></div></details>
       <p class="note">Llogaritja është për këste të barabarta (si zakonisht në banka). Shuma e saktë mund të ndryshojë pak sipas bankës.</p>
     </section>
-    <section class="card famOnly" id="myLvCard" style="grid-column:1/-1">
-      <h2>🏖️ Pushimi im në punë</h2><p class="sub">Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.</p>
-      <div class="uin"><div><label for="mlY">Vite përvojë pune</label><input class="fld" id="mlY" inputmode="decimal" placeholder="0"></div><div><label for="mlE">Ditë pushim vjetor që të takojnë</label><input class="fld" id="mlE" inputmode="numeric"></div></div>
-      <div id="mlBox"></div>
-      <div class="row" style="margin-top:8px"><button class="btn p" data-mla="v">+ Pushim vjetor</button><button class="btn g" data-mla="s">+ Pushim mjekësor</button></div>
-      <p class="note">Sipas Ligjit të Punës: pushimi vjetor të paktën 20 ditë pune, plus 1 ditë për çdo 5 vjet përvojë; pushimi mjekësor deri në 20 ditë pune në vit me pagë të plotë nga punëdhënësi. Kontrata jote mund të japë më shumë – ndrysho numrin lart.</p>
-    </section>
 </div></main>
 <main id="pgP" hidden><div class="cols">
     <section class="card" id="k_afatet_e_pagesave" style="grid-column:1/-1">
@@ -514,6 +507,13 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <h2>📈 Inflacioni im</h2><p class="sub">Çdo blerje ruhet dhe krahasohet vetë: sa janë shtrenjtuar artikujt që i blen dhe si kanë ndryshuar shpenzimet sipas muajve.</p>
       <div id="infBox"></div>
       <p class="note">Ky nuk është inflacioni zyrtar – tregon si kanë ndryshuar shpenzimet e tua (çmimet + sa blen).</p>
+    </section>
+    <section class="card famOnly" id="myLvCard" style="grid-column:1/-1">
+      <h2>🏖️ Pushimi im në punë</h2><p class="sub">Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.</p>
+      <div class="uin"><div><label for="mlY">Vite përvojë pune</label><input class="fld" id="mlY" inputmode="decimal" placeholder="0"></div><div><label for="mlE">Ditë pushim vjetor që të takojnë</label><input class="fld" id="mlE" inputmode="numeric"></div></div>
+      <div id="mlBox"></div>
+      <div class="row" style="margin-top:8px"><button class="btn p" data-mla="v">+ Pushim vjetor</button><button class="btn g" data-mla="s">+ Pushim mjekësor</button></div>
+      <p class="note">Sipas Ligjit të Punës: pushimi vjetor të paktën 20 ditë pune, plus 1 ditë për çdo 5 vjet përvojë; pushimi mjekësor deri në 20 ditë pune në vit me pagë të plotë nga punëdhënësi. Kontrata jote mund të japë më shumë – ndrysho numrin lart.</p>
     </section>
     <section class="card" style="grid-column:1/-1" id="tripCard">
       <h2>✈️ Pushimet në Kosovë</h2><p class="sub">Sa kushton ardhja në vendlindje dhe sa duhet të kursesh çdo muaj deri në nisje. Shumat janë sugjerime – ndryshoji sipas vetes.</p>
@@ -2583,7 +2583,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612050858";
+<script>const APP_VER="202612050928";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
