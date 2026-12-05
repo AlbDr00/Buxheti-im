@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["✔ Mbaro me ndryshimet", "✔ Done editing", "✔ Terminer", "✔ Fertig"],
+["Prek një artikull për t'i ndryshuar çmimin (0 = hiqe).", "Tap an item to change its price (0 = remove).", "Touchez un article pour changer son prix (0 = retirer).", "Artikel antippen, um den Preis zu ändern (0 = entfernen)."],
+["✔ Çmimet u ruajtën", "✔ Prices saved", "✔ Prix enregistrés", "✔ Preise gespeichert"],
+["Si kanë ndryshuar çmimet e artikujve nga Lista e pazarit dhe të karburantit, si dhe shpenzimet sipas muajve.", "How prices of your shopping-list items and fuel have changed, plus spending by month.", "Évolution des prix de la liste de courses et du carburant, et des dépenses par mois.", "Wie sich die Preise der Einkaufsliste und des Treibstoffs sowie die Monatsausgaben verändert haben."],
 ["PIN (4–6 shifra)", "PIN (4–6 digits)", "PIN (4–6 chiffres)", "PIN (4–6 Ziffern)"],
 ["Zgjidh PIN-in e kasafortës (4–6 shifra)", "Choose the vault PIN (4–6 digits)", "Choisissez le PIN (4–6 chiffres)", "Tresor-PIN wählen (4–6 Ziffern)"],
 ["PIN-i duhet të ketë 4 deri 6 shifra", "The PIN must have 4 to 6 digits", "Le PIN doit avoir 4 à 6 chiffres", "Die PIN muss 4 bis 6 Ziffern haben"],
