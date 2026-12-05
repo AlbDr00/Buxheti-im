@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["📈 Ruaje çmimin te Inflacioni", "📈 Save the price to Inflation", "📈 Enregistrer le prix (Inflation)", "📈 Preis in Inflation speichern"],
+["🗑️ Mbeturinat", "🗑️ Waste collection", "🗑️ Déchets", "🗑️ Müllabfuhr"],
+["Tarifa mujore e mbeturinave – shëno kur e paguan dhe krahasohet te Inflacioni.", "Monthly waste fee – mark it when paid and it's compared in Inflation.", "Taxe mensuelle des déchets – notez le paiement, comparée dans Inflation.", "Monatliche Müllgebühr – bei Zahlung markieren, wird in Inflation verglichen."],
+["Fatura e mbeturinave (€/muaj)", "Waste bill (€/month)", "Facture déchets (€/mois)", "Müllrechnung (€/Monat)"],
+["Pagova këtë muaj", "Paid this month", "Payé ce mois-ci", "Diesen Monat bezahlt"],
+["✔ E paguar", "✔ Paid", "✔ Payé", "✔ Bezahlt"],
 ["Blerjet e ruajtura (", "Saved purchases (", "Achats enregistrés (", "Gespeicherte Einkäufe ("],
 [") – krahasohen sapo t'i blesh prapë", ") – compared once you buy them again", ") – comparés dès le prochain achat", ") – Vergleich beim nächsten Kauf"],
 ["✔ Mbaro me ndryshimet", "✔ Done editing", "✔ Terminer", "✔ Fertig"],
