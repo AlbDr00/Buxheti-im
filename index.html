@@ -971,8 +971,9 @@ body.dzOn #syncCard{display:none!important}
     <div id="bkCloud" hidden style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div id="bkStep2" class="emW" hidden style="margin-bottom:8px"><div>✅ <b>Hapi 1 u krye.</b> Hapi 2 nga 2: zgjidh llogarinë e dytë për kopjen rezervë – ose kaloje dhe bëje më vonë.</div></div><h3 style="margin:0 0 4px">🛟 Kopje rezervë në cloud tjetër</h3><p class="note" style="margin:0 0 8px">Vetë, sipas orarit të kopjeve më poshtë – vetëm si kopje, pa sinkronizim.</p>
         <p id="bkInfo" style="font-weight:700;margin:4px 0 8px"></p><div class="row" id="bkPick" style="margin-top:0"></div><button class="btn g" id="bkLater" hidden style="width:100%;margin-top:8px">Kaloje – e bëj më vonë</button>
         <div id="bkAct" hidden><div class="links" style="margin-top:6px"><button id="bkNow">Ruaj kopjen tash</button><button id="bkGet">Rikthe nga kopja</button><button id="bkOff">Hiq kopjen</button></div></div></div>
-      <div id="lbkBox" hidden style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><h3 style="margin:0 0 4px">💾 Kopje në kompjuter</h3><p class="note" style="margin:0 0 8px">Në një dosje që zgjedh vetë – disku i kompanisë (HDD/SSD), një disk tjetër ose dosje në server/rrjet. Mbahen kopjet e ditëve të fundit.</p>
+      <div id="lbkBox" hidden style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><h3 style="margin:0 0 4px">💾 Ruaj kopjen në kompjuter</h3><p class="note" style="margin:0 0 8px">Në një dosje që zgjedh vetë – disku i kompanisë (HDD/SSD), një disk tjetër ose dosje në server/rrjet. Mbahen kopjet e ditëve të fundit.</p>
         <button class="btn p" id="lbkOn" style="width:100%">📁 Zgjidh dosjen për kopjet</button>
+        <div id="lbkDlW"><button class="btn p" id="lbkDl" style="width:100%;margin-top:6px">💾 Ruaj kopjen në kompjuter (Downloads)</button><p class="note" id="lbkDlN" style="margin-top:4px">Ruhet skedari «Buxheti-Im-data.bxs» te Shkarkimet. Kopja automatike në një dosje sipas orarit punon në programin për PC dhe në Chrome/Edge.</p><div class="links" style="margin-top:0"><button id="lbkRes2">Rikthe nga kopja</button></div></div>
         <div id="lbkSet" hidden><p id="lbkInfo" style="font-weight:700;margin:4px 0 8px;line-height:1.4"></p>
           <div class="uin"><div><label for="lbkK">Sa kopje të mbahen</label><select class="fld" id="lbkK"><option value="7">7 ditë</option><option value="30">30 ditë</option><option value="90">90 ditë</option><option value="365">1 vit</option></select></div><div></div></div>
           <div class="links" style="margin-top:6px"><button id="lbkNow">Ruaj tash</button><button id="lbkChg">Ndërro dosjen</button><button id="lbkRes">Rikthe nga kopja</button><button id="lbkOff">Ndalo</button></div>
@@ -2265,7 +2266,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=70";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=71";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2565,7 +2566,7 @@ function uiMove(id,d){const el=document.getElementById(id);if(!el)return;const p
 function uiTabsRender(){const u=uiGet(),def=["B","A","P","F","K","V","N","I"],o=(u.t||def).filter(k=>def.includes(k));def.forEach(k=>{if(!o.includes(k))o.push(k)});const th=u.th||["N"];
   $("uiTabs").innerHTML=o.map((k,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-ut="${k}"${th.includes(k)?"":" checked"}${k==="B"||k==="I"?" disabled":""}><span style="flex:1">${UITN[k]}</span><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="-1"${i===0?" disabled":""}>↑</button><button class="btn" style="min-height:34px;padding:0 12px" data-utm="${k}" data-d="1"${i===o.length-1?" disabled":""}>↓</button></div>`).join("")}
 $("uiTabs").addEventListener("click",e=>{const b=e.target.closest("[data-utm]");if(!b)return;const u=uiGet(),def=["B","A","P","F","K","V","N","I"],o=(u.t||def).slice();def.forEach(k=>{if(!o.includes(k))o.push(k)});const i=o.indexOf(b.dataset.utm),j=i+(+b.dataset.d);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];u.t=o;uiSet(u)});
-$("uiTabs").addEventListener("change",e=>{const f=e.target.closest("[data-ut]");if(!f)return;const u=uiGet();u.th=(u.th||["N"]).filter(k=>k!==f.dataset.ut);if(!f.checked)u.th.push(f.dataset.ut);uiSet(u)});
+$("uiTabs").addEventListener("change",e=>{const f=e.target.closest("[data-ut]");if(!f)return;const u=uiGet();if(u.sm){u.sm=0;toast(TR("Kaloi në mënyrën e plotë – menytë shfaqen sipas zgjedhjes tënde"))}u.th=(u.th||["N"]).filter(k=>k!==f.dataset.ut);if(!f.checked)u.th.push(f.dataset.ut);uiSet(u)});
 $("uiCards").addEventListener("click",e=>{const b=e.target.closest("[data-um2]");if(!b)return;e.preventDefault();uiMove(b.dataset.um2,+b.dataset.d)});
 
 /* ===== Biznesi ===== */
@@ -3165,7 +3166,9 @@ async function lbkRun(interactive,hx){if(lbkBusy)return;const c=lbkCfg();const h
     const L=[];for await(const[n,e]of h.entries()){if(e.kind==="file"&&/^Buxheti-Im-\d{4}-\d{2}-\d{2}\.bxs$/.test(n))L.push(n)}L.sort();while(L.length>(+c.keep||30)){await h.removeEntry(L.shift())}
     lbkSave(Object.assign(lbkCfg(),{last:new Date().toISOString(),n:L.length}));lbkRender("ok");if(interactive)toast(TR("Kopja u ruajt në dosje"))}
   catch(e){window.__lbkErr=e&&(e.name||e.message);lbkRender("err")}finally{lbkBusy=false}}
-function lbkRender(st){if(st!=null)lbkSt=st;try{const c=lbkCfg(),k=dzCfg()||{};$("bxSch").hidden=!(c.on||k.bk);const E=bxEff();$("bxT").value=E.t;$("bxD").value=E.days;$("bxAuto").hidden=!E.auto;$("bxFr").checked=!!(c.fr!=null?c.fr:((S.prof||"fam")==="biz"));$("bxFrT").value=E.frt}catch(e){}const box=$("lbkBox");if(!box)return;const ok="showDirectoryPicker" in window;box.hidden=!ok;if(!ok)return;const c=lbkCfg();
+async function lbkDownload(){try{const k=dzCfg()||{},salt=k.salt||dzB64(crypto.getRandomValues(new Uint8Array(16)));const body=k.code?await dzEnc({S},k.code,salt):JSON.stringify({app:"BuxhetiIm-sync",v:1,open:1,at:new Date().toISOString(),S});
+  await saveFile(`Buxheti-Im-${ds(new Date())}.bxs`,new Blob([body],{type:"application/octet-stream"}),"application/octet-stream");lbkSave(Object.assign(lbkCfg(),{dl:new Date().toISOString()}))}catch(e){toast(TR("Kopja nuk u ruajt"))}}
+function lbkRender(st){if(st!=null)lbkSt=st;try{const c=lbkCfg(),k=dzCfg()||{};$("bxSch").hidden=!(c.on||k.bk);const E=bxEff();$("bxT").value=E.t;$("bxD").value=E.days;$("bxAuto").hidden=!E.auto;$("bxFr").checked=!!(c.fr!=null?c.fr:((S.prof||"fam")==="biz"));$("bxFrT").value=E.frt}catch(e){}const box=$("lbkBox");if(!box)return;const ok="showDirectoryPicker" in window;box.hidden=false;$("lbkOn").hidden=!ok;if(!ok){$("lbkSet").hidden=true;$("lbkDlN").hidden=false;return}$("lbkDlN").hidden=true;$("lbkRes2").parentNode.hidden=!!lbkCfg().on;const c=lbkCfg();
   $("lbkOn").hidden=!!c.on;$("lbkSet").hidden=!c.on;if(!c.on)return;$("lbkK").value=String(c.keep||30);
   const t=c.last?new Date(c.last):null;$("lbkInfo").innerHTML=`📁 <b>${esc(c.dn||"")}</b><br>`+(lbkSt==="perm"?"🔑 "+TR("Prek «Ruaj tash» për ta lejuar dosjen prapë."):lbkSt==="err"?"⚠️ "+TR("Kopja nuk u ruajt")+` <small>(${esc(String(window.__lbkErr||""))})</small>`:t?`✔ ${TR("Kopja e fundit")}: ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
 async function lbkChoose(){try{const h=await showDirectoryPicker({id:"buxheti-kopja",mode:"readwrite"});await lbkSetH(h);lbkSave(Object.assign(lbkCfg(),{on:1,dn:h.name,last:""}));lbkRender("");lbkRun(true)}catch(e){if(e&&e.name!=="AbortError")toast(TR("Dosja nuk u zgjodh"))}}
@@ -3174,7 +3177,7 @@ $("lbkNow").onclick=()=>lbkRun(true);
 
 $("lbkK").onchange=()=>{lbkSave(Object.assign(lbkCfg(),{keep:+$("lbkK").value||30}));lbkRender()};
 $("lbkOff").onclick=async()=>{if(!confirm(TR("Ta ndal kopjen në kompjuter? Kopjet që janë ruajtur mbeten në dosje.")))return;await lbkSetH(null);lbkSave({t:lbkCfg().t,keep:lbkCfg().keep});lbkRender("")};
-$("lbkRes").onclick=()=>$("lbkFile").click();
+$("lbkRes").onclick=()=>$("lbkFile").click();$("lbkRes2").onclick=()=>$("lbkFile").click();$("lbkDl").onclick=lbkDownload;
 $("lbkFile").onchange=async()=>{const f=$("lbkFile").files[0];$("lbkFile").value="";if(!f)return;try{const j=JSON.parse(await f.text());let R;if(j.open)R=j.S;else{const code=(dzCfg()||{}).code||prompt(TR("Kodi i mbrojtjes:"));if(!code)return;R=(await dzDec(j,code)).S}
   if(!R||!Array.isArray(R.tx))throw 0;if(!confirm(TR("Të dhënat në këtë pajisje zëvendësohen me kopjen rezervë. Vazhdo?")))return;S=R;try{migrate()}catch(e){}persist();render();toast(TR("U rikthye nga kopja rezervë"))}catch(e){toast(TR("Ky skedar nuk është kopje e Buxheti Im ose kodi është gabim"))}};
 setInterval(()=>{try{frCheck();if(!bxIdle())return;if(lbkDue())lbkRun(false);const k=dzCfg()||{};if(k.bk&&bxDue(k.bkLast))bkRun(false)}catch(e){}},60000);setTimeout(()=>{try{lbkRender("");frCheck()}catch(e){}},3000);
@@ -3327,7 +3330,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051945";
+<script>const APP_VER="202612051950";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

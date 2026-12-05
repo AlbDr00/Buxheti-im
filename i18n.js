@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["💾 Ruaj kopjen në kompjuter", "💾 Save a copy on the computer", "💾 Copie sur l'ordinateur", "💾 Kopie auf dem Computer"],
+["💾 Ruaj kopjen në kompjuter (Downloads)", "💾 Save copy on computer (Downloads)", "💾 Enregistrer la copie (Téléchargements)", "💾 Kopie speichern (Downloads)"],
+["Ruhet skedari «Buxheti-Im-data.bxs» te Shkarkimet. Kopja automatike në një dosje sipas orarit punon në programin për PC dhe në Chrome/Edge.", "A «Buxheti-Im-date.bxs» file is saved to Downloads. Automatic scheduled copies to a folder work in the PC program and in Chrome/Edge.", "Un fichier «Buxheti-Im-date.bxs» est enregistré dans Téléchargements. Les copies automatiques dans un dossier fonctionnent dans le programme PC et Chrome/Edge.", "Eine Datei «Buxheti-Im-Datum.bxs» wird in Downloads gespeichert. Automatische Ordnerkopien funktionieren im PC-Programm und in Chrome/Edge."],
+["Kaloi në mënyrën e plotë – menytë shfaqen sipas zgjedhjes tënde", "Switched to full mode – menus now follow your choice", "Mode complet activé – les menus suivent ton choix", "Vollmodus aktiv – Menüs folgen deiner Auswahl"],
 ["Kaloje këtë hap – e bëj më vonë", "Skip this step – I'll do it later", "Passer cette étape – plus tard", "Schritt überspringen – später"],
 ["Kaloje – e bëj më vonë", "Skip – later", "Passer – plus tard", "Überspringen – später"],
 ["Mund ta bësh kur të duash te ikona me shigjeta lart", "You can do it anytime via the arrows icon at the top", "Tu peux le faire quand tu veux via l'icône en haut", "Jederzeit über das Pfeil-Symbol oben möglich"],
