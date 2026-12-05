@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ruaj në cloud", "Save to cloud", "Enregistrer dans le cloud", "In der Cloud speichern"],
+["Prek për ta rregulluar sinkronizimin", "Tap to fix sync", "Touche pour régler la synchro", "Tippen, um die Synchronisierung zu beheben"],
+["Mbyll", "Close", "Fermer", "Schließen"],
 ["Kyçu me llogarinë që e ke – sinkronizohet vetë:", "Sign in with an account you have – it syncs automatically:", "Connecte-toi avec ton compte – la synchro est automatique :", "Melde dich mit deinem Konto an – es synchronisiert automatisch:"],
 ["🔵 Kyçu me Google", "🔵 Sign in with Google", "🔵 Se connecter avec Google", "🔵 Mit Google anmelden"],
 ["🟦 Kyçu me Microsoft", "🟦 Sign in with Microsoft", "🟦 Se connecter avec Microsoft", "🟦 Mit Microsoft anmelden"],

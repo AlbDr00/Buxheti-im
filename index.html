@@ -248,6 +248,10 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font-size:16px}body.bxSimple .fab{font-size:19px;padding:0 26px;min-height:60px}body.bxSimple nav.tabs button{font-size:13px}
 .ccOn>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}.ccOn>h2::after{content:"▾";font-size:.8em;opacity:.6;transition:transform .2s}.ccOn.cc>h2::after{transform:rotate(-90deg)}.ccOn.cc>:not(h2){display:none!important}.ccOn.cc>h2{margin-bottom:0}
 #dzProv button,#cloudCard .smBtns .btn{white-space:normal;line-height:1.15}#dzProv small,#cloudCard small{font-size:11px;font-weight:600;opacity:.75}
+#tsSync{position:relative;display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:999px;background:#ffffff14;color:#fff;flex:none;padding:0;opacity:.55}
+#tsSync.on{opacity:1}#tsSync i{position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:transparent}
+#tsSync.ok i{background:#4cd08a}#tsSync.bad i{background:#ff6b5e}#tsSync.busy svg{animation:tsSpin 1s linear infinite}@keyframes tsSpin{to{transform:rotate(360deg)}}
+:root[data-eff=light] #tsSync{background:rgba(0,0,0,.06);color:var(--ink)}
 .smOnly{display:none}body.bxSimple .smOnly{display:block}body.bxSimple .smHide{display:none!important}
 .smBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smBtns .btn{min-height:64px;font-size:17px;font-weight:800}
 #tipB{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--plum);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;font-size:15px;line-height:1.35}
@@ -257,7 +261,7 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 </head>
 <body>
 <div class="stick">
-<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:62%;min-width:0;margin-left:auto"><button id="tsWx" aria-label="Moti"></button></div></div>
+<div class="tstrip"><div class="dt"><b id="tsTime">--:--</b><span id="tsDate"></span></div><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;max-width:62%;min-width:0;margin-left:auto"><button id="tsSync" aria-label="Cloud dhe sinkronizimi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.7"/><path d="M4 12A8 8 0 0 1 17.7 6.3"/><path d="M17.5 2.5v4h-4"/><path d="M6.5 21.5v-4h4"/></svg><i></i></button><button id="tsWx" aria-label="Moti"></button></div></div>
 <div id="bxMini" class="bxMini" aria-live="polite"></div>
 <header class="tbar" id="tbarK" hidden><h1>Paga, kredia, <span>kursimet</span></h1><p>Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë.</p></header>
 <header class="tbar" id="tbarA" hidden><h1>Analiza <span>e parave</span></h1><p>Ku po shkojnë paret: grafikët, inflacioni yt dhe raportet.</p></header>
@@ -756,17 +760,6 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
     <section class="card ivI" style="grid-column:1/-1"><input class="fld" id="inQ" type="search" placeholder="🔎 Kërko: pasaporta, patentë, letërnjoftim, kurorëzim, KRU…" aria-label="Kërko institucionin" style="margin:0">
       <p class="note">«🔗» hap faqen e institucionit. Te «Hap faqen» të çon drejt në rezultatin e parë të kërkimit – nëse s'është faqja e duhur, na shkruaj te «Na thuaj mendimin».</p></section>
     <div id="inList" class="ivI" style="display:contents"></div>
-    <section class="card ivS" id="dzSec" style="grid-column:1/-1;border:2px solid var(--gold)">
-      <h2>☁️ Ruaj në cloud dhe sinkronizo</h2><p class="sub">Telefoni, tableti dhe programi në PC mbahen njësoj vetë, përmes cloud-it tënd. Ne nuk kemi qasje në të dhënat e tua.</p>
-      <div id="dzOffBox"><p style="font-weight:800;margin:4px 0 8px">Kyçu me llogarinë që e ke – sinkronizohet vetë:</p>
-        <div style="display:grid;gap:8px"><button class="btn p" data-dzgo="g" style="min-height:54px">🔵 Kyçu me Google <small>(Gmail)</small></button><button class="btn p" data-dzgo="o" style="min-height:54px">🟦 Kyçu me Microsoft <small>(Outlook, Hotmail, Live)</small></button><button class="btn p" data-dzgo="d" style="min-height:54px">🟦 Kyçu me Dropbox</button></div>
-        <p class="note">Në çdo pajisje kyçu me të njëjtën llogari. Të dhënat ruhen në cloud-in tënd privat – ne s'kemi qasje.</p>
-        <details class="am"><summary>🔒 Mbrojtje shtesë me kod (opsionale)</summary><p class="note" style="margin:6px 0">Me kod, të dhënat kodohen para se të dalin nga telefoni – as kompania e cloud-it s'i lexon. Të njëjtin kod duhet ta shkruash në çdo pajisje; nëse e harron, s'ka rikthim.</p><input class="fld" id="dzCode" type="password" autocomplete="new-password" maxlength="64" placeholder="Kodi (të paktën 6 shenja) – shkruaje para se të kyçesh"></details>
-        <p class="note">👨‍👩‍👧 <b>Buxheti i përbashkët (familja ose ortakët):</b> përdorni një llogari të përbashkët për buxhetin (p.sh. buxheti.familja@gmail.com) në të gjitha telefonat. Secili e shkruan emrin e vet dhe te lëvizjet shihet kush e shtoi.</p></div>
-      <div id="dzOnBox" hidden><p id="dzInfo" style="font-weight:700;margin:4px 0 8px"></p><div id="dzAsk" hidden style="margin-bottom:8px"><input class="fld" id="dzCode2" type="password" autocomplete="off" maxlength="64" placeholder="Kodi i mbrojtjes"><button class="btn p" id="dzCodeOk" style="width:100%;margin-top:6px">🔓 Hap</button></div><div class="row" style="margin-top:0"><button class="btn p" id="dzNowB">Sinkronizo tash</button><button class="btn g" id="dzOffB">Ndalo / ndërro cloud-in</button></div>
-        <div class="lf" style="margin-top:10px"><label for="dzDev">Emri yt në këtë pajisje (del te lëvizjet: «👤 Alban»)</label><input class="fld" id="dzDev" maxlength="20" placeholder="p.sh. Alban, Teuta, Zyra"></div>
-        <p class="note">Ndryshimet dërgohen vetë pas pak sekondash dhe merren vetë kur hap aplikacionin. Pa internet ruhen këtu dhe dërgohen kur kthehet interneti.</p></div>
-    </section>
     <section class="card ivS" id="profCard" style="grid-column:1/-1">
       <h2>Kush e përdor buxhetin?</h2>
       <div class="seg" id="profSeg"><button data-pf="fam">👤 Individ / familje</button><button data-pf="biz">🏢 Biznes</button></div>
@@ -912,6 +905,17 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
 <div class="sheet" id="sh-mr" role="dialog" aria-modal="true" aria-label="Përmbledhja e muajit"><div class="pane"><div id="mrBody"></div>
   <div class="row"><button class="btn g" id="mrPrev">‹ Muaji para</button><button class="btn g" id="mrNext">Muaji pas ›</button></div>
   <div class="row"><button class="btn g" id="mrShare">📤 Ndaje</button><button class="btn p" data-close>Në rregull</button></div></div></div>
+<div class="sheet" id="sh-sync" role="dialog" aria-modal="true" aria-label="Cloud"><div class="pane" id="dzSec">
+      <h2>☁️ Ruaj në cloud dhe sinkronizo</h2><p class="sub">Telefoni, tableti dhe programi në PC mbahen njësoj vetë, përmes cloud-it tënd. Ne nuk kemi qasje në të dhënat e tua.</p>
+      <div id="dzOffBox"><p style="font-weight:800;margin:4px 0 8px">Kyçu me llogarinë që e ke – sinkronizohet vetë:</p>
+        <div style="display:grid;gap:8px"><button class="btn p" data-dzgo="g" style="min-height:54px">🔵 Kyçu me Google <small>(Gmail)</small></button><button class="btn p" data-dzgo="o" style="min-height:54px">🟦 Kyçu me Microsoft <small>(Outlook, Hotmail, Live)</small></button><button class="btn p" data-dzgo="d" style="min-height:54px">🟦 Kyçu me Dropbox</button></div>
+        <p class="note">Në çdo pajisje kyçu me të njëjtën llogari. Të dhënat ruhen në cloud-in tënd privat – ne s'kemi qasje.</p>
+        <details class="am"><summary>🔒 Mbrojtje shtesë me kod (opsionale)</summary><p class="note" style="margin:6px 0">Me kod, të dhënat kodohen para se të dalin nga telefoni – as kompania e cloud-it s'i lexon. Të njëjtin kod duhet ta shkruash në çdo pajisje; nëse e harron, s'ka rikthim.</p><input class="fld" id="dzCode" type="password" autocomplete="new-password" maxlength="64" placeholder="Kodi (të paktën 6 shenja) – shkruaje para se të kyçesh"></details>
+        <p class="note">👨‍👩‍👧 <b>Buxheti i përbashkët (familja ose ortakët):</b> përdorni një llogari të përbashkët për buxhetin (p.sh. buxheti.familja@gmail.com) në të gjitha telefonat. Secili e shkruan emrin e vet dhe te lëvizjet shihet kush e shtoi.</p></div>
+      <div id="dzOnBox" hidden><p id="dzInfo" style="font-weight:700;margin:4px 0 8px"></p><div id="dzAsk" hidden style="margin-bottom:8px"><input class="fld" id="dzCode2" type="password" autocomplete="off" maxlength="64" placeholder="Kodi i mbrojtjes"><button class="btn p" id="dzCodeOk" style="width:100%;margin-top:6px">🔓 Hap</button></div><div class="row" style="margin-top:0"><button class="btn p" id="dzNowB">Sinkronizo tash</button><button class="btn g" id="dzOffB">Ndalo / ndërro cloud-in</button></div>
+        <div class="lf" style="margin-top:10px"><label for="dzDev">Emri yt në këtë pajisje (del te lëvizjet: «👤 Alban»)</label><input class="fld" id="dzDev" maxlength="20" placeholder="p.sh. Alban, Teuta, Zyra"></div>
+        <p class="note">Ndryshimet dërgohen vetë pas pak sekondash dhe merren vetë kur hap aplikacionin. Pa internet ruhen këtu dhe dërgohen kur kthehet interneti.</p></div>
+    <button class="btn g" data-close style="width:100%;margin-top:10px">Mbyll</button></div></div>
 <div id="tipB" role="status" hidden><span id="tipT"></span><button id="tipOk">Në rregull</button></div>
 <nav class="tabs" aria-label="Seksionet">
   <button data-tab="B" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v12H4z"/><path d="M4 7l2-3h12l2 3"/><circle cx="16" cy="13" r="1.5"/></svg>Buxheti</button>
@@ -2182,7 +2186,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=64";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=65";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2289,7 +2293,9 @@ function dzM3(b,l,r,k){const J=JSON.stringify,jl=J(l),jr=J(r),jb=J(b);if(jl===jr
 async function dzFind(){const c=dzCfg()||{};if(c.fid){try{await gdApi(`https://www.googleapis.com/drive/v3/files/${c.fid}?fields=id,trashed`);return c.fid}catch(e){}}
   const q=encodeURIComponent(`name='${SY_FILE}' and trashed=false`);const j=await(await gdApi(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id)&orderBy=modifiedTime desc`)).json();return j.files&&j.files[0]?j.files[0].id:null}
 async function dzVer(id){return(await(await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?fields=version`)).json()).version}
-function dzStatus(st){dzState=st;const c=dzCfg();if(!$("dzInfo"))return;$("dzAsk").hidden=!(st==="needcode"||st==="badcode");const t=c&&c.last?new Date(c.last):null;
+function dzHdr(st){const b=$("tsSync");if(!b)return;const c=dzCfg(),on=!!(c&&c.on);b.className=on?"on "+(st==="busy"?"busy":st==="ok"?"ok":(st==="needauth"||st==="needcode"||st==="badcode"||st==="err")?"bad":""):"";
+  b.title=TR(!on?"Ruaj në cloud":st==="busy"?"Po sinkronizohet…":st==="ok"?"Sinkronizuar":"Prek për ta rregulluar sinkronizimin")}
+function dzStatus(st){dzState=st;try{dzHdr(st)}catch(e){}const c=dzCfg();if(!$("dzInfo"))return;$("dzAsk").hidden=!(st==="needcode"||st==="badcode");const t=c&&c.last?new Date(c.last):null;
   const pn=c&&PV[c.p||"g"]?" · "+PV[c.p||"g"].n:"";$("dzInfo").innerHTML=st==="ok"&&t?`✔ ${TR("Sinkronizuar")}${pn} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:st==="busy"?"⏳ "+TR("Po sinkronizohet…")+pn:st==="needauth"?"🔑 "+(c&&c.p&&c.p!=="g"?TR("Prek «Sinkronizo tash» për t'u kyçur.")+pn:TR(gdIOS?"Prek «Sinkronizo tash» për t'u kyçur me Google.":"Prek kudo në aplikacion për t'u lidhur me Google – pastaj sinkronizohet vetë.")):st==="needcode"?"🔒 "+TR("Të dhënat në cloud janë të mbrojtura me kod. Shkruaje kodin:"):st==="badcode"?`<span style="color:var(--red)">⚠️ ${TR("Kodi nuk përputhet. Shkruaj kodin e saktë:")}</span>`:st==="err"?"⚠️ "+TR("S'u sinkronizua (pa internet?) – provohet prapë vetë.")+` <small style="opacity:.6">(${esc(String(window.__dzErr||""))})</small>`:(t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
 /* Ofruesit e cloud-it: Google Drive (g), OneDrive (o), Dropbox (d) – pa server, me PKCE */
 const DB_CLIENT="",MS_CLIENT="";
@@ -2339,7 +2345,7 @@ function dzKick(ms){const c=dzCfg();if(!c||!c.on||dzApplying)return;clearTimeout
 document.addEventListener("click",()=>{const c=dzCfg();if(gdIOS||!c||!c.on||(c.p&&c.p!=="g")||(gdTok&&Date.now()<gdExp-60000)||Date.now()-dzAuthAt<90000||!navigator.onLine)return;dzAuthAt=Date.now();dzNow(true)},true);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dzKick(600);else if(dzT){clearTimeout(dzT);dzT=null;dzNow(false)}});
 addEventListener("online",()=>dzKick(800));setInterval(()=>{if(document.visibilityState==="visible")dzNow(false)},45000);
-function dzRender(){const c=dzCfg(),on=!!(c&&c.on);$("dzOffBox").hidden=on;$("dzOnBox").hidden=!on;try{clShow()}catch(e){}if(on)dzStatus(dzState||(gdTok?"ok":"needauth"))}
+function dzRender(){const c=dzCfg(),on=!!(c&&c.on);try{dzHdr(dzState)}catch(e){}$("dzOffBox").hidden=on;$("dzOnBox").hidden=!on;try{clShow()}catch(e){}if(on)dzStatus(dzState||(gdTok?"ok":"needauth"))}
 async function dzStart(p){if(!PV[p].ok()){toast(PV[p].n+" – "+TR("aktivizohet së shpejti. Provo Google Drive."));return}const code=($("dzCode").value||"").trim();if(code&&code.length<6){toast("Kodi duhet të ketë të paktën 6 shenja");return}
   dzSet({on:1,code,p});$("dzCode").value="";dzRender();const ok=await dzNow(true);if(ok)toast("☁️ "+TR("U lidh – pajisjet sinkronizohen vetë"))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dzgo]");if(b)dzStart(b.dataset.dzgo)});
@@ -3005,10 +3011,11 @@ setTimeout(()=>{try{acRender();yrRender()}catch(e){}},0);
 document.addEventListener("click",e=>{const c=e.target.closest("[data-m6]");if(c)toast(c.title)});
 
 function clShow(){const c=dzCfg();let off=0;try{off=+localStorage.getItem("bx_cldis")||0}catch(e){}$("cloudCard").hidden=!!(c&&c.on)||Date.now()-off<14*864e5||(S.tx||[]).length<3}
-function clGo(p){showTab("I");setTimeout(()=>{try{ivShow("S")}catch(e){}const b=document.querySelector(`#dzProv [data-pv="${p}"]`);if(b)b.click();const sec=$("dzSec");if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{if($("dzCode")&&!$("dzOffBox").hidden){$("dzCode").focus()}},500);toast(TR("Zgjidh një kod (8+ shenja) dhe shtyp «Aktivizo»"))},150)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cl]");if(b)dzStart(b.dataset.cl)});
 $("clLater").onclick=()=>{try{localStorage.setItem("bx_cldis",String(Date.now()))}catch(e){}$("cloudCard").hidden=true};
 setTimeout(clShow,0);
+$("tsSync").onclick=()=>open("sh-sync");
+function clGo(p){open("sh-sync")}
 let tab="B";function showTab(t){let navT=t;try{if(t==="B")clShow()}catch(e){}try{if(t==="P")acRender();if(t==="A")yrRender()}catch(e){}setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgA").hidden=$("tbarA").hidden=t!=="A";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
@@ -3030,7 +3037,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051827";
+<script>const APP_VER="202612051830";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
