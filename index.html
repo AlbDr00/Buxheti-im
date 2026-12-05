@@ -327,7 +327,7 @@ body.dzOn #syncCard{display:none!important}
       <div class="links" style="margin-top:6px"><button data-vc>🎤 Shto me zë</button><button data-qrs>📷 Skano kuponin</button></div>
       <div id="qToday" style="margin-top:6px"></div>
     </section>
-    <section class="smHide card" id="pwCard" style="grid-column:1/-1">
+    <section class="famOnly smHide card" id="pwCard" style="grid-column:1/-1">
       <h2>☕ Sa shpenzoj në punë</h2><p class="sub">Prek atë që e bleve, shtohet menjëherë.</p>
       <div class="chips" id="pwBtns" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
       <div id="pwDoneW" hidden><p class="note" style="margin:6px 0">Prek një artikull për t'i ndryshuar çmimin (0 = hiqe).</p><button class="btn p" id="pwDone" style="width:100%;min-height:50px;font-size:17px">✔ Mbaro me ndryshimet</button></div>
@@ -335,7 +335,7 @@ body.dzOn #syncCard{display:none!important}
       <div class="stats4" id="pwStats" style="margin-top:8px"></div>
       <p class="note" id="pwNote"></p>
     </section>
-    <section class="smHide card" id="wkCard" style="grid-column:1/-1" hidden>
+    <section class="famOnly smHide card" id="wkCard" style="grid-column:1/-1" hidden>
       <h2>👷 Punëtorët</h2><p class="sub" id="wkSub">Shto punëtorët dhe sa kushton ushqimi i tyre në ditë.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><input class="fld" id="wkN" maxlength="30" placeholder="Emri" style="font-size:16px;font-family:var(--ff,Nunito);font-weight:700"><input class="fld" id="wkF" inputmode="decimal" placeholder="Ushqimi €/ditë"></div>
       <button class="btn g" id="wkAdd" style="width:100%;margin-top:8px">+ Shto punëtor</button>
@@ -392,7 +392,7 @@ body.dzOn #syncCard{display:none!important}
       <div id="shList" style="margin-top:8px"></div>
       <div class="row"><button class="btn p" id="shDone">Përfundo pazarin</button><button class="btn g" id="shClear">Pastro të marrat</button></div>
     </section>
-      <section class="smHide card" id="wlCard" style="grid-column:1/-1">
+      <section class="famOnly smHide card" id="wlCard" style="grid-column:1/-1">
       <h2>💳 Kartat e mia</h2><p class="sub">Kartat e besnikërisë (prek dhe tregoja arkës) dhe kartelat bankare të koduara për pagesa online.</p>
       <div id="wlList" class="wlGrid"></div>
       <button class="btn p" id="wlAdd" style="width:100%;margin-top:8px">+ Shto kartë</button>
@@ -404,26 +404,11 @@ body.dzOn #syncCard{display:none!important}
 </div>
 </main>
 <main id="pgK" hidden><div class="cols">
-    <section class="card bzOnly" id="bzCalc" style="grid-column:1/-1" hidden>
-      <h2>💼 Kalkulime për biznes</h2><p class="sub">TVSH, marzha, pika e barazimit dhe amortizimi.</p>
-      <div class="seg" id="bzT"><button data-bz="vat" class="on">TVSH</button><button data-bz="mar">Marzha</button><button data-bz="be">Barazimi</button><button data-bz="dep">Amortizimi</button></div>
-      <div id="bzBox" style="margin-top:8px"></div>
-    </section>
-    <section class="card bzOnly" id="bzHR" style="grid-column:1/-1" hidden>
-      <h2>👥 HR – pagat dhe orët</h2><p class="sub">Sa i kushton biznesit një punëtor, orët shtesë dhe pushimi vjetor.</p>
-      <div class="seg" id="hrT"><button data-hr="pay" class="on">Paga</button><button data-hr="ot">Orët shtesë</button><button data-hr="lv">Pushimi</button></div>
-      <div id="hrBox" style="margin-top:8px"></div>
-    </section>
-    <section class="card bzOnly" id="bzEmp" style="grid-column:1/-1" hidden>
-      <h2>📁 Regjistri i punëtorëve</h2><p class="sub">Punëtorët, pagat e muajit, orët shtesë dhe pushimet – për secilin veç e veç.</p>
-      <div class="seg" id="emT"><button data-em="list" class="on">Lista</button><button data-em="pay">Pagat</button><button data-em="lv">Pushimet</button></div>
-      <div id="emBox" style="margin-top:8px"></div>
-      <p class="note">Të dhënat e punëtorëve (edhe numri personal dhe IBAN-i) ruhen vetëm në këtë telefon dhe në kopjen rezervë që e bën ti. Mbaje telefonin me kod dhe kopjen rezervë në vend të sigurt. Në listë shfaqen vetëm 4 shifrat e fundit.</p>
-    </section>
-    <section class="card bzOnly" id="bzReg" style="grid-column:1/-1" hidden>
-      <h2>📒 Regjistrat</h2><p class="sub">Arka e ditës dhe stoku. Faturat janë te faqja «Faturat».</p>
-      <div class="seg" id="rgT"><button data-rg="cash" class="on">Arka</button><button data-rg="inv" class="famOnly">Faturat</button><button data-rg="stk">Stoku</button></div>
-      <div id="rgBox" style="margin-top:8px"></div>
+    <section class="card bzOnly" id="bzDash" style="grid-column:1/-1" hidden>
+      <h2>📊 Paneli i biznesit</h2><p class="sub" id="bdSub"></p>
+      <div id="bdBox"></div>
+      <div class="smBtns" style="grid-template-columns:1fr 1fr 1fr;margin-top:10px"><button class="btn p" id="bdSale">➕ Shitje</button><button class="btn p" id="bdExp">➖ Shpenzim</button><button class="btn g" id="bdInv">🧾 Faturë</button></div>
+      <div class="smBtns" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px"><button class="btn g" id="bdPay">👷 Pagat</button><button class="btn g" id="bdCash">💵 Arka</button><button class="btn g" id="bdRep">📄 Raporti</button></div>
     </section>
     <section class="card bzOnly" id="plCard" style="grid-column:1/-1" hidden>
       <h2>📈 Fitimi dhe humbja</h2><p class="sub">Të hyrat − blerjet − pagat − tatimet − shpenzimet e tjera = fitimi neto i muajit.</p>
@@ -431,7 +416,7 @@ body.dzOn #syncCard{display:none!important}
       <div id="plBox"></div>
     </section>
     <section class="card bzOnly" id="bzAtk" style="grid-column:1/-1" hidden>
-      <h2>🏛️ Afatet në ATK</h2><p class="sub">Afatet e ardhshme për deklarim dhe pagesë.</p>
+      <h2>🏛️ Tatimet dhe afatet në ATK</h2><p class="sub">Afatet e ardhshme për deklarim dhe pagesë.</p>
       <div id="atkBox"></div>
       <h3 style="margin:16px 0 4px">🧮 Kësti tremujor – biznes i vogël</h3>
       <p class="note" style="margin-top:0">Për biznese me të hyra vjetore bruto deri 30.000 € që nuk janë në TVSH.</p>
@@ -439,6 +424,27 @@ body.dzOn #syncCard{display:none!important}
       <div class="uin"><div><label for="qtR">Veprimtaria</label><select class="fld" id="qtR"><option value="3">3% – tregti, transport, bujqësi</option><option value="9">9% – shërbime, zanate, profesione</option><option value="10">10% – qira</option></select></div><div><label for="qtG">Të hyrat bruto të tremujorit (€)</label><input class="fld" id="qtG" inputmode="decimal"></div></div>
       <div id="qtOut"></div>
       <p class="note">Afatet e përgjithshme sipas ATK-së. Kontrollo gjithmonë në edeklarimi.atk-ks.org ose me kontabilistin – mund të ndryshojnë dhe kur afati bie në ditë pushimi kalon në ditën e parë të punës.</p>
+    </section>
+    <section class="card bzOnly" id="bzEmp" style="grid-column:1/-1" hidden>
+      <h2>👷 Punëtorët dhe pagat</h2><p class="sub">Punëtorët, pagat e muajit, orët shtesë dhe pushimet – për secilin veç e veç.</p>
+      <div class="seg" id="emT"><button data-em="list" class="on">Lista</button><button data-em="pay">Pagat</button><button data-em="lv">Pushimet</button></div>
+      <div id="emBox" style="margin-top:8px"></div>
+      <p class="note">Të dhënat e punëtorëve (edhe numri personal dhe IBAN-i) ruhen vetëm në këtë telefon dhe në kopjen rezervë që e bën ti. Mbaje telefonin me kod dhe kopjen rezervë në vend të sigurt. Në listë shfaqen vetëm 4 shifrat e fundit.</p>
+    </section>
+    <section class="card bzOnly" id="bzHR" style="grid-column:1/-1" hidden>
+      <h2>👥 HR – pagat dhe orët</h2><p class="sub">Sa i kushton biznesit një punëtor, orët shtesë dhe pushimi vjetor.</p>
+      <div class="seg" id="hrT"><button data-hr="pay" class="on">Paga</button><button data-hr="ot">Orët shtesë</button><button data-hr="lv">Pushimi</button></div>
+      <div id="hrBox" style="margin-top:8px"></div>
+    </section>
+    <section class="card bzOnly" id="bzReg" style="grid-column:1/-1" hidden>
+      <h2>💵 Arka dhe stoku</h2><p class="sub">Arka e ditës dhe stoku. Faturat janë te faqja «Faturat».</p>
+      <div class="seg" id="rgT"><button data-rg="cash" class="on">Arka</button><button data-rg="inv" class="famOnly">Faturat</button><button data-rg="stk">Stoku</button></div>
+      <div id="rgBox" style="margin-top:8px"></div>
+    </section>
+    <section class="card bzOnly" id="bzCalc" style="grid-column:1/-1" hidden>
+      <h2>💼 Kalkulime për biznes</h2><p class="sub">TVSH, marzha, pika e barazimit dhe amortizimi.</p>
+      <div class="seg" id="bzT"><button data-bz="vat" class="on">TVSH</button><button data-bz="mar">Marzha</button><button data-bz="be">Barazimi</button><button data-bz="dep">Amortizimi</button></div>
+      <div id="bzBox" style="margin-top:8px"></div>
     </section>
     <section class="card famOnly" id="myPayCard" style="grid-column:1/-1">
       <h2>👷 Paga ime dhe orët shtesë</h2><p class="sub">Shëno orët shtesë çdo ditë dhe fletëpagesën – aplikacioni kontrollon a të është paguar saktë.</p>
@@ -455,7 +461,7 @@ body.dzOn #syncCard{display:none!important}
       <div id="mpHist"></div>
       <p class="note">Llogaritja: Trusti 5% dhe tatimi në pagë sipas shkallëve; orët shtesë me pagën për orë (bruto ÷ 173,33) +30% ose +50%. Informative – kontrollo me punëdhënësin.</p>
     </section>
-    <section class="card" id="k_kalkulatori_i_pages" style="grid-column:1/-1">
+    <section class="famOnly card" id="k_kalkulatori_i_pages" style="grid-column:1/-1">
       <h2>Kalkulatori i pagës</h2><p class="sub">Trusti 5% + 5% dhe tatimi në paga: 0% deri 250 €, 8% për 250–450 €, 10% mbi 450 € (në muaj).</p>
       <div class="seg" id="sMode"><button data-sm="g" class="on">Bruto → Neto</button><button data-sm="n">Neto → Bruto</button></div>
       <div class="lf"><label for="sAmt" id="sAmtL">Paga bruto (€ në muaj)</label><input class="fld" id="sAmt" inputmode="decimal" placeholder="p.sh. 800">
@@ -463,7 +469,7 @@ body.dzOn #syncCard{display:none!important}
       <div class="lres" style="margin-top:12px"><div class="lab" id="sLab">Paga neto (në dorë)</div><div class="big" id="sNet">–</div><div id="sRows" style="margin-top:8px"></div>
         <button class="btn" id="sUse">Shtoje si pagë mujore te buxheti</button></div>
     </section>
-    <section class="card" style="grid-column:1/-1" id="trustCard">
+    <section class="famOnly card" style="grid-column:1/-1" id="trustCard">
       <h2>👴 Trusti – sa do të kesh në pension</h2><p class="sub">Mjafton mosha jote. Paga merret vetë nga «Çdo muaj» te Buxheti.</p>
       <div class="loan"><div class="lf">
         <div class="uin"><div><label for="tAge">Mosha jote</label><input class="fld" id="tAge" inputmode="numeric" placeholder="p.sh. 35"></div><div><label for="tG">Paga bruto (€/muaj)</label><input class="fld" id="tG" inputmode="decimal" placeholder="p.sh. 800"></div></div>
@@ -510,7 +516,7 @@ body.dzOn #syncCard{display:none!important}
       <details class="am"><summary>Përmbledhje sipas viteve</summary><div class="scroll"><table class="amt2" id="lTab"></table></div></details>
       <p class="note">Llogaritja është për këste të barabarta (si zakonisht në banka). Shuma e saktë mund të ndryshojë pak sipas bankës.</p>
     </section>
-    <section class="card" style="grid-column:1/-1" id="depCard">
+    <section class="famOnly card" style="grid-column:1/-1" id="depCard">
       <h2>🏦 Kalkulatori i depozitës / kursimit</h2><p class="sub">Sa fiton nëse i lë paret në bankë me interes, ose kursen çdo muaj.</p>
       <div class="loan">
         <div class="lf">
@@ -547,7 +553,7 @@ body.dzOn #syncCard{display:none!important}
       <h2 id="dnh">Pamja e muajit</h2><p class="sub">Si u ndanë shpenzimet</p>
       <div class="dn"><svg viewBox="0 0 150 150" id="donut" role="img" aria-label="Shpenzimet sipas kategorive"></svg><div class="leg" id="leg"></div></div>
     </section>
-    <section class="card" id="infCard" style="grid-column:1/-1">
+    <section class="famOnly card" id="infCard" style="grid-column:1/-1">
       <h2>📈 Inflacioni im</h2><p class="sub">Si kanë ndryshuar çmimet e artikujve nga Lista e pazarit dhe të karburantit, si dhe shpenzimet sipas muajve.</p>
       <div id="infBox"></div>
       <p class="note">Ky nuk është inflacioni zyrtar – tregon si kanë ndryshuar shpenzimet e tua (çmimet + sa blen).</p>
@@ -590,7 +596,7 @@ body.dzOn #syncCard{display:none!important}
       <div class="uin"><div><label for="smT">Deri</label><input class="fld" id="smT" type="date"></div><div style="display:flex;align-items:flex-end"><button class="btn p" id="smSave" style="width:100%">💾 Ruaj</button></div></div>
       <div id="smOut"></div>
     </section>
-    <section class="card" id="acCard" style="grid-column:1/-1"><h2>🏅 Arritjet</h2><p class="sub">Fitohen vetë sa më rregullisht që e mban buxhetin.</p><div id="acBox"></div></section>
+    <section class="famOnly card" id="acCard" style="grid-column:1/-1"><h2>🏅 Arritjet</h2><p class="sub">Fitohen vetë sa më rregullisht që e mban buxhetin.</p><div id="acBox"></div></section>
     <section class="card famOnly" id="myLvCard" style="grid-column:1/-1">
       <h2>🏖️ Pushimi im në punë</h2><p class="sub">Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.</p>
       <div class="uin"><div><label for="mlY">Vite përvojë pune</label><input class="fld" id="mlY" inputmode="decimal" placeholder="0"></div><div><label for="mlE">Ditë pushim vjetor që të takojnë</label><input class="fld" id="mlE" inputmode="numeric"></div></div>
@@ -1291,7 +1297,7 @@ function migrate(){txFix(S);if((S.v||1)>=3)return;if((S.v||1)>=2){if(S.rem)delet
   if(S.car&&S.car.ins===180&&S.car.svc===250&&S.car.km===1200)Object.assign(S.car,{km:"",ins:"",reg:"",svc:"",tyre:"",park:"",wash:""});
   if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
 migrate();
-function persist(){try{txFix(S)}catch(e){}try{if(typeof dzTag==="function")dzTag()}catch(e){}try{if(typeof phFuel==="function")phFuel()}catch(e){}try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
+function persist(){try{txFix(S)}catch(e){}try{if(typeof bdRender==="function"&&tab==="K")setTimeout(bdRender,0)}catch(e){}try{if(typeof dzTag==="function")dzTag()}catch(e){}try{if(typeof phFuel==="function")phFuel()}catch(e){}try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
   if(typeof gdAutoKick==="function")gdAutoKick();
   if(typeof dzKick==="function")dzKick();
   if(typeof ntSync==="function"){clearTimeout(window.__ntT);window.__ntT=setTimeout(()=>{ntSync()},800)}
@@ -2279,7 +2285,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=74";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=75";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2870,7 +2876,7 @@ $("vcSeg").addEventListener("click",e=>{const b=e.target.closest("[data-vc]");if
 vcShow((()=>{try{return localStorage.getItem("bx_vc")}catch(e){}})()||"k_sa_litra_harxhon");
 /* Biznesi: emri i tabit dhe karta e punës */
 function bzTabLabel(){const biz=(S.prof||"fam")==="biz",b=document.querySelector('nav.tabs [data-tab="K"]');if(b){const t=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t)t.textContent=biz?"Biznesi":"Paga"}
-  const h=$("tbarK");if(h){h.querySelector("h1").innerHTML=biz?"Biznesi <span>dhe pagat</span>":"Paga, kredia, <span>kursimet</span>";h.querySelector("p").textContent=biz?"TVSH, HR, arka, faturat, afatet e ATK-së, pagat dhe kredia.":"Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë."}
+  const h=$("tbarK");if(h){h.querySelector("h1").innerHTML=biz?TR("Biznesi")+" <span>"+TR("im")+"</span>":"Paga, kredia, <span>kursimet</span>";h.querySelector("p").textContent=biz?TR("Paneli, fitimi, tatimet në ATK, punëtorët, arka dhe stoku."):"Paga bruto ↔ neto, Trusti, depozita në bankë dhe kësti i kredisë."}
   UITN.K=biz?"Biznesi":"Paga";
   try{if(biz&&!localStorage.getItem("bx_pwb")){const u=uiGet();u.h=u.h||[];if(!u.h.includes("pwCard"))u.h.push("pwCard");localStorage.setItem("bx_ui",JSON.stringify(u));localStorage.setItem("bx_pwb","1");uiApply()}if(!biz&&localStorage.getItem("bx_pwb")){const u=uiGet();u.h=(u.h||[]).filter(x=>x!=="pwCard");localStorage.setItem("bx_ui",JSON.stringify(u));localStorage.removeItem("bx_pwb");uiApply()}}catch(e){}}
 /* ===== Regjistri i punëtorëve (HR) ===== */
@@ -3329,7 +3335,28 @@ setTimeout(()=>{try{lkRender();if(lkCfg())lkShow()}catch(e){}},0);
 $("ivqOut").onclick=()=>{ivSub="out";rgRender();setTimeout(()=>{const f=$("iC");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});f.focus()}},50)};
 $("ivqIn").onclick=()=>{ivSub="in";rgRender();setTimeout(()=>{const f=$("bS");if(f){f.scrollIntoView({behavior:"smooth",block:"center"});f.focus()}},50)};
 $("ivqDoc").onclick=()=>docOpen();
-let tab="B";function showTab(t){let navT=t;try{if(t==="F"&&rgBiz())rgRender()}catch(e){}try{if(t==="K")plRender()}catch(e){}try{if(t==="P"){splRender();smRender()}}catch(e){}try{if(t==="K")mpRender()}catch(e){}try{if(t==="B")clShow()}catch(e){}try{if(t==="P")acRender();if(t==="A")yrRender()}catch(e){}setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
+
+/* Paneli i biznesit */
+function bdNext(){const y=today.getFullYear(),m=today.getMonth(),T=new Date(y,m,today.getDate()),L=[];for(let k=0;k<2;k++){L.push([new Date(y,m+k,15),"Tatimi në paga dhe Trusti"]);L.push([new Date(y,m+k,20),"TVSH (për të regjistruarit)"])}[3,6,9,12].forEach(q=>L.push([new Date(y,q,15),"Kësti tremujor (biznes i vogël)"]));return L.filter(x=>x[0]>=T).sort((a,b)=>a[0]-b[0])[0]}
+function bdRender(){if(!$("bdBox")||(S.prof||"fam")!=="biz")return;const mon=ds(today).slice(0,7),T=S.tx.filter(t=>t.d.startsWith(mon)),inc=T.filter(t=>t.type==="in").reduce((q,t)=>q+t.amt,0),out=T.filter(t=>t.type!=="in"&&t.cat!=="kursim").reduce((q,t)=>q+t.amt,0),
+  today0=ds(today),sToday=S.tx.filter(t=>t.d===today0&&t.type==="in").reduce((q,t)=>q+t.amt,0),R=S.reg||{},ui=(R.inv||[]).filter(x=>!x.p),ub=(R.inb||[]).filter(x=>!x.p),od=ui.filter(x=>x.due&&x.due<today0),
+  E=(S.emp||[]),paid=(S.empPaid||{})[mon],pn=E.reduce((q,e)=>{try{return q+emPay(e,mon).net}catch(x){return q}},0),nx=bdNext(),dn=nx?Math.round((nx[0]-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5):0;
+  $("bdSub").textContent=TR("Gjendja e")+" "+MONTHS[today.getMonth()].toLowerCase()+" "+today.getFullYear();
+  $("bdBox").innerHTML=bzS([["Shitjet",e2(inc)],["Shpenzimet",e2(out)],[inc-out>=0?"Fitimi":"Humbja",`<span style="color:${inc-out>=0?"var(--ok)":"var(--red)"}">${e2(Math.abs(inc-out))}</span>`]])+
+   `<div class="phL" style="margin-top:8px">
+    <div class="phR"><div class="phN"><b>💶 ${TR("Shitjet sot")}</b></div><div class="phV"><b>${e2(sToday)}</b></div></div>
+    <div class="phR" data-bdgo="dbt"><div class="phN"><b>📥 ${TR("Për t'u arkëtuar")}</b><small class="note">${ui.length} ${TR("fatura")}${od.length?` · <span style="color:var(--red)">${od.length} ${TR("me vonesë")}</span>`:""}</small></div><div class="phV"><b>${e2(ui.reduce((q,x)=>q+x.a,0))}</b></div></div>
+    <div class="phR" data-bdgo="in"><div class="phN"><b>📤 ${TR("Për t'u paguar")}</b><small class="note">${ub.length} ${TR("fatura hyrëse")}</small></div><div class="phV"><b>${e2(ub.reduce((q,x)=>q+x.a,0))}</b></div></div>
+    ${E.length?`<div class="phR"><div class="phN"><b>👷 ${TR("Pagat e muajit")}</b><small class="note">${E.length} ${TR("punëtorë")}</small></div><div class="phV"><b style="color:${paid?"var(--ok)":"inherit"}">${paid?"✔ "+TR("paguar"):e2(pn)}</b></div></div>`:""}
+    ${nx?`<div class="phR"><div class="phN"><b>🏛️ ${TR(nx[1])}</b><small class="note">${nx[0].toLocaleDateString("de-DE")}</small></div><div class="phV"><b style="color:${dn<=3?"var(--red)":"inherit"}">${dn===0?TR("sot"):TR("edhe")+" "+dn+" "+TR("ditë")}</b></div></div>`:""}
+   </div>`}
+$("bdSale").onclick=()=>{$("add").click();setTimeout(()=>$("tInc").click(),30)};$("bdExp").onclick=()=>{$("add").click();setTimeout(()=>$("tExp").click(),30)};
+$("bdInv").onclick=()=>showTab("F");$("bdRep").onclick=()=>{showTab("A");setTimeout(()=>{const r=$("repCard");if(r)r.scrollIntoView({behavior:"smooth",block:"start"})},150)};
+const bdOpen=(id,fn)=>{const c=$(id);if(!c)return;c.classList.remove("cc");if(fn)try{fn()}catch(e){}setTimeout(()=>c.scrollIntoView({behavior:"smooth",block:"start"}),60)};
+$("bdPay").onclick=()=>bdOpen("bzEmp",()=>{const b=document.querySelector('[data-em="pay"]');if(b)b.click()});$("bdCash").onclick=()=>bdOpen("bzReg",()=>{const b=document.querySelector('#rgT [data-rg="cash"]');if(b)b.click()});
+$("bdBox").addEventListener("click",e=>{const r=e.target.closest("[data-bdgo]");if(!r)return;showTab("F");setTimeout(()=>{ivSub=r.dataset.bdgo;rgRender()},50)});
+setTimeout(()=>{try{bdRender();if((S.prof||"fam")==="biz"&&!/[?&](shto|kartat)=/.test(location.search))showTab("K")}catch(e){}},0);
+let tab="B";function showTab(t){let navT=t;try{if(t==="K")bdRender()}catch(e){}try{if(t==="F"&&rgBiz())rgRender()}catch(e){}try{if(t==="K")plRender()}catch(e){}try{if(t==="P"){splRender();smRender()}}catch(e){}try{if(t==="K")mpRender()}catch(e){}try{if(t==="B")clShow()}catch(e){}try{if(t==="P")acRender();if(t==="A")yrRender()}catch(e){}setTimeout(()=>{try{tipShow(t==="N"?"I":t)}catch(e){}},500);if(t==="N"){t="I";setTimeout(()=>ivShow("M"),0)}document.documentElement.classList.toggle("tabB",t==="B");if(tab!==t&&(CALCF[tab]||tab==="I"))calcClear(tab);tab=t;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===navT));
   $("pgB").hidden=$("pgB2").hidden=$("pgBm").hidden=t!=="B";$("add").hidden=t!=="B";$("pgK").hidden=$("tbarK").hidden=t!=="K";$("pgA").hidden=$("tbarA").hidden=t!=="A";$("pgI").hidden=$("tbarI").hidden=t!=="I";$("pgF").hidden=$("tbarF").hidden=t!=="F";$("pgV").hidden=$("tbarV").hidden=t!=="V";$("pgP").hidden=$("tbarP").hidden=t!=="P";
   try{localStorage.setItem("bx_tab",t)}catch(e){}window.scrollTo(0,0)}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="I"&&typeof ivShow==="function"&&ivCur==="M"&&!document.querySelector('nav.tabs [data-tab="N"]').classList.contains("uHide"))ivShow("P");showTab(b.dataset.tab)});
@@ -3350,7 +3377,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612052006";
+<script>const APP_VER="202612052010";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
