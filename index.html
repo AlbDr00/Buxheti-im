@@ -357,7 +357,7 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <button class="btn p" id="wlAdd" style="width:100%;margin-top:8px">+ Shto kartë</button>
       <p class="sub" style="margin:16px 0 4px;font-weight:800;color:var(--ink)">🔐 Kartelat bankare (debit / kredit)</p>
       <div id="vBox"></div>
-      <p class="note">Të koduara me AES-256 dhe fjalëkalimin tënd, vetëm në këtë telefon. Mbyllen vetë pas 1 minute ose kur del nga aplikacioni. CVV-ja ruhet e koduar dhe shfaqet vetëm kur e prek, për 10 sekonda.</p>
+      <p class="note">Të koduara me AES-256, vetëm në këtë telefon; hapen me PIN ose Face ID / gjurmë gishti. Mbyllen vetë pas 1 minute ose kur del nga aplikacioni. CVV-ja ruhet e koduar dhe shfaqet vetëm kur e prek, për 10 sekonda.</p>
       <p class="note">Kartat e besnikërisë ruhen vetëm në telefon. Mos ruaj kurrë PIN-in e kartelës askund.</p>
     </section>
 </div>
@@ -923,8 +923,8 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
 </div></div>
 <div class="sheet" id="sh-vpw" role="dialog" aria-modal="true" aria-labelledby="vpT"><div class="pane">
   <h2 id="vpT">Fjalëkalimi</h2>
-  <div class="lf"><label for="vp1">Fjalëkalimi i kasafortës</label><input class="fld" id="vp1" type="password" autocomplete="off"></div>
-  <div class="lf" id="vp2W"><label for="vp2">Përsërite fjalëkalimin</label><input class="fld" id="vp2" type="password" autocomplete="off"><p class="note">Të paktën 8 shenja. Nëse e harron, kartelat s'mund të rikthehen.</p></div>
+  <div class="lf"><label for="vp1">PIN (6 shifra)</label><input class="fld" id="vp1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" style="font-size:24px;letter-spacing:8px;text-align:center"></div>
+  <div class="lf" id="vp2W"><label for="vp2">Përsërite PIN-in</label><input class="fld" id="vp2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" style="font-size:24px;letter-spacing:8px;text-align:center"><p class="note">Nëse e harron PIN-in dhe s'ke Face ID/gisht, kartelat s'mund të rikthehen.</p></div>
   <p class="note" id="vpErr" style="color:var(--red);font-weight:800"></p>
   <div class="row"><button class="btn g" id="vpCancel">Anulo</button><button class="btn p" id="vpOk">Vazhdo</button></div>
 </div></div>
@@ -2089,7 +2089,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=46";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=47";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2601,36 +2601,64 @@ $("mlBox").addEventListener("click",e=>{const b=e.target.closest("[data-mlx]");i
 /* Mbaj gishtin mbi menynë → rregullo menynë */
 (function(){const nav=document.querySelector("nav.tabs");let tm=0;const go=()=>{showTab("I");ivShow("S");const d=$("uiTabs").closest("details");if(d)d.open=true;setTimeout(()=>d&&d.scrollIntoView({behavior:"smooth",block:"center"}),150);toast("Rregullo menynë: lëviz me ↑ ↓ ose hiq shenjën")};
   nav.addEventListener("touchstart",()=>{tm=setTimeout(go,650)},{passive:true});["touchend","touchmove","touchcancel"].forEach(ev=>nav.addEventListener(ev,()=>clearTimeout(tm),{passive:true}));nav.addEventListener("contextmenu",e=>{e.preventDefault();go()})})();
-/* ===== Kasaforta e kartelave bankare (e koduar me fjalëkalim) ===== */
-let vKey=null,vData=null,vTimer=0;const VIT=600000;
-const b64e=u=>btoa(String.fromCharCode(...u)),b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+/* ===== Kasaforta v2: çelës i rastit (DEK) i mbështjellë me PIN dhe/ose Face ID/gisht (WebAuthn PRF) ===== */
+let vKey=null,vData=null,vTimer=0,vFails=0,vBlockUntil=0;const VIT=600000;
+const b64e=u=>btoa(String.fromCharCode(...new Uint8Array(u))),b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function vDerive(pw,salt){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:VIT,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
-async function vSeal(){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},vKey,new TextEncoder().encode(JSON.stringify(vData))));S.vault.iv=b64e(iv);S.vault.ct=b64e(ct);S.vault.meta=vData.map(c=>({id:c.id,l:c.l,b:cBrand(c.num),f:c.num.slice(-4),col:c.col}));persist()}
-async function vOpen(pw){const V=S.vault;const k=await vDerive(pw,b64d(V.salt));const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(V.iv)},k,b64d(V.ct));vKey=k;vData=JSON.parse(new TextDecoder().decode(pt));vArm()}
-function vLock(){vKey=null;vData=null;clearTimeout(vTimer);vRender();if($("sh-bc").classList.contains("on"))closeAll()}
+async function aesKey(raw,use){return crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,use||["encrypt","decrypt"])}
+async function wrap(dekRaw,k){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64e(iv),ct:b64e(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,dekRaw))}}
+async function unwrap(w,k){return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(w.iv)},k,b64d(w.ct)))}
+let vDekRaw=null;
+async function vSeal(){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},vKey,new TextEncoder().encode(JSON.stringify(vData)));S.vault.iv=b64e(iv);S.vault.ct=b64e(ct);S.vault.meta=vData.map(c=>({id:c.id,l:c.l,b:cBrand(c.num),f:c.num.slice(-4),col:c.col}));persist()}
+async function vOpenDek(raw){const k=await aesKey(raw);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(S.vault.iv)},k,b64d(S.vault.ct));vKey=k;vDekRaw=raw;vData=JSON.parse(new TextDecoder().decode(pt));vArm()}
+async function vOpenPin(pin){const V=S.vault;if(V.v!==2){const k=await vDerive(pin,b64d(V.salt));const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(V.iv)},k,b64d(V.ct));vData=JSON.parse(new TextDecoder().decode(pt));return"old"}
+  const raw=await unwrap(V.pin,await vDerive(pin,b64d(V.pin.salt)));await vOpenDek(raw);return"ok"}
+async function vSetPin(pin){const salt=crypto.getRandomValues(new Uint8Array(16));S.vault.pin=Object.assign({salt:b64e(salt)},await wrap(vDekRaw,await vDerive(pin,salt)))}
+/* Face ID / gisht */
+const vRp=()=>location.hostname||"localhost";
+function bioOk(){return!!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext)}
+async function bioPrf(credId,salt){const r=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:vRp(),allowCredentials:credId?[{type:"public-key",id:b64d(credId)}]:[],userVerification:"required",timeout:60000,extensions:{prf:{eval:{first:b64d(salt)}}}}});
+  const x=r.getClientExtensionResults();if(!x.prf||!x.prf.results||!x.prf.results.first)throw new Error("noprf");return{raw:new Uint8Array(x.prf.results.first),id:b64e(r.rawId)}}
+async function bioEnable(){if(!bioOk()){toast("Ky telefon/shfletues s'e mbështet Face ID/gishtin këtu");return}
+  try{const uid=crypto.getRandomValues(new Uint8Array(16)),cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Buxheti Im",id:vRp()},user:{id:uid,name:"Kasaforta",displayName:"Buxheti Im – Kasaforta"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{residentKey:"preferred",userVerification:"required",authenticatorAttachment:"platform"},timeout:60000,extensions:{prf:{}}}});
+    const cx=cred.getClientExtensionResults();if(cx.prf&&cx.prf.enabled===false)throw new Error("noprf");const salt=crypto.getRandomValues(new Uint8Array(32)),id=b64e(cred.rawId);
+    const p=await bioPrf(id,b64e(salt));S.vault.bio=Object.assign({id,salt:b64e(salt)},await wrap(vDekRaw,await aesKey(p.raw)));persist();vRender();toast("✔ Face ID / gjurma e gishtit u aktivizua")}
+  catch(e){toast(e&&e.message==="noprf"?"Ky telefon s'e mbështet ende Face ID/gishtin për kasafortë – përdor PIN-in":"Face ID/gishti nuk u aktivizua")}}
+async function vUnlockBio(){const B=S.vault.bio;try{const p=await bioPrf(B.id,B.salt);await vOpenDek(await unwrap(B,await aesKey(p.raw)));vFails=0;vRender();toast("🔓 E hapur – mbyllet vetë pas 1 minute");return true}catch(e){toast("Face ID/gishti s'e hapi – provo me PIN");return false}}
+function vLock(){vKey=null;vData=null;vDekRaw=null;clearTimeout(vTimer);vRender();if($("sh-bc").classList.contains("on"))closeAll()}
 function vArm(){clearTimeout(vTimer);vTimer=setTimeout(()=>{vLock();toast("🔒 Kasaforta u mbyll")},60000)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&vKey)vLock()});
 function cLuhn(n){let s=0,a=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
 function cBrand(n){return/^4/.test(n)?"Visa":/^(5[1-5]|2[2-7])/.test(n)?"Mastercard":/^3[47]/.test(n)?"Amex":/^(6011|65|64[4-9])/.test(n)?"Discover":/^(50|5[6-9]|6)/.test(n)?"Maestro":"Kartelë"}
 const cFmt=n=>n.replace(/(.{4})/g,"$1 ").trim();
 function vRender(){const B=$("vBox");if(!B)return;const V=S.vault;
-  if(!V){B.innerHTML=`<p class="note">Ruaj kartelat debit/kredit të koduara me fjalëkalimin tënd. Pa fjalëkalim s'i lexon askush – as aplikacioni.</p><button class="btn p" id="vNew" style="width:100%">🔐 Krijo kasafortën</button>`;return}
-  const M=V.meta||[];B.innerHTML=`<div class="wlGrid">${M.map(m=>`<button class="wlC" data-vc="${m.id}" style="background:${m.col||"#1f2429"}"><b>${esc(m.l)}</b><small>${m.b} •••• ${m.f}</small></button>`).join("")}</div>`+
-   (M.length?"":'<p class="note">Kasaforta është bosh.</p>')+`<div class="row" style="margin-top:8px">${vKey?`<button class="btn p" id="vAdd">+ Shto kartelë</button><button class="btn g" id="vLockB">🔒 Mbylle</button>`:`<button class="btn p" id="vUnl">🔓 Hape me fjalëkalim</button>`}</div>`+
-   `<div class="links"><button id="vReset">🗑 Fshi kasafortën (nëse e ke harruar fjalëkalimin)</button></div>`}
+  if(!V){B.innerHTML=`<p class="note">Ruaj kartelat debit/kredit të koduara. Hapen me PIN (6 shifra) ose me Face ID / gjurmë gishti.</p><button class="btn p" id="vNew" style="width:100%">🔐 Krijo kasafortën</button>`;return}
+  const M=V.meta||[];B.innerHTML=`<div class="wlGrid">${M.map(m=>`<button class="wlC" data-vc="${m.id}" style="background:${m.col||"#1f2429"}"><b>${esc(m.l)}</b><small>${m.b} •••• ${m.f}</small></button>`).join("")}</div>`+(M.length?"":'<p class="note">Kasaforta është bosh.</p>')+
+   `<div class="row" style="margin-top:8px">${vKey?`<button class="btn p" id="vAdd">+ Shto kartelë</button><button class="btn g" id="vLockB">🔒 Mbylle</button>`:(V.bio?`<button class="btn p" id="vBio">😊 Face ID / gisht</button><button class="btn g" id="vUnl">🔢 PIN</button>`:`<button class="btn p" id="vUnl">🔓 Hape me PIN</button>`)}</div>`+
+   (vKey&&V.v===2?`<div class="links">${V.bio?`<button id="vBioOff">Çaktivizo Face ID / gishtin</button>`:`<button id="vBioOn">😊 Aktivizo Face ID / gishtin</button>`}<button id="vPinCh">🔢 Ndrysho PIN-in</button></div>`:"")+
+   `<div class="links"><button id="vReset">🗑 Fshi kasafortën (nëse e ke harruar PIN-in)</button></div>`}
 function vAskPw(title,confirm2){return new Promise(res=>{$("vpT").textContent=title;$("vp1").value="";$("vp2").value="";$("vp2W").hidden=!confirm2;$("vpErr").textContent="";open("sh-vpw");setTimeout(()=>$("vp1").focus(),300);
-  $("vpOk").onclick=()=>{const a=$("vp1").value,b=$("vp2").value;if(confirm2){if(a.length<8){$("vpErr").textContent="Të paktën 8 shenja";return}if(a!==b){$("vpErr").textContent="Fjalëkalimet s'përputhen";return}}if(!a)return;closeAll();res(a)};$("vpCancel").onclick=()=>{closeAll();res(null)}})}
-async function vUnlockFlow(){const pw=await vAskPw("Hape kasafortën",false);if(!pw)return false;toast("Po hapet…");try{await vOpen(pw);vRender();toast("🔓 E hapur – mbyllet vetë pas 1 minute");return true}catch(e){toast("Fjalëkalim i gabuar");return false}}
+  $("vpOk").onclick=()=>{const a=$("vp1").value,b=$("vp2").value;if(confirm2){if(!/^\d{6}$/.test(a)){$("vpErr").textContent="PIN-i duhet të ketë 6 shifra";return}if(/^(\d)\1{5}$/.test(a)||"0123456789".includes(a)||"9876543210".includes(a)){$("vpErr").textContent="Shumë i lehtë – zgjidh tjetër (jo 111111 apo 123456)";return}if(a!==b){$("vpErr").textContent="PIN-et s'përputhen";return}}if(!a)return;closeAll();res(a)};$("vpCancel").onclick=()=>{closeAll();res(null)}})}
+async function vUnlockFlow(){if(Date.now()<vBlockUntil){toast(`Shumë tentime – prit ${Math.ceil((vBlockUntil-Date.now())/1000)} sekonda`);return false}
+  const pin=await vAskPw("Shkruaj PIN-in e kasafortës",false);if(!pin)return false;toast("Po hapet…");
+  try{const r=await vOpenPin(pin);vFails=0;if(r==="old"){const np=await vAskPw("Zgjidh PIN-in e ri (6 shifra)",true);if(!np){vData=null;return false}const dek=crypto.getRandomValues(new Uint8Array(32));vDekRaw=dek;vKey=await aesKey(dek);S.vault={v:2,iv:"",ct:"",meta:[]};await vSetPin(np);await vSeal();vArm();toast("✔ Kasaforta kaloi në PIN")}
+    vRender();toast("🔓 E hapur – mbyllet vetë pas 1 minute");return true}
+  catch(e){vFails++;if(vFails>=5){vBlockUntil=Date.now()+60000*Math.pow(2,vFails-5);toast("PIN i gabuar – kasaforta bllokohet përkohësisht")}else toast(`PIN i gabuar (${vFails}/5)`);return false}}
+async function vNeedOpen(){if(vKey)return true;if(S.vault&&S.vault.bio){const ok=await vUnlockBio();if(ok)return true}return vUnlockFlow()}
 function vShow(id){const c=(vData||[]).find(x=>x.id===id);if(!c)return;vArm();$("bcT").textContent=c.l;$("bcNum").textContent=cFmt(c.num);$("bcExp").textContent=c.exp||"–";$("bcHol").textContent=c.h||"–";$("bcBr").textContent=cBrand(c.num);$("bcCv").textContent=c.cvv?"•••":"–";$("bcCvv").dataset.id=id;$("bcEdit").dataset.id=id;open("sh-bc")}
 $("bcCvv").onclick=()=>{vArm();const c=(vData||[]).find(x=>x.id===$("bcCvv").dataset.id);if(!c||!c.cvv)return;const el=$("bcCv");el.textContent=el.textContent==="•••"?c.cvv:"•••";if(el.textContent!=="•••")setTimeout(()=>{if($("bcCv"))$("bcCv").textContent="•••"},10000)};
 function vForm(c){vArm();$("bfL").value=c?c.l:"";$("bfN").value=c?cFmt(c.num):"";$("bfE").value=c?c.exp||"":"";$("bfH").value=c?c.h||"":"";$("bfC").value=c?c.cvv||"":"";$("bfDel").hidden=!c;$("bfSave").dataset.id=c?c.id:"";$("bfCol").innerHTML=WCOL.map(x=>`<button data-col="${x}" class="uiDot${((c&&c.col)||"#1f2429")===x?" on":""}" style="background:${x}" aria-label="Ngjyra"></button>`).join("");open("sh-bf")}
 $("vBox").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.id==="vNew"){const pw=await vAskPw("Krijo fjalëkalimin e kasafortës",true);if(!pw)return;toast("Po krijohet…");const salt=crypto.getRandomValues(new Uint8Array(16));vKey=await vDerive(pw,salt);vData=[];S.vault={salt:b64e(salt),iv:"",ct:"",meta:[]};await vSeal();vArm();vRender();toast("🔐 Kasaforta u krijua");return}
+  if(b.id==="vNew"){const pin=await vAskPw("Zgjidh PIN-in e kasafortës (6 shifra)",true);if(!pin)return;toast("Po krijohet…");const dek=crypto.getRandomValues(new Uint8Array(32));vDekRaw=dek;vKey=await aesKey(dek);vData=[];S.vault={v:2,iv:"",ct:"",meta:[]};await vSetPin(pin);await vSeal();vArm();vRender();toast("🔐 Kasaforta u krijua");if(bioOk()&&confirm("Të hapet edhe me Face ID / gjurmë gishti?"))bioEnable();return}
   if(b.id==="vUnl"){await vUnlockFlow();return}
+  if(b.id==="vBio"){await vUnlockBio();return}
+  if(b.id==="vBioOn"){bioEnable();return}
+  if(b.id==="vBioOff"){delete S.vault.bio;persist();vRender();toast("Face ID / gishti u çaktivizua");return}
+  if(b.id==="vPinCh"){const np=await vAskPw("PIN-i i ri (6 shifra)",true);if(!np)return;await vSetPin(np);persist();toast("✔ PIN-i u ndryshua");return}
   if(b.id==="vLockB"){vLock();return}
   if(b.id==="vAdd"){vForm(null);return}
-  if(b.id==="vReset"){if(!confirm("Fshihen të gjitha kartelat bankare nga kasaforta. Vazhdo?"))return;delete S.vault;vKey=null;vData=null;persist();vRender();toast("Kasaforta u fshi");return}
-  if(b.dataset.vc){if(!vKey&&!(await vUnlockFlow()))return;vShow(b.dataset.vc)}});
+  if(b.id==="vReset"){if(!confirm("Fshihen të gjitha kartelat bankare nga kasaforta. Vazhdo?"))return;delete S.vault;vLock();persist();vRender();toast("Kasaforta u fshi");return}
+  if(b.dataset.vc){if(!(await vNeedOpen()))return;vShow(b.dataset.vc)}});
 $("bfCol").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;e.preventDefault();$("bfCol").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
 $("bfN").addEventListener("input",()=>{const d=$("bfN").value.replace(/\D/g,"").slice(0,19);$("bfN").value=cFmt(d);$("bfBr").textContent=d.length>=2?cBrand(d):""});
 $("bfE").addEventListener("input",()=>{let d=$("bfE").value.replace(/\D/g,"").slice(0,4);if(d.length>2)d=d.slice(0,2)+"/"+d.slice(2);$("bfE").value=d});
@@ -2661,7 +2689,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051007";
+<script>const APP_VER="202612051011";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
