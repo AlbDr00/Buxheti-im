@@ -1,5 +1,12 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["CVV (3–4 shifra prapa)", "CVV (3–4 digits on the back)", "CVV (3–4 chiffres au dos)", "CVV (3–4 Ziffern hinten)"],
+["CVV · prek", "CVV · tap", "CVV · touchez", "CVV · tippen"],
+["📋 Numri", "📋 Number", "📋 Numéro", "📋 Nummer"],
+["📋 Skadimi", "📋 Expiry", "📋 Expiration", "📋 Ablauf"],
+["📋 CVV", "📋 CVV", "📋 CVV", "📋 CVV"],
+["CVV ka 3 ose 4 shifra", "CVV has 3 or 4 digits", "Le CVV a 3 ou 4 chiffres", "CVV hat 3 oder 4 Ziffern"],
+["Të koduara me AES-256 dhe fjalëkalimin tënd, vetëm në këtë telefon. Mbyllen vetë pas 1 minute ose kur del nga aplikacioni. CVV-ja ruhet e koduar dhe shfaqet vetëm kur e prek, për 10 sekonda.", "Encrypted with AES-256 and your password, only on this phone. They lock after 1 minute or when you leave the app. The CVV is stored encrypted and shown only when tapped, for 10 seconds.", "Chiffrées (AES-256) avec votre mot de passe, uniquement sur ce téléphone. Verrouillage après 1 minute. Le CVV est chiffré et visible 10 secondes au toucher.", "Mit AES-256 und deinem Passwort verschlüsselt, nur auf diesem Handy. Sperre nach 1 Minute. Der CVV ist verschlüsselt und wird nur 10 Sekunden nach Antippen angezeigt."],
 ["🔐 Kartelat bankare (debit / kredit)", "🔐 Bank cards (debit / credit)", "🔐 Cartes bancaires (débit / crédit)", "🔐 Bankkarten (Debit / Kredit)"],
 ["Ruaj kartelat debit/kredit të koduara me fjalëkalimin tënd. Pa fjalëkalim s'i lexon askush – as aplikacioni.", "Store debit/credit cards encrypted with your password. Without it nobody can read them – not even the app.", "Stockez vos cartes chiffrées avec votre mot de passe. Sans lui, personne ne peut les lire.", "Karten mit deinem Passwort verschlüsselt speichern. Ohne Passwort kann sie niemand lesen."],
 ["🔐 Krijo kasafortën", "🔐 Create the vault", "🔐 Créer le coffre", "🔐 Tresor erstellen"],
