@@ -411,31 +411,6 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
         <div class="lrow"><span>Fitimi që të shton Trusti</span><b id="tI">–</b></div></div></div>
       <p class="note">Çdo muaj shkon në Trust 10% e pagës bruto: 5% nga ti dhe 5% nga punëdhënësi. Për fitimin e Trustit merret 3% në vit, që është afërsisht mesatarja që nga viti 2002: një aksion i Trustit është rritur nga 1 € në rreth 1,99 €. Vitet e fundit kanë qenë më të mira, rreth +9% në vit. Ky është vetëm vlerësim, jo premtim.</p>
     </section>
-    <section class="card" style="grid-column:1/-1" id="depCard">
-      <h2>🏦 Kalkulatori i depozitës / kursimit</h2><p class="sub">Sa fiton nëse i lë paret në bankë me interes, ose kursen çdo muaj.</p>
-      <div class="loan">
-        <div class="lf">
-          <label for="pP">Shuma fillestare (€)</label><input class="fld" id="pP" inputmode="decimal" placeholder="p.sh. 5000">
-          <label for="pM">Shtesa çdo muaj (€) <small>– opsionale</small></label><input class="fld" id="pM" inputmode="decimal" placeholder="0">
-          <label for="pR">Norma e interesit vjetore (%)</label><input class="fld" id="pR" inputmode="decimal" placeholder="p.sh. 3,5">
-          <label for="pN">Afati (muaj)</label><input class="fld" id="pN" inputmode="numeric" placeholder="p.sh. 24">
-          <div class="lchips" id="pNc"></div>
-          <label for="pT">Tatimi në interes (%) <small>– kontrollo me bankën</small></label><input class="fld" id="pT" inputmode="decimal" placeholder="10">
-          <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="pC" checked style="width:22px;height:22px"> Interesi shtohet çdo muaj (kapitalizim)</label>
-        </div>
-        <div class="lres">
-          <div class="lab">Në fund do të kesh</div><div class="big" id="pTot">–</div>
-          <div class="lsplit"><i id="pbA" style="background:#7bc47f"></i><i id="pbI" style="background:var(--gold)"></i></div>
-          <div class="lrow"><span><span class="dot" style="background:#7bc47f;display:inline-block;margin-right:6px"></span>Paret e tua</span><b id="pDep">–</b></div>
-          <div class="lrow"><span><span class="dot" style="background:var(--gold);display:inline-block;margin-right:6px"></span>Interesi neto</span><b id="pInt">–</b></div>
-          <div class="lrow"><span>Interesi bruto</span><b id="pGross">–</b></div>
-          <div class="lrow"><span>Tatimi në interes</span><b id="pTax">–</b></div>
-          <div class="lrow" style="border-top:1px solid #ffffff30;margin-top:4px;padding-top:6px"><span>Fitimi mesatar në muaj</span><b id="pPerM">–</b></div>
-        </div>
-      </div>
-      <details class="am"><summary>Sipas viteve</summary><div class="scroll"><table class="amt2" id="pTab"></table></div></details>
-      <p class="note">Llogaritje e përafërt. Normat dhe tatimi ndryshojnë sipas bankës dhe llojit të depozitës.</p>
-    </section>
     <section class="card" style="grid-column:1/-1" id="loanCard">
       <h2>Kalkulatori i kredisë</h2><p class="sub">Sa del kësti mujor dhe sa paguan gjithsej me kamatë.</p>
       <div class="loan">
@@ -464,6 +439,31 @@ html.wall .stick :is(.tstrip,.tbar,.hero){-webkit-backdrop-filter:none;backdrop-
       <details class="am"><summary>Plani i pagesës muaj pas muaji</summary><div class="scroll" style="max-height:420px;overflow:auto"><table class="amt2" id="lTabM"></table></div></details>
       <details class="am"><summary>Përmbledhje sipas viteve</summary><div class="scroll"><table class="amt2" id="lTab"></table></div></details>
       <p class="note">Llogaritja është për këste të barabarta (si zakonisht në banka). Shuma e saktë mund të ndryshojë pak sipas bankës.</p>
+    </section>
+    <section class="card" style="grid-column:1/-1" id="depCard">
+      <h2>🏦 Kalkulatori i depozitës / kursimit</h2><p class="sub">Sa fiton nëse i lë paret në bankë me interes, ose kursen çdo muaj.</p>
+      <div class="loan">
+        <div class="lf">
+          <label for="pP">Shuma fillestare (€)</label><input class="fld" id="pP" inputmode="decimal" placeholder="p.sh. 5000">
+          <label for="pM">Shtesa çdo muaj (€) <small>– opsionale</small></label><input class="fld" id="pM" inputmode="decimal" placeholder="0">
+          <label for="pR">Norma e interesit vjetore (%)</label><input class="fld" id="pR" inputmode="decimal" placeholder="p.sh. 3,5">
+          <label for="pN">Afati (muaj)</label><input class="fld" id="pN" inputmode="numeric" placeholder="p.sh. 24">
+          <div class="lchips" id="pNc"></div>
+          <label for="pT">Tatimi në interes (%) <small>– kontrollo me bankën</small></label><input class="fld" id="pT" inputmode="decimal" placeholder="10">
+          <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="pC" checked style="width:22px;height:22px"> Interesi shtohet çdo muaj (kapitalizim)</label>
+        </div>
+        <div class="lres">
+          <div class="lab">Në fund do të kesh</div><div class="big" id="pTot">–</div>
+          <div class="lsplit"><i id="pbA" style="background:#7bc47f"></i><i id="pbI" style="background:var(--gold)"></i></div>
+          <div class="lrow"><span><span class="dot" style="background:#7bc47f;display:inline-block;margin-right:6px"></span>Paret e tua</span><b id="pDep">–</b></div>
+          <div class="lrow"><span><span class="dot" style="background:var(--gold);display:inline-block;margin-right:6px"></span>Interesi neto</span><b id="pInt">–</b></div>
+          <div class="lrow"><span>Interesi bruto</span><b id="pGross">–</b></div>
+          <div class="lrow"><span>Tatimi në interes</span><b id="pTax">–</b></div>
+          <div class="lrow" style="border-top:1px solid #ffffff30;margin-top:4px;padding-top:6px"><span>Fitimi mesatar në muaj</span><b id="pPerM">–</b></div>
+        </div>
+      </div>
+      <details class="am"><summary>Sipas viteve</summary><div class="scroll"><table class="amt2" id="pTab"></table></div></details>
+      <p class="note">Llogaritje e përafërt. Normat dhe tatimi ndryshojnë sipas bankës dhe llojit të depozitës.</p>
     </section>
 </div></main>
 <main id="pgA" hidden><div class="cols">
@@ -2590,7 +2590,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612050933";
+<script>const APP_VER="202612050944";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
