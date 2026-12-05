@@ -2310,7 +2310,8 @@ function dzM3(b,l,r,k){const J=JSON.stringify,jl=J(l),jr=J(r),jb=J(b);if(jl===jr
     const K=a=>new Set(a.map(x=>J(x))),bs=K(ba),ls=K(l),rs=K(r);return l.filter(x=>!(bs.has(J(x))&&!rs.has(J(x)))).concat(r.filter(x=>!ls.has(J(x))&&!bs.has(J(x))))}
   if(isO(l)&&isO(r)){const bo=isO(b)?b:{},o={};new Set([...Object.keys(l),...Object.keys(r)]).forEach(key=>{const v=dzM3(bo[key],l[key],r[key],key);if(v!==undefined)o[key]=v});return o}
   return l}
-async function dzFind(){const c=dzCfg()||{};if(c.fid){try{await gdApi(`https://www.googleapis.com/drive/v3/files/${c.fid}?fields=id,trashed`);return c.fid}catch(e){}}
+async function dzFind(){const c=dzCfg()||{};const _r=await dzFind0(c);if(_r&&_r!==c.fid)dzSet(Object.assign(dzCfg()||{},{fid:_r}));return _r}
+async function dzFind0(c){if(c.fid){try{await gdApi(`https://www.googleapis.com/drive/v3/files/${c.fid}?fields=id,trashed`);return c.fid}catch(e){}}
   const q=encodeURIComponent(`name='${SY_FILE}' and trashed=false`);const j=await(await gdApi(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id)&orderBy=modifiedTime desc`)).json();return j.files&&j.files[0]?j.files[0].id:null}
 async function dzVer(id){return(await(await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?fields=version`)).json()).version}
 function dzHdr(st){const b=$("tsSync");if(!b)return;const c=dzCfg(),on=!!(c&&c.on);b.className=on?"on "+(st==="busy"?"busy":st==="ok"?"ok":(st==="needauth"||st==="needcode"||st==="badcode"||st==="err")?"bad":""):"";
@@ -2339,18 +2340,23 @@ async function pvToken(p,interactive){const t=pvTokGet(p);if(t&&t.at&&Date.now()
 async function pvF(p,url,opt){const t=await pvToken(p,false);if(!t){const e=new Error("auth");e.status=401;throw e}const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+t},(opt||{}).headers||{})}));if(r.status===401){const o=pvTokGet(p)||{};pvTokSet(p,o.rt?{rt:o.rt}:null)}return r}
 const PV={
   g:{n:"Google Drive",ok:()=>!!GD_CLIENT,async ready(i){await gdToken(i);return!!gdTok},
+    async peek(){const c=dzCfg()||{};if(c.fid){try{return await dzVer(c.fid)}catch(e){if(e.status!==404)throw e}}const id=await dzFind();return id?await dzVer(id):null},
     async get(){const id=await dzFind();if(!id)return null;const ver=await dzVer(id);return{t:await(await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).text(),ver,id}},
     async put(body,cur){if(cur){if((await dzVer(cur.id))!==cur.ver)throw{conflict:1};await gdApi(`https://www.googleapis.com/upload/drive/v3/files/${cur.id}?uploadType=media`,{method:"PATCH",headers:{"Content-Type":"application/octet-stream"},body});return}
       const b="bx"+Date.now(),meta={name:SY_FILE,mimeType:"application/octet-stream",description:"Buxheti Im – sinkronizimi (i koduar)"},mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${body}\r\n--${b}--`;
       const id=(await(await gdApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":`multipart/related; boundary=${b}`},body:mp})).json()).id;dzSet(Object.assign(dzCfg()||{},{fid:id}))}},
   d:{n:"Dropbox",ok:()=>!!DB_CLIENT,async ready(i){return!!(await pvToken("d",i))},
+    async peek(){const r=await pvF("d","https://api.dropboxapi.com/2/files/get_metadata",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:"/"+SY_FILE})});if(r.status===409)return null;if(!r.ok)throw pvErr(r);return(await r.json()).rev},
     async get(){const r=await pvF("d","https://content.dropboxapi.com/2/files/download",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+SY_FILE})}});if(r.status===409)return null;if(!r.ok)throw pvErr(r);let m={};try{m=JSON.parse(r.headers.get("Dropbox-API-Result")||"{}")}catch(e){}return{t:await r.text(),ver:m.rev}},
     async put(body,cur){const mode=cur&&cur.ver?{".tag":"update",update:cur.ver}:{".tag":"add"};const r=await pvF("d","https://content.dropboxapi.com/2/files/upload",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+SY_FILE,mode,mute:true}),"Content-Type":"application/octet-stream"},body});if(r.status===409)throw{conflict:1};if(!r.ok)throw pvErr(r)}},
   o:{n:"OneDrive",ok:()=>!!MS_CLIENT,async ready(i){return!!(await pvToken("o",i))},
+    async peek(){const r=await pvF("o",`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${SY_FILE}?$select=eTag`);if(r.status===404)return null;if(!r.ok)throw pvErr(r);return(await r.json()).eTag},
     async get(){const u=`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${SY_FILE}`;const r=await pvF("o",u);if(r.status===404)return null;if(!r.ok)throw pvErr(r);const m=await r.json();const c=await pvF("o",u+":/content");if(!c.ok)throw pvErr(c);return{t:await c.text(),ver:m.eTag}},
     async put(body,cur){const r=await pvF("o",`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${SY_FILE}:/content`,{method:"PUT",headers:Object.assign({"Content-Type":"application/octet-stream"},cur&&cur.ver?{"If-Match":cur.ver}:{"If-None-Match":"*"}),body});if(r.status===412||r.status===409)throw{conflict:1};if(!r.ok)throw pvErr(r)}}};
 async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on)return false;if(dzBusy){dzAgain=true;return false}dzBusy=true;tries=tries||0;const P=PV[c.p||"g"];
-  try{if(!(await P.ready(interactive))){dzStatus("needauth");return false}dzStatus("busy");
+  try{if(!(await P.ready(interactive))){dzStatus("needauth");return false}
+    if(!interactive&&c.rv&&tries===0){let dirty=true;try{dirty=localStorage.getItem("bx_sbase")!==JSON.stringify(S)}catch(e){}if(!dirty){const v=await P.peek();if(v===c.rv){if(dzState!=="ok")dzStatus("ok");return true}}}
+    dzStatus("busy");
     const cur=await P.get();let remote=null,salt=c.salt;
     if(cur){const j=JSON.parse(cur.t);if(j.open){remote=j.S}else{salt=j.salt;if(!c.code){dzStatus("needcode");return false}try{remote=(await dzDec(j,c.code)).S}catch(e){dzStatus("badcode");return false}}}
     if(!salt)salt=dzB64(crypto.getRandomValues(new Uint8Array(16)));
@@ -2358,13 +2364,14 @@ async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on)return fals
     const J=JSON.stringify,local=JSON.parse(J(S)),merged=remote?dzM3(base||{},local,remote):local;
     if(J(merged)!==J(local)){dzApplying=true;S=merged;try{if(dzKnown)(S.tx||[]).forEach(t=>dzKnown.add(t.id))}catch(e){}try{migrate()}catch(e){}persist();dzApplying=false;try{render();if(typeof tab!=="undefined"&&tab!=="B")showTab(tab)}catch(e){}}
     if(!remote||J(merged)!==J(remote)||(c.code&&cur&&JSON.parse(cur.t).open)){const body=c.code?await dzEnc({S:merged},c.code,salt):J({app:"BuxhetiIm-sync",v:1,open:1,at:new Date().toISOString(),S:merged});try{await P.put(body,cur)}catch(e){if(e&&e.conflict&&tries<3){dzBusy=false;return dzNow(false,tries+1)}throw e}}
-    try{localStorage.setItem("bx_sbase",J(merged))}catch(e){}dzSet(Object.assign(dzCfg()||c,{salt,last:new Date().toISOString()}));dzStatus("ok");return true}
+    let rv=null;try{rv=await P.peek()}catch(e){}
+    try{localStorage.setItem("bx_sbase",J(merged))}catch(e){}dzSet(Object.assign(dzCfg()||c,{salt,rv,last:new Date().toISOString()}));dzStatus("ok");return true}
   catch(e){window.__dzErr=(e&&(e.status||e.message))||"?";if(e&&e.status===401){if((c.p||"g")==="g"){gdTok=null;gdExp=0;try{localStorage.removeItem("bx_gtok")}catch(x){}}dzStatus("needauth")}else dzStatus(e&&/popup|access_denied|auth/.test(e.message)?"needauth":"err");return false}
   finally{dzBusy=false;if(dzAgain){dzAgain=false;dzKick(2000)}}}
-function dzKick(ms){const c=dzCfg();if(!c||!c.on||dzApplying)return;clearTimeout(dzT);dzT=setTimeout(()=>dzNow(false),ms==null?4000:ms)}
+function dzKick(ms){const c=dzCfg();if(!c||!c.on||dzApplying)return;clearTimeout(dzT);dzT=setTimeout(()=>dzNow(false),ms==null?1500:ms)}
 document.addEventListener("click",()=>{const c=dzCfg();if(gdIOS||!c||!c.on||(c.p&&c.p!=="g")||(gdTok&&Date.now()<gdExp-60000)||Date.now()-dzAuthAt<90000||!navigator.onLine)return;dzAuthAt=Date.now();dzNow(true)},true);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dzKick(600);else if(dzT){clearTimeout(dzT);dzT=null;dzNow(false)}});
-addEventListener("online",()=>dzKick(800));setInterval(()=>{if(document.visibilityState==="visible")dzNow(false)},45000);
+addEventListener("online",()=>dzKick(800));setInterval(()=>{if(document.visibilityState==="visible"&&navigator.onLine)dzNow(false)},10000);
 function dzRender(){const c=dzCfg(),on=!!(c&&c.on);try{dzHdr(dzState)}catch(e){}try{bkRender()}catch(e){}$("dzOffBox").hidden=on;$("dzOnBox").hidden=!on;try{clShow()}catch(e){}if(on)dzStatus(dzState||(gdTok?"ok":"needauth"))}
 async function dzStart(p){if(!PV[p].ok()){toast(PV[p].n+" – "+TR("aktivizohet së shpejti. Provo Google Drive."));return}const code=($("dzCode").value||"").trim();if(code&&code.length<6){toast("Kodi duhet të ketë të paktën 6 shenja");return}
   dzSet({on:1,code,p});$("dzCode").value="";dzRender();const ok=await dzNow(true);if(ok)toast("☁️ "+TR("U lidh – pajisjet sinkronizohen vetë"))}
@@ -3124,7 +3131,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051853";
+<script>const APP_VER="202612051854";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
