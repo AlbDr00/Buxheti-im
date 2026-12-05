@@ -42,6 +42,8 @@ main{max-width:760px;margin:0 auto;padding:20px}h2{font-size:21px;margin:28px 0 
 <h2>8. Kopja rezervë</h2>
 <p>Meqë të dhënat janë vetëm në pajisjen tënde, ne nuk mund t'i rikthejmë nëse e humb ose e ndërron telefonin, apo nëse e fshin aplikacionin. Prandaj aplikacioni të udhëzon ta ruash kopjen rezervë rregullisht, vetë: në telefon, tablet, kompjuter ose në cloud-in tënd personal (p.sh. iCloud, Google Drive, OneDrive). Kopja nuk vjen asnjëherë te ne.</p>
 
+<h2>8b. Sinkronizimi mes pajisjeve (opsional)</h2>
+<p>Nëse e aktivizon vetë sinkronizimin, të dhënat kodohen në pajisjen tënde (AES-256-GCM, me çelës që nxirret nga kodi yt i sinkronizimit me PBKDF2) dhe ruhen si një skedar i koduar në Google Drive-in tënd. Kodi ruhet vetëm në pajisjet e tua dhe nuk dërgohet askund. As Google, as ne nuk mund t'i lexojmë të dhënat. Aplikacioni ka qasje vetëm te skedarët që krijon vetë (leja «drive.file»). Sinkronizimin mund ta ndalësh në çdo kohë te Cilësimet; skedari në Drive mbetet në kontrollin tënd dhe mund ta fshish vetë.</p>
 <h2>8a. Google Drive dhe iCloud (opsionale)</h2>
 <p>Nëse e lidh aplikacionin me <b>Google Drive</b>, kopja rezervë dërgohet drejtpërdrejt nga pajisja jote në Google Drive-in tënd, si skedari «Buxheti-Im-kopja.json». Aplikacioni kërkon vetëm lejen «drive.file», që i lejon qasje vetëm te skedarët që i krijon vetë – jo te dokumentet e tjera në Drive-in tënd. Kopja nuk kalon përmes asnjë serveri tonë dhe ne nuk kemi qasje në të. Lidhjen mund ta shkëpusësh kur të duash në aplikacion ose te <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 <p>Te <b>iCloud</b>, kopjen e ruan vetë ti përmes «Save to Files» në iCloud Drive-in tënd; aplikacioni nuk lidhet me llogarinë tënde Apple.</p>

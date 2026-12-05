@@ -768,6 +768,14 @@ body.bxSimple main{font-size:1.06em}body.bxSimple main .btn{min-height:50px;font
       </div>
       <p class="note" id="ntNote">Njoftimet krijohen në telefonin tënd: asgjë nuk dërgohet te ne. Në Android punojnë edhe kur aplikacioni është i mbyllur. Në iPhone dalin kur e hap aplikacionin; për kujtesa të sigurta në iPhone përdor «📅 kalendar».</p>
     </section>
+    <section class="card ivS" id="dzSec">
+      <h2>🔄 Sinkronizimi mes pajisjeve</h2><p class="sub">Telefoni, tableti dhe programi në PC mbahen njësoj vetë, përmes Google Drive-it tënd. Të dhënat kodohen me kodin tënd – as Google, as ne nuk i lexojmë.</p>
+      <div id="dzOffBox"><div class="lf"><label for="dzCode">Kodi i sinkronizimit (i njëjti në të gjitha pajisjet, të paktën 8 shenja)</label><input class="fld" id="dzCode" type="password" autocomplete="new-password" maxlength="64"></div>
+        <button class="btn p" id="dzOn" style="width:100%">🔄 Aktivizo sinkronizimin</button>
+        <p class="note">Në çdo pajisje: lidhu me të njëjtën llogari Google dhe shkruaj të njëjtin kod. Kodin mbaje mend – pa të, të dhënat në Drive nuk hapen, as ne s'mund ta rikthejmë.</p></div>
+      <div id="dzOnBox" hidden><p id="dzInfo" style="font-weight:700;margin:4px 0 8px"></p><div class="row" style="margin-top:0"><button class="btn g" id="dzNowB">Sinkronizo tash</button><button class="btn g" id="dzOffB">Ndalo</button></div>
+        <p class="note">Ndryshimet dërgohen vetë pas pak sekondash dhe merren vetë kur hap aplikacionin. Pa internet ruhen këtu dhe dërgohen kur kthehet interneti.</p></div>
+    </section>
     <section class="card ivS" id="syncCard">
       <h2>📲 Dërgo te pajisja tjetër</h2><p class="sub">Kalo të dhënat nga telefoni në kompjuter, tablet ose anasjelltas. Skedari mbyllet me kod. Pa kodin s'e hap dot askush, as ne.</p>
       <details class="am" open><summary>❓ Ndërron telefonin? (p.sh. nga iPhone në Android)</summary>
@@ -1161,6 +1169,7 @@ function migrate(){if((S.v||1)>=3)return;if((S.v||1)>=2){if(S.rem)delete S.rem.o
 migrate();
 function persist(){try{if(typeof phFuel==="function")phFuel()}catch(e){}try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
   if(typeof gdAutoKick==="function")gdAutoKick();
+  if(typeof dzKick==="function")dzKick();
   if(typeof ntSync==="function"){clearTimeout(window.__ntT);window.__ntT=setTimeout(()=>{ntSync()},800)}
   try{welcome();bkRemind()}catch(e){}
   try{bkInfo()}catch(e){}
@@ -2139,7 +2148,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=57";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=58";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2214,6 +2223,56 @@ $("gdAuto").onchange=()=>{const c=gdCfg()||{};c.auto=$("gdAuto").checked;gdSet(c
 $("gdOff").onclick=()=>{if(!confirm("Ta shkëpus Google Drive? Kopja që është në Drive mbetet atje."))return;try{if(gdTok&&window.google)google.accounts.oauth2.revoke(gdTok,()=>{})}catch(e){}gdTok=null;gdExp=0;gdSet(null);$("gdBox").hidden=true;gdRender();toast("Google Drive u shkëput")};
 function gdAutoKick(){const c=gdCfg();if(!c||!c.auto||!gdTok||Date.now()>=gdExp-60000)return;clearTimeout(gdTimer);gdTimer=setTimeout(()=>gdSave(false),15000)}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&gdTimer){clearTimeout(gdTimer);gdTimer=null;gdSave(false)}});
+/* ===== Sinkronizimi mes pajisjeve (Google Drive i përdoruesit, i koduar, pa server) ===== */
+const SY_FILE="Buxheti-Im-sinkronizimi.bxs";var dzBusy=false,dzAgain=false,dzT=null,dzApplying=false,dzKeyC=null,dzAuthAt=0,dzState="";
+function dzCfg(){try{return JSON.parse(localStorage.getItem("bx_sync")||"null")}catch(e){return null}}
+function dzSet(o){try{o?localStorage.setItem("bx_sync",JSON.stringify(o)):localStorage.removeItem("bx_sync")}catch(e){}}
+const dzB64=u=>{let s="";u=new Uint8Array(u);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},dzU8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+async function dzKey(code,salt){const id=code+"|"+salt;if(dzKeyC&&dzKeyC.id===id)return dzKeyC.k;const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:dzU8(salt),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);dzKeyC={id,k};return k}
+async function dzEnc(obj,code,salt){const k=await dzKey(code,salt),iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(obj)));return JSON.stringify({app:"BuxhetiIm-sync",v:1,salt,iv:dzB64(iv),ct:dzB64(ct),at:new Date().toISOString()})}
+async function dzDec(j,code){const k=await dzKey(code,j.salt);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:dzU8(j.iv)},k,dzU8(j.ct));return JSON.parse(new TextDecoder().decode(pt))}
+// bashkim me 3 anë: baza (sinkronizimi i fundit), kjo pajisje, pajisja tjetër
+function dzM3(b,l,r,k){const J=JSON.stringify,jl=J(l),jr=J(r),jb=J(b);if(jl===jr)return l;if(jl===jb)return r;if(jr===jb)return l;
+  if(k==="vault")return l;
+  const isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
+  if(Array.isArray(l)&&Array.isArray(r)){const ba=Array.isArray(b)?b:[],idd=a=>a.every(x=>isO(x)&&x.id!=null);
+    if(idd(l)&&idd(r)&&idd(ba)&&(l.length||r.length)){const M=a=>{const m=new Map();a.forEach(x=>m.set(String(x.id),x));return m},bm=M(ba),lm=M(l),rm=M(r),ids=[...lm.keys()];rm.forEach((v,id)=>{if(!lm.has(id))ids.push(id)});
+      const out=[];ids.forEach(id=>{const x=dzM3(bm.get(id),lm.get(id),rm.get(id));if(x!==undefined)out.push(x)});return out}
+    const K=a=>new Set(a.map(x=>J(x))),bs=K(ba),ls=K(l),rs=K(r);return l.filter(x=>!(bs.has(J(x))&&!rs.has(J(x)))).concat(r.filter(x=>!ls.has(J(x))&&!bs.has(J(x))))}
+  if(isO(l)&&isO(r)){const bo=isO(b)?b:{},o={};new Set([...Object.keys(l),...Object.keys(r)]).forEach(key=>{const v=dzM3(bo[key],l[key],r[key],key);if(v!==undefined)o[key]=v});return o}
+  return l}
+async function dzFind(){const c=dzCfg()||{};if(c.fid){try{await gdApi(`https://www.googleapis.com/drive/v3/files/${c.fid}?fields=id,trashed`);return c.fid}catch(e){}}
+  const q=encodeURIComponent(`name='${SY_FILE}' and trashed=false`);const j=await(await gdApi(`https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id)&orderBy=modifiedTime desc`)).json();return j.files&&j.files[0]?j.files[0].id:null}
+async function dzVer(id){return(await(await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?fields=version`)).json()).version}
+function dzStatus(st){dzState=st;const c=dzCfg();if(!$("dzInfo"))return;const t=c&&c.last?new Date(c.last):null;
+  $("dzInfo").innerHTML=st==="ok"&&t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:st==="busy"?"⏳ "+TR("Po sinkronizohet…"):st==="needauth"?"🔑 "+TR("Prek kudo në aplikacion për t'u lidhur me Google – pastaj sinkronizohet vetë."):st==="badcode"?`<span style="color:var(--red)">⚠️ ${TR("Kodi nuk përputhet me kodin e pajisjeve të tjera. Ndalo dhe shkruaj kodin e saktë.")}</span>`:st==="err"?"⚠️ "+TR("S'u sinkronizua (pa internet?) – provohet prapë vetë."):(t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
+async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on||!c.code)return false;if(dzBusy){dzAgain=true;return false}dzBusy=true;tries=tries||0;
+  try{await gdToken(interactive);if(!gdTok){dzStatus("needauth");return false}dzStatus("busy");
+    let fid=await dzFind(),remote=null,salt=c.salt,ver=null;
+    if(fid){ver=await dzVer(fid);const j=await(await gdApi(`https://www.googleapis.com/drive/v3/files/${fid}?alt=media`)).json();salt=j.salt;try{remote=(await dzDec(j,c.code)).S}catch(e){dzStatus("badcode");return false}}
+    if(!salt)salt=dzB64(crypto.getRandomValues(new Uint8Array(16)));
+    let base=null;try{base=JSON.parse(localStorage.getItem("bx_sbase")||"null")}catch(e){}
+    const J=JSON.stringify,local=JSON.parse(J(S)),merged=remote?dzM3(base||{},local,remote):local;
+    if(J(merged)!==J(local)){dzApplying=true;S=merged;try{migrate()}catch(e){}persist();dzApplying=false;try{render();if(typeof tab!=="undefined"&&tab!=="B")showTab(tab)}catch(e){}}
+    if(!remote||J(merged)!==J(remote)){const body=await dzEnc({S:merged},c.code,salt);
+      if(fid){if(ver!=null&&(await dzVer(fid))!==ver&&tries<3){dzBusy=false;return dzNow(false,tries+1)}await gdApi(`https://www.googleapis.com/upload/drive/v3/files/${fid}?uploadType=media`,{method:"PATCH",headers:{"Content-Type":"application/octet-stream"},body})}
+      else{const b="bx"+Date.now(),meta={name:SY_FILE,mimeType:"application/octet-stream",description:"Buxheti Im – sinkronizimi (i koduar)"};const mp=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${J(meta)}\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n${body}\r\n--${b}--`;
+        fid=(await(await gdApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":`multipart/related; boundary=${b}`},body:mp})).json()).id}}
+    try{localStorage.setItem("bx_sbase",J(merged))}catch(e){}dzSet(Object.assign(dzCfg()||c,{fid,salt,last:new Date().toISOString()}));dzStatus("ok");return true}
+  catch(e){if(e&&e.status===401){gdTok=null;gdExp=0;dzStatus("needauth")}else dzStatus(e&&/popup|access_denied|auth/.test(e.message)?"needauth":"err");return false}
+  finally{dzBusy=false;if(dzAgain){dzAgain=false;dzKick(2000)}}}
+function dzKick(ms){const c=dzCfg();if(!c||!c.on||dzApplying)return;clearTimeout(dzT);dzT=setTimeout(()=>dzNow(false),ms==null?4000:ms)}
+document.addEventListener("click",()=>{const c=dzCfg();if(!c||!c.on||(gdTok&&Date.now()<gdExp-60000)||Date.now()-dzAuthAt<90000||!navigator.onLine)return;dzAuthAt=Date.now();dzNow(true)},true);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dzKick(600);else if(dzT){clearTimeout(dzT);dzT=null;dzNow(false)}});
+addEventListener("online",()=>dzKick(800));setInterval(()=>{if(document.visibilityState==="visible")dzNow(false)},45000);
+function dzRender(){const c=dzCfg(),on=!!(c&&c.on);$("dzOffBox").hidden=on;$("dzOnBox").hidden=!on;if(on)dzStatus(dzState||(gdTok?"ok":"needauth"))}
+$("dzOn").onclick=async()=>{const code=$("dzCode").value;if(code.length<8){toast("Kodi duhet të ketë të paktën 8 shenja");return}
+  if(!GD_CLIENT){toast("Lidhja me Google Drive aktivizohet së shpejti");return}dzSet({on:1,code});$("dzCode").value="";dzRender();
+  const ok=await dzNow(true);if(!ok&&dzState==="badcode"){dzSet(null);dzRender();toast("Kodi nuk përputhet me atë të pajisjeve të tjera");return}if(ok)toast("🔄 Sinkronizimi u aktivizua")};
+$("dzNowB").onclick=()=>dzNow(true);
+$("dzOffB").onclick=()=>{if(!confirm("Ta ndal sinkronizimin në këtë pajisje? Të dhënat mbeten këtu dhe në Drive."))return;dzSet(null);try{localStorage.removeItem("bx_sbase")}catch(e){}dzRender();toast("Sinkronizimi u ndal në këtë pajisje")};
+dzRender();setTimeout(()=>dzNow(false),1500);
 $("icBtn").onclick=()=>{$("gdBox").hidden=true;$("icBox").hidden=!$("icBox").hidden};
 $("icSave").onclick=()=>$("bkSave").click();
 
@@ -2813,7 +2872,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612051715";
+<script>const APP_VER="202612051733";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
