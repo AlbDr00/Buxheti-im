@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Natën e mirë", "Good night", "Bonne nuit", "Gute Nacht"],
+["Mirëmëngjes", "Good morning", "Bonjour", "Guten Morgen"],
+["Mirëdita", "Good afternoon", "Bon après-midi", "Guten Tag"],
+["Mirëmbrëma", "Good evening", "Bonsoir", "Guten Abend"],
 ["Në biznes nuk lejohet regjistrimi me datë të kaluar – përdor datën e sotme.", "Backdated entries aren't allowed in business – use today's date.", "Les saisies antidatées ne sont pas autorisées – utilisez la date du jour.", "Rückdatierte Einträge sind im Geschäft nicht erlaubt – heutiges Datum verwenden."],
 ["Ndalo regjistrimet me datë të kaluar (shitje, shpenzime, fatura dalëse)", "Block backdated entries (sales, expenses, outgoing invoices)", "Bloquer les saisies antidatées (ventes, dépenses, factures)", "Rückdatierte Einträge sperren (Umsatz, Ausgaben, Rechnungen)"],
 ["Regjistrimet me datë të kaluar u ndaluan", "Backdated entries blocked", "Saisies antidatées bloquées", "Rückdatierung gesperrt"],
