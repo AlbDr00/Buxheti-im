@@ -1,5 +1,7 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["✨ Stili me xham (kartat gjysmë të tejdukshme)", "✨ Glass style (translucent cards)", "✨ Style verre (cartes translucides)", "✨ Glas-Stil (durchscheinende Karten)"],
+["% kundrejt periudhës së kaluar", "% vs previous period", "% vs période précédente", "% ggü. Vorperiode"],
 ["Shtimi me zë u aktivizua", "Voice entry turned on", "Saisie vocale activée", "Spracheingabe aktiviert"],
 ["Shtimi me zë u hoq nga menytë", "Voice entry removed from menus", "Saisie vocale retirée des menus", "Spracheingabe aus Menüs entfernt"],
 ["🎤 Shtimi me zë (thuaj p.sh. «5 euro kafe»)", "🎤 Voice entry (say e.g. «5 euro coffee»)", "🎤 Saisie vocale (ex. «5 euros café»)", "🎤 Spracheingabe (z. B. «5 Euro Kaffee»)"],
