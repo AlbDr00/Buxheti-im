@@ -307,7 +307,7 @@ html.glass .sheet .pane{background:color-mix(in srgb,var(--card) 82%,transparent
 @media(min-width:900px){html.glass .tabs{background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}}
 .dsSp{display:block;width:100%;height:30px;margin-top:4px}.dsBadge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.dsBadge.n{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
 .phR:has(.phV button:nth-of-type(3)){flex-wrap:wrap}.phR:has(.phV button:nth-of-type(3)) .phN{flex:1 1 100%}.phR:has(.phV button:nth-of-type(3)) .phV{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;white-space:normal}
-html.glass.scr .stick{background:color-mix(in srgb,var(--hdr,var(--plum)) 97%,transparent)!important;-webkit-backdrop-filter:blur(30px) saturate(1.6)!important;backdrop-filter:blur(30px) saturate(1.6)!important}
+html.glass.scr .stick{background:color-mix(in srgb,var(--hdr,var(--plum)) 45%,transparent)!important}
 @media(max-width:899px){html.glass .fab{bottom:calc(92px + env(safe-area-inset-bottom));height:52px;font-size:17px}}
 /* Xhami: njolla me ngjyra pas kartave, që xhami të duket */
 html.glass{background:var(--bg)}
@@ -325,7 +325,7 @@ html.glass .phR,html.glass .dsC,html.glass .dsK>div,html.glass .qTiles button{ba
 html.glass :is(.phR,.dsC,.dsK>div,.qTiles button,.btn.g){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.glass .card:not(.cpane){-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
 html.glass:not(.wall) body::after{filter:none!important;transform:translateZ(0);will-change:transform}
-html.glass.scr .stick{-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important}
+html.glass.scr .stick{-webkit-backdrop-filter:blur(34px) saturate(1.5)!important;backdrop-filter:blur(34px) saturate(1.5)!important}
 @media(min-width:900px){.stick .tbar{transition:none;max-height:none}}
 /* ===== Koka e faqeve – më e gjallë ===== */
 .tbar{position:relative;overflow:hidden;isolation:isolate}
@@ -4211,7 +4211,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061804";
+<script>const APP_VER="202612061806";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
