@@ -421,6 +421,12 @@ body.lcLock #add{display:none!important}.licOk{padding:10px 12px;border-radius:1
 .svJ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.svJ td{padding:4px 2px;border-bottom:1px solid var(--line)}.svJ td.r{text-align:right;white-space:nowrap}.svA{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.svA button,.svA select{min-height:34px;font-size:13px}
 .svF{border:1px dashed var(--line);border-radius:14px;padding:10px;margin-top:10px}.svW{display:flex;gap:6px;overflow-x:auto;margin:4px 0 8px;scrollbar-width:none}.svW button{flex:1 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-width:44px}.svW button.on{background:var(--pink);color:#fff;border-color:var(--pink)}.svW button b{display:block;font-size:15px}
 .fuR{display:grid;grid-template-columns:1.6fr 1fr .9fr auto;gap:6px;margin-top:6px;align-items:center}.fuR .fld{min-height:40px;padding:6px 8px;font-size:14px}#fuelList.fuelN{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important}
+@media(max-width:899px){nav.tabs{overflow:visible}html nav.tabs button{position:relative;transition:color .25s}html nav.tabs button.on,html.glass nav.tabs button.on{background:transparent!important;box-shadow:none!important;color:var(--ink)!important}html nav.tabs button.on svg{background:none!important}
+nav.tabs button svg{position:relative;z-index:2;transition:transform .4s cubic-bezier(.3,1.5,.5,1),color .25s}
+nav.tabs button::after{content:"";position:absolute;left:50%;top:-16px;width:46px;height:46px;margin-left:-23px;border-radius:50%;z-index:1;background:linear-gradient(160deg,color-mix(in srgb,var(--pink) 88%,#fff),var(--pinkd,var(--pink)));box-shadow:0 0 0 5px color-mix(in srgb,var(--card) 75%,transparent),0 10px 22px color-mix(in srgb,var(--pink) 55%,transparent);transform:translateY(16px) scale(.2);opacity:0;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .25s;pointer-events:none}
+nav.tabs button::before{content:"";position:absolute;left:50%;top:-6px;width:74px;height:40px;margin-left:-37px;z-index:0;border-radius:50%;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--pink) 45%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+nav.tabs button.on::after{transform:none;opacity:1}nav.tabs button.on::before{opacity:1}
+html nav.tabs button.on svg{transform:translateY(-17px);color:#fff!important}nav.tabs button.on{color:var(--ink)!important}}
 </style>
 <script>/* Sinkronizimi veç për profil: biznesi me llogarinë e kompanisë, personalja me llogarinë private */
 (function(){try{var P=(JSON.parse(localStorage.getItem("kumbara")||"{}").prof||"fam")==="biz";window.__bxBiz=P;var K={bx_sync:1,bx_sbase:1,bx_gtok:1,bx_gd:1,bx_sync_on:1,bx_lbk:1},m=function(k){var b=window.__bxIsBiz?window.__bxIsBiz():P;return(b&&(K[k]||/^bx_ptok_/.test(k)))?k+"_biz":k},SP=Storage.prototype,g=SP.getItem,st=SP.setItem,r=SP.removeItem;
@@ -4979,7 +4985,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612062354";
+<script>const APP_VER="202612062357";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
