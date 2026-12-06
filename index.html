@@ -421,16 +421,34 @@ body.lcLock #add{display:none!important}.licOk{padding:10px 12px;border-radius:1
 .svJ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.svJ td{padding:4px 2px;border-bottom:1px solid var(--line)}.svJ td.r{text-align:right;white-space:nowrap}.svA{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.svA button,.svA select{min-height:34px;font-size:13px}
 .svF{border:1px dashed var(--line);border-radius:14px;padding:10px;margin-top:10px}.svW{display:flex;gap:6px;overflow-x:auto;margin:4px 0 8px;scrollbar-width:none}.svW button{flex:1 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-width:44px}.svW button.on{background:var(--pink);color:#fff;border-color:var(--pink)}.svW button b{display:block;font-size:15px}
 .fuR{display:grid;grid-template-columns:1.6fr 1fr .9fr auto;gap:6px;margin-top:6px;align-items:center}.fuR .fld{min-height:40px;padding:6px 8px;font-size:14px}#fuelList.fuelN{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important}
-@media(max-width:899px){nav.tabs{overflow:visible}
-html nav.tabs button{position:relative;transition:transform .4s cubic-bezier(.3,1.5,.5,1),background .3s,box-shadow .3s,color .25s}
-html nav.tabs button.on,html.glass nav.tabs button.on{transform:translateY(-16px);width:68px;height:68px;min-height:68px;margin:0 auto;padding:0;border-radius:50%!important;gap:1px;font-size:10.5px;
+@media(max-width:899px){html:not([data-nav=cl]) nav.tabs{overflow:visible}
+html:not([data-nav=cl]) nav.tabs button{position:relative;transition:transform .4s cubic-bezier(.3,1.5,.5,1),background .3s,box-shadow .3s,color .25s}
+/* gl: rreth xhami me ikonën dhe tekstin */
+html[data-nav=gl] nav.tabs button.on{transform:translateY(-16px);width:68px;height:68px;min-height:68px;margin:0 auto;padding:0;border-radius:50%!important;gap:1px;font-size:10.5px;
  background:linear-gradient(160deg,color-mix(in srgb,#fff 55%,transparent),color-mix(in srgb,var(--card) 35%,transparent))!important;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
  border:1px solid color-mix(in srgb,#fff 70%,transparent);box-shadow:0 12px 28px color-mix(in srgb,var(--pink) 38%,transparent),0 0 0 4px color-mix(in srgb,var(--pink) 14%,transparent),inset 0 1px 1px rgba(255,255,255,.75),inset 0 -6px 12px color-mix(in srgb,var(--pink) 12%,transparent)!important;color:var(--pinkd)!important}
-html[data-eff=dark] nav.tabs button.on,html[data-eff=dark].glass nav.tabs button.on{background:linear-gradient(160deg,color-mix(in srgb,#fff 22%,transparent),color-mix(in srgb,var(--card) 40%,transparent))!important;border-color:color-mix(in srgb,#fff 35%,transparent);color:#fff!important}
-html nav.tabs button.on svg{background:none!important;color:var(--pink)!important;width:22px;height:22px}
-nav.tabs button::before{content:"";position:absolute;left:50%;bottom:-12px;width:70px;height:26px;margin-left:-35px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--pink) 40%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
-nav.tabs button.on::before{opacity:1}}
+html[data-nav=gl][data-eff=dark] nav.tabs button.on{background:linear-gradient(160deg,color-mix(in srgb,#fff 22%,transparent),color-mix(in srgb,var(--card) 40%,transparent))!important;border-color:color-mix(in srgb,#fff 35%,transparent);color:#fff!important}
+html[data-nav=gl] nav.tabs button.on svg{background:none!important;color:var(--pink)!important;width:22px;height:22px}
+html[data-nav=gl] nav.tabs button::before{content:"";position:absolute;left:50%;bottom:-12px;width:70px;height:26px;margin-left:-35px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--pink) 40%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
+html[data-nav=gl] nav.tabs button.on::before{opacity:1}
+/* cc: rreth me ngjyrë, vetëm ikona ngrihet */
+html[data-nav=cc] nav.tabs button.on{background:transparent!important;box-shadow:none!important;color:var(--ink)!important}
+html[data-nav=cc] nav.tabs button svg{position:relative;z-index:2;transition:transform .4s cubic-bezier(.3,1.5,.5,1),color .25s}
+html[data-nav=cc] nav.tabs button::after{content:"";position:absolute;left:50%;top:-16px;width:46px;height:46px;margin-left:-23px;border-radius:50%;z-index:1;background:linear-gradient(160deg,color-mix(in srgb,var(--pink) 88%,#fff),var(--pinkd,var(--pink)));box-shadow:0 0 0 5px color-mix(in srgb,var(--card) 75%,transparent),0 10px 22px color-mix(in srgb,var(--pink) 55%,transparent);transform:translateY(16px) scale(.2);opacity:0;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .25s;pointer-events:none}
+html[data-nav=cc] nav.tabs button.on::after{transform:none;opacity:1}
+html[data-nav=cc] nav.tabs button.on svg{transform:translateY(-17px);color:#fff!important;background:none!important}
+/* sp: dritë nga lart mbi skedën aktive */
+html[data-nav=sp] nav.tabs button.on{background:transparent!important;box-shadow:none!important;color:var(--pinkd)!important}
+html[data-nav=sp][data-eff=dark] nav.tabs button.on{color:#fff!important}
+html[data-nav=sp] nav.tabs button.on svg{color:var(--pink)!important;background:none!important;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--pink) 70%,transparent))}
+html[data-nav=sp] nav.tabs button::before{content:"";position:absolute;left:50%;top:-6px;width:34px;height:4px;margin-left:-17px;border-radius:0 0 6px 6px;background:var(--pink);box-shadow:0 0 12px var(--pink);opacity:0;transition:opacity .3s}
+html[data-nav=sp] nav.tabs button::after{content:"";position:absolute;left:50%;top:-2px;width:64px;height:46px;margin-left:-32px;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 45%,transparent),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+html[data-nav=sp] nav.tabs button.on::before,html[data-nav=sp] nav.tabs button.on::after{opacity:1}}
+.navPick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.navPick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 8px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}.navPick button.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+.nvP{display:flex;align-items:flex-end;justify-content:space-around;width:100%;height:42px;border-radius:14px;background:color-mix(in srgb,var(--line) 60%,transparent);padding:0 8px 8px;box-sizing:border-box;position:relative}.nvP span{width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
+.nvP.cl .a{width:30px;height:20px;border-radius:9px;background:var(--ink)}.nvP.gl .a{width:26px;height:26px;border-radius:50%;transform:translateY(-12px);background:color-mix(in srgb,#fff 70%,transparent);border:1px solid #fff;box-shadow:0 4px 10px color-mix(in srgb,var(--pink) 45%,transparent)}.nvP.cc .a{width:22px;height:22px;border-radius:50%;transform:translateY(-12px);background:var(--pink)}.nvP.sp .a{background:var(--pink);box-shadow:0 -10px 14px color-mix(in srgb,var(--pink) 60%,transparent)}
 </style>
+<script>try{document.documentElement.dataset.nav=((JSON.parse(localStorage.getItem("kumbara")||"{}").ui||{}).nav)||"gl"}catch(e){}</script>
 <script>/* Sinkronizimi veç për profil: biznesi me llogarinë e kompanisë, personalja me llogarinë private */
 (function(){try{var P=(JSON.parse(localStorage.getItem("kumbara")||"{}").prof||"fam")==="biz";window.__bxBiz=P;var K={bx_sync:1,bx_sbase:1,bx_gtok:1,bx_gd:1,bx_sync_on:1,bx_lbk:1},m=function(k){var b=window.__bxIsBiz?window.__bxIsBiz():P;return(b&&(K[k]||/^bx_ptok_/.test(k)))?k+"_biz":k},SP=Storage.prototype,g=SP.getItem,st=SP.setItem,r=SP.removeItem;
  try{if(P&&!g.call(localStorage,"bx_symig")){var o=JSON.parse(g.call(localStorage,"kumbara")||"{}"),fam=((o.txs||{}).fam||[]).length;if(!fam){Object.keys(K).forEach(function(k){var v=g.call(localStorage,k);if(v!=null&&g.call(localStorage,k+"_biz")==null)st.call(localStorage,k+"_biz",v)});["g","d","o"].forEach(function(p){var v=g.call(localStorage,"bx_ptok_"+p);if(v!=null&&g.call(localStorage,"bx_ptok_"+p+"_biz")==null)st.call(localStorage,"bx_ptok_"+p+"_biz",v)})}st.call(localStorage,"bx_symig","1")}}catch(e){}
@@ -1087,6 +1105,7 @@ nav.tabs button.on::before{opacity:1}}
     <section class="card ivS" id="uiCard" style="grid-column:1/-1">
       <h2>🎨 Pamja dhe menytë</h2><p class="sub">Zgjidh ngjyrat, madhësinë e shkronjave dhe çka do të shohësh në secilën faqe.</p>
       <label class="ck" style="margin:8px 0"><input type="checkbox" id="glassOn"> ✨ Stili me xham (kartat gjysmë të tejdukshme)</label>
+      <p style="font-weight:800;margin:10px 0 4px">📱 Menyja poshtë (në telefon)</p><div class="navPick" id="navPick"><button type="button" data-nv="cl"><i class="nvP cl"><span></span><span class="a"></span><span></span></i>Klasik</button><button type="button" data-nv="gl"><i class="nvP gl"><span></span><span class="a"></span><span></span></i>Rreth xhami</button><button type="button" data-nv="cc"><i class="nvP cc"><span></span><span class="a"></span><span></span></i>Rreth me ngjyrë</button><button type="button" data-nv="sp"><i class="nvP sp"><span></span><span class="a"></span><span></span></i>Dritë nga lart</button></div>
       <label class="ck" style="margin:8px 0"><input type="checkbox" id="voiceOn"> 🎤 Shtimi me zë (thuaj p.sh. «5 euro kafe»)</label>
       <div class="lf"><label for="langSel">🌐 Gjuha / Language</label><select class="fld" id="langSel"><option value="sq">🇦🇱 Shqip</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></div>
       <div class="lf"><label>Mënyra e përdorimit</label><div class="seg" id="uiSm"><button data-sm="1">🙂 E thjeshtë</button><button data-sm="0">🧰 E plotë</button></div><p class="note" style="margin-top:4px">E thjeshtë: vetëm Buxheti me butonat për shpenzime e të ardhura. E plotë: të gjitha pjesët (Analiza, Plane, Faturat, Kartat…).</p></div>
@@ -3479,6 +3498,10 @@ function aptHtml(){const L=svR().apt,d0=aptDay||ds(today),base=new Date(d0+"T00:
   const _st9=showTab;showTab=function(x){_st9(x);if(x==="K"){svTypCss();svRender()}};
   const _dh=dsHtml;dsHtml=function(p){let h=_dh(p);try{if(bzTyp()==='ps'){const T=svTot(),t=T.sv+T.pr;if(t>0)h+=`<div style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px"><b>🛠📦 ${TR('Shërbime dhe produkte këtë muaj')}</b><div style="display:flex;height:12px;border-radius:9px;overflow:hidden;margin:8px 0"><i style="width:${Math.round(T.sv/t*100)}%;background:var(--pink)"></i><i style="flex:1;background:var(--gold)"></i></div><small>🛠 ${TR('shërbime')} ${e2(T.sv)} (${Math.round(T.sv/t*100)}%) · 📦 ${TR('produkte')} ${e2(T.pr)}</small></div>`}}catch(_){}return h};
   svTypRow();svTypCss();svRender()})();
+
+/* Stili i menysë poshtë: zgjedh përdoruesi */
+function navApply(){const v=(S.ui&&S.ui.nav)||"gl";document.documentElement.dataset.nav=v;document.querySelectorAll("#navPick [data-nv]").forEach(b=>b.classList.toggle("on",b.dataset.nv===v))}
+(function(){const P=$("navPick");if(P)P.addEventListener("click",e=>{const b=e.target.closest("[data-nv]");if(!b)return;S.ui=S.ui||{};S.ui.nav=b.dataset.nv;persist();navApply();toast(TR("Menyja u ndryshua"))});navApply()})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -3763,7 +3786,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=120";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=121";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -4988,7 +5011,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612062359";
+<script>const APP_VER="202612070002";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

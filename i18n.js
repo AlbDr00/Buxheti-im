@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["📱 Menyja poshtë (në telefon)", "📱 Bottom menu (on phone)", "📱 Menu du bas (sur téléphone)", "📱 Untere Leiste (am Handy)"],
+["Klasik", "Classic", "Classique", "Klassisch"],
+["Rreth xhami", "Glass circle", "Cercle en verre", "Glaskreis"],
+["Rreth me ngjyrë", "Colour circle", "Cercle coloré", "Farbkreis"],
+["Dritë nga lart", "Spotlight", "Projecteur", "Spotlicht"],
+["Menyja u ndryshua", "Menu changed", "Menu modifié", "Leiste geändert"],
 ["Lloji i karburantit", "Fuel type", "Type de carburant", "Kraftstoffart"],
 ["Rrymë (kWh)", "Electricity (kWh)", "Électricité (kWh)", "Strom (kWh)"],
 ["Ndrysho / shto", "Edit / add", "Modifier / ajouter", "Ändern / hinzufügen"],
