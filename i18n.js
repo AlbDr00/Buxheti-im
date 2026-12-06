@@ -1,5 +1,7 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Më shumë ▾", "More ▾", "Plus ▾", "Mehr ▾"],
+["Më pak ▴", "Less ▴", "Moins ▴", "Weniger ▴"],
 ["🔑 Licenca e biznesit", "🔑 Business licence", "🔑 Licence entreprise", "🔑 Geschäftslizenz"],
 ["Kodi i licencës", "Licence code", "Code de licence", "Lizenzcode"],
 ["🔓 Aktivizo", "🔓 Activate", "🔓 Activer", "🔓 Aktivieren"],
