@@ -1,5 +1,14 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ku ke blerë?", "Where did you buy?", "Où avez-vous acheté ?", "Wo hast du gekauft?"],
+["Si do ta regjistrosh?", "How do you want to record it?", "Comment l'enregistrer ?", "Wie möchtest du es erfassen?"],
+["💶 Vetëm totalin", "💶 Total only", "💶 Total seulement", "💶 Nur Gesamtbetrag"],
+["🧾 Me artikuj", "🧾 With items", "🧾 Avec articles", "🧾 Mit Artikeln"],
+["+ Artikull tjetër", "+ Another item", "+ Autre article", "+ Weiterer Artikel"],
+["✔ Ruaje", "✔ Save", "✔ Enregistrer", "✔ Speichern"],
+["Gjithsej", "Total", "Total", "Gesamt"],
+["copë", "pc", "pce", "Stk."],
+["Shkruaj të paktën një artikull me çmim", "Enter at least one item with a price", "Saisissez au moins un article avec prix", "Mindestens einen Artikel mit Preis eingeben"],
 ["Ushqimi", "Food", "Alimentation", "Lebensmittel"],
 ["Qiraja", "Rent", "Loyer", "Miete"],
 ["Kredia", "Loan", "Crédit", "Kredit"],
