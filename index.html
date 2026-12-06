@@ -284,6 +284,12 @@ body.dzOn #syncCard{display:none!important}
 .dsK{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.dsK>div{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}.dsK small{display:block;color:var(--mute);font-weight:700}.dsK b{font-size:19px}.dsK i{font-style:normal;font-size:12px;font-weight:800}
 .dsH{display:grid;grid-template-columns:minmax(80px,38%) 1fr auto;gap:6px;align-items:center;margin:5px 0;font-size:13px}.dsH span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dsH .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.dsH .bar i{display:block;height:100%;border-radius:6px}
 #umOv{position:fixed;inset:0;z-index:11;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 24px}body.umLock{overflow:hidden}body.umLock .sheet{z-index:12}
+.uin>div{display:flex;flex-direction:column;justify-content:flex-end}.uin>div>label{line-height:1.25;margin-bottom:4px}
+input.fld[type=month],input.fld[type=date]{-webkit-appearance:none;appearance:none;font-size:17px;min-width:0;max-width:100%;display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+input.fld[type=month]::-webkit-date-and-time-value,input.fld[type=date]::-webkit-date-and-time-value{text-align:left}
+/* Kur lëviz poshtë, titulli i faqes mblidhet që të mos e mbulojë përmbajtjen */
+.stick .tbar{max-height:260px;transition:max-height .25s ease,padding .25s ease,opacity .2s ease;overflow:hidden}
+html.scr .stick .tbar{max-height:0!important;padding-top:0!important;padding-bottom:0!important;opacity:0;pointer-events:none}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -335,7 +341,7 @@ body.dzOn #syncCard{display:none!important}
     </section>
     <section class="card smOnly" id="smCard" style="grid-column:1/-1">
       <div class="smBtns"><button class="btn p" id="smExp">➖ Shto shpenzim</button><button class="btn g" id="smInc">➕ Shto të ardhura</button></div>
-      <div class="smBtns" style="margin-top:8px"><button class="btn g" data-vc>🎤 Thuaje me zë</button><button class="btn g" data-qrs>📷 Skano kuponin</button></div>
+      <div class="smBtns" style="margin-top:8px"><button class="btn g vcOpt" data-voice hidden>🎤 Thuaje me zë</button><button class="btn g" data-qrs>📷 Skano kuponin</button></div>
       <p class="note" style="margin:10px 0 0">Shkruaj çdo gjë që paguan – aplikacioni llogarit vetë sa të ka mbetur. <button id="smMore" style="padding:0;min-height:0;color:var(--pinkd);font-weight:700;text-decoration:underline">⚙️ Më shumë mundësi</button></p>
     </section>
     <section class="card" id="cloudCard" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
@@ -348,7 +354,7 @@ body.dzOn #syncCard{display:none!important}
       <div class="uin" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><input class="fld" id="qAmt" inputmode="decimal" placeholder="0,00 €" aria-label="Shuma"><input class="fld" id="qNote" maxlength="40" placeholder="Shënim (opsional)" aria-label="Shënim" style="font-size:16px;font-family:var(--ff,Nunito);font-weight:700"></div>
       <div class="qTiles" id="qCats" style="margin-top:8px"></div>
       <button class="btn p" id="qGo" hidden>+ Shto shpenzimin</button>
-      <div class="links" style="margin-top:6px"><button data-vc>🎤 Shto me zë</button><button data-qrs>📷 Skano kuponin</button></div>
+      <div class="links" style="margin-top:6px"><button class="vcOpt" data-voice hidden>🎤 Shto me zë</button><button data-qrs>📷 Skano kuponin</button></div>
       <div id="qToday" style="margin-top:6px"></div>
     </section>
     <section class="famOnly smHide card" id="pwCard" style="grid-column:1/-1">
@@ -892,6 +898,7 @@ body.dzOn #syncCard{display:none!important}
     </section>
     <section class="card ivS" id="uiCard" style="grid-column:1/-1">
       <h2>🎨 Pamja dhe menytë</h2><p class="sub">Zgjidh ngjyrat, madhësinë e shkronjave dhe çka do të shohësh në secilën faqe.</p>
+      <label class="ck" style="margin:8px 0"><input type="checkbox" id="voiceOn"> 🎤 Shtimi me zë (thuaj p.sh. «5 euro kafe»)</label>
       <div class="lf"><label for="langSel">🌐 Gjuha / Language</label><select class="fld" id="langSel"><option value="sq">🇦🇱 Shqip</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></div>
       <div class="lf"><label>Mënyra e përdorimit</label><div class="seg" id="uiSm"><button data-sm="1">🙂 E thjeshtë</button><button data-sm="0">🧰 E plotë</button></div><p class="note" style="margin-top:4px">E thjeshtë: vetëm Buxheti me butonat për shpenzime e të ardhura. E plotë: të gjitha pjesët (Analiza, Plane, Faturat, Kartat…).</p></div>
       <div class="lf"><label>Ngjyra</label><div class="chips" id="uiCol" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
@@ -2631,6 +2638,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("#poMail,#poPrint
   (S.reg.po=S.reg.po||[]).push({d:ds(today),s:p?p.n:"",it:L.map(x=>({n:x.k.n,q:x.q}))});if(S.reg.po.length>100)S.reg.po=S.reg.po.slice(-100);persist();
   if(b.id==="poMail"){const sub=`Porosi – ${(S.bp||{}).n||""} – ${ds(today).split("-").reverse().join(".")}`,body=poText(p);if(p&&p.em)location.href=`mailto:${encodeURIComponent(p.em)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;else if(navigator.share)navigator.share({title:sub,text:body}).catch(()=>{});else{try{navigator.clipboard.writeText(body);toast(TR("Mesazhi u kopjua – ngjite ku të duash"))}catch(x){}}return}
   const E=v=>esc(String(v==null?"":v)),bn=(S.bp||{}).n||"";prtHtml(`<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8"><title>Porosi</title><style>@page{size:A4;margin:14mm}body{font-family:Arial,sans-serif;font-size:13px;color:#222}h1{font-size:22px;border-top:6px solid #f2b134;padding-top:10px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #ddd;padding:7px;text-align:left}th{background:#f6f1ea}td.r,th.r{text-align:right}</style></head><body><h1>POROSI</h1><p><b>${E(bn)}</b><br>Data: ${ds(today).split("-").reverse().join(".")}</p><p>Për: <b>${E(p?p.n:"")}</b></p><table><tr><th>#</th><th>Artikulli</th><th>Barkodi</th><th class="r">Sasia</th></tr>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${E(x.k.n)}</td><td>${E(x.k.bc||"")}</td><td class="r">${E(nfmt(x.q))}</td></tr>`).join("")}</table><p style="color:#999;margin-top:30px">Krijuar me Buxheti Im</p></body></html>`)});
+
+/* Shtimi me zë: vetëm nëse përdoruesi e aktivizon te Cilësimet */
+function voiceApply(){const on=!!(S.ui&&S.ui.voice);document.querySelectorAll(".vcOpt").forEach(b=>b.hidden=!on);if($("voiceOn"))$("voiceOn").checked=on}
+$("voiceOn").addEventListener("change",()=>{S.ui=S.ui||{};S.ui.voice=$("voiceOn").checked?1:0;persist();voiceApply();toast($("voiceOn").checked?TR("Shtimi me zë u aktivizua"):TR("Shtimi me zë u hoq nga menytë"))});
+voiceApply();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -2915,7 +2927,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=100";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=101";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -3763,7 +3775,7 @@ async function qrScan(file){if(!("BarcodeDetector" in window)){toast(TR("Skanimi
     if(amt&&amt>0){const id=Date.now().toString(36)+"q";S.tx.push({id,d:ds(today),type:"out",cat:"tjera",amt:Math.round(amt*100)/100,note:TR("Kupon fiskal")+(shop?" "+shop:"")});persist();render();toast(`✔ −${e2(amt)} · ${TR("Kupon fiskal")} – ${TR("ndrysho kategorinë te Lëvizjet")}`,()=>{S.tx=S.tx.filter(x=>x.id!==id);persist();render()})}
     else{try{localStorage.setItem("bx_lastqr",raw.slice(0,500))}catch(e){}toast(TR("Kodi u lexua, por nuk ka shumën – shkruaje me dorë"));setTimeout(()=>$("add").click(),400)}}
   catch(e){toast(TR("Skanimi nuk u krye – provo prapë"))}}
-document.addEventListener("click",e=>{if(e.target.closest("[data-vc]")){vcGo()}else if(e.target.closest("[data-qrs]")){$("qrFile").click()}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-voice]")){vcGo()}else if(e.target.closest("[data-qrs]")){$("qrFile").click()}});
 $("qrFile").onchange=()=>{const f=$("qrFile").files[0];$("qrFile").value="";if(f)qrScan(f)};
 /* Përmbledhja e muajit */
 function mrData(y,m){const a=new Date(y,m,1),b=new Date(y,m+1,1),pa=new Date(y,m-1,1),tx=txIn(a,b),pt=txIn(pa,a),s=sums(tx),ps=sums(pt);
@@ -4125,7 +4137,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061744";
+<script>const APP_VER="202612061746";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

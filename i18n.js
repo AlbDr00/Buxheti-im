@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Shtimi me zë u aktivizua", "Voice entry turned on", "Saisie vocale activée", "Spracheingabe aktiviert"],
+["Shtimi me zë u hoq nga menytë", "Voice entry removed from menus", "Saisie vocale retirée des menus", "Spracheingabe aus Menüs entfernt"],
+["🎤 Shtimi me zë (thuaj p.sh. «5 euro kafe»)", "🎤 Voice entry (say e.g. «5 euro coffee»)", "🎤 Saisie vocale (ex. «5 euros café»)", "🎤 Spracheingabe (z. B. «5 Euro Kaffee»)"],
 ["🏢 Njësitë e biznesit", "🏢 Business units", "🏢 Unités de l'entreprise", "🏢 Geschäftseinheiten"],
 ["P.sh. «Rrjetet» dhe «Shitorja». Secila me shitjet, shpenzimet dhe fitimin e vet, plus totali i kompanisë.", "E.g. «Networks» and «Shop». Each with its own sales, expenses and profit, plus the company total.", "Ex. «Réseaux» et «Magasin». Chacune avec ses ventes, dépenses et bénéfice, plus le total.", "Z. B. «Netze» und «Laden». Jede mit eigenem Umsatz, Ausgaben und Gewinn, plus Gesamt."],
 ["– pa njësi –", "– no unit –", "– sans unité –", "– ohne Einheit –"],
