@@ -1,5 +1,18 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ku u furnizove (pompa)", "Where you filled up (station)", "Où avez-vous fait le plein (station)", "Wo getankt (Tankstelle)"],
+["p.sh. HIB Petrol", "e.g. HIB Petrol", "p. ex. HIB Petrol", "z. B. HIB Petrol"],
+["Pompat", "Stations", "Stations", "Tankstellen"],
+["✔ Ruaj çmimet", "✔ Save prices", "✔ Enregistrer les prix", "✔ Preise speichern"],
+["↺ Mesatarja", "↺ Average", "↺ Moyenne", "↺ Durchschnitt"],
+["Çmimet e tua, ndryshuar më", "Your prices, changed on", "Vos prix, modifiés le", "Deine Preise, geändert am"],
+["Mesatarja në Kosovë më", "Kosovo average on", "Moyenne au Kosovo le", "Durchschnitt im Kosovo am"],
+["gazi sipas MINTI-t", "LPG per MINTI", "GPL selon MINTI", "Autogas laut MINTI"],
+["Ndrysho", "Edit", "Modifier", "Ändern"],
+["Shkruaj çmimet, p.sh. 1,66", "Enter the prices, e.g. 1.66", "Saisissez les prix, p. ex. 1,66", "Preise eingeben, z. B. 1,66"],
+["Çmimet u ruajtën", "Prices saved", "Prix enregistrés", "Preise gespeichert"],
+["U kthye mesatarja", "Average restored", "Moyenne rétablie", "Durchschnitt wiederhergestellt"],
+["për litër", "per litre", "par litre", "pro Liter"],
 ["📄 Raporti i veturës (javor, mujor, vjetor)", "📄 Vehicle report (weekly, monthly, yearly)", "📄 Rapport du véhicule (hebdo, mensuel, annuel)", "📄 Fahrzeugbericht (Woche, Monat, Jahr)"],
 ["📄 Raporti i veturës", "📄 Vehicle report", "📄 Rapport du véhicule", "📄 Fahrzeugbericht"],
 ["Raporti i veturës", "Vehicle report", "Rapport du véhicule", "Fahrzeugbericht"],
@@ -2023,6 +2036,8 @@ window.I18N=[
 ];
 // Copëza që përkthehen brenda teksteve me numra
 window.I18NP=[
+[/^Mesatarja në Kosovë më ([\d.]+) \(NaftaSot; gazi sipas MINTI-t\) ·$/,["Kosovo average on $1 (NaftaSot; LPG per MINTI) ·","Moyenne au Kosovo le $1 (NaftaSot ; GPL selon MINTI) ·","Durchschnitt im Kosovo am $1 (NaftaSot; Autogas laut MINTI) ·"]],
+[/^✏️ Çmimet e tua, ndryshuar më ([\d.]+) ·$/,["✏️ Your prices, changed on $1 ·","✏️ Vos prix, modifiés le $1 ·","✏️ Deine Preise, geändert am $1 ·"]],
 [/^Karburant ([\d.,]+) l$/,["Fuel $1 l","Carburant $1 l","Kraftstoff $1 l"]],
 [/^🔑 Prova falas e pjesës së biznesit: edhe (\d+) ditë$/,["🔑 Free trial of the business part: $1 days left","🔑 Essai gratuit de la partie entreprise : encore $1 jours","🔑 Testphase des Geschäftsteils: noch $1 Tage"]],
 [/^Ujë \((\d+)\)$/,["Water ($1)","Eau ($1)","Wasser ($1)"]],

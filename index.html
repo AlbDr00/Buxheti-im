@@ -885,6 +885,7 @@ body.lcLock #add{display:none!important}.licOk{padding:10px 12px;border-radius:1
       <h2>Çmimet e karburantit sot</h2>
       <div class="fuel3" id="fuelList" style="margin-top:8px"></div>
       <p class="note" id="fuelSrc"></p>
+      <div id="fuEd" hidden style="margin-top:8px"><div class="uin3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><input class="fld" id="fuD" inputmode="decimal" aria-label="Nafta"><input class="fld" id="fuB" inputmode="decimal" aria-label="Benzina"><input class="fld" id="fuG" inputmode="decimal" aria-label="Gaz"></div><div class="row" style="margin-top:6px"><button class="btn p" type="button" id="fuSave">✔ Ruaj çmimet</button><button class="btn g" type="button" id="fuReset">↺ Mesatarja</button></div></div>
     </section><div class="cols">
     <section class="card" id="garCard" style="grid-column:1/-1">
       <h2>🚘 Veturat</h2><p class="sub" id="garSub">Shto sa vetura të duash – secila me mbushjet, kilometrat, servisin, sigurimin dhe regjistrimin e vet.</p>
@@ -1312,6 +1313,7 @@ body.lcLock #add{display:none!important}.licOk{padding:10px 12px;border-radius:1
   <div class="lf" id="qfVW" hidden><label for="qfV">Cila veturë?</label><select class="fld" id="qfV"></select></div>
   <div class="seg" id="qfF" style="margin-top:8px"><button type="button" data-qff="d">Naftë</button><button type="button" data-qff="b">Benzinë</button><button type="button" data-qff="g">Gaz</button><button type="button" data-qff="e">Rrymë</button></div>
   <div class="lf"><label for="qfP" id="qfPl">Çmimi për 1 litër (€)</label><input class="fld" id="qfP" inputmode="decimal"></div>
+  <div class="lf"><label for="qfSt">Ku u furnizove (pompa)</label><input class="fld" id="qfSt" list="qfStL" maxlength="40" placeholder="p.sh. HIB Petrol"><datalist id="qfStL"></datalist></div>
   <div class="lf"><label for="qfK">Sa km i ka vetura tash</label><input class="fld" id="qfK" inputmode="numeric"></div>
   <div class="lf"><label for="qfE">Sa euro i hodhe</label><input class="fld" id="qfE" inputmode="decimal" style="font-size:22px;font-weight:800"></div>
   <div class="lf"><label for="qfD">Data</label><input class="fld" id="qfD" type="date"></div>
@@ -2031,7 +2033,7 @@ $("eAdd").onclick=()=>{const v=elCalc();addBill(v,"Fatura e rrymës",v>0)};
 $("wAdd").onclick=()=>{const v=waCalc();addBill(v,"Fatura e ujit",v>0)};
 billsInit();
 mtInit();
-const FUEL0={t:"2026-11-30",src:"NaftaSot – çmimi mesatar në stacionet e Kosovës",p:{d:1.66,b:1.34,g:0.85}};
+const FUEL0={t:"2026-11-30",src:"NaftaSot – çmimi mesatar në stacionet e Kosovës",p:{d:1.66,b:1.34,g:0.63}};
 const FN={d:"Nafta (dizel)",b:"Benzina",g:"Gaz (LPG)"};
 const CAR0={mi:277,road:"k",mode:"cat",f:"d",c:"",km:"",per:"m",ins:"",reg:"",svc:"",tyre:"",park:"",wash:"",trip:"",ppl:1,price:""};
 const car=()=>{const o=Object.assign({},CAR0,S.car||{});if(o.mk){const i=CARS.findIndex(x=>x[0]+"|"+x[1]===o.mk);if(i>=0)o.mi=i}return o};
@@ -3141,7 +3143,7 @@ let qfCur=null,qfFu="d";
 function qfOpen(id){const L=qfCars();if(!L.length){toast(TR("Nuk ke asnjë veturë të caktuar – pyete përgjegjësin"));return}
   const g=garInit();qfCur=id&&L.some(v=>v.id===id)?id:(L.some(v=>v.id===g.act)?g.act:L[0].id);
   $("qfVW").hidden=L.length<2;$("qfV").innerHTML=L.map(v=>`<option value="${v.id}"${v.id===qfCur?" selected":""}>${esc(v.n)}${v.pl?" · "+esc(v.pl):""}</option>`).join("");
-  $("qfD").value=ds(today);$("qfE").value="";$("qfK").value="";qfCar();open("sh-qf");setTimeout(()=>$("qfE").focus(),250)}
+  $("qfD").value=ds(today);$("qfE").value="";$("qfK").value="";qfStations();qfCar();open("sh-qf");setTimeout(()=>$("qfE").focus(),250)}
 function qfCar(){const d=vdGet(qfCur);if(!d)return;qfFu=d.car.f||"d";qfFuel();const lo=vdLastOdo(d);$("qfK").placeholder=lo?TR("e fundit")+": "+nfmt(lo):"p.sh. 185000"}
 function qfPrice(f,d){if(f==="e"){const E=S.ev||{};return num(E.h)||(typeof HEAT0!=="undefined"&&HEAT0.rryma)||0.10}const c=d&&d.car||{};return c.price!==""&&c.price!=null&&+c.price>0&&c.f===f?+c.price:FUEL0.p[f]}
 function qfFuel(){document.querySelectorAll("#qfF [data-qff]").forEach(b=>b.classList.toggle("on",b.dataset.qff===qfFu));$("qfPl").textContent=TR(qfFu==="e"?"Çmimi për 1 kWh (€)":"Çmimi për 1 litër (€)");$("qfP").value=String(qfPrice(qfFu,vdGet(qfCur))).replace(".",",");qfCalc()}
@@ -3154,9 +3156,9 @@ function qfSave(){const d=vdGet(qfCur);if(!d)return;const p=num($("qfP").value),
   if(dt>ds(today)){toast(TR("Data nuk mund të jetë në të ardhmen"));return}
   if(isBiz()&&typeof bzPastBad==="function"&&bzPastBad(dt)){toast(TR("Në biznes nuk lejohen data të kaluara"));return}
   const q=Math.round(e/p*100)/100,dk=k>0&&lo>0&&k>lo?k-lo:0,id=Date.now().toString(36),u=umMe(),g=garInit(),v=g.list.find(x=>x.id===qfCur)||{};
-  const f={id,d:dt,l:q,km:dk,e:Math.round(e*100)/100,p,f:qfFu};if(k>0)f.odo=k;if(u)f.by=u.n;else{const fm_=fmMe();if(fm_)f.by=fm_.n}d.fills.push(f);
+  const st_=$("qfSt").value.trim(),f={id,d:dt,l:q,km:dk,e:Math.round(e*100)/100,p,f:qfFu};if(st_)f.st=st_;if(k>0)f.odo=k;if(u)f.by=u.n;else{const fm_=fmMe();if(fm_)f.by=fm_.n}d.fills.push(f);
   if(k>0&&!(num(d.veh.odo)>=k))d.veh.odo=String(k);if(d.act&&qfFu!==(d.car.f||"d")&&!S.car){}
-  const many=g.list.length>1,nt=(qfFu==="e"?TR("Rrymë"):TR("Karburant"))+" "+nfmt(q)+" "+QF_U[qfFu]+(many?" · "+(v.n||""):"")+(u?" · "+u.n:(fmMe()?" · "+fmMe().n:""));
+  const many=g.list.length>1,nt=(qfFu==="e"?TR("Rrymë"):TR("Karburant"))+" "+nfmt(q)+" "+QF_U[qfFu]+(st_?" · "+st_:"")+(many?" · "+(v.n||""):"")+(u?" · "+u.n:(fmMe()?" · "+fmMe().n:""));
   const tx={id:id+"c",d:dt,type:"out",cat:isBiz()?"biz_transport":"transport",amt:f.e,note:nt};S.tx.push(tx);
   if(d.act){S.car=Object.assign(car(),{mode:"log"})}
   persist();try{render()}catch(_){}try{carCalc();vehCalc()}catch(_){}try{garRender();drvRender()}catch(_){}closeAll();
@@ -3251,7 +3253,7 @@ function vrRange(){const p=$("vrP").value,t=new Date(today),f=d=>ds(d);let a,b=f
 function vrData(v,a,b){const g=garInit(),act=v.id===g.act,D=act?{car:S.car||{},fills:S.fills||[],veh:S.veh||{},vlog:S.vlog||[]}:{car:(v.d||{}).car||{},fills:(v.d||{}).fills||[],veh:(v.d||{}).veh||{},vlog:(v.d||{}).vlog||[]};
   const fu=D.car.f||"d",u=fu==="e"?"kWh":"l",inP=x=>x.d&&x.d>=a&&x.d<=b;
   const F=D.fills.filter(inP),Lg=D.vlog.filter(inP);
-  const ev=F.map(f=>({d:f.d,t:"fuel",km:f.odo||"",q:f.l,e:+f.e||0,n:[f.p?e2(f.p)+"/"+(f.f==="e"?"kWh":"l"):"",f.by||""].filter(Boolean).join(" · ")})).concat(Lg.map(x=>({d:x.d,t:x.t,km:x.km||"",q:0,e:+x.e||0,n:[x.w||"",x.n||""].filter(Boolean).join(" · ")}))).sort((x,y)=>x.d.localeCompare(y.d)||(+x.km||0)-(+y.km||0));
+  const ev=F.map(f=>({d:f.d,t:"fuel",km:f.odo||"",q:f.l,e:+f.e||0,n:[f.st||"",f.p?e2(f.p)+"/"+(f.f==="e"?"kWh":"l"):"",f.by||""].filter(Boolean).join(" · ")})).concat(Lg.map(x=>({d:x.d,t:x.t,km:x.km||"",q:0,e:+x.e||0,n:[x.w||"",x.n||""].filter(Boolean).join(" · ")}))).sort((x,y)=>x.d.localeCompare(y.d)||(+x.km||0)-(+y.km||0));
   const allOdo=D.fills.map(f=>({d:f.d,k:+f.odo||0})).concat(D.vlog.map(x=>({d:x.d,k:+x.km||0}))).filter(x=>x.k>0);
   const inK=allOdo.filter(inP).map(x=>x.k),before=allOdo.filter(x=>x.d<a).map(x=>x.k);
   const kmO=inK.length?Math.max(...inK)-(before.length?Math.max(...before):Math.min(...inK)):0,kmF=F.reduce((s,f)=>s+(+f.km||0),0),kmP=Math.max(kmO,kmF);
@@ -3261,11 +3263,12 @@ function vrData(v,a,b){const g=garInit(),act=v.id===g.act,D=act?{car:S.car||{},f
   const V=D.veh,odoNow=Math.max(num(V.odo)||0,...allOdo.map(x=>x.k)),sk=num(V.sk),si=num(V.si)||15000;
   const sd=(last("svc")||{}).d||V.sd||"",rd=(last("reg")||{}).d||V.rd||"",id=(last("ins")||{}).d||V.id||"";
   let who="";try{if(v.u){const us=isBiz()?((S.reg||{}).usr||[]):fmList();const p=us.find(x=>x.id===v.u);if(p)who=p.n}}catch(_){}
-  return{v,fu,u,F,Lg,ev,kmP,fuelE,q,othE,tot:fuelE+othE,cons,odoNow,sd,sk,next:sk>0?sk+si:0,rd,id,who}}
+  const stM={};F.forEach(f=>{if(!f.st)return;const k=f.st;stM[k]=stM[k]||{n:0,e:0};stM[k].n++;stM[k].e+=+f.e||0});const sts=Object.entries(stM).sort((x,y)=>y[1].e-x[1].e);
+  return{sts,v,fu,u,F,Lg,ev,kmP,fuelE,q,othE,tot:fuelE+othE,cons,odoNow,sd,sk,next:sk>0?sk+si:0,rd,id,who}}
 function vrHtml(R,a,b,print){const fd=d=>d?fmtD(new Date(d+"T00:00")):"–",f1=x=>x.toLocaleString("de-DE",{maximumFractionDigits:1}),ex=d=>{const x=vPlusY(d);return x?fmtD(x):"–"};
   const one=r=>`<div class="vrC"><h3>🚗 ${esc(r.v.n)}${r.v.pl?" · "+esc(r.v.pl):""}</h3><div class="note">${esc(TR({d:"Naftë",b:"Benzinë",g:"Gaz (LPG)",e:"Elektrike"}[r.fu]||""))}${r.who?" · 👤 "+esc(r.who):""}</div>
    <div class="vrK"><div><small>${TR("Mbushje")}</small><b>${r.F.length}</b></div><div><small>${TR(r.u==="l"?"Litra":"kWh")}</small><b>${f1(r.q)} ${r.u}</b></div><div><small>${TR("Karburanti")}</small><b>${e2(r.fuelE)}</b></div><div><small>${TR("Shpenzime të tjera")}</small><b>${e2(r.othE)}</b></div><div><small>${TR("Gjithsej")}</small><b>${e2(r.tot)}</b></div><div><small>${TR("Km në periudhë")}</small><b>${r.kmP?nfmt(r.kmP):"–"}</b></div><div><small>${TR("Harxhimi mesatar")}</small><b>${r.cons?f1(r.cons)+" "+r.u+"/100 km":"–"}</b></div><div><small>${TR("Kostoja për km")}</small><b>${r.kmP&&r.tot?e2(r.tot/r.kmP):"–"}</b></div></div>
-   <div class="vrD">📍 ${TR("Km tani")}: <b>${r.odoNow?nfmt(r.odoNow):"–"}</b> · 🛠 ${TR("Servisi i fundit")}: <b>${fd(r.sd)}</b>${r.sk?` (${nfmt(r.sk)} km)`:""}${r.next?` · ${TR("i ardhshmi te")} <b>${nfmt(r.next)} km</b>`:""}<br>📄 ${TR("Regjistrimi")}: <b>${fd(r.rd)}</b> · ${TR("skadon")} <b>${ex(r.rd)}</b> · 🛡 ${TR("Sigurimi")}: <b>${fd(r.id)}</b> · ${TR("skadon")} <b>${ex(r.id)}</b></div>
+   <div class="vrD">📍 ${TR("Km tani")}: <b>${r.odoNow?nfmt(r.odoNow):"–"}</b> · 🛠 ${TR("Servisi i fundit")}: <b>${fd(r.sd)}</b>${r.sk?` (${nfmt(r.sk)} km)`:""}${r.next?` · ${TR("i ardhshmi te")} <b>${nfmt(r.next)} km</b>`:""}${r.sts.length?`<br>⛽ ${TR("Pompat")}: `+r.sts.map(([n,x])=>`<b>${esc(n)}</b> ${x.n}× · ${e2(x.e)}`).join(" · "):""}<br>📄 ${TR("Regjistrimi")}: <b>${fd(r.rd)}</b> · ${TR("skadon")} <b>${ex(r.rd)}</b> · 🛡 ${TR("Sigurimi")}: <b>${fd(r.id)}</b> · ${TR("skadon")} <b>${ex(r.id)}</b></div>
    ${r.ev.length?`<div style="overflow-x:auto"><table class="vrT"><tr><th>${TR("Data")}</th><th>${TR("Çka")}</th><th class="r">Km</th><th class="r">${TR("Sasia")}</th><th class="r">€</th><th>${TR("Shënim")}</th></tr>${r.ev.map(x=>`<tr><td>${fd(x.d)}</td><td>${(VRT[x.t]||VRT.oth)[0]} ${esc(TR((VRT[x.t]||VRT.oth)[1]))}</td><td class="r">${x.km?nfmt(+x.km):""}</td><td class="r">${x.q?f1(x.q)+" "+r.u:""}</td><td class="r">${x.e?e2(x.e):""}</td><td>${esc(x.n)}</td></tr>`).join("")}</table></div>`:`<p class="note">${TR("Asnjë regjistrim në këtë periudhë.")}</p>`}</div>`;
   const T=R.reduce((s,r)=>s+r.tot,0),Fn=R.reduce((s,r)=>s+r.F.length,0),K=R.reduce((s,r)=>s+r.kmP,0);
   return`<p class="sub" style="margin:0 0 10px"><b>${fd(a)} – ${fd(b)}</b>${R.length>1?` · ${R.length} ${TR("vetura")} · ${Fn} ${TR("mbushje")} · ${K?nfmt(K)+" km · ":""}${TR("gjithsej")} <b>${e2(T)}</b>`:""}</p>`+R.map(one).join("")}
@@ -3276,6 +3279,28 @@ function vrOpenS(){const g=garInit();$("vrV").innerHTML=(g.list.length>1?`<optio
   ["vrV","vrP","vrA","vrB"].forEach(k=>$(k).addEventListener("change",()=>{$("vrCW").hidden=$("vrP").value!=="c";vrRun()}));
   $("vrPrt").onclick=()=>{const{R,a,b}=vrRun(),bn=isBiz()?((S.bp||{}).n||""):"";const css=`body{font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#222;font-size:12px;margin:0}@page{size:A4;margin:14mm}h1{font-size:20px;margin:0 0 2px;color:#2a1b2e}.sub{color:#555}.vrC{border:1px solid #ddd;border-radius:10px;padding:10px 12px;margin:10px 0;page-break-inside:avoid}.vrC h3{margin:0;font-size:15px}.note{color:#777;font-size:11px}.vrK{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.vrK div{border:1px solid #eee;border-radius:8px;padding:6px 8px}.vrK small{display:block;color:#777;font-size:10px}.vrK b{font-size:13px}.vrD{font-size:11.5px;line-height:1.6}.vrT{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}.vrT th{background:#2a1b2e;color:#fff;text-align:left;padding:5px}.vrT td{padding:5px;border-bottom:1px solid #eee}.vrT .r{text-align:right}`;
     prtHtml(`<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8"><title>${TR("Raporti i veturës")}</title><style>${css}</style></head><body><h1>📄 ${TR("Raporti i veturës")}${bn?" – "+esc(bn):""}</h1>${vrHtml(R,a,b,1)}<p class="note" style="margin-top:14px">${TR("Krijuar me Buxheti Im")} · ${fmtD(new Date())}</p></body></html>`)}})();
+
+/* Çmimet e karburantit: të ndryshueshme nga përdoruesi; pompa ku u furnizove */
+const FUEL_DEF=JSON.parse(JSON.stringify(FUEL0));
+function fuStore(){if(isBiz()){S.reg=S.reg||{};return S.reg.fu||null}return S.fu||null}
+function fuSet(o){if(isBiz()){S.reg=S.reg||{};if(o)S.reg.fu=o;else delete S.reg.fu}else{if(o)S.fu=o;else delete S.fu}}
+function fuApply(){const st=fuStore();FUEL0.p=Object.assign({},FUEL_DEF.p,st&&st.p||{});FUEL0.p.e=FUEL0.p.e||0.10}
+function fuDraw(){const st=fuStore();if(!$("fuelList"))return;
+  $("fuelList").innerHTML=Object.keys(FN).map(k=>`<div class="sum4b"><small>${esc(TR(FN[k]))}</small><b>${esc(e2(FUEL0.p[k]))}</b><em>${TR("për litër")}</em></div>`).join("");
+  $("fuelSrc").innerHTML=(st?`✏️ ${TR("Çmimet e tua, ndryshuar më")} ${fmtD(new Date(st.t+"T00:00"))}`:`${TR("Mesatarja në Kosovë më")} ${fmtD(new Date(FUEL_DEF.t+"T00:00"))} (NaftaSot; ${TR("gazi sipas MINTI-t")})`)+` · <a href="#" id="fuEdit" style="color:var(--pinkd);font-weight:800">${TR("Ndrysho")}</a>`;
+  $("fuEdit").onclick=e=>{e.preventDefault();const ed=$("fuEd");ed.hidden=!ed.hidden;if(!ed.hidden){[["fuD","d"],["fuB","b"],["fuG","g"]].forEach(([id,k])=>{$(id).value=String(FUEL0.p[k]).replace(".",",");$(id).placeholder=TR(FN[k])});$("fuD").focus()}}}
+function qfStations(){const set=new Map();const add=n=>{if(n&&!set.has(n.toLowerCase()))set.set(n.toLowerCase(),n)};
+  try{const g=garInit();g.list.forEach(v=>{const F=v.id===g.act?(S.fills||[]):((v.d||{}).fills||[]);F.slice().sort((a,b)=>(b.d||"").localeCompare(a.d||"")).forEach(f=>add(f.st))})}catch(_){}
+  ["HIB Petrol","Kastrati","Petrol Company","Eurogas","Shell","Gas Petrol","Lukoil","OMV"].forEach(add);
+  $("qfStL").innerHTML=[...set.values()].map(n=>`<option value="${esc(n)}">`).join("");
+  let last="";try{const d=vdGet(qfCur);const f=(d&&d.fills||[]).slice().sort((a,b)=>(b.d||"").localeCompare(a.d||"")).find(x=>x.st);last=f?f.st:""}catch(_){}$("qfSt").value=last}
+(function(){if(!$("fuEd"))return;fuApply();
+  $("fuSave").onclick=()=>{const p={};let ok=true;[["fuD","d"],["fuB","b"],["fuG","g"]].forEach(([id,k])=>{const v=num($(id).value);if(v>0&&v<10)p[k]=Math.round(v*1000)/1000;else ok=false});if(!ok){toast(TR("Shkruaj çmimet, p.sh. 1,66"));return}
+    fuSet({p,t:ds(today)});persist();fuApply();fuDraw();$("fuEd").hidden=true;try{carCalc()}catch(_){}toast(TR("Çmimet u ruajtën"))};
+  $("fuReset").onclick=()=>{fuSet(null);persist();fuApply();fuDraw();$("fuEd").hidden=true;try{carCalc()}catch(_){}toast(TR("U kthye mesatarja"))};
+  const _ci2=carInit;carInit=function(){fuApply();_ci2();fuDraw()};
+  $("qfV").addEventListener("change",()=>{const d=vdGet(qfCur);const f=(d&&d.fills||[]).slice().sort((a,b)=>(b.d||"").localeCompare(a.d||"")).find(x=>x.st);if(f&&!$("qfSt").value)$("qfSt").value=f.st});
+  fuDraw()})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -3560,7 +3585,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=116";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=117";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -4785,7 +4810,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612062253";
+<script>const APP_VER="202612062341";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
