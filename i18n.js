@@ -1,5 +1,16 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Stoku zbret vetë kur shet me faturë me artikuj dhe rritet kur shton faturë hyrëse me artikull dhe sasi.", "Stock goes down automatically when you sell with an itemised invoice and up when you add a received invoice with item and quantity.", "Le stock baisse automatiquement à la vente (facture détaillée) et augmente avec une facture reçue (article + quantité).", "Der Bestand sinkt automatisch beim Verkauf per Positionsrechnung und steigt mit Eingangsrechnungen (Artikel + Menge)."],
+["Çmimi i shitjes pa TVSH (€)", "Selling price excl. VAT (€)", "Prix de vente HT (€)", "Verkaufspreis netto (€)"],
+["Paralajmëro kur bie nën (copë)", "Warn when below (pcs)", "Alerte sous (unités)", "Warnen unter (Stk.)"],
+["Artikulli", "Item", "Article", "Artikel"],
+["Vlera", "Value", "Valeur", "Wert"],
+["Shitja", "Sale", "Vente", "Verkauf"],
+["Në stok", "In stock", "En stock", "Auf Lager"],
+["Stoku u përditësua", "Stock updated", "Stock mis à jour", "Bestand aktualisiert"],
+["Stoku i ulët", "Low stock", "Stock bas", "Niedriger Bestand"],
+["Stoku", "Stock", "Stock", "Bestand"],
+["Stoku për t'u porositur", "Stock to reorder", "Stock à commander", "Nachzubestellen"],
 ["Kur kthehem në punë?", "When do I return to work?", "Quand je reprends le travail ?", "Wann bin ich zurück?"],
 ["Pushimi fillon", "Leave starts", "Début du congé", "Urlaubsbeginn"],
 ["Ditë pushimi (ditë pune)", "Leave days (working days)", "Jours de congé (ouvrés)", "Urlaubstage (Arbeitstage)"],
