@@ -1,5 +1,10 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["🏪 Në cilin market po blen?", "🏪 Which shop are you buying at?", "🏪 Dans quel magasin achetez-vous ?", "🏪 In welchem Geschäft kaufst du?"],
+["Që t'i ruaj çmimet sipas marketit dhe të të tregoj herën tjetër ku është më lirë.", "So prices are saved by shop and next time you see where it's cheaper.", "Pour enregistrer les prix par magasin et vous montrer où c'est moins cher.", "Damit Preise je Geschäft gespeichert werden und du siehst, wo es günstiger ist."],
+["Ose shkruaj marketin", "Or type the shop", "Ou saisissez le magasin", "Oder Geschäft eingeben"],
+["Vazhdo", "Continue", "Continuer", "Weiter"],
+["Kalo", "Skip", "Passer", "Überspringen"],
 ["Çmimet nëpër markete", "Prices across shops", "Prix selon les magasins", "Preise je Geschäft"],
 ["Çmimet që i ke shënuar ti, sipas marketit. Shih ku është më lirë dhe si ka ndryshuar çmimi.", "Prices you recorded, by shop. See where it's cheapest and how the price changed.", "Les prix que vous avez notés, par magasin. Voyez où c'est le moins cher.", "Von dir notierte Preise je Geschäft. Sieh, wo es am günstigsten ist."],
 ["+ Shëno çmimin që e pashë", "+ Record a price I saw", "+ Noter un prix vu", "+ Gesehenen Preis notieren"],

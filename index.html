@@ -409,15 +409,6 @@ body.dzOn #syncCard{display:none!important}
       <div id="shList" style="margin-top:8px"></div>
       <div class="row"><button class="btn p" id="shDone">Përfundo pazarin</button><button class="btn g" id="shClear">Pastro të marrat</button></div>
     </section>
-      <section class="famOnly smHide card" id="pbCard" style="grid-column:1/-1">
-      <h2>🏷️ Çmimet nëpër markete</h2><p class="sub">Çmimet që i ke shënuar ti, sipas marketit. Shih ku është më lirë dhe si ka ndryshuar çmimi.</p>
-      <div class="uin" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) 80px"><input class="fld" id="pbN" maxlength="40" placeholder="Artikulli, p.sh. Qumësht 1 l"><input class="fld" id="pbM" list="dlMk" maxlength="30" placeholder="Marketi"><input class="fld" id="pbP" inputmode="decimal" placeholder="€"></div>
-      <button class="btn g" id="pbAdd" style="width:100%;margin-top:8px">+ Shëno çmimin që e pashë</button>
-      <input class="fld" id="pbQ" placeholder="🔍 Kërko artikullin" style="margin-top:10px">
-      <div id="pbList" style="margin-top:8px"></div>
-      <p style="font-weight:800;margin:12px 0 4px">Ofertat e javës</p><div id="pbFly" class="row" style="flex-wrap:wrap"></div>
-      <p class="note">Marketet nuk i publikojnë çmimet në mënyrë të hapur, prandaj këtu ruhen çmimet që i shënon ti (te Lista e pazarit ose këtu). Butonat e ofertave të çojnë te ofertat e fundit në internet.</p>
-    </section>
       <section class="famOnly smHide card" id="wlCard" style="grid-column:1/-1">
       <h2>💳 Kartat e mia</h2><p class="sub">Kartat e besnikërisë (prek dhe tregoja arkës) dhe kartelat bankare të koduara për pagesa online.</p>
       <div id="wlList" class="wlGrid"></div>
@@ -1082,6 +1073,12 @@ body.dzOn #syncCard{display:none!important}
   <p class="sub" style="font-weight:800;color:var(--ink);margin:14px 0 6px">3. Shto shpenzimin e parë</p>
   <button class="btn p" id="wGo" style="width:100%;min-height:54px;font-size:17px">➖ Shto shpenzimin e parë</button>
   <button class="btn g" id="wSkip" style="width:100%;margin-top:8px">Vetëm hape aplikacionin</button>
+</div></div>
+<div class="sheet" id="sh-mk" role="dialog" aria-modal="true" aria-labelledby="mkh"><div class="pane">
+  <h2 id="mkh">🏪 Në cilin market po blen?</h2><p class="sub">Që t'i ruaj çmimet sipas marketit dhe të të tregoj herën tjetër ku është më lirë.</p>
+  <div class="chips" id="mkChips" style="flex-wrap:wrap"></div>
+  <input class="fld" id="mkIn" list="dlMk" maxlength="30" placeholder="Ose shkruaj marketin" style="margin-top:8px">
+  <div class="row" style="margin-top:10px"><button class="btn p" id="mkOk">Vazhdo</button><button class="btn g" id="mkSkip">Kalo</button></div>
 </div></div>
 <div class="sheet" id="sh-emp" role="dialog" aria-modal="true" aria-labelledby="efh"><div class="pane">
   <h2 id="efh">Punëtori</h2>
@@ -2030,17 +2027,18 @@ function shRender(){const L=S.shop||[];const tot=L.reduce((s,i)=>s+(i.price||0)*
   $("shSub").textContent=L.length?`${L.filter(i=>i.done).length} nga ${L.length} të marra · ${eur(got)} nga rreth ${eur(tot)}`:"Shkruaj çka të blesh, shëno çmimin kur e merr.";
   $("shList").innerHTML=L.map(i=>`<div class="tx" style="opacity:${i.done?.6:1}"><button data-shk="${esc(i.id)}" aria-label="Shëno" style="width:40px;font-size:22px;padding:0">${i.done?"☑":"☐"}</button><div><div class="t" style="${i.done?"text-decoration:line-through":""}">${esc(i.name)}${(i.qty||1)!==1?` <small style="color:var(--mute)">× ${esc(nfmt(i.qty))}</small>`:""}</div>${pbHint(i.name)}</div><button class="v" data-shp="${esc(i.id)}" style="min-height:36px">${i.price?esc(eur(i.price*(i.qty||1))):"<small style='color:var(--pinkd)'>+ çmimi</small>"}</button><button class="x" data-shd="${esc(i.id)}" aria-label="Fshi">×</button></div>`).join("")||`<p class="empty">Lista është bosh.</p>`;if($("shMk")&&document.activeElement!==$("shMk"))$("shMk").value=S.shMk||"";pbRender()}
 $("shAdd").onclick=()=>{const n=$("shN").value.trim();if(!n){$("shN").focus();return}(S.shop=S.shop||[]).push({id:"s"+Date.now().toString(36),name:n,qty:num($("shQ").value)>0?num($("shQ").value):1,price:num($("shP").value)>0?num($("shP").value):0,done:false});$("shN").value=$("shQ").value=$("shP").value="";persist();shRender();$("shN").focus();
+  if(S.shop[S.shop.length-1].price>0)shAskMk(()=>{});
   const b=pbBest(n);if(b){const cur=S.shMk&&pbK(S.shMk)!==pbK(b.m);toast(`🏷️ ${n}: ${TR("më lirë te")} ${b.m} ${e2(b.p)}`+(b.n>1&&b.hi>b.p?` (${TR("deri")} ${e2(b.hi)} ${TR("te të tjerët")})`:"")+(cur?` – ${TR("jo te")} ${S.shMk}`:""))}};
 $("shN").addEventListener("keydown",e=>{if(e.key==="Enter")$("shAdd").click()});
 $("shList").addEventListener("click",e=>{const k=e.target.closest("[data-shk]"),p=e.target.closest("[data-shp]"),d=e.target.closest("[data-shd]");const f=id=>S.shop.find(x=>x.id===id);
   if(k){const i=f(k.dataset.shk);i.done=!i.done;persist();shRender();if(i.done&&!i.price)p0(i)}
   if(p)p0(f(p.dataset.shp));
   if(d){S.shop=S.shop.filter(x=>x.id!==d.dataset.shd);persist();shRender()}});
-function p0(i){askAmt(`Çmimi: ${i.name}`,`Për ${nfmt(i.qty||1)} copë – shkruaj çmimin e një cope.`,i.price||"",null,v=>{i.price=v;i.done=true;persist();shRender()})}
+function p0(i){shAskMk(()=>p00(i))}function p00(i){askAmt(`Çmimi: ${i.name}`,`Për ${nfmt(i.qty||1)} copë – shkruaj çmimin e një cope.`,i.price||"",null,v=>{i.price=v;i.done=true;persist();shRender()})}
 $("shDone").onclick=()=>{const L=(S.shop||[]).filter(i=>i.done&&i.price>0);if(!L.length){toast("Shëno të paktën një artikull me çmim");return}const tot=Math.round(L.reduce((s,i)=>s+i.price*(i.qty||1),0)*100)/100;
-  S.ph=S.ph||[];const phN0=S.ph.length;L.forEach(i=>S.ph.push(pbE(i)));if(S.ph.length>3000)S.ph=S.ph.slice(-3000);const id="sh"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"ushqim",amt:tot,note:"Pazari"+(S.shMk?" "+S.shMk:"")+": "+L.map(i=>i.name).slice(0,4).join(", ")+(L.length>4?"…":"")});const old=S.shop.slice();S.shop=S.shop.filter(i=>!(i.done&&i.price>0));persist();render();shRender();if(typeof infRender==="function")infRender();
-  toast(`${eur(tot)} u shtua te shpenzimet`,()=>{S.tx=S.tx.filter(t=>t.id!==id);S.ph=(S.ph||[]).slice(0,phN0);S.shop=old;persist();render();shRender()})};
-$("shClear").onclick=()=>{const D=(S.shop||[]).filter(i=>i.done&&i.price>0);if(D.length){S.ph=S.ph||[];D.forEach(i=>S.ph.push(pbE(i)));if(S.ph.length>3000)S.ph=S.ph.slice(-3000)}S.shop=(S.shop||[]).filter(i=>!i.done);persist();shRender();if(typeof infRender==="function")infRender();if(D.length)toast(`Çmimet e ${D.length} artikujve u ruajtën te Inflacioni`)};
+  S.ph=S.ph||[];const phN0=S.ph.length;L.forEach(i=>S.ph.push(pbE(i)));if(S.ph.length>3000)S.ph=S.ph.slice(-3000);const id="sh"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"ushqim",amt:tot,note:"Pazari"+(S.shMk?" "+S.shMk:"")+": "+L.map(i=>i.name).slice(0,4).join(", ")+(L.length>4?"…":"")});const old=S.shop.slice(),om=S.shMk;S.shop=S.shop.filter(i=>!(i.done&&i.price>0));if(!S.shop.some(i=>i.price>0))shTripEnd();persist();render();shRender();if(typeof infRender==="function")infRender();
+  toast(`${eur(tot)} u shtua te shpenzimet`,()=>{S.tx=S.tx.filter(t=>t.id!==id);S.ph=(S.ph||[]).slice(0,phN0);S.shop=old;if(om){S.shMk=om;S.shMkAsk=1}persist();render();shRender()})};
+$("shClear").onclick=()=>{const D=(S.shop||[]).filter(i=>i.done&&i.price>0);if(D.length){S.ph=S.ph||[];D.forEach(i=>S.ph.push(pbE(i)));if(S.ph.length>3000)S.ph=S.ph.slice(-3000)}S.shop=(S.shop||[]).filter(i=>!i.done);if(!S.shop.some(i=>i.price>0))shTripEnd();persist();shRender();if(typeof infRender==="function")infRender();if(D.length)toast(`Çmimet e ${D.length} artikujve u ruajtën te Inflacioni`)};
 
 /* ===== Çmimet nëpër markete ===== */
 const PB_MK=["Viva Fresh","ETC","Interex","Albi","Maxi","Meridian","Conad","Emona","Spar","Tregu"];
@@ -2050,7 +2048,7 @@ function pbMap(){const M={};(S.ph||[]).forEach(e=>{const k=pbK(e.n);if(!k||!(e.p
 function pbBest(n){const o=pbMap()[pbK(n)];if(!o)return null;const mk=Object.entries(o.mk).filter(x=>x[0]!=="–").sort((a,b)=>a[1].p-b[1].p);return mk.length?{m:mk[0][0],p:mk[0][1].p,d:mk[0][1].d,n:mk.length,hi:mk[mk.length-1][1].p}:null}
 function pbHint(n){const o=pbMap()[pbK(n)];if(!o)return"";const last=o.h[o.h.length-1],mk=Object.entries(o.mk).filter(x=>x[0]!=="–").sort((a,b)=>a[1].p-b[1].p);
   let t=`${TR("Herën e fundit")} ${e2(last.p)}${last.m?" ("+esc(last.m)+")":""}`;if(mk.length>1&&mk[0][1].p<last.p)t+=` · <b style="color:var(--green)">${TR("Më lirë")}: ${esc(mk[0][0])} ${e2(mk[0][1].p)}</b>`;return `<small class="note" style="display:block;margin:0">${t}</small>`}
-function pbRender(){if(!$("pbList"))return;const all=[...new Set([...PB_MK,...(S.ph||[]).map(e=>e.m).filter(Boolean)])];$("dlMk").innerHTML=all.map(m=>`<option value="${esc(m)}">`).join("");
+function pbRender(){const all0=[...new Set([...PB_MK,...(S.ph||[]).map(e=>e.m).filter(Boolean)])];if($("dlMk"))$("dlMk").innerHTML=all0.map(m=>`<option value="${esc(m)}">`).join("");if(!$("pbList"))return;const all=[...new Set([...PB_MK,...(S.ph||[]).map(e=>e.m).filter(Boolean)])];$("dlMk").innerHTML=all.map(m=>`<option value="${esc(m)}">`).join("");
   const M=pbMap(),q=pbK($("pbQ").value);let L=Object.values(M).filter(o=>!q||pbK(o.n).includes(q)).sort((a,b)=>b.h[b.h.length-1].d.localeCompare(a.h[a.h.length-1].d));
   const N=L.length;L=L.slice(0,q?60:15);
   $("pbList").innerHTML=L.map(o=>{const mk=Object.entries(o.mk).sort((a,b)=>a[1].p-b[1].p),lo=mk[0][1].p,l=o.h[o.h.length-1],sm=o.h.filter(e=>(e.m||"–")===(l.m||"–")),f=sm[0],ch=f.p>0&&sm.length>1?(l.p-f.p)/f.p*100:null;
@@ -2058,10 +2056,19 @@ function pbRender(){if(!$("pbList"))return;const all=[...new Set([...PB_MK,...(S
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${mk.map(([m,v])=>`<span style="border:1px solid ${v.p===lo&&mk.length>1?"var(--green)":"var(--line)"};border-radius:999px;padding:3px 9px;font-size:13px${v.p===lo&&mk.length>1?";font-weight:800;color:var(--green)":""}">${esc(m==="–"?TR("pa market"):m)} ${e2(v.p)}</span>`).join("")}</div></div>`}).join("")||`<p class="empty">${TR("Ende s'ke çmime. Shëno çmimet te Lista e pazarit (me marketin) ose këtu sipër.")}</p>`;
   if(N>L.length)$("pbList").innerHTML+=`<p class="note">${TR("Kërko për të parë të tjerët")} (${N})</p>`;
   $("pbFly").innerHTML=PB_MK.slice(0,6).map(m=>`<a class="btn g" style="flex:0 0 auto" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(m+" oferta e javës Kosovë")}">${esc(m)} ↗</a>`).join("")}
-$("pbAdd").onclick=()=>{const n=$("pbN").value.trim(),m=$("pbM").value.trim(),p=num($("pbP").value);if(!n){$("pbN").focus();return}if(!(p>0)){$("pbP").focus();return}
+if($("pbAdd"))$("pbAdd").onclick=()=>{const n=$("pbN").value.trim(),m=$("pbM").value.trim(),p=num($("pbP").value);if(!n){$("pbN").focus();return}if(!(p>0)){$("pbP").focus();return}
   S.ph=S.ph||[];S.ph.push({n,p:Math.round(p*100)/100,d:ds(today),m:m||undefined});if(!m)delete S.ph[S.ph.length-1].m;persist();$("pbN").value=$("pbP").value="";pbRender();shRender();if(typeof infRender==="function")infRender();toast(TR("Çmimi u ruajt"))};
-$("pbQ").addEventListener("input",pbRender);
-$("shMk").addEventListener("change",()=>{S.shMk=$("shMk").value.trim();persist();shRender()});
+
+$("shMk").addEventListener("change",()=>{S.shMk=$("shMk").value.trim();S.shMkAsk=1;persist();shRender()});
+
+let mkCb=null;
+function shAskMk(cb){if(S.shMk||S.shMkAsk){cb();return}mkCb=cb;const all=[...new Set([...(S.ph||[]).map(e=>e.m).filter(Boolean).reverse(),...PB_MK])].slice(0,10);
+  $("mkChips").innerHTML=all.map(m=>`<button data-mk="${esc(m)}">${esc(m)}</button>`).join("");$("mkIn").value="";open("sh-mk")}
+function mkDone(m){S.shMkAsk=1;if(m){S.shMk=m;if($("shMk"))$("shMk").value=m}persist();closeAll();const c=mkCb;mkCb=null;shRender();if(c)setTimeout(c,250)}
+$("mkChips").addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(b)mkDone(b.dataset.mk)});
+$("mkOk").onclick=()=>mkDone($("mkIn").value.trim());$("mkSkip").onclick=()=>mkDone("");
+$("mkIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("mkOk").click()});
+function shTripEnd(){delete S.shMk;delete S.shMkAsk;if($("shMk"))$("shMk").value=""}
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -2344,7 +2351,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=85";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=86";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -3515,7 +3522,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061233";
+<script>const APP_VER="202612061237";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
