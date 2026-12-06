@@ -402,6 +402,7 @@ body.lcLock #add{display:none!important}.licOk{padding:10px 12px;border-radius:1
 .inT.lng small{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.inT.lng.op small{display:block}.inMore{align-self:flex-start;border:0;background:none;color:var(--pinkd);font:inherit;font-size:12.5px;font-weight:800;padding:2px 0;cursor:pointer}
 @media(max-width:640px){.inGrid{grid-template-columns:1fr;gap:8px}.inT{padding:10px 12px}}
 #pgI .cols>.card.ivI,#pgI #inList>.card{grid-column:1/-1!important}
+.orgD{border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:10px;background:color-mix(in srgb,var(--card) 70%,transparent)}.orgD>b{font-size:15px}.orgP{display:flex;align-items:center;gap:8px;padding:7px 0 7px 14px;border-top:1px dashed var(--line);margin-top:6px}.orgP span{flex:1;min-width:0}.orgP small,.orgD small{color:var(--mute)}.orgX{border:0;background:none;color:var(--ink);opacity:.55;cursor:pointer;font-size:15px;padding:2px 6px}.orgH{display:flex;align-items:center;gap:8px}.orgH b{flex:1}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -589,6 +590,10 @@ body.lcLock #add{display:none!important}.licOk{padding:10px 12px;border-radius:1
     <section class="card bzOnly" id="unCard" style="grid-column:1/-1" hidden>
       <h2>🏢 Njësitë e biznesit</h2><p class="sub">P.sh. «Rrjetet» dhe «Shitorja». Secila me shitjet, shpenzimet dhe fitimin e vet, plus totali i kompanisë.</p>
       <div id="unBox"></div>
+    </section>
+    <section class="card bzOnly" id="orgCard" style="grid-column:1/-1" hidden>
+      <h2>🏛 Struktura e kompanisë</h2><p class="sub">Divizionet/drejtoritë dhe departamentet e tyre. Përdoruesit i cakton më poshtë: secili sheh vetëm shifrat e pjesës së vet, udhëheqësi i divizionit sheh të gjitha departamentet e tij.</p>
+      <div id="orgBox"></div>
     </section>
     <section class="card bzOnly" id="umCard" style="grid-column:1/-1" hidden>
       <h2>👥 Përdoruesit dhe të drejtat</h2><p class="sub">Secili departament kyçet me PIN-in e vet dhe sheh vetëm pjesën e tij.</p>
@@ -1298,6 +1303,7 @@ body.lcLock #add{display:none!important}.licOk{padding:10px 12px;border-radius:1
   <div class="lf"><label for="teD">Data</label><input class="fld" id="teD" type="date"></div>
   <div class="lf"><label for="teN">Shënimi</label><input class="fld" id="teN" maxlength="60"></div>
   <div class="lf" id="teUW" hidden><label for="teU">Njësia</label><select class="fld" id="teU"></select></div>
+  <div class="lf" id="teOgW" hidden><label for="teOg">Departamenti</label><select class="fld" id="teOg"></select></div>
   <div class="lf" id="teAcW" hidden><label for="teAc">Ku hynë / dolën paratë?</label><select class="fld" id="teAc"><option value="c">💵 Arka (para në dorë)</option><option value="b">🏦 Banka</option></select></div>
   <label class="chk" id="teRW" hidden style="margin-top:10px"><input type="checkbox" id="teR" checked> 🔁 <span>Ndrysho edhe përsëritjen e çdo muaji (muajt që vijnë)</span></label>
   <div class="lf"><label for="teW">🛡️ Garancia vlen deri (opsionale)</label><input class="fld" id="teW" type="date"></div>
@@ -2699,7 +2705,7 @@ $("dsPdf").onclick=()=>{const css=[...document.querySelectorAll("style")].map(x=
  @page{size:A4;margin:10mm}body{background:#fff!important;padding:0;color:#222;--card:#fff;--line:#ddd;--ink:#222;--mute:#777;--ok:#2e7d32;--red:#c62828}.dsG{grid-template-columns:1fr 1fr!important}.dsW{grid-column:1/-1}.dsC{break-inside:avoid}</style></head><body><h2>📊 Dashboard – ${esc(bn)}</h2>${$("dsBox").innerHTML}<p style="color:#999">Buxheti Im</p></body></html>`)};
 
 /* ===== Përdoruesit me role (departamentet) ===== */
-const UMR={own:{n:"Pronari / Drejtori",i:"👑"},shit:{n:"Shitja",i:"🧾",pg:["K","F"],cd:["bzReg","bzInvCard"],rg:["stk"],iv:["out","dbt","par"]},mag:{n:"Magazina",i:"📦",pg:["K","F"],cd:["bzReg","bzInvCard"],rg:["stk"],iv:["in","par"]},fin:{n:"Kontabiliteti / Financat",i:"📊",pg:["K","F","A"],cd:null,hide:["umCard"]},hr:{n:"Burimet njerëzore",i:"👷",pg:["K"],cd:["bzEmp","bzHR"]},arka:{n:"Arka",i:"💵"}};
+const UMR={own:{n:"Pronari / Drejtori",i:"👑"},shit:{n:"Shitja",i:"🧾",pg:["K","F"],cd:["bzReg","bzInvCard"],rg:["stk"],iv:["out","dbt","par"]},mag:{n:"Magazina",i:"📦",pg:["K","F"],cd:["bzReg","bzInvCard"],rg:["stk"],iv:["in","par"]},fin:{n:"Kontabiliteti / Financat",i:"📊",pg:["K","F","A"],cd:null,hide:["umCard","orgCard"]},hr:{n:"Burimet njerëzore",i:"👷",pg:["K"],cd:["bzEmp","bzHR"]},arka:{n:"Arka",i:"💵"}};
 let umU=null;
 function umCfg(){try{return JSON.parse(localStorage.getItem("bx_um")||"null")}catch(e){return null}}
 function umList(){return(S.reg&&S.reg.usr)||[]}
@@ -2731,7 +2737,7 @@ function umEnter(){$("umOv").hidden=true;document.body.classList.remove("umLock"
 function umApply(){let st=$("umCss");if(!st){st=document.createElement("style");st.id="umCss";document.head.appendChild(st)}const cfg=umCfg(),pill=$("umPill");
   if(!cfg||!cfg.on||!umU){st.textContent="";pill.hidden=true;document.body.classList.remove("umRo");return}
   pill.hidden=false;pill.textContent=`${UMR[umU.r]?UMR[umU.r].i:"👤"} ${umU.n} · ${TR("Dil")}`;document.body.classList.toggle("umRo",!!umU.ro);
-  const R=UMR[umU.r]||{};let css="";if(umU.r!=="own"){css+=`#profSeg,#umCard{display:none!important}`;
+  const R=UMR[umU.r]||{};let css="";if(umU.r!=="own"){css+=`#profSeg,#umCard,#orgCard{display:none!important}`;
     if(R.pg){["B","K","A","P","F","V","I","N"].filter(p=>!R.pg.includes(p)).forEach(p=>{css+=`nav.tabs [data-tab="${p}"]{display:none!important}`});}
     if(R.cd)css+=`main section.card${R.cd.map(c=>`:not(#${c})`).join("")}{display:none!important}`;
     if(R.hide)css+=R.hide.map(c=>`#${c}{display:none!important}`).join("");
@@ -2997,6 +3003,74 @@ function lcSet(){const B=$("bpCard")||$("meCard");let el=$("lcSetRow");if(!lcBiz
   lcLoad()})();
 
 document.addEventListener("click",e=>{const b=e.target.closest(".inMore");if(!b)return;const t=b.closest(".inT");t.classList.toggle("op");b.textContent=t.classList.contains("op")?TR("Më pak")+" ▴":TR("Më shumë")+" ▾"});
+
+/* ===== Struktura e kompanisë: divizione → departamente, përdoruesit dhe shifrat sipas pjesës ===== */
+const OGT=["shit","mag","fin","hr"];
+function ogList(){const R=S.reg=S.reg||{};return R.org=R.org||[]}
+function ogDivs(){return ogList().filter(x=>!x.p&&x.k==="d")}
+function ogDeps(p){return ogList().filter(x=>x.k==="p"&&(p===undefined||(x.p||"")===(p||"")))}
+function ogGet(id){return ogList().find(x=>x.id===id)}
+function ogPath(id){const n=ogGet(id);if(!n)return"";const d=n.p?ogGet(n.p):null;return(d?d.n+" › ":"")+n.n}
+function ogSet(id){const n=ogGet(id);if(!n)return null;const s=new Set([id]);if(n.k==="d")ogDeps(id).forEach(x=>s.add(x.id));return s}
+function ogRole(id){const n=ogGet(id);if(!n)return null;if(n.k==="p"){const b=UMR[n.r]||UMR.shit;return Object.assign({},b,{n:n.n,i:b.i})}
+  const D=ogDeps(id).map(x=>UMR[x.r]||UMR.shit);if(!D.length)return Object.assign({},UMR.fin,{n:n.n,i:"🏛"});
+  const U=(k)=>D.some(r=>r[k]==null)?null:[...new Set(D.flatMap(r=>r[k]||[]))];
+  return{n:n.n,i:"🏛",pg:[...new Set(D.flatMap(r=>r.pg||[]))],cd:U("cd"),rg:U("rg"),iv:U("iv"),hide:["umCard","orgCard"]}}
+function orgRender(){const B=$("orgBox");if(!B)return;const L=ogList(),us=(S.reg.usr||[]);const cnt=id=>us.filter(u=>u.o===id).length;
+  const dep=x=>`<div class="orgP"><span>📁 <b>${esc(x.n)}</b> <small>· ${esc(TR(UMR[x.r]?UMR[x.r].n:x.r))}${cnt(x.id)?" · "+cnt(x.id)+" "+TR("përdorues"):""}</small></span><button class="orgX" data-ogx="${x.id}" aria-label="${TR("Fshij")}">✕</button></div>`;
+  B.innerHTML=ogDivs().map(d=>`<div class="orgD"><div class="orgH"><b>🏛 ${esc(d.n)}</b><small>${cnt(d.id)?cnt(d.id)+" "+TR("udhëheqës"):""}</small><button class="orgX" data-ogx="${d.id}" aria-label="${TR("Fshij")}">✕</button></div>${ogDeps(d.id).map(dep).join("")||`<p class="note" style="margin:6px 0 0 14px">${TR("Ende pa departamente")}</p>`}</div>`).join("")+
+   (ogDeps("").length?`<div class="orgD"><b>${TR("Departamente pa divizion")}</b>${ogDeps("").map(dep).join("")}</div>`:"")+
+   (L.length?"":`<p class="note">${TR("Ende pa strukturë. P.sh. divizioni «Rrjetet» me departamentet «Instalimet» dhe «Shitja», divizioni «Shitorja» me «Arka» dhe «Magazina».")}</p>`)+
+   `<p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">+ ${TR("Divizion / drejtori")}</p><div style="display:flex;gap:6px;margin-top:6px"><input class="fld" id="ogDn" maxlength="40" placeholder="${TR("p.sh. Rrjetet")}" style="flex:1;min-width:0;margin:0"><button class="btn g" id="ogDa" type="button" style="flex:none">+ ${TR("Shto")}</button></div>
+   <p class="sub" style="margin:14px 0 0;font-weight:800;color:var(--ink)">+ ${TR("Departament")}</p><input class="fld" id="ogPn" maxlength="40" placeholder="${TR("p.sh. Shitja")}">
+   <div class="uin" style="margin-top:6px"><select class="fld" id="ogPp"><option value="">${TR("– pa divizion –")}</option>${ogDivs().map(d=>`<option value="${d.id}">🏛 ${esc(d.n)}</option>`).join("")}</select><select class="fld" id="ogPr">${OGT.map(k=>`<option value="${k}">${UMR[k].i} ${TR(UMR[k].n)}</option>`).join("")}</select></div>
+   <button class="btn g" id="ogPa" type="button" style="width:100%;margin-top:6px">+ ${TR("Shto departamentin")}</button>
+   <p class="note">${TR("Lloji i punës përcakton çka sheh departamenti: Shitja – faturat dalëse, klientët, stoku; Magazina – stoku, faturat hyrëse; Financat – gjithë kontabiliteti; Burimet njerëzore – punëtorët dhe pagat.")}</p>`}
+function umNodeOpts(sel){const o=[];ogDivs().forEach(d=>{o.push(`<option value="o:${d.id}"${sel==="o:"+d.id?" selected":""}>🏛 ${esc(d.n)} – ${TR("udhëheqësi (sheh gjithë divizionin)")}</option>`);ogDeps(d.id).forEach(x=>o.push(`<option value="o:${x.id}"${sel==="o:"+x.id?" selected":""}>&nbsp;&nbsp;└ 📁 ${esc(x.n)}</option>`))});ogDeps("").forEach(x=>o.push(`<option value="o:${x.id}">📁 ${esc(x.n)}</option>`));
+  return(o.length?`<optgroup label="${TR("Struktura e kompanisë")}">${o.join("")}</optgroup><optgroup label="${TR("Pa strukturë")}">`:"")+OGT.map(k=>`<option value="r:${k}">${UMR[k].i} ${TR(UMR[k].n)}</option>`).join("")+(o.length?"</optgroup>":"")}
+let scSet=null,scHid=null,scKnown=null,scOg="";
+const SCL=()=>{const R=S.reg||{};return[["tx",S.txs,"biz"],["inv",R,"inv"],["inb",R,"inb"],["shf",R,"shf"],["po",R,"po"]]};
+function scFull(){if(!scHid)return;SCL().forEach(([k,o,f])=>{if(o&&Array.isArray(o[f])&&scHid[k]&&scHid[k].length)o[f]=o[f].concat(scHid[k])});scHid=null}
+function scApply(){if(!scSet||(S.prof||"fam")!=="biz")return;if(S.__sc)return;scHid={};scKnown=new Set();SCL().forEach(([k,o,f])=>{(o&&o[f]||[]).forEach(x=>scKnown.add(x.id||x.no))});
+  SCL().forEach(([k,o,f])=>{if(!o||!Array.isArray(o[f]))return;const A=o[f];scHid[k]=A.filter(x=>!scSet.has(x.og));o[f]=A.filter(x=>scSet.has(x.og))});
+  Object.defineProperty(S,"__sc",{value:1,configurable:true,enumerable:false});
+  Object.defineProperty(S,"toJSON",{configurable:true,enumerable:false,value:function(){if(!scHid)return Object.assign({},this);const o=Object.assign({},this);o.txs=Object.assign({},this.txs,{biz:(this.txs.biz||[]).concat(scHid.tx||[])});o.reg=Object.assign({},this.reg);["inv","inb","shf","po"].forEach(k=>{if(scHid[k]&&scHid[k].length)o.reg[k]=(this.reg[k]||[]).concat(scHid[k])});return o}})}
+function scClear(){if(S.__sc){scFull();delete S.__sc;delete S.toJSON}scSet=null;scOg="";scKnown=null}
+function scTag(){if(!scKnown||!scOg)return;SCL().forEach(([k,o,f])=>{(o&&o[f]||[]).forEach(x=>{const id=x.id||x.no;if(id==null||scKnown.has(id))return;scKnown.add(id);if(!("og" in x))x.og=scOg})})}
+(function(){if(!$("orgBox"))return;
+  $("orgBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const L=ogList();
+    if(b.id==="ogDa"){const n=$("ogDn").value.trim();if(!n){$("ogDn").focus();return}L.push({id:"og"+Date.now().toString(36),k:"d",n});persist();orgRender();umRender();toast(TR("Divizioni u shtua"));return}
+    if(b.id==="ogPa"){const n=$("ogPn").value.trim();if(!n){$("ogPn").focus();return}L.push({id:"og"+Date.now().toString(36),k:"p",n,p:$("ogPp").value||"",r:$("ogPr").value});persist();orgRender();umRender();toast(TR("Departamenti u shtua"));return}
+    if(b.dataset.ogx){const id=b.dataset.ogx,n=ogGet(id);if(!n)return;if((S.reg.usr||[]).some(u=>u.o===id)){toast(TR("Ka përdorues këtu – hiqi ose zhvendosi së pari"));return}if(n.k==="d"&&ogDeps(id).length){toast(TR("Fshij së pari departamentet e këtij divizioni"));return}
+      const old=L.slice();S.reg.org=L.filter(x=>x.id!==id);persist();orgRender();umRender();toast(TR("U fshi"),()=>{S.reg.org=old;persist();orgRender();umRender()})}});
+  /* forma e përdoruesve: zgjedhja e vendit në strukturë */
+  const _umr=umRender;umRender=function(){_umr();const sel=$("umR");if(sel&&ogList().length){sel.innerHTML=umNodeOpts("")}
+    document.querySelectorAll("#umBox [data-umd]").forEach(b=>{const u=(S.reg.usr||[]).find(x=>x.id===b.dataset.umd);if(u&&u.o){const sm=b.closest(".phR").querySelector("small"),bb=b.closest(".phR").querySelector("b");const n=ogGet(u.o);if(bb)bb.textContent=(n&&n.k==="d"?"🏛 ":"📁 ")+u.n;if(sm)sm.textContent=(n?ogPath(u.o)+(n.k==="d"?" · "+TR("udhëheqës"):""):TR("pa vend"))+" · "+(u.ro?TR("vetëm sheh"):TR("sheh dhe ndryshon"))}});
+    const box=$("umBox");if(box&&!$("umAllW")&&(S.prof||"fam")==="biz"){const d=document.createElement("div");d.id="umAllW";d.style.cssText="border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:12px";
+      d.innerHTML=`<b>📱 ${TR("Secili në pajisjen e vet")}</b><p class="note" style="margin:4px 0 6px">${TR("1) Në çdo pajisje: Cilësimet → Sinkronizimi → lidhe me të njëjtën llogari cloud të kompanisë (jo llogarinë personale) dhe të njëjtin kod. 2) Aktivizo më poshtë që çdo pajisje e lidhur të kërkojë emrin dhe PIN-in. Shënim: të dhënat e kompanisë sinkronizohen në çdo pajisje; PIN-i i fsheh pjesët që s'i takojnë përdoruesit, prandaj jepja pajisje vetëm njerëzve të besuar.")}</p><label class="ck"><input type="checkbox" id="umAll" ${(S.reg&&S.reg.umAll)?"checked":""}> 🔐 ${TR("Kërko emrin dhe PIN-in në çdo pajisje të lidhur")}</label>`;box.appendChild(d);
+      $("umAll").onchange=()=>{const c=umCfg();if($("umAll").checked&&!(c&&c.on)){$("umAll").checked=false;toast(TR("Aktivizo së pari kyçjen me PIN në këtë pajisje (PIN-i i pronarit)"));return}S.reg.umAll=$("umAll").checked?1:0;if(c&&c.ph)S.reg.umOwn=c.ph;persist();toast(S.reg.umAll?TR("Çdo pajisje e lidhur do të kërkojë PIN"):TR("U çaktivizua"))}}};
+  /* shtimi i përdoruesit me vend në strukturë */
+  $("umBox").addEventListener("click",async e=>{const b=e.target.closest("#umAdd");if(!b)return;const v=$("umR").value||"";if(!v.startsWith("o:")&&!v.startsWith("r:"))return;e.stopImmediatePropagation();
+    const n=$("umN").value.trim(),p=$("umP").value.trim();if(!n){$("umN").focus();return}if(!/^\d{4,6}$/.test(p)){$("umP").focus();toast(TR("PIN-i duhet 4–6 shifra"));return}
+    const h=await pinHash(p),u={id:"us"+Date.now().toString(36),n,ro:$("umRo").value==="1"?1:0,ph:h};if(v.startsWith("o:")){u.o=v.slice(2);const nd=ogGet(u.o);u.r=nd&&nd.k==="p"?nd.r:"fin"}else u.r=v.slice(2);
+    (S.reg.usr=S.reg.usr||[]).push(u);persist();umRender();orgRender();toast(TR("Përdoruesi u shtua"))},true);
+  /* hyrja: të drejtat dhe shifrat sipas vendit */
+  const _ue=umEnter;umEnter=function(){scClear();if(umU&&umU.o&&ogGet(umU.o)){const R=ogRole(umU.o);UMR._og=R;umU=Object.assign({},umU,{r:"_og"});scSet=ogSet(umU.o);scOg=umU.o;if((S.prof||"fam")!=="biz"){S.prof="biz";persist()}scApply()}_ue();try{render();bzInit()}catch(_){}};
+  const _ul=umLogin;umLogin=function(){scClear();try{render()}catch(_){}_ul()};
+  const _rd=render;render=function(){if(scSet&&!S.__sc)scApply();_rd()};
+  const _ps=persist;persist=function(){try{if(typeof dzApplying!=="undefined"&&dzApplying){if(scKnown)SCL().forEach(([k,o,f])=>{(o&&o[f]||[]).forEach(x=>scKnown.add(x.id||x.no))})}else scTag()}catch(_){}_ps()};
+  const _pf=$("umPill").onclick;$("umPill").onclick=()=>{scClear();_pf()};
+  /* dashboard: filtri sipas divizionit/departamentit */
+  const _dso=dsOpen;dsOpen=function(){_dso();const L=ogList();if(!L.length||(scSet))return;const sel=$("dsU");sel.hidden=false;
+    sel.insertAdjacentHTML("beforeend",`<optgroup label="${TR("Struktura")}">`+ogDivs().map(d=>`<option value="og:${d.id}">🏛 ${esc(d.n)}</option>`+ogDeps(d.id).map(x=>`<option value="og:${x.id}">&nbsp;&nbsp;└ ${esc(x.n)}</option>`).join("")).join("")+ogDeps("").map(x=>`<option value="og:${x.id}">📁 ${esc(x.n)}</option>`).join("")+`</optgroup>`);sel.value=window.__dsU||""};
+  const _ok=dsUok;dsUok=function(x){const u=window.__dsU||"";if(u.startsWith("og:")){const st=ogSet(u.slice(3));return!!st&&st.has(x.og)}return _ok(x)};
+  /* ndryshimi i lëvizjes: caktimi i departamentit (vetëm pronari) */
+  const _te2=teOpen;teOpen=function(id,from){_te2(id,from);const t=S.tx.find(x=>x.id===id),L=ogList(),show=(S.prof||"fam")==="biz"&&L.length&&!scSet;$("teOgW").hidden=!show;if(show){$("teOg").innerHTML=`<option value="">${TR("– pa departament –")}</option>`+L.map(n=>`<option value="${n.id}"${t&&t.og===n.id?" selected":""}>${n.k==="d"?"🏛 ":"📁 "}${esc(ogPath(n.id))}</option>`).join("")}};
+  $("teSave").addEventListener("click",()=>{if($("teOgW").hidden)return;const t=S.tx.find(x=>x.id===teId);if(!t)return;const v=$("teOg").value;if(v)t.og=v;else delete t.og;persist()},true);
+  /* pajisjet e lidhura: kërko PIN vetë */
+  try{const R=S.reg||{};if((S.prof||"fam")==="biz"&&R.umAll&&R.umOwn&&!(umCfg()&&umCfg().on)){localStorage.setItem("bx_um",JSON.stringify({on:1,ph:R.umOwn}));if(!(cmCfg()&&cmCfg().on))setTimeout(umLogin,400)}}catch(_){}
+  const _dn=docNextNo;docNextNo=function(t){if(t==='o'||!scHid||!(scHid.inv||[]).length)return _dn(t);const R=S.reg,keep=R.inv;R.inv=keep.concat(scHid.inv);try{return _dn(t)}finally{R.inv=keep}};
+  orgRender();umRender()})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -3281,7 +3355,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=112";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=113";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -4491,7 +4565,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061849";
+<script>const APP_VER="202612061907";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
