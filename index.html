@@ -431,22 +431,22 @@ html[data-nav=gl][data-eff=dark] nav.tabs button.on{background:linear-gradient(1
 html[data-nav=gl] nav.tabs button.on svg{background:none!important;color:var(--pink)!important;width:22px;height:22px}
 html[data-nav=gl] nav.tabs button::before{content:"";position:absolute;left:50%;bottom:-12px;width:70px;height:26px;margin-left:-35px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--pink) 40%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1}
 html[data-nav=gl] nav.tabs button.on::before{opacity:1}
-/* cc: rreth me ngjyrë, vetëm ikona ngrihet */
-html[data-nav=cc] nav.tabs button.on{background:transparent!important;box-shadow:none!important;color:var(--ink)!important}
-html[data-nav=cc] nav.tabs button svg{position:relative;z-index:2;transition:transform .4s cubic-bezier(.3,1.5,.5,1),color .25s}
-html[data-nav=cc] nav.tabs button::after{content:"";position:absolute;left:50%;top:-16px;width:46px;height:46px;margin-left:-23px;border-radius:50%;z-index:1;background:linear-gradient(160deg,color-mix(in srgb,var(--pink) 88%,#fff),var(--pinkd,var(--pink)));box-shadow:0 0 0 5px color-mix(in srgb,var(--card) 75%,transparent),0 10px 22px color-mix(in srgb,var(--pink) 55%,transparent);transform:translateY(16px) scale(.2);opacity:0;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .25s;pointer-events:none}
-html[data-nav=cc] nav.tabs button.on::after{transform:none;opacity:1}
-html[data-nav=cc] nav.tabs button.on svg{transform:translateY(-17px);color:#fff!important;background:none!important}
+/* cc: rreth me ngjyrë (gradient i temës), ikona dhe teksti brenda */
+html[data-nav=cc] nav.tabs button.on{transform:translateY(-16px);width:68px;height:68px;min-height:68px;margin:0 auto;padding:0;border-radius:50%!important;gap:1px;font-size:10.5px;
+ background:radial-gradient(120% 90% at 30% 15%,color-mix(in srgb,#fff 45%,var(--pink)) 0%,var(--pink) 45%,var(--pinkd,var(--pink)) 100%)!important;border:2px solid color-mix(in srgb,#fff 75%,transparent);
+ box-shadow:0 12px 26px color-mix(in srgb,var(--pink) 50%,transparent),0 0 0 5px color-mix(in srgb,var(--card) 70%,transparent),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -8px 14px rgba(0,0,0,.12)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+html[data-nav=cc] nav.tabs button.on svg{background:none!important;color:#fff!important;width:22px;height:22px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
 /* sp: dritë nga lart mbi skedën aktive */
 html[data-nav=sp] nav.tabs button.on{background:transparent!important;box-shadow:none!important;color:var(--pinkd)!important}
 html[data-nav=sp][data-eff=dark] nav.tabs button.on{color:#fff!important}
-html[data-nav=sp] nav.tabs button.on svg{color:var(--pink)!important;background:none!important;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--pink) 70%,transparent))}
-html[data-nav=sp] nav.tabs button::before{content:"";position:absolute;left:50%;top:-6px;width:34px;height:4px;margin-left:-17px;border-radius:0 0 6px 6px;background:var(--pink);box-shadow:0 0 12px var(--pink);opacity:0;transition:opacity .3s}
-html[data-nav=sp] nav.tabs button::after{content:"";position:absolute;left:50%;top:-2px;width:64px;height:46px;margin-left:-32px;clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 45%,transparent),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
-html[data-nav=sp] nav.tabs button.on::before,html[data-nav=sp] nav.tabs button.on::after{opacity:1}}
+html[data-nav=sp] nav.tabs button.on svg{color:var(--pink)!important;background:none!important;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--pink) 75%,transparent));transform:translateY(-1px)}
+html[data-nav=sp] nav.tabs button::before{content:"";position:absolute;left:50%;top:-7px;width:30px;height:4px;margin-left:-15px;border-radius:0 0 4px 4px;background:var(--pink);box-shadow:0 0 10px 1px var(--pink);opacity:0;transform:scaleX(.3);transition:opacity .3s,transform .35s}
+html[data-nav=sp] nav.tabs button::after{content:"";position:absolute;left:50%;top:-4px;width:66px;height:52px;margin-left:-33px;border-radius:0 0 50% 50%/0 0 30% 30%;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%);background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 38%,transparent),color-mix(in srgb,var(--pink) 10%,transparent) 60%,transparent);filter:blur(2px);opacity:0;transition:opacity .35s;pointer-events:none}
+html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-nav=sp] nav.tabs button.on::after{opacity:1}}
+@media(max-width:899px){html[data-nav=gl] .fab,html[data-nav=cc] .fab{bottom:calc(98px + env(safe-area-inset-bottom))}}
 .navPick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.navPick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 8px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}.navPick button.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
 .nvP{display:flex;align-items:flex-end;justify-content:space-around;width:100%;height:42px;border-radius:14px;background:color-mix(in srgb,var(--line) 60%,transparent);padding:0 8px 8px;box-sizing:border-box;position:relative}.nvP span{width:12px;height:12px;border-radius:4px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
-.nvP.cl .a{width:30px;height:20px;border-radius:9px;background:var(--ink)}.nvP.gl .a{width:26px;height:26px;border-radius:50%;transform:translateY(-12px);background:color-mix(in srgb,#fff 70%,transparent);border:1px solid #fff;box-shadow:0 4px 10px color-mix(in srgb,var(--pink) 45%,transparent)}.nvP.cc .a{width:22px;height:22px;border-radius:50%;transform:translateY(-12px);background:var(--pink)}.nvP.sp .a{background:var(--pink);box-shadow:0 -10px 14px color-mix(in srgb,var(--pink) 60%,transparent)}
+.nvP.cl .a{width:30px;height:20px;border-radius:9px;background:var(--ink)}.nvP.gl .a{width:26px;height:26px;border-radius:50%;transform:translateY(-12px);background:color-mix(in srgb,#fff 70%,transparent);border:1px solid #fff;box-shadow:0 4px 10px color-mix(in srgb,var(--pink) 45%,transparent)}.nvP.cc .a{width:26px;height:26px;border-radius:50%;transform:translateY(-12px);background:radial-gradient(circle at 30% 20%,#fff8,var(--pink) 55%);border:2px solid #fff;box-shadow:0 4px 10px color-mix(in srgb,var(--pink) 55%,transparent)}.nvP.sp .a{background:var(--pink);box-shadow:0 0 8px color-mix(in srgb,var(--pink) 70%,transparent)}.nvP.sp::after{content:"";position:absolute;left:50%;top:0;width:28px;height:30px;margin-left:-14px;clip-path:polygon(32% 0,68% 0,100% 100%,0 100%);background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 45%,transparent),transparent)}.nvP.sp::before{content:"";position:absolute;left:50%;top:0;width:14px;height:3px;margin-left:-7px;border-radius:0 0 3px 3px;background:var(--pink)}
 </style>
 <script>try{document.documentElement.dataset.nav=((JSON.parse(localStorage.getItem("kumbara")||"{}").ui||{}).nav)||"gl"}catch(e){}</script>
 <script>/* Sinkronizimi veç për profil: biznesi me llogarinë e kompanisë, personalja me llogarinë private */
@@ -5011,7 +5011,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612070002";
+<script>const APP_VER="202612070004";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
