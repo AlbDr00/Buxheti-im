@@ -1,5 +1,16 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Prek një rresht për ta ndryshuar emrin, kategorinë, shumën ose ditën.", "Tap a row to change its name, category, amount or day.", "Touchez une ligne pour modifier le nom, la catégorie, le montant ou le jour.", "Tippe auf eine Zeile, um Name, Kategorie, Betrag oder Tag zu ändern."],
+["🔁 Ndrysho përsëritjen", "🔁 Edit recurring item", "🔁 Modifier la récurrence", "🔁 Wiederholung bearbeiten"],
+["Ndryshimi vlen nga ky muaj e tutje. Lëvizjet e kaluara mbeten siç janë.", "The change applies from this month on. Past entries stay as they are.", "Le changement s'applique à partir de ce mois. Les entrées passées restent inchangées.", "Die Änderung gilt ab diesem Monat. Frühere Einträge bleiben unverändert."],
+["Emërtimi", "Name", "Nom", "Bezeichnung"],
+["p.sh. Kredia e shtëpisë", "e.g. Home loan", "p. ex. Prêt immobilier", "z. B. Hauskredit"],
+["Dita e muajit", "Day of month", "Jour du mois", "Tag im Monat"],
+["Ndrysho edhe lëvizjen e këtij muaji", "Also change this month's entry", "Modifier aussi l'entrée de ce mois", "Auch den Eintrag dieses Monats ändern"],
+["⏹ Ndalo përsëritjen", "⏹ Stop repeating", "⏹ Arrêter la récurrence", "⏹ Wiederholung stoppen"],
+["Ndrysho edhe përsëritjen e çdo muaji (muajt që vijnë)", "Also change the monthly repeat (coming months)", "Modifier aussi la récurrence mensuelle (mois à venir)", "Auch die monatliche Wiederholung ändern (kommende Monate)"],
+["Për ditë", "Per day", "Par jour", "Pro Tag"],
+["Mbetur këtë muaj", "Left this month", "Reste ce mois", "Übrig diesen Monat"],
 ["servisi ka kaluar", "service overdue", "entretien dépassé", "Service überfällig"],
 ["servisi për", "service in", "entretien dans", "Service in"],
 ["Pa afate – hape dhe plotëso Afatet", "No deadlines – open it and fill in Deadlines", "Pas d'échéances – ouvrez-le et remplissez Échéances", "Keine Fristen – öffnen und Fristen ausfüllen"],
