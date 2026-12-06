@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Gjuha e faturës", "Invoice language", "Langue de la facture", "Rechnungssprache"],
 ["Fjalëkalimi", "Password", "Mot de passe", "Passwort"],
 ["Shto", "Add", "Ajouter", "Hinzufügen"],
 ["Rozë", "Pink", "Rose", "Rosa"],

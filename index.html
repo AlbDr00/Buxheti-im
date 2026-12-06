@@ -1047,7 +1047,7 @@ body.dzOn #syncCard{display:none!important}
   <div class="uin" style="margin-top:8px"><div><label for="dcC">Klienti</label><input class="fld" id="dcC" list="dlPar" maxlength="60"></div><div><label for="dcNui">NUI / Nr. i biznesit (klienti)</label><input class="fld" id="dcNui" maxlength="20" inputmode="numeric"></div></div>
   <div class="uin"><div><label for="dcAd">Adresa e klientit</label><input class="fld" id="dcAd" maxlength="80"></div><div><label for="dcEm">E-mail i klientit</label><input class="fld" id="dcEm" maxlength="80" inputmode="email"></div></div>
   <div class="uin"><div><label for="dcNo">Numri</label><input class="fld" id="dcNo" maxlength="20"></div><div><label for="dcD">Data</label><input class="fld" id="dcD" type="date"></div></div>
-  <div class="uin"><div><label for="dcDu" id="dcDuL">Afati i pagesës</label><input class="fld" id="dcDu" type="date"></div><div></div></div>
+  <div class="uin"><div><label for="dcDu" id="dcDuL">Afati i pagesës</label><input class="fld" id="dcDu" type="date"></div><div><label for="dcLg">Gjuha e faturës</label><select class="fld" id="dcLg" data-noi18n><option value="sq">Shqip</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option></select></div></div>
   <p style="font-weight:800;margin:10px 0 4px">Artikujt / shërbimet</p><datalist id="dlStk"></datalist><div id="dcIt"></div><div class="row" style="margin-top:4px"><button class="btn g" id="dcRow">+ Rresht</button><button class="btn g" id="dcScan">📷 Skano barkodin</button></div>
   <div id="dcTot" style="margin:10px 0"></div>
   <div class="lf"><label for="dcNt">Shënim (opsional)</label><input class="fld" id="dcNt" maxlength="120" placeholder="p.sh. Pagesa brenda 15 ditëve"></div>
@@ -1583,7 +1583,7 @@ function schedule(){const L=S.loan,P=Math.max(0,L.P||0),r=Math.max(0,L.R||0)/120
   let bal=P;const rows=[];for(let k=1;k<=n;k++){const y=d0.getFullYear(),m=d0.getMonth()+k-1;const dd=new Date(y,m,1);dd.setDate(Math.min(day,dim(dd)));
     const i=bal*r;let p=M-i;if(k===n)p=bal;bal=Math.max(0,bal-p);rows.push({k,d:dd,pay:p+i,p,i,bal})}
   return{P,R:L.R||0,n,M,fee:P*Math.max(0,L.F||0)/100,rows}}
-function bxProf(){const use=typeof mePdfUse==="function"?mePdfUse():"p",PB=S.bp||{};if(use==="n")return{};if(use==="b")return{n:PB.n,ph:PB.lg,a:PB.a,k:PB.k,t:PB.t,e:PB.e,x:[PB.nui?"NUI: "+PB.nui:"",PB.tv?"TVSH: "+PB.tv:""].filter(Boolean).join(" · "),biz:1};return Object.assign({},S.me||{})}
+function bxProf(){const use=typeof mePdfUse==="function"?mePdfUse():"p",PB=S.bp||{};if(use==="n")return{};if(use==="b")return{n:PB.n,ph:PB.lg,a:PB.a,k:PB.k,t:PB.t,e:PB.e,x:[PB.nui?((window.__ivT||{}).nui||"NUI")+": "+PB.nui:"",PB.tv?((window.__ivT||{}).vat||"TVSH")+": "+PB.tv:""].filter(Boolean).join(" · "),biz:1};return Object.assign({},S.me||{})}
 function pdfProf(ops,txt,plum,mute){const M=bxProf();if(!(M.n||M.ph))return;let px=555;if(M.ph){ops.push({t:"img",x:503,y:20,w:52,h:52,d:M.ph});px=495}let py=32;[[M.n,1,11],[M.x,0,8.5],[[M.a,M.k].filter(Boolean).join(", "),0,8.5],[M.t,0,8.5],[M.e,0,8.5]].forEach(([v,b,sz])=>{if(v){txt(String(v).slice(0,48),px,py,{s:sz,b,c:b?plum:mute,a:"r"});py+=sz+3.5}})}
 function loanPdf(){const s=schedule();const pages=[];let ops=[],y=0;
   const plum=[0.165,0.106,0.18],mute=[0.48,0.42,0.5],gold=[0.95,0.69,0.2],pinkL=[0.99,0.95,0.96],line=[0.9,0.86,0.88];
@@ -2580,7 +2580,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=94";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=95";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -3583,7 +3583,7 @@ setTimeout(()=>{try{splRender();smRender()}catch(e){}},0);
 function parUp(p){const R=S.reg;R.par=R.par||[];const x=R.par.find(q=>q.n.toLowerCase()===p.n.toLowerCase()&&(q.k||"c")===(p.k||"c"));if(x){["nui","t","ad","em"].forEach(k=>{if(p[k])x[k]=p[k]})}else R.par.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),k:"c"},p))}
 let docTy="f",docItems=[];
 function docNextNo(t){const y=today.getFullYear(),R=S.reg;if(t==="o"){const n=((R.ofn&&R.ofn.y===y)?R.ofn.n:0)+1;return`OF-${y}-${String(n).padStart(3,"0")}`}const n=(R.inv||[]).filter(x=>x.d.startsWith(String(y))).length+1;return`${y}-${String(n).padStart(3,"0")}`}
-var docOf=null;function docOpen(pre){docOf=pre&&pre.of?pre.of.id:null;const R=S.reg;R.par=R.par||[];$("dlPar").innerHTML=R.par.filter(p=>(p.k||"c")==="c").map(p=>`<option value="${esc(p.n)}">`).join("");
+var docOf=null;function docOpen(pre){docOf=pre&&pre.of?pre.of.id:null;$("dcLg").value=(pre&&pre.of&&pre.of.D&&pre.of.D.lg)||(S.reg&&S.reg.invLg)||"sq";const R=S.reg;R.par=R.par||[];$("dlPar").innerHTML=R.par.filter(p=>(p.k||"c")==="c").map(p=>`<option value="${esc(p.n)}">`).join("");
   docTy=pre&&pre.ty||"f";document.querySelectorAll("#docTy [data-dt]").forEach(b=>b.classList.toggle("on",b.dataset.dt===docTy));["dcC","dcNui","dcAd","dcEm","dcNt"].forEach(i=>$(i).value="");$("dcD").value=ds(today);$("dcDu").value="";$("dcNo").value=docNextNo(docTy);
   docItems=[{w:"",q:1,p:"",v:String((S.reg.lastVr!=null?S.reg.lastVr:18))}];if(pre&&pre.of){const D=pre.of.D;$("dcC").value=D.c||"";$("dcNui").value=D.nui||"";$("dcAd").value=D.ad||"";$("dcEm").value=D.em||"";$("dcNt").value=D.nt||"";docItems=JSON.parse(JSON.stringify(D.it||[])).map(i=>({w:i.w,q:i.q,p:String(i.p).replace(".",","),v:String(i.v)}))}$("dlStk").innerHTML=(S.reg.stk||[]).map(x=>`<option value="${esc(x.n)}">`).join("");docDraw();open("sh-doc")}
 function docDraw(){$("dcDuL").textContent=TR(docTy==="o"?"Oferta vlen deri":"Afati i pagesës");
@@ -3596,27 +3596,27 @@ $("dcIt").addEventListener("click",e=>{const b=e.target.closest("[data-drm]");if
 $("dcRow").onclick=()=>{docItems.push({w:"",q:1,p:"",v:docItems.length?docItems[docItems.length-1].v:"18"});docDraw()};
 $("docTy").onclick=e=>{const b=e.target.closest("[data-dt]");if(!b)return;docTy=b.dataset.dt;document.querySelectorAll("#docTy [data-dt]").forEach(x=>x.classList.toggle("on",x===b));$("dcNo").value=docNextNo(docTy);docDraw()};
 $("dcC").addEventListener("change",()=>{const p=(S.reg.par||[]).find(q=>q.n===$("dcC").value.trim());if(p){if(p.nui)$("dcNui").value=p.nui;if(p.ad)$("dcAd").value=p.ad;if(p.em)$("dcEm").value=p.em}});
-function docCur(){return{ty:docTy,c:$("dcC").value.trim(),nui:$("dcNui").value.trim(),ad:$("dcAd").value.trim(),em:$("dcEm").value.trim(),no:$("dcNo").value.trim(),d:$("dcD").value||ds(today),due:$("dcDu").value,nt:$("dcNt").value.trim(),it:docItems.filter(it=>num(String(it.p))>0||it.w).map(it=>({w:it.w,q:num(String(it.q))||1,p:num(String(it.p))||0,v:+it.v||0}))}}
-function docFromInv(x){const it=x.it&&x.it.length?x.it:[{w:TR("Mallra / shërbime sipas marrëveshjes"),q:1,p:Math.round((x.a-ivVat(x))*100)/100,v:+x.vr||0}];return{ty:"f",c:x.c,nui:x.cn||"",ad:x.ca||"",no:x.no||"",d:x.d,due:x.due||"",nt:x.nt||"",it}}
+function docCur(){return{lg:$("dcLg").value||"sq",ty:docTy,c:$("dcC").value.trim(),nui:$("dcNui").value.trim(),ad:$("dcAd").value.trim(),em:$("dcEm").value.trim(),no:$("dcNo").value.trim(),d:$("dcD").value||ds(today),due:$("dcDu").value,nt:$("dcNt").value.trim(),it:docItems.filter(it=>num(String(it.p))>0||it.w).map(it=>({w:it.w,q:num(String(it.q))||1,p:num(String(it.p))||0,v:+it.v||0}))}}
+function docFromInv(x){const it=x.it&&x.it.length?x.it:[{w:(IVL[x.lg||(S.reg&&S.reg.invLg)||"sq"]||IVL.sq).def,q:1,p:Math.round((x.a-ivVat(x))*100)/100,v:+x.vr||0}];return{lg:x.lg||(S.reg&&S.reg.invLg)||"sq",ty:"f",c:x.c,nui:x.cn||"",ad:x.ca||"",no:x.no||"",d:x.d,due:x.due||"",nt:x.nt||"",it}}
 $("dcPdf").onclick=()=>{const D=docCur();if(!D.c||!D.it.length){toast(TR("Shkruaj klientin dhe të paktën një artikull"));return}docPdf(D)};
 $("dcSave").onclick=()=>{const D=docCur();if(!D.c||!D.it.length){toast(TR("Shkruaj klientin dhe të paktën një artikull"));return}const c=docCalc(D.it),R=S.reg;parUp({n:D.c,k:"c",nui:D.nui,ad:D.ad,em:D.em});
   if(D.ty==="o"){const y=today.getFullYear();R.ofn={y,n:((R.ofn&&R.ofn.y===y)?R.ofn.n:0)+1};(R.ofr=R.ofr||[]).push({id:"of"+Date.now().toString(36),c:D.c,no:D.no,d:D.d,a:c.g,D:JSON.parse(JSON.stringify(D))});persist();docPdf(D);closeAll();try{ivSub="out";rgRender()}catch(e){}toast(TR("Oferta u krijua")+" – "+TR("kur pranohet, prek «→ Faturë»"));return}
   const fromOf=docOf;docOf=null;if(fromOf){R.ofr=(R.ofr||[]).filter(o=>o.id!==fromOf)}
-  const rates=[...new Set(D.it.map(i=>i.v))];R.inv.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),c:D.c,no:D.no,a:c.g,vr:rates.length===1?rates[0]:18,vt:c.V,d:D.d,due:D.due,p:0,it:D.it,cn:D.nui,ca:D.ad,nt:D.nt});stkApply(R.inv[R.inv.length-1],-1);persist();closeAll();try{ivSub="out";ivM=D.d.slice(0,7);rgRender()}catch(e){}docPdf(D);toast(TR("Fatura u ruajt"))};
-function docPdf(D){const c=docCalc(D.it),PB=S.bp||{},pages=[];let ops=[],y=48;const plum=[0.165,0.106,0.18],mute=[0.48,0.42,0.5],gold=[0.95,0.69,0.2];
-  const txt=(v,x,yy,o={})=>{v=TR(String(v));const s2=o.s||10;ops.push({t:"text",v,x:o.a==="r"?x-tw(v,s2):x,y:yy,s:s2,b:o.b,c:o.c})};
-  ops.push({t:"rect",x:0,y:0,w:595.28,h:8,c:gold});const prev=S.mePdf;S.mePdf="b";try{pdfProf(ops,txt,plum,mute)}finally{if(prev===undefined)delete S.mePdf;else S.mePdf=prev}
-  txt(D.ty==="o"?"OFERTË / PROFATURË":"FATURË",40,y+16,{s:22,b:1,c:plum});y+=40;
-  txt("Nr.: "+D.no,40,y,{s:10,b:1});y+=14;txt("Data: "+D.d.split("-").reverse().join("."),40,y,{s:10});y+=14;if(D.due){txt((D.ty==="o"?"Vlen deri: ":"Afati i pagesës: ")+D.due.split("-").reverse().join("."),40,y,{s:10});y+=14}
-  y+=8;ops.push({t:"rect",x:40,y,w:260,h:58,c:[0.97,0.95,0.96]});txt("Klienti",50,y+15,{s:8.5,c:mute});txt(D.c.slice(0,46),50,y+30,{s:11,b:1});if(D.nui)txt("NUI: "+D.nui,50,y+44,{s:9});if(D.ad)txt(D.ad.slice(0,50),50,y+(D.nui?55:44),{s:8.5,c:mute});y+=74;
-  const C=[{h:"#",x:46},{h:"Përshkrimi",x:66},{h:"Sasia",x:340,a:"r"},{h:"Çmimi",x:405,a:"r"},{h:"TVSH",x:445,a:"r"},{h:"Vlera pa TVSH",x:549,a:"r"}];
+  const rates=[...new Set(D.it.map(i=>i.v))];R.inv.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),c:D.c,no:D.no,a:c.g,vr:rates.length===1?rates[0]:18,vt:c.V,d:D.d,due:D.due,p:0,it:D.it,cn:D.nui,ca:D.ad,nt:D.nt,lg:D.lg});R.invLg=D.lg;stkApply(R.inv[R.inv.length-1],-1);persist();closeAll();try{ivSub="out";ivM=D.d.slice(0,7);rgRender()}catch(e){}docPdf(D);toast(TR("Fatura u ruajt"))};
+function docPdf(D){const T=ivL(D),c=docCalc(D.it),PB=S.bp||{},pages=[];let ops=[],y=48;const plum=[0.165,0.106,0.18],mute=[0.48,0.42,0.5],gold=[0.95,0.69,0.2];
+  const txt=(v,x,yy,o={})=>{v=String(v);const s2=o.s||10;ops.push({t:"text",v,x:o.a==="r"?x-tw(v,s2):x,y:yy,s:s2,b:o.b,c:o.c})};
+  ops.push({t:"rect",x:0,y:0,w:595.28,h:8,c:gold});window.__ivT=T;const prev=S.mePdf;S.mePdf="b";try{pdfProf(ops,txt,plum,mute)}finally{window.__ivT=null;if(prev===undefined)delete S.mePdf;else S.mePdf=prev}
+  txt(D.ty==="o"?T.of:T.inv,40,y+16,{s:22,b:1,c:plum});y+=40;
+  txt(T.no+": "+D.no,40,y,{s:10,b:1});y+=14;txt(T.d+": "+D.d.split("-").reverse().join("."),40,y,{s:10});y+=14;if(D.due){txt((D.ty==="o"?T.val:T.due)+": "+D.due.split("-").reverse().join("."),40,y,{s:10});y+=14}
+  y+=8;ops.push({t:"rect",x:40,y,w:260,h:58,c:[0.97,0.95,0.96]});txt(T.cl,50,y+15,{s:8.5,c:mute});txt(D.c.slice(0,46),50,y+30,{s:11,b:1});if(D.nui)txt(T.nui+": "+D.nui,50,y+44,{s:9});if(D.ad)txt(D.ad.slice(0,50),50,y+(D.nui?55:44),{s:8.5,c:mute});y+=74;
+  const C=[{h:"#",x:46},{h:T.ds,x:66},{h:T.q,x:340,a:"r"},{h:T.p,x:405,a:"r"},{h:T.vat,x:445,a:"r"},{h:T.net,x:549,a:"r"}];
   const head=()=>{ops.push({t:"rect",x:40,y,w:515,h:20,c:plum});C.forEach(k=>txt(k.h,k.x,y+14,{s:8.5,b:1,c:[1,1,1],a:k.a}));y+=20};head();
   D.it.forEach((it,i)=>{if(y>740){pages.push(ops);ops=[];y=48;head()}if(i%2)ops.push({t:"rect",x:40,y,w:515,h:18,c:[0.985,0.97,0.975]});const yy=y+13,l=Math.round(it.q*it.p*100)/100;
     txt(String(i+1),C[0].x,yy,{s:9});txt(String(it.w||"–").slice(0,52),C[1].x,yy,{s:9});txt(nfmt(it.q),C[2].x,yy,{s:9,a:"r"});txt(fmtE(it.p),C[3].x,yy,{s:9,a:"r"});txt(it.v+"%",C[4].x,yy,{s:9,a:"r"});txt(fmtE(l),C[5].x,yy,{s:9,a:"r",b:1});y+=18});
   y+=10;const tl=(l,v,b)=>{txt(l,440,y,{s:b?11:9.5,a:"r",b,c:b?plum:undefined});txt(v,549,y,{s:b?11:9.5,a:"r",b,c:b?plum:undefined});y+=b?18:14};
-  tl("Vlera pa TVSH:",fmtE(c.n));Object.entries(c.v).filter(([,x])=>x>0).forEach(([r,x])=>tl(`TVSH ${r}%:`,fmtE(x)));ops.push({t:"rect",x:330,y:y-8,w:225,h:1.2,c:plum});y+=6;tl("GJITHSEJ PËR PAGESË:",fmtE(c.g),1);
-  y+=14;if(D.nt){txt(D.nt.slice(0,100),40,y,{s:9.5});y+=16}if(PB.bi||PB.bb){txt("Pagesa në llogarinë: "+[PB.bb,PB.bi].filter(Boolean).join(" · "),40,y,{s:9.5,b:1});y+=14}
-  txt("Krijuar me Buxheti Im",40,815,{s:8,c:mute});pages.push(ops);const fn=(D.ty==="o"?"Oferta-":"Fatura-")+(D.no||"").replace(/[^\w-]+/g,"-")+".pdf";const bytes=makePdf(pages);saveFile(fn,bytes,"application/pdf");return bytes}
+  tl(T.net+":",fmtE(c.n));Object.entries(c.v).filter(([,x])=>x>0).forEach(([r,x])=>tl(`${T.vat} ${r}%:`,fmtE(x)));ops.push({t:"rect",x:330,y:y-8,w:225,h:1.2,c:plum});y+=6;tl(T.tot+":",fmtE(c.g),1);
+  y+=14;if(D.nt){txt(D.nt.slice(0,100),40,y,{s:9.5});y+=16}if(PB.bi||PB.bb){txt(T.bank+": "+[PB.bb,PB.bi].filter(Boolean).join(" · "),40,y,{s:9.5,b:1});y+=14}
+  txt(T.by,40,815,{s:8,c:mute});pages.push(ops);const fn=(D.ty==="o"?T.fo+"-":T.fi+"-")+(D.no||"").replace(/[^\w-]+/g,"-")+".pdf";const bytes=makePdf(pages);saveFile(fn,bytes,"application/pdf");return bytes}
 
 /* Fitimi dhe humbja */
 let plOff=0;
@@ -3709,18 +3709,23 @@ function ivSetPaid(kind,id,on){const R=S.reg;if(kind==="o"){const x=(R.inv||[]).
 ["rgBox","ivHost"].forEach(h=>$(h).addEventListener("change",e=>{const c=e.target.closest("[data-pc]");if(!c)return;const[k,id]=c.dataset.pc.split("|");ivSetPaid(k,id,c.checked)}));
 
 /* Printimi i faturës (HTML A4 në iframe) */
-function docPrint(D){const c=docCalc(D.it),PB=S.bp||{},E=v=>esc(String(v==null?"":v)),dd=d=>d?d.split("-").reverse().join("."):"",f=v=>fmtE(v);
-  const h=`<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8"><title>${E((D.ty==="o"?"Oferta ":"Fatura ")+D.no)}</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#222;font-size:12px;margin:0}
+const IVL={sq:{inv:"FATURË",of:"OFERTË / PROFATURË",no:"Nr.",d:"Data",due:"Afati i pagesës",val:"Vlen deri",cl:"Klienti",nui:"NUI",ds:"Përshkrimi",q:"Sasia",p:"Çmimi",vat:"TVSH",net:"Vlera pa TVSH",tot:"GJITHSEJ PËR PAGESË",bank:"Pagesa në llogarinë",by:"Krijuar me Buxheti Im",fi:"Fatura",fo:"Oferta",def:"Mallra / shërbime sipas marrëveshjes"},
+ en:{inv:"INVOICE",of:"QUOTE / PRO FORMA",no:"No.",d:"Date",due:"Due date",val:"Valid until",cl:"Client",nui:"Business ID",ds:"Description",q:"Qty",p:"Price",vat:"VAT",net:"Net amount",tot:"TOTAL DUE",bank:"Payment to account",by:"Created with Buxheti Im",fi:"Invoice",fo:"Quote",def:"Goods / services as agreed"},
+ de:{inv:"RECHNUNG",of:"ANGEBOT / PROFORMA",no:"Nr.",d:"Datum",due:"Zahlbar bis",val:"Gültig bis",cl:"Kunde",nui:"Firmen-ID",ds:"Beschreibung",q:"Menge",p:"Preis",vat:"MwSt.",net:"Nettobetrag",tot:"GESAMTBETRAG",bank:"Zahlung auf Konto",by:"Erstellt mit Buxheti Im",fi:"Rechnung",fo:"Angebot",def:"Waren / Leistungen laut Vereinbarung"},
+ fr:{inv:"FACTURE",of:"DEVIS / PRO FORMA",no:"N°",d:"Date",due:"Échéance",val:"Valable jusqu'au",cl:"Client",nui:"N° d'entreprise",ds:"Désignation",q:"Qté",p:"Prix",vat:"TVA",net:"Montant HT",tot:"TOTAL À PAYER",bank:"Paiement sur le compte",by:"Créé avec Buxheti Im",fi:"Facture",fo:"Devis",def:"Biens / services selon accord"}};
+function ivL(D){return IVL[D&&D.lg]||IVL.sq}
+function docPrint(D){const T=ivL(D);const c=docCalc(D.it),PB=S.bp||{},E=v=>esc(String(v==null?"":v)),dd=d=>d?d.split("-").reverse().join("."):"",f=v=>fmtE(v);
+  const h=`<!DOCTYPE html><html lang="${D.lg||"sq"}"><head><meta charset="utf-8"><title>${E((D.ty==="o"?T.fo:T.fi)+" "+D.no)}</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#222;font-size:12px;margin:0}
   .top{display:flex;justify-content:space-between;align-items:flex-start;border-top:6px solid #f2b134;padding-top:12px}.biz{text-align:right;font-size:11px;color:#666}.biz b{display:block;font-size:15px;color:#2a1b2e}.biz img{max-height:56px;max-width:150px;margin-bottom:4px}
   h1{font-size:26px;margin:0 0 8px;color:#2a1b2e}.meta div{margin:2px 0}.cl{background:#f6f2f4;border-radius:8px;padding:10px 12px;margin:14px 0;width:60%}.cl small{color:#777}.cl b{display:block;font-size:14px}
   table{width:100%;border-collapse:collapse;margin-top:6px}th{background:#2a1b2e;color:#fff;text-align:left;padding:7px;font-size:11px}td{padding:7px;border-bottom:1px solid #eee}td.r,th.r{text-align:right}
   .tot{margin-left:auto;width:52%;margin-top:10px}.tot div{display:flex;justify-content:space-between;padding:3px 0}.tot .g{border-top:2px solid #2a1b2e;margin-top:4px;padding-top:6px;font-weight:800;font-size:15px;color:#2a1b2e}.foot{margin-top:22px;font-size:11px;color:#555}</style></head><body>
-  <div class="top"><div><h1>${D.ty==="o"?"OFERTË / PROFATURË":"FATURË"}</h1><div class="meta"><div><b>Nr.:</b> ${E(D.no)}</div><div><b>Data:</b> ${dd(D.d)}</div>${D.due?`<div><b>${D.ty==="o"?"Vlen deri":"Afati i pagesës"}:</b> ${dd(D.due)}</div>`:""}</div></div>
-  <div class="biz">${PB.lg?`<img src="${PB.lg}" alt="">`:""}<b>${E(PB.n)}</b>${PB.nui?`NUI: ${E(PB.nui)}<br>`:""}${PB.tv?`TVSH: ${E(PB.tv)}<br>`:""}${[PB.a,PB.k].filter(Boolean).map(E).join(", ")}${PB.t?`<br>${E(PB.t)}`:""}${PB.e?`<br>${E(PB.e)}`:""}</div></div>
-  <div class="cl"><small>Klienti</small><b>${E(D.c)}</b>${D.nui?`NUI: ${E(D.nui)}<br>`:""}${E(D.ad)}</div>
-  <table><tr><th>#</th><th>Përshkrimi</th><th class="r">Sasia</th><th class="r">Çmimi</th><th class="r">TVSH</th><th class="r">Vlera pa TVSH</th></tr>${D.it.map((it,i)=>`<tr><td>${i+1}</td><td>${E(it.w||"–")}</td><td class="r">${E(nfmt(it.q))}</td><td class="r">${f(it.p)}</td><td class="r">${it.v}%</td><td class="r"><b>${f(Math.round(it.q*it.p*100)/100)}</b></td></tr>`).join("")}</table>
-  <div class="tot"><div><span>Vlera pa TVSH</span><span>${f(c.n)}</span></div>${Object.entries(c.v).filter(([,x])=>x>0).map(([r,x])=>`<div><span>TVSH ${r}%</span><span>${f(x)}</span></div>`).join("")}<div class="g"><span>GJITHSEJ PËR PAGESË</span><span>${f(c.g)}</span></div></div>
-  <div class="foot">${D.nt?E(D.nt)+"<br>":""}${PB.bi||PB.bb?`<b>Pagesa në llogarinë:</b> ${[PB.bb,PB.bi].filter(Boolean).map(E).join(" · ")}<br>`:""}<span style="color:#999">Krijuar me Buxheti Im</span></div></body></html>`;
+  <div class="top"><div><h1>${D.ty==="o"?T.of:T.inv}</h1><div class="meta"><div><b>${T.no}:</b> ${E(D.no)}</div><div><b>${T.d}:</b> ${dd(D.d)}</div>${D.due?`<div><b>${D.ty==="o"?T.val:T.due}:</b> ${dd(D.due)}</div>`:""}</div></div>
+  <div class="biz">${PB.lg?`<img src="${PB.lg}" alt="">`:""}<b>${E(PB.n)}</b>${PB.nui?`${T.nui}: ${E(PB.nui)}<br>`:""}${PB.tv?`${T.vat}: ${E(PB.tv)}<br>`:""}${[PB.a,PB.k].filter(Boolean).map(E).join(", ")}${PB.t?`<br>${E(PB.t)}`:""}${PB.e?`<br>${E(PB.e)}`:""}</div></div>
+  <div class="cl"><small>${T.cl}</small><b>${E(D.c)}</b>${D.nui?`${T.nui}: ${E(D.nui)}<br>`:""}${E(D.ad)}</div>
+  <table><tr><th>#</th><th>${T.ds}</th><th class="r">${T.q}</th><th class="r">${T.p}</th><th class="r">${T.vat}</th><th class="r">${T.net}</th></tr>${D.it.map((it,i)=>`<tr><td>${i+1}</td><td>${E(it.w||"–")}</td><td class="r">${E(nfmt(it.q))}</td><td class="r">${f(it.p)}</td><td class="r">${it.v}%</td><td class="r"><b>${f(Math.round(it.q*it.p*100)/100)}</b></td></tr>`).join("")}</table>
+  <div class="tot"><div><span>${T.net}</span><span>${f(c.n)}</span></div>${Object.entries(c.v).filter(([,x])=>x>0).map(([r,x])=>`<div><span>${T.vat} ${r}%</span><span>${f(x)}</span></div>`).join("")}<div class="g"><span>${T.tot}</span><span>${f(c.g)}</span></div></div>
+  <div class="foot">${D.nt?E(D.nt)+"<br>":""}${PB.bi||PB.bb?`<b>${T.bank}:</b> ${[PB.bb,PB.bi].filter(Boolean).map(E).join(" · ")}<br>`:""}<span style="color:#999">${T.by}</span></div></body></html>`;
   let fr=$("prtFrame");if(fr)fr.remove();fr=document.createElement("iframe");fr.id="prtFrame";fr.setAttribute("aria-hidden","true");fr.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";document.body.appendChild(fr);
   const w=fr.contentWindow;w.document.open();w.document.write(h);w.document.close();const go=()=>{try{w.focus();w.print()}catch(e){const u=URL.createObjectURL(new Blob([h],{type:"text/html"}));window.open(u,"_blank")}};const im=w.document.images;if(im.length&&!im[0].complete)im[0].onload=im[0].onerror=()=>setTimeout(go,100);else setTimeout(go,250)}
 $("dcPrt").onclick=()=>{const D=docCur();if(!D.c||!D.it.length){toast(TR("Shkruaj klientin dhe të paktën një artikull"));return}docPrint(D)};
@@ -3764,7 +3769,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061321";
+<script>const APP_VER="202612061330";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
