@@ -289,7 +289,7 @@ input.fld[type=month],input.fld[type=date]{-webkit-appearance:none;appearance:no
 input.fld[type=month]::-webkit-date-and-time-value,input.fld[type=date]::-webkit-date-and-time-value{text-align:left}
 /* Kur lëviz poshtë, titulli i faqes mblidhet që të mos e mbulojë përmbajtjen */
 .stick .tbar{max-height:260px;transition:max-height .25s ease,padding .25s ease,opacity .2s ease;overflow:hidden}
-@media(max-width:899px){html.scr .stick .tbar{max-height:0!important;padding-top:0!important;padding-bottom:0!important;opacity:0;pointer-events:none}}
+
 /* ===== Stili me xham (glass) ===== */
 html.glass{background:var(--bg)}
 html.glass body{background:radial-gradient(1200px 700px at 0% -10%,color-mix(in srgb,var(--pink) 30%,transparent),transparent 60%),radial-gradient(900px 600px at 100% 20%,color-mix(in srgb,var(--gold,#f2b134) 22%,transparent),transparent 60%),radial-gradient(1000px 800px at 50% 110%,color-mix(in srgb,var(--plum) 28%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
@@ -371,6 +371,14 @@ html.glass .stick .tstrip,html.glass .stick .tbar,html.glass .stick .bxMini{back
 html.glass .cpane.card:not([hidden]){background:color-mix(in srgb,var(--card) 42%,transparent)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:26px;padding:16px!important;box-shadow:0 12px 40px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.25)!important;margin-top:0}
 html.glass.nobf .cpane.card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--card) 72%,transparent)!important}
 .cpane.card:not([hidden]){border-radius:20px}
+/* Koka: vetëm shiriti me orën qëndron lart; titulli lëviz me faqen (pa kërcime) */
+.tbar{max-height:none!important;transition:none!important}
+html.glass header.tbar.out{background:color-mix(in srgb,var(--hdr,var(--plum)) 50%,transparent)!important}
+header.tbar.out{border-radius:0 0 28px 28px}
+.stick .bxMini{position:absolute;left:max(3vw,10px);right:max(3vw,10px);top:100%;margin-top:6px;border-radius:18px;padding:8px!important;background:color-mix(in srgb,var(--hdr,var(--plum)) 70%,transparent);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:7}
+html.wall header.tbar.out{background:color-mix(in srgb,var(--plum) var(--ga,78%),transparent)}
+html body .stick .bxMini{background:color-mix(in srgb,var(--hdr,var(--plum)) 72%,transparent)!important}
+header.tbar.out{padding-bottom:18px}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -2776,6 +2784,9 @@ $("garBox").addEventListener("click",e=>{const b=e.target.closest("[data-gsw],[d
 $("garBox").addEventListener("input",e=>{if(e.target.id==="garQ"){window.__garQ=e.target.value;garRender();const f=$("garQ");f.focus();f.setSelectionRange(f.value.length,f.value.length)}});
 garRender();
 try{if(sessionStorage.getItem("bx_tab")==="V"){sessionStorage.removeItem("bx_tab");setTimeout(()=>showTab("V"),200)}}catch(e){}
+
+/* Titujt e faqeve jashtë shiritit ngjitës: s'mbulojnë përmbajtjen dhe s'kërcejnë kur lëviz */
+(function(){const st=document.querySelector(".stick");if(!st)return;let last=st;[...st.querySelectorAll("header.tbar")].forEach(h=>{h.classList.add("out");last.after(h);last=h})})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -4270,7 +4281,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061820";
+<script>const APP_VER="202612061822";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
