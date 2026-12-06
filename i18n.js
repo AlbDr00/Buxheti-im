@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["ka borxh", "owes", "doit", "schuldet"],
+["faturë e papaguar", "unpaid invoice", "facture impayée", "offene Rechnung"],
+["fatura të papaguara", "unpaid invoices", "factures impayées", "offene Rechnungen"],
+["me vonesë", "overdue", "en retard", "überfällig"],
+["deri në", "up to", "jusqu'à", "bis zu"],
+["Klient i ri – ta ruaj te Partnerët?", "New client – save to Partners?", "Nouveau client – l'enregistrer dans Partenaires ?", "Neuer Kunde – bei Partnern speichern?"],
 ["Gjuha e faturës", "Invoice language", "Langue de la facture", "Rechnungssprache"],
 ["Fjalëkalimi", "Password", "Mot de passe", "Passwort"],
 ["Shto", "Add", "Ajouter", "Hinzufügen"],
