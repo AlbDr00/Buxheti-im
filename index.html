@@ -276,6 +276,7 @@ body.dzOn #syncCard{display:none!important}
 .smBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smBtns .btn{min-height:64px;font-size:17px;font-weight:800}
 #tipB{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:var(--plum);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;font-size:15px;line-height:1.35}
 #tipB[hidden]{display:none}#tipB button{background:#fff;color:var(--plum);border-radius:10px;font-weight:800;padding:0 14px;min-height:40px;flex:none}
+#qCats.qTiles{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px}#qCats.qTiles button{width:100%;margin:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;padding:6px 4px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-weight:800;font-size:12px;line-height:1.15;text-align:center;cursor:pointer;overflow-wrap:anywhere}#qCats.qTiles button:active{transform:scale(.96)}.qTiles .qi{font-size:24px}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -336,10 +337,10 @@ body.dzOn #syncCard{display:none!important}
       <div class="links" style="margin-top:6px"><button id="clLater">Më vonë</button></div>
     </section>
     <section class="card" id="qCard" style="grid-column:1/-1">
-      <h2>✍️ Shpenzimi i sotëm</h2><p class="sub" id="qSub">Shkruaj shumën, zgjidh kategorinë, shto.</p>
+      <h2>✍️ Shpenzimi i sotëm</h2><p class="sub" id="qSub">Prek kategorinë dhe shkruaj shumën.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><input class="fld" id="qAmt" inputmode="decimal" placeholder="0,00 €" aria-label="Shuma"><input class="fld" id="qNote" maxlength="40" placeholder="Shënim (opsional)" aria-label="Shënim" style="font-size:16px;font-family:var(--ff,Nunito);font-weight:700"></div>
-      <div class="chips" id="qCats" style="margin-top:8px"></div>
-      <button class="btn p" id="qGo" style="width:100%;margin-top:8px;min-height:50px">+ Shto shpenzimin</button>
+      <div class="qTiles" id="qCats" style="margin-top:8px"></div>
+      <button class="btn p" id="qGo" hidden>+ Shto shpenzimin</button>
       <div class="links" style="margin-top:6px"><button data-vc>🎤 Shto me zë</button><button data-qrs>📷 Skano kuponin</button></div>
       <div id="qToday" style="margin-top:6px"></div>
     </section>
@@ -1234,10 +1235,11 @@ body.dzOn #syncCard{display:none!important}
 <script src="qr.js?v=1"></script>
 <script>
 {
-const CATS=[["qira","Qiraja / Kredia","#7b5ea7"],["fatura","Rryma, uji, ngrohja","#4fa3ac"],["net","Internet dhe telefon","#5b9bd5"],["ushqim","Ushqimi dhe pazari","#e08a5b"],["transport","Transporti","#8e9aaf"],["pune","Në punë (ushqim, kafe)","#c27c4e"],["femijet","Fëmijët","#ef8fa8"],["shendet","Shëndeti","#3f9a6b"],["veshje","Veshmbathja","#c9a227"],["argetim","Argëtimi","#d9463b"],["kursim","Kursimet","#f2b134"],["tjera","Të tjera","#a5a5a5"]];
+const CATS=[["ushqim","Ushqimi","#e08a5b"],["qira","Qiraja","#7b5ea7"],["kredi","Kredia","#5e4b8b"],["fatura","Rryma","#f2b134"],["uji","Uji","#4fa3ac"],["ngrohje","Ngrohja","#e07a5f"],["mbet","Mbeturinat","#8d99ae"],["net","Interneti","#5b9bd5"],["tel","Telefoni","#3d7ab8"],["transport","Transporti","#8e9aaf"],["pune","Kafe në punë","#c27c4e"],["femijet","Fëmijët","#ef8fa8"],["shendet","Shëndeti","#3f9a6b"],["veshje","Veshmbathja","#c9a227"],["argetim","Argëtimi","#d9463b"],["kursim","Kursimet","#f2b134"],["tjera","Të tjera","#a5a5a5"]];
 const INC=[["paga","Paga","#3f9a6b"],["shtese","Të ardhura shtesë","#7bc47f"],["jashte","Para nga jashtë","#5b9bd5"],["tjera_i","Të tjera","#a5a5a5"]];
-try{const _st=JSON.parse(localStorage.getItem("kumbara")||"{}");if(_st.prof==="biz"||((_st.tx||[]).concat((_st.txs&&_st.txs.biz)||[])).some(t=>/^(pun_|biz_)/.test(t.cat||""))){const _BZ=[["biz_lokali","Qiraja","#6d4c41"],["biz_kredi","Kredia","#7b5ea7"],["biz_rryma","Rryma","#f2b134"],["biz_uji","Uji","#4fa3ac"],["biz_ngrohje","Ngrohja","#e07a5f"],["biz_mbet","Mbeturinat","#8d99ae"],["biz_net","Interneti","#5b9bd5"],["biz_tel","Telefoni","#3d7ab8"],["biz_transport","Transporti","#8e9aaf"],["biz_tatime","Tatimet","#c0504d"],["pun_paga","Punëtorët (pagat)","#2e7d6b"],["biz_reklama","Marketingu","#e0a3c2"],["pun_sigurim","Sigurimi shëndetësor","#3f9a6b"],["pun_trusti","Trusti (pensionet)","#56a77a"],["pun_ushqim","Shujta e punëtorëve","#d4884a"],["biz_mall","Malli / furnitorët","#b5651d"],["pun_tjera","Punëtorët – të tjera","#9c7bb5"],["tjera","Të tjera","#a5a5a5"]];
+try{const _st=JSON.parse(localStorage.getItem("kumbara")||"{}");if(_st.prof==="biz"||((_st.tx||[]).concat((_st.txs&&_st.txs.biz)||[])).some(t=>/^(pun_|biz_)/.test(t.cat||""))){const _BZ=[["biz_lokali","Qiraja","#6d4c41"],["biz_kredi","Kredia","#7b5ea7"],["biz_rryma","Rryma","#f2b134"],["biz_uji","Uji","#4fa3ac"],["biz_ngrohje","Ngrohja","#e07a5f"],["biz_mbet","Mbeturinat","#8d99ae"],["biz_net","Interneti","#5b9bd5"],["biz_tel","Telefoni","#3d7ab8"],["biz_transport","Transporti","#8e9aaf"],["biz_tatime","Tatimet","#c0504d"],["pun_paga","Punëtorët (pagat)","#2e7d6b"],["biz_reklama","Marketingu","#e0a3c2"],["pun_sigurim","Sigurimi shëndetësor","#3f9a6b"],["pun_trusti","Trusti (pensionet)","#56a77a"],["pun_ushqim","Shujta e punëtorëve","#d4884a"],["biz_mall","Malli nga furnitorët","#b5651d"],["pun_tjera","Të tjera për punëtorët","#9c7bb5"],["tjera","Të tjera","#a5a5a5"]];
   if(_st.prof==="biz"){CATS.splice(0,CATS.length,..._BZ);INC.splice(0,INC.length,["biz_shitje","Shitjet","#2f8f5b"],["biz_sherbime","Shërbimet","#56a77a"],["tjera_i","Të tjera","#a5a5a5"])}else _BZ.forEach(c=>{if(!CATS.some(x=>x[0]===c[0]))CATS.push(c)});if(_st.prof!=="biz")INC.push(["biz_shitje","Shitjet","#2f8f5b"],["biz_sherbime","Shërbimet","#56a77a"])}}catch(e){}
+const QEMO={ushqim:"🛒",qira:"🏠",kredi:"🏦",fatura:"⚡",uji:"💧",ngrohje:"🔥",mbet:"🗑️",net:"📶",tel:"📱",transport:"🚗",pune:"☕",femijet:"🧸",shendet:"💊",veshje:"👕",argetim:"🎉",kursim:"🐷",tjera:"📦",biz_lokali:"🏪",biz_kredi:"🏦",biz_rryma:"⚡",biz_uji:"💧",biz_ngrohje:"🔥",biz_mbet:"🗑️",biz_net:"📶",biz_tel:"📱",biz_transport:"🚚",biz_tatime:"🏛️",pun_paga:"👷",biz_reklama:"📣",pun_sigurim:"🩺",pun_trusti:"👴",pun_ushqim:"🍽️",biz_mall:"📦",pun_tjera:"🧰"};
 const MONTHS=["Janar","Shkurt","Mars","Prill","Maj","Qershor","Korrik","Gusht","Shtator","Tetor","Nëntor","Dhjetor"];
 const WD=["Die","Hën","Mar","Mër","Enj","Pre","Sht"];
 const $=id=>document.getElementById(id);
@@ -1368,7 +1370,7 @@ function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeou
   const rows=CATS.map(c=>{const sp=tx.filter(t=>t.type==="out"&&t.cat===c[0]).reduce((s,t)=>s+t.amt,0);return{c,sp,pl:(S.plans[c[0]]||0)*fac}}).filter(r=>r.sp>0||((view==="m"||view==="y")&&r.pl>0)).sort((x,y)=>y.sp-x.sp);
   const tot=CATS.reduce((s,c)=>s+(S.plans[c[0]]||0)*fac,0),totS=rows.reduce((s,r)=>s+r.sp,0);
   $("catsub").textContent=`Shpenzuar ${eur(Math.round(totS*100)/100)} nga plani i ${NAMES[view][0]} ${eur(Math.round(tot))}`;
-  const CEMO={qira:"🏠",fatura:"💡",net:"📶",ushqim:"🛒",transport:"🚗",pune:"☕",femijet:"🧸",shendet:"💊",veshje:"👕",argetim:"🎉",kursim:"🐷",tjera:"📦",biz_mall:"📦",biz_lokali:"🏪",pun_paga:"👷",pun_ushqim:"🍽️",pun_tjera:"🧰",biz_tatime:"🏛️",biz_reklama:"📣"};
+  const CEMO={...QEMO,qira:"🏠",fatura:"💡",net:"📶",ushqim:"🛒",transport:"🚗",pune:"☕",femijet:"🧸",shendet:"💊",veshje:"👕",argetim:"🎉",kursim:"🐷",tjera:"📦",biz_mall:"📦",biz_lokali:"🏪",pun_paga:"👷",pun_ushqim:"🍽️",pun_tjera:"🧰",biz_tatime:"🏛️",biz_reklama:"📣"};
   const spR=rows.filter(r=>r.sp>0&&r.c[0]!=="kursim"),spT=spR.reduce((q,r)=>q+r.sp,0),overN=rows.filter(r=>r.c[0]!=="kursim"&&r.pl>0&&r.sp>r.pl+.005).length;
   if(spT>0){let off=0;const C=2*Math.PI*52,seg=spR.map(r=>{const L=r.sp/spT*C,o=`<circle r="52" cx="66" cy="66" fill="none" stroke="${r.c[2]}" stroke-width="20" stroke-dasharray="${Math.max(0,L-1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 66 66)"/>`;off+=L;return o}).join("");
     const tp=spR[0],pct=Math.round(tp.sp/spT*100),left=tot>0?tot-totS:null;
@@ -1694,7 +1696,7 @@ function billsSave(){S.bills={a:$("eA").value,n:$("eN").value,m:$("wM").value,kr
 $("tSave").onclick=()=>{const g=id=>{const v=num($(id).value);return isFinite(v)&&v>=0?v:null};const el={};[["a1","tA1"],["a2","tA2"],["b1","tB1"],["b2","tB2"],["fix","tFix"],["lim","tLim"]].forEach(([k,id])=>{const v=g(id);if(v!==null&&v!==TAR0.el[k])el[k]=v});
   S.tar=Object.keys(el).length?{el}:null;persist();billsInit();toast("Tarifat u ruajtën")};
 $("tReset").onclick=()=>{S.tar=null;persist();billsInit();toast("U rikthyen tarifat zyrtare")};
-const addBill=(amt,note,ok)=>{if(!ok){toast("Plotëso fushat së pari");return}const id=Date.now().toString(36)+"f";S.tx.push({id,d:ds(today),type:"out",cat:"fatura",amt:Math.round(amt*100)/100,note});persist();render();
+const addBill=(amt,note,ok)=>{if(!ok){toast("Plotëso fushat së pari");return}const id=Date.now().toString(36)+"f";S.tx.push({id,d:ds(today),type:"out",cat:/uj/i.test(note||"")?"uji":/ngroh|dru|pellet/i.test(note||"")?"ngrohje":"fatura",amt:Math.round(amt*100)/100,note});persist();render();
   toast(`U shtua te shpenzimet: ${e2(amt)}`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render()})};
 $("eAdd").onclick=()=>{const v=elCalc();addBill(v,"Fatura e rrymës",v>0)};
 $("wAdd").onclick=()=>{const v=waCalc();addBill(v,"Fatura e ujit",v>0)};
@@ -2238,14 +2240,16 @@ $("syGo").onclick=async()=>{const t=(syIn||$("syTxt").value||"").trim(),code=$("
 // ===== Shpenzimi i sotëm (hyrja e shpejtë) =====
 var qCat="ushqim";
 function qRender(){const L=CATS.filter(c=>c[0]!=="kursim");if(!L.find(c=>c[0]===qCat))qCat=L[0][0];
-  $("qCats").innerHTML=L.map(c=>`<button data-qc="${c[0]}" class="${c[0]===qCat?"on":""}"><span class="dot" style="background:${c[2]};display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px"></span>${esc(c[1])}</button>`).join("");
+  $("qCats").innerHTML=L.map(c=>`<button data-qc="${c[0]}" style="border-color:${c[2]}"><span class="qi">${QEMO[c[0]]||"📦"}</span><span class="qn">${esc(TR(c[1]))}</span></button>`).join("");
   const T=S.tx.filter(t=>t.d===ds(today)&&t.type==="out");const sum=T.reduce((a,t)=>a+t.amt,0);
-  $("qSub").textContent=T.length?`Sot ke shpenzuar ${eur(sum)} (${T.length} ${T.length===1?"shpenzim":"shpenzime"}).`:"Shkruaj shumën, zgjidh kategorinë, shto.";
+  $("qSub").textContent=T.length?`Sot ke shpenzuar ${eur(sum)} (${T.length} ${T.length===1?"shpenzim":"shpenzime"}).`:"Prek kategorinë dhe shkruaj shumën.";
   $("qToday").innerHTML=T.slice(-5).reverse().map(t=>{const c=catOf(t.type,t.cat);return`<div class="tx"><span class="dot" style="background:${c[2]}"></span><div><div class="t">${esc(t.note||c[1])}</div><div class="d">${esc(c[1])}</div></div><span class="v">−${esc(eur(t.amt))}</span><button class="x" data-qd="${esc(t.id)}" aria-label="Fshi">×</button></div>`}).join("")}
-$("qCats").addEventListener("click",e=>{const b=e.target.closest("[data-qc]");if(b){qCat=b.dataset.qc;qRender()}});
+$("qCats").addEventListener("click",e=>{const b=e.target.closest("[data-qc]");if(!b)return;qCat=b.dataset.qc;const c=CATS.find(x=>x[0]===qCat)||[qCat,qCat];
+  const v=num($("qAmt").value);if(v>0){$("qGo").click();return}
+  askAmt(`${QEMO[qCat]||"📦"} ${TR(c[1])}`,TR("Sa pagove? Shënimin mund ta shkruash sipër (opsional)."),"",null,a=>{$("qAmt").value=String(a).replace(".",",");$("qGo").click()})});
 $("qGo").onclick=()=>{const a=num($("qAmt").value);if(!(a>0)){$("qAmt").focus();toast("Shkruaj shumën");return}const id="q"+Date.now().toString(36);
   S.tx.push({id,d:ds(today),type:"out",cat:qCat,amt:Math.round(a*100)/100,note:$("qNote").value.trim()});$("qAmt").value=$("qNote").value="";persist();render();qRender();
-  toast(`${eur(a)} u shtua`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render();qRender()})};
+  toast(`${eur(a)} · ${(CATS.find(x=>x[0]===qCat)||[0,""])[1]} ✔`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render();qRender()})};
 $("qAmt").addEventListener("keydown",e=>{if(e.key==="Enter")$("qGo").click()});$("qNote").addEventListener("keydown",e=>{if(e.key==="Enter")$("qGo").click()});
 $("qToday").addEventListener("click",e=>{const b=e.target.closest("[data-qd]");if(!b)return;const old=S.tx.slice();S.tx=S.tx.filter(t=>t.id!==b.dataset.qd);persist();render();qRender();toast("U fshi",()=>{S.tx=old;persist();render();qRender()})});
 // ===== Profili dhe punëtorët =====
@@ -2339,7 +2343,7 @@ function pwRender(){const L=pwL();$("pwBtns").innerHTML=L.map((it,i)=>`<button c
   const M=T.filter(t=>t.d.slice(0,7)===ym),days=new Set(M.map(t=>t.d)).size,sumM=M.reduce((a,t)=>a+t.amt,0);
   const all=new Set(T.map(t=>t.d)).size,avg=all?T.reduce((a,t)=>a+t.amt,0)/all:0;
   $("pwStats").innerHTML=`<div><small>Sot</small><b>${esc(eur(sumD))}</b></div><div><small>Mesatarja / ditë pune</small><b>${esc(eur(Math.round(avg*100)/100))}</b></div><div><small>Ky muaj</small><b>${esc(eur(sumM))}</b></div><div><small>Në vit (rreth)</small><b>${esc(eur(Math.round(avg*22*12)))}</b></div>`;
-  $("pwNote").textContent=all?`Mesatarja llogaritet nga ${all} ${all===1?"ditë":"ditë"} pune me shpenzime. Me 22 ditë pune del rreth ${eur(Math.round(avg*22))} në muaj.`:"Shpenzimet shkojnë te kategoria «Në punë (ushqim, kafe)», që t'i shohësh veç."}
+  $("pwNote").textContent=all?`Mesatarja llogaritet nga ${all} ${all===1?"ditë":"ditë"} pune me shpenzime. Me 22 ditë pune del rreth ${eur(Math.round(avg*22))} në muaj.`:"Shpenzimet shkojnë te kategoria «Kafe në punë», që t'i shohësh veç."}
 $("pwBtns").addEventListener("click",e=>{const b=e.target.closest("[data-pw]");if(!b)return;const k=b.dataset.pw,L=pwL().map(x=>({...x}));
   const add=(n,v)=>{const id="pw"+Date.now().toString(36);S.tx.push({id,d:ds(today),type:"out",cat:"pune",amt:Math.round(v*100)/100,note:n});persist();render();pwRender();toast(`${n} ${eur(v)} u shtua`,()=>{S.tx=S.tx.filter(t=>t.id!==id);persist();render();pwRender()})};
   if(k==="x"){askAmt("Tjetër në punë","Shuma që e pagove.","",null,v=>add("Në punë",v));return}
@@ -2351,7 +2355,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=86";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
+  const sc=document.createElement("script");sc.src="i18n.js?v=87";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=window.I18NP||[];
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -2538,7 +2542,7 @@ $("icSave").onclick=()=>$("bkSave").click();
 
 /* Sfidat e kursimit */
 const chCat=c=>(CATS.find(x=>x[0]===c)||[c,c])[1];
-const FIXC=["qira","fatura","net","kursim","pun_paga","biz_tatime","biz_mall","biz_lokali"];
+const FIXC=["qira","kredi","fatura","uji","ngrohje","mbet","net","tel","kursim","pun_paga","biz_tatime","biz_mall","biz_lokali"];
 function chMonth(off){const d=new Date(today.getFullYear(),today.getMonth()+off,1);return ds(d).slice(0,7)}
 function chSpent(m,cat){return S.tx.filter(t=>t.type==="out"&&t.d.startsWith(m)&&(cat?t.cat===cat:t.cat!=="kursim")).reduce((a,t)=>a+t.amt,0)}
 function chRender(){const B=$("chBox");if(!B)return;const C=S.chal||{};let h="";
@@ -3141,7 +3145,7 @@ setTimeout(ccInit,0);
 /* ===== Shto me zë, skano kuponin, përmbledhja e muajit, arritjet, viti, kush e shtoi ===== */
 const vcN=s=>s.toLowerCase().replace(/ë/g,"e").replace(/ç/g,"c");
 const VC_CAT=[["pune",["kafe","kafen","drek","burek","pic","sanduic","makiat","caj","pije"]],["ushqim",["buk","ushqim","market","pazar","mish","qumesht","vez","pem","perim","djath","miell","sheqer","vaj"]],["transport",["naft","benzin","karburant","gaz per vetur","taksi","autobus","parking","servis","gom","lavazh"]],
-  ["fatura",["rrym","kek","uji","ujit","ujë","ngrohj","mbeturin","dru","pellet"]],["net",["internet","telefon","ipko","vala","mbushj","kartel"]],["qira",["qira","kest","kredi"]],["femijet",["femij","lodr","cerdh","shkoll","libr","fletor"]],
+  ["fatura",["rrym","kek","keds"]],["uji",["uji","ujit","ujë","kru "]],["ngrohje",["ngrohj","dru","pellet","termokos"]],["mbet",["mbeturin","eco higjen","pastrim"]],["net",["internet","ipko","artmotion"]],["tel",["telefon","vala","mbushj","kartel","z mobile"]],["kredi",["kest","kredi","bank"]],["qira",["qira"]],["femijet",["femij","lodr","cerdh","shkoll","libr","fletor"]],
   ["shendet",["ilac","barnator","doktor","mjek","spital","analiz","dentist","stomatolog"]],["veshje",["rrob","kepuc","xhaket","pantallon","bluz","fustan","patika"]],["argetim",["kinema","restorant","ndeshj","pushim","udhetim","dalje","lojer"]],["kursim",["kursim","kumbar"]]];
 const VC_IN=[["jashte",["nga jashte","diaspor","dergese","dergesa","western","moneygram"]],["paga",["paga","pagen","rroga","rrogen"]],["shtese",["mora","fitova","bonus","shtese","shitje"]]];
 const VC_W={"zero":0,"nje":1,"dy":2,"tre":3,"kater":4,"pese":5,"gjashte":6,"shtate":7,"tete":8,"nente":9,"dhjete":10,"njembedhjete":11,"dymbedhjete":12,"trembedhjete":13,"katermbedhjete":14,"pesembedhjete":15,"gjashtembedhjete":16,"shtatembedhjete":17,"tetembedhjete":18,"nentembedhjete":19,"njezet":20,"tridhjete":30,"dyzet":40,"pesedhjete":50,"gjashtedhjete":60,"shtatedhjete":70,"tetedhjete":80,"nentedhjete":90,"njeqind":100,"qind":100,"dyqind":200,"treqind":300,"katerqind":400,"peseqind":500,"gjashteqind":600,"shtateqind":700,"teteqind":800,"nenteqind":900,"njemije":1000,"mije":1000};
@@ -3522,7 +3526,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061237";
+<script>const APP_VER="202612061243";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
