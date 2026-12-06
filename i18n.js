@@ -1,5 +1,12 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Lloji i karburantit", "Fuel type", "Type de carburant", "Kraftstoffart"],
+["Rrymë (kWh)", "Electricity (kWh)", "Électricité (kWh)", "Strom (kWh)"],
+["Ndrysho / shto", "Edit / add", "Modifier / ajouter", "Ändern / hinzufügen"],
+["+ Shto llojin (p.sh. Euro Diesel, Benzinë 100)", "+ Add type (e.g. Euro Diesel, Petrol 100)", "+ Ajouter un type (p. ex. Euro Diesel, SP 100)", "+ Sorte hinzufügen (z. B. Euro Diesel, Super 100)"],
+["Shto të paktën një lloj", "Add at least one type", "Ajoutez au moins un type", "Mindestens eine Sorte hinzufügen"],
+["Shkruaj emrin dhe çmimin për çdo lloj, p.sh. 1,66", "Enter a name and price for each type, e.g. 1.66", "Saisissez un nom et un prix pour chaque type, p. ex. 1,66", "Name und Preis für jede Sorte eingeben, z. B. 1,66"],
+["çmimi u përditësua", "price updated", "prix mis à jour", "Preis aktualisiert"],
 ["🛠 Shërbimet", "🛠 Services", "🛠 Services", "🛠 Dienstleistungen"],
 ["Çmorja e shërbimeve, punët me orë dhe materiale, abonentët me faturë çdo muaj dhe terminet.", "Service price list, jobs with hours and materials, monthly-billed subscribers and appointments.", "Tarifs des services, travaux avec heures et matériaux, abonnés facturés chaque mois et rendez-vous.", "Preisliste, Aufträge mit Stunden und Material, monatlich abgerechnete Abonnenten und Termine."],
 ["🛠 Katalogu", "🛠 Catalogue", "🛠 Catalogue", "🛠 Katalog"],
