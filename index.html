@@ -387,6 +387,9 @@ html.glass body .stick .bxMini,html body .stick .bxMini{background:color-mix(in 
 html.nMode #ivSeg{display:none!important}
 .vgOff{display:none!important}#vgSeg{display:flex;overflow-x:auto;scrollbar-width:none}#vgSeg::-webkit-scrollbar{display:none}#vgSeg button{font-size:12.5px;white-space:nowrap;flex:1 0 auto}
 .vsG{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}.vsT{border:1px solid var(--line);border-radius:16px;padding:11px 12px;background:color-mix(in srgb,var(--card) 70%,transparent);text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:block;width:100%}.vsT small{display:block;opacity:.7;font-weight:700;font-size:12px}.vsT b{display:block;font-size:18px;margin-top:2px}.vsT i{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:3px}.vsT.w{border-color:#e0a020;background:color-mix(in srgb,#ffd36a 22%,var(--card))}.vsT.r{border-color:var(--red,#d33);background:color-mix(in srgb,#ff8a8a 18%,var(--card))}
+#pgV .fuelStk{position:sticky;top:calc(var(--stkH,64px) + 6px);z-index:6;padding:10px 14px!important;margin-top:20px}#pgV>.cols{margin-top:18px}#pgV .fuelStk h2{font-size:14px;margin:0}#pgV .fuelStk .fuel3{margin-top:6px!important}#pgV .fuelStk .sum4b{padding:6px 8px}#pgV .fuelStk .sum4b b{font-size:17px}#pgV .fuelStk .sum4b em{display:none}#pgV .fuelStk .note{margin:4px 0 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.glass #pgV .fuelStk{background:color-mix(in srgb,var(--card) 82%,transparent)!important}
+#pgV .fuelStk .sum4b b{font-family:inherit}#pgV #garCard{grid-column:1/-1!important}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -844,19 +847,18 @@ html.nMode #ivSeg{display:none!important}
       <p class="note">Llogaritje e përafërt për një dimër (rreth 6 muaj). Çmimet e drurit dhe peletit janë tipike – ndryshoji sipas tregut ku blen. Rryma: tarifa e lartë e bllokut të parë me TVSH; me ngrohje mbi 800 kWh/muaj del më shtrenjtë.</p>
     </section>
 </div></main>
-<main id="pgV" hidden><div class="cols">
-    <div class="seg vgSeg" id="vgSeg" style="grid-column:1/-1;margin-bottom:-6px"><button data-vg="S" class="on">📋 Përmbledhja</button><button data-vg="F">⛽ Karburanti</button><button data-vg="C">🚗 Harxhimi</button><button data-vg="A">🔧 Afatet</button><button data-vg="H">📒 Historia</button></div>
-    <section class="card vgS" id="vsCard" style="grid-column:1/-1"><h2 id="vsH">📋 Përmbledhja e veturës</h2><div id="vsBody"></div></section>
-    <section class="card vgS" id="garCard" style="grid-column:1/-1">
-      <h2>🚘 Veturat</h2><p class="sub" id="garSub">Shto sa vetura të duash – secila me mbushjet, kilometrat, servisin, sigurimin dhe regjistrimin e vet.</p>
-      <div id="garBox"></div>
-    </section>
-    <section class="card vgF" id="k_cmimet_e_karburantit" style="grid-column:1/-1">
+<main id="pgV" hidden><section class="card fuelStk" id="k_cmimet_e_karburantit">
       <h2>Çmimet e karburantit sot</h2>
       <div class="fuel3" id="fuelList" style="margin-top:8px"></div>
       <p class="note" id="fuelSrc"></p>
+    </section><div class="cols">
+    <section class="card" id="garCard" style="grid-column:1/-1">
+      <h2>🚘 Veturat</h2><p class="sub" id="garSub">Shto sa vetura të duash – secila me mbushjet, kilometrat, servisin, sigurimin dhe regjistrimin e vet.</p>
+      <div id="garBox"></div>
     </section>
-    <section class="card vgF" id="evCard" style="grid-column:1/-1">
+    <div class="seg vgSeg" id="vgSeg" style="grid-column:1/-1;margin-bottom:-6px"><button data-vg="S" class="on">📋 Përmbledhja</button><button data-vg="C">🚗 Harxhimi</button><button data-vg="A">🔧 Afatet</button><button data-vg="H">📒 Historia</button></div>
+    <section class="card vgS" id="vsCard" style="grid-column:1/-1"><h2 id="vsH">📋 Përmbledhja e veturës</h2><div id="vsBody"></div></section>
+    <section class="card vgC" id="evCard" style="grid-column:1/-1">
       <h2>⚡ Vetura elektrike</h2><p class="sub">Sa të kushton karikimi në muaj dhe sa kursen kundrejt naftës. Shkruaj vetëm ato që i di – të tjerat i plotësoj me vlera mesatare.</p>
       <div class="uin"><div><label for="evC">Harxhimi (kWh / 100 km)</label><input class="fld" id="evC" inputmode="decimal" placeholder="16"></div><div><label for="evK">Km në muaj</label><input class="fld" id="evK" inputmode="decimal" placeholder="1200"></div></div>
       <div class="uin"><div><label for="evH">Rryma në shtëpi (€/kWh)</label><input class="fld" id="evH" inputmode="decimal"></div><div><label for="evP">Karikuesi publik (€/kWh)</label><input class="fld" id="evP" inputmode="decimal" placeholder="çmimi i stacionit"></div></div>
@@ -2867,8 +2869,8 @@ function vlAdd(){const d=$("vlD").value||ds(today),km=num($("vlK").value),e=num(
   const own=!document.querySelector('nav.tabs [data-tab="N"]')?.classList.contains("uHide"),mb=document.querySelector('#ivSeg [data-iv="M"]');if(mb)mb.hidden=own;if(!n&&x==="I"&&own&&ivCur==="M")ivShow("P");try{tbDeco&&tbDeco()}catch(e){}}})();
 
 /* Vetura: nënmenytë + përmbledhja në një vend */
-let vgCur="S";try{vgCur=localStorage.getItem("bx_vg")||"S"}catch(e){}
-function vgShow(v){vgCur=v;document.querySelectorAll("#vgSeg [data-vg]").forEach(b=>b.classList.toggle("on",b.dataset.vg===v));["S","F","C","A","H"].forEach(k=>document.querySelectorAll("#pgV .vg"+k).forEach(x=>x.classList.toggle("vgOff",k!==v)));try{localStorage.setItem("bx_vg",v)}catch(e){}if(v==="S")vsRender();window.scrollTo(0,0)}
+let vgCur="S";try{vgCur=localStorage.getItem("bx_vg")||"S";if(!["S","C","A","H"].includes(vgCur))vgCur="S"}catch(e){}
+function vgShow(v){vgCur=v;document.querySelectorAll("#vgSeg [data-vg]").forEach(b=>b.classList.toggle("on",b.dataset.vg===v));["S","C","A","H"].forEach(k=>document.querySelectorAll("#pgV .vg"+k).forEach(x=>x.classList.toggle("vgOff",k!==v)));try{localStorage.setItem("bx_vg",v)}catch(e){}if(v==="S")vsRender();window.scrollTo(0,0)}
 function vsRender(){const B=$("vsBody");if(!B)return;const g=garCur(),V=S.veh||{},T=id=>($(id)?$(id).textContent.trim():"");
   const kms=[num(V.odo)||0,...(S.fills||[]).map(f=>+f.odo||0),...(S.vlog||[]).map(x=>+x.km||0)],odo=Math.max(...kms);
   const c=(()=>{try{return cons()}catch(e){return null}})(),y=String(today.getFullYear()),m=ds(today).slice(0,7);
@@ -2891,10 +2893,13 @@ function vsRender(){const B=$("vsBody");if(!B)return;const g=garCur(),V=S.veh||{
    t("F","Mbushja e fundit",lastF?fmtD(new Date(lastF.d+"T00:00")):"–",lastF?(lastF.l?nfmt(lastF.l)+" l":"")+(lastF.e?" · "+eur(+lastF.e):""):esc(TR("Ende pa mbushje")))+
    `</div>`}
 (function(){if(!$("vgSeg"))return;$("vgSeg").addEventListener("click",e=>{const b=e.target.closest("[data-vg]");if(b)vgShow(b.dataset.vg)});
-  $("vsBody").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const go=b.dataset.go;vgShow(go==="F"&&$("k_mbushjet_e_mia")?"C":go);if(go==="F"){try{vcShow("k_mbushjet_e_mia")}catch(_){}}});
+  $("vsBody").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const go=b.dataset.go;vgShow(go==="F"?"C":go);if(go==="F"){try{vcShow("k_mbushjet_e_mia")}catch(_){}}});
   const _s5=showTab;showTab=function(x){_s5(x);if(x==="V")vgShow(vgCur)};
   const _vc=vehCalc;vehCalc=function(){_vc();if(vgCur==="S")vsRender()};const _cc=carCalc;carCalc=function(){_cc();if(vgCur==="S")vsRender()};
   vgShow(vgCur)})();
+
+/* Lartësia e shiritit lart, që çmimet e karburantit të ngjiten poshtë tij */
+(function(){const st=document.querySelector(".stick");if(!st)return;const f=()=>document.documentElement.style.setProperty("--stkH",st.getBoundingClientRect().height+"px");f();try{new ResizeObserver(f).observe(st)}catch(e){}addEventListener("resize",f)})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -4389,7 +4394,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061832";
+<script>const APP_VER="202612061835";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
