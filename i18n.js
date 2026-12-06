@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["servisi ka kaluar", "service overdue", "entretien dépassé", "Service überfällig"],
+["servisi për", "service in", "entretien dans", "Service in"],
+["Pa afate – hape dhe plotëso Afatet", "No deadlines – open it and fill in Deadlines", "Pas d'échéances – ouvrez-le et remplissez Échéances", "Keine Fristen – öffnen und Fristen ausfüllen"],
 ["📋 Përmbledhja", "📋 Overview", "📋 Aperçu", "📋 Übersicht"],
 ["⛽ Karburanti", "⛽ Fuel", "⛽ Carburant", "⛽ Kraftstoff"],
 ["🚗 Harxhimi", "🚗 Consumption", "🚗 Consommation", "🚗 Verbrauch"],
