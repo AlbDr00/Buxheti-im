@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Në biznes nuk lejohet regjistrimi me datë të kaluar – përdor datën e sotme.", "Backdated entries aren't allowed in business – use today's date.", "Les saisies antidatées ne sont pas autorisées – utilisez la date du jour.", "Rückdatierte Einträge sind im Geschäft nicht erlaubt – heutiges Datum verwenden."],
+["Ndalo regjistrimet me datë të kaluar (shitje, shpenzime, fatura dalëse)", "Block backdated entries (sales, expenses, outgoing invoices)", "Bloquer les saisies antidatées (ventes, dépenses, factures)", "Rückdatierte Einträge sperren (Umsatz, Ausgaben, Rechnungen)"],
+["Regjistrimet me datë të kaluar u ndaluan", "Backdated entries blocked", "Saisies antidatées bloquées", "Rückdatierung gesperrt"],
+["Regjistrimet me datë të kaluar u lejuan", "Backdated entries allowed", "Saisies antidatées autorisées", "Rückdatierung erlaubt"],
 ["+ Shto përdoruesin", "+ Add user", "+ Ajouter l'utilisateur", "+ Benutzer hinzufügen"],
 [": faturat dalëse, ofertat, klientët, borxhet, stoku", ": outgoing invoices, quotes, clients, debts, stock", " : factures émises, devis, clients, créances, stock", ": Ausgangsrechnungen, Angebote, Kunden, Forderungen, Bestand"],
 [": faturat, TVSH-ja, librat, arka dhe banka, raportet, dashboard-i, pagat", ": invoices, VAT, ledgers, cash and bank, reports, dashboard, payroll", " : factures, TVA, journaux, caisse et banque, rapports, tableau de bord, paie", ": Rechnungen, MwSt., Bücher, Kasse und Bank, Berichte, Dashboard, Löhne"],

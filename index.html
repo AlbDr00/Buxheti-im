@@ -1597,13 +1597,13 @@ $("rows").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!==undefin
 $("rows").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){draft.splice(+rm.dataset.rm,1);rowsHtml();return}
   const nt=e.target.closest("[data-nt]");if(nt){const row=nt.closest(".arow");row.classList.toggle("f");if(row.classList.contains("f"))row.querySelector(".nn").focus()}});
 $("tExp").onclick=()=>{ty="out";chips()};$("tInc").onclick=()=>{ty="in";chips()};
-$("add").onclick=()=>{const[a,b]=range(view,ref);$("date").value=ds(today>=a&&today<b?today:a);rowsHtml();open("sh-add")};
+$("add").onclick=()=>{const[a,b]=range(view,ref);$("date").value=ds(today>=a&&today<b?today:a);if(bzLock())$("date").value=ds(today);bzDateMin();rowsHtml();open("sh-add")};
 $("bClear").onclick=()=>{draft=[];rowsHtml()};
 $("bPlan").onclick=()=>{CATS.forEach(c=>{if(S.plans[c[0]]&&!draft.some(r=>r.type==="out"&&r.cat===c[0]))draft.push({type:"out",cat:c[0],amt:String(S.plans[c[0]]),note:""})});rowsHtml()};
 $("bLast").onclick=()=>{const d=new Date(($("date").value||ds(today))+"T00:00");const pm=new Date(d.getFullYear(),d.getMonth()-1,1);const[x,y]=range("m",pm);const tx=txIn(x,y);
   if(!tx.length){toast("Muaji i kaluar s'ka të dhëna");return}
   [...INC.map(c=>["in",c[0]]),...CATS.map(c=>["out",c[0]])].forEach(([t,c])=>{const v=tx.filter(z=>z.type===t&&z.cat===c).reduce((s,z)=>s+z.amt,0);if(v&&!draft.some(r=>r.type===t&&r.cat===c))draft.push({type:t,cat:c,amt:String(Math.round(v*100)/100),note:""})});rowsHtml()};
-$("save").onclick=()=>{const d=$("date").value||ds(today);const base=Date.now();let n=0;
+$("save").onclick=()=>{const d=$("date").value||ds(today);if(bzPastBad(d)){$("date").value=ds(today);bzPastMsg();return}const base=Date.now();let n=0;
   const rp=$("rep").checked;draft.forEach(r=>{const v=num(r.amt);if(v>0){const a=Math.round(v*100)/100,nt=(r.note||"").trim();if(rp){const rid=addRec(r.type,r.cat,a,nt,d);S.tx.push({id:rid+"-"+ym(d),d,type:r.type,cat:r.cat,amt:a,note:nt,rid})}else S.tx.push({id:(base+n).toString(36)+"m",d,type:r.type,cat:r.cat,amt:a,note:nt});n++}});$("rep").checked=false;recRender();
   if(!n){toast("Shkruaj të paktën një shumë");return}
   draft=[];persist();closeAll();ref=new Date(d+"T00:00");render();
@@ -2265,7 +2265,7 @@ $("expBox").onclick=()=>txlOpen("out");$("incBox").onclick=()=>txlOpen("in");
 ["expBox","incBox"].forEach(k=>$(k).addEventListener("keydown",e=>{if(e.key==="Enter")$(k).click()}));
 $("txlList").addEventListener("click",e=>{const r=e.target.closest("[data-te]");if(r)teOpen(r.dataset.te,"l")});
 $("txlAdd").onclick=()=>{closeAll();setTimeout(()=>{if(txlT==="in"&&$("smInc"))$("smInc").click();else if($("smExp"))$("smExp").click();else $("add").click()},150)};
-$("teSave").onclick=()=>{const t=S.tx.find(x=>x.id===teId);if(!t)return;const a=num($("teA").value);if(!(a>0)){$("teA").focus();toast(TR("Shkruaj shumën"));return}
+$("teSave").onclick=()=>{const t=S.tx.find(x=>x.id===teId);if(!t)return;if($("teD").value&&$("teD").value!==t.d&&bzPastBad($("teD").value)){$("teD").value=t.d;bzPastMsg();return}const a=num($("teA").value);if(!(a>0)){$("teA").focus();toast(TR("Shkruaj shumën"));return}
   const old={...t};t.amt=Math.round(a*100)/100;t.cat=$("teC").value;if($("teD").value)t.d=$("teD").value;t.note=$("teN").value.trim();if((S.prof||"fam")==="biz"){if($("teAc").value==="b")t.ac="b";else delete t.ac;if(!$("teUW").hidden)t.u=$("teU").value}if($("teW").value)t.wr=$("teW").value;else delete t.wr;if(t.rep&&old.d!==t.d){}persist();render();if(typeof qRender==="function")qRender();teBack();
   toast(TR("U ndryshua"),()=>{const x=S.tx.find(y=>y.id===old.id);if(x)Object.assign(x,old);persist();render()})};
 $("teDel").onclick=()=>{const i=S.tx.findIndex(x=>x.id===teId);if(i<0)return;const[rm]=S.tx.splice(i,1);if(rm.ph)phGet(rm.id).then(b=>{const keep=b;setTimeout(()=>{if(!S.tx.some(x=>x.id===rm.id))phPut(rm.id,null)},8000)}).catch(()=>{});persist();render();if(typeof qRender==="function")qRender();teBack();toast(TR("U fshi"),()=>{S.tx.push(rm);persist();render()})};
@@ -2589,6 +2589,7 @@ function umRender(){const B=$("umBox");if(!B)return;const L=umList(),cfg=umCfg()
   <div class="uin" style="margin-top:6px"><select class="fld" id="umRo"><option value="0">${TR("Sheh dhe ndryshon")}</option><option value="1">${TR("Vetëm sheh")}</option></select><input class="fld" id="umP" type="password" inputmode="numeric" maxlength="6" placeholder="PIN (4–6)"></div>
   <button class="btn g" id="umAdd" style="width:100%;margin-top:6px">+ ${TR("Shto përdoruesin")}</button>
   <div class="note" style="margin-top:8px">${["shit","mag","fin","hr"].map(k=>`<b>${UMR[k].i} ${TR(UMR[k].n)}</b>: ${TR({shit:"faturat dalëse, ofertat, klientët, borxhet, stoku",mag:"stoku, inventura, faturat hyrëse, furnitorët",fin:"faturat, TVSH-ja, librat, arka dhe banka, raportet, dashboard-i, pagat",hr:"punëtorët, pagat, pushimet, kalkulatori i pagës"}[k])}`).join("<br>")}</div>
+  <label class="ck" style="margin:12px 0 0"><input type="checkbox" id="umPast" ${(S.reg&&S.reg.past===1)?"":"checked"}> 🔒 ${TR("Ndalo regjistrimet me datë të kaluar (shitje, shpenzime, fatura dalëse)")}</label>
   <div style="border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:12px"><b>🔐 ${TR("Kyçja me PIN në këtë pajisje")}</b><p class="note" style="margin:4px 0 6px">${TR("Kur aktivizohet, kushdo që e hap app-in në këtë pajisje duhet të zgjedhë emrin dhe të shkruajë PIN-in. Kjo vetëm i fsheh ekranet – të dhënat e kompanisë mbeten në pajisje, prandaj përdore vetëm në pajisje të biznesit.")}</p>
    ${cfg&&cfg.on?`<p class="note">✔ ${TR("Aktive në këtë pajisje")}</p><button class="btn g" id="umOff" style="width:100%">${TR("Çaktivizo në këtë pajisje")}</button>`:`<input class="fld" id="umOwn" type="password" inputmode="numeric" maxlength="8" placeholder="${TR("PIN-i i pronarit (4–8 shifra)")}"><button class="btn p" id="umOn" style="width:100%;margin-top:6px">${TR("Aktivizo në këtë pajisje")}</button>`}</div>`}
 $("umBox").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const R=S.reg;
@@ -2681,6 +2682,16 @@ voiceApply();
 /* Stili me xham: aktiv vetvetiu, mund të çaktivizohet te Pamja */
 function glassApply(){const on=!(S.ui&&S.ui.glass===0);document.documentElement.classList.toggle("glass",on);if($("glassOn"))$("glassOn").checked=on}
 $("glassOn").addEventListener("change",()=>{S.ui=S.ui||{};S.ui.glass=$("glassOn").checked?1:0;persist();glassApply()});glassApply();
+
+/* ===== Biznesi: pa regjistrime me datë të kaluar ===== */
+function bzLock(){return(S.prof||"fam")==="biz"&&!(S.reg&&S.reg.past===1)}
+function bzPastBad(d){return bzLock()&&d&&d<ds(today)}
+function bzPastMsg(){toast(TR("Në biznes nuk lejohet regjistrimi me datë të kaluar – përdor datën e sotme."))}
+function bzDateMin(){const on=bzLock(),t=ds(today);["iD","dcD","date"].forEach(i=>{const e=$(i);if(!e)return;if(on){e.min=t;if(e.value&&e.value<t)e.value=t}else e.removeAttribute("min")})}
+document.addEventListener("focusin",e=>{if(["iD","dcD","date","teD"].includes(e.target.id))bzDateMin()});
+document.addEventListener("change",e=>{if(["iD","dcD","date"].includes(e.target.id)&&bzPastBad(e.target.value)){e.target.value=ds(today);bzPastMsg()}});
+
+$("umBox").addEventListener("change",e=>{if(e.target.id!=="umPast")return;S.reg.past=e.target.checked?0:1;persist();toast(e.target.checked?TR("Regjistrimet me datë të kaluar u ndaluan"):TR("Regjistrimet me datë të kaluar u lejuan"))});
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -2965,7 +2976,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=103";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=104";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -3347,7 +3358,7 @@ $("rgBox").addEventListener("change",e=>{if(rgTab!=="cash"||!["cO","cA","cK"].in
 function rgClick(e){const R=S.reg,b=e.target.closest("button");if(!b)return;const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   if(b.dataset.ivs){ivSub=b.dataset.ivs;return rgRender()}
   if(b.dataset.ivm){const[y,m]=ivM.split("-").map(Number);ivM=ds(new Date(y,m-1+(+b.dataset.ivm),1)).slice(0,7);return rgRender()}
-  if(b.id==="iAdd"){const c=$("iC").value.trim(),a=bzN($("iA").value),vr=+$("iV").value;if(!c||!(a>0)){toast("Shkruaj klientin dhe shumën");return}if(!cliPar(c)&&$("iSaveP")&&$("iSaveP").checked)parUp({n:c,k:"c"});S.reg.lastVr=vr;const iPdOn=$("iPd")&&$("iPd").checked;R.inv.push({id:nid(),c,no:$("iNo").value.trim(),a:Math.round(a*100)/100,vr,d:$("iD").value||ds(today),due:$("iDu").value,p:0,t0:Date.now()});if(iPdOn){ivSetPaid("o",R.inv[R.inv.length-1].id,true)}persist();rgRender();toast("Fatura dalëse u shtua")}
+  if(b.id==="iAdd"){if(bzPastBad($("iD").value)){$("iD").value=ds(today);bzPastMsg();return}const c=$("iC").value.trim(),a=bzN($("iA").value),vr=+$("iV").value;if(!c||!(a>0)){toast("Shkruaj klientin dhe shumën");return}if(!cliPar(c)&&$("iSaveP")&&$("iSaveP").checked)parUp({n:c,k:"c"});S.reg.lastVr=vr;const iPdOn=$("iPd")&&$("iPd").checked;R.inv.push({id:nid(),c,no:$("iNo").value.trim(),a:Math.round(a*100)/100,vr,d:$("iD").value||ds(today),due:$("iDu").value,p:0,t0:Date.now()});if(iPdOn){ivSetPaid("o",R.inv[R.inv.length-1].id,true)}persist();rgRender();toast("Fatura dalëse u shtua")}
   if(b.id==="bAdd"){const c=$("bS").value.trim(),a=bzN($("bA").value),vr=+$("bV").value;if(!c||!(a>0)){toast("Shkruaj furnitorin dhe shumën");return}S.reg.lastVr=vr;R.inb=R.inb||[];parUp({n:c,k:"s"});const itw=($("bIt")?$("bIt").value.trim():""),itq=num($("bQ")?$("bQ").value:"")||0,netA=a/(1+vr/100);R.inb.push(Object.assign({id:nid(),s:c,no:$("bNo").value.trim(),a:Math.round(a*100)/100,vr,d:$("bD").value||ds(today),due:$("bDu").value,p:0},itw?{it:[{w:itw,q:itq||1,p:Math.round(netA/(itq||1)*10000)/10000,v:vr}]}:{}));if($("bPd")&&$("bPd").checked)ivSetPaid("i",R.inb[R.inb.length-1].id,true);try{const xi=R.inb[R.inb.length-1];if(xi.it&&xi.it[0]&&$("bQ").value)stkApply(xi,+1)}catch(e){}persist();rgRender();toast("Fatura hyrëse u shtua")}
   if(b.dataset.bp){const x=R.inb.find(v=>v.id===b.dataset.bp);if(!x)return;x.p=1;const id=x.id+"inb";S.tx.push({id,d:ds(today),type:"out",cat:CATS.find(c=>c[0]==="biz_mall")?"biz_mall":"tjera",amt:x.a,note:"Fatura hyrëse – "+x.s+(x.no?" nr. "+x.no:"")});persist();render();rgRender();toast(`−${e2(x.a)} te shpenzimet`,()=>{x.p=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();rgRender()})}
   if(b.dataset.bd){const i=R.inb.findIndex(v=>v.id===b.dataset.bd);if(i<0)return;const[rm]=R.inb.splice(i,1);stkUndo(rm);persist();rgRender();toast("Fatura u fshi",()=>{R.inb.push(rm);stkRedo(rm);persist();rgRender()})}
@@ -4005,7 +4016,7 @@ $("dcC").addEventListener("change",()=>{const p=cliPar($("dcC").value);if(p){if(
 function docCur(){return{lg:$("dcLg").value||"sq",ty:docTy,c:$("dcC").value.trim(),nui:$("dcNui").value.trim(),ad:$("dcAd").value.trim(),em:$("dcEm").value.trim(),no:$("dcNo").value.trim(),d:$("dcD").value||ds(today),due:$("dcDu").value,nt:$("dcNt").value.trim(),it:docItems.filter(it=>num(String(it.p))>0||it.w).map(it=>{const o={w:it.w,q:num(String(it.q))||1,p:num(String(it.p))||0,v:+it.v||0},d=num(String(it.d||""));if(d>0)o.d=Math.min(100,d);return o})}}
 function docFromInv(x){const it=x.it&&x.it.length?x.it:[{w:(IVL[x.lg||(S.reg&&S.reg.invLg)||"sq"]||IVL.sq).def,q:1,p:Math.round((x.a-ivVat(x))*100)/100,v:+x.vr||0}];return{cr:x.cr||"",crn:x.crn||"",lg:x.lg||(S.reg&&S.reg.invLg)||"sq",ty:"f",c:x.c,nui:x.cn||"",ad:x.ca||"",no:x.no||"",d:x.d,due:x.due||"",nt:x.nt||"",it}}
 $("dcPdf").onclick=()=>{const D=docCur();if(!D.c||!D.it.length){toast(TR("Shkruaj klientin dhe të paktën një artikull"));return}docPdf(D)};
-$("dcSave").onclick=()=>{const D=docCur();if(!D.c||!D.it.length){toast(TR("Shkruaj klientin dhe të paktën një artikull"));return}const c=docCalc(D.it),R=S.reg;const savP=cliPar(D.c)||!$("dcSaveP")||$("dcSaveP").checked;if(savP)parUp({n:D.c,k:"c",nui:D.nui,ad:D.ad,em:D.em});
+$("dcSave").onclick=()=>{if(bzPastBad($("dcD").value)){$("dcD").value=ds(today);bzPastMsg();return}const D=docCur();if(!D.c||!D.it.length){toast(TR("Shkruaj klientin dhe të paktën një artikull"));return}const c=docCalc(D.it),R=S.reg;const savP=cliPar(D.c)||!$("dcSaveP")||$("dcSaveP").checked;if(savP)parUp({n:D.c,k:"c",nui:D.nui,ad:D.ad,em:D.em});
   if(D.ty==="o"){const y=today.getFullYear();R.ofn={y,n:((R.ofn&&R.ofn.y===y)?R.ofn.n:0)+1};(R.ofr=R.ofr||[]).push({id:"of"+Date.now().toString(36),c:D.c,no:D.no,d:D.d,a:c.g,D:JSON.parse(JSON.stringify(D))});persist();docPdf(D);closeAll();try{ivSub="out";rgRender()}catch(e){}toast(TR("Oferta u krijua")+" – "+TR("kur pranohet, prek «→ Faturë»"));return}
   const fromOf=docOf;docOf=null;if(fromOf){R.ofr=(R.ofr||[]).filter(o=>o.id!==fromOf)}
   const rates=[...new Set(D.it.map(i=>i.v))];R.inv.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),c:D.c,no:D.no,a:c.g,vr:rates.length===1?rates[0]:18,vt:c.V,d:D.d,due:D.due,p:0,it:D.it,cn:D.nui,ca:D.ad,nt:D.nt,lg:D.lg,t0:Date.now()});R.invLg=D.lg;stkApply(R.inv[R.inv.length-1],-1);persist();closeAll();try{ivSub="out";ivM=D.d.slice(0,7);rgRender()}catch(e){}docPdf(D);toast(TR("Fatura u ruajt"))};
@@ -4175,7 +4186,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061800";
+<script>const APP_VER="202612061801";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
