@@ -395,6 +395,9 @@ html.glass #pgV .fuelStk{background:color-mix(in srgb,var(--card) 82%,transparen
 input,select,textarea,button{font-family:inherit}
 html body .stick .bxMini{background:var(--bg)!important}html body .stick .bxMini div{background:color-mix(in srgb,var(--ink) 8%,var(--bg))!important}
 #recList .tx[data-redit]{cursor:pointer}
+#lcBar{margin:10px max(5vw,16px) 0;padding:10px 12px;border-radius:16px;font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:color-mix(in srgb,var(--gold,#f0b43c) 22%,var(--card));border:1px solid color-mix(in srgb,var(--gold,#f0b43c) 60%,transparent);color:var(--ink)}#lcBar[hidden]{display:none}#lcBar span{flex:1;min-width:180px}#lcBar.x{background:color-mix(in srgb,#ff8a8a 22%,var(--card));border-color:#e57373}#lcBar button{border:0;border-radius:999px;padding:8px 14px;font-weight:800;background:var(--plum);color:#fff;cursor:pointer}
+@media(min-width:900px){#lcBar{max-width:1180px;margin:12px auto 0;box-sizing:border-box}}
+body.lcLock #add{display:none!important}.licOk{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#6cc39a 22%,var(--card));font-weight:700;margin:6px 0}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -433,6 +436,7 @@ html body .stick .bxMini{background:var(--bg)!important}html body .stick .bxMini
   <div class="goal"><button id="gtxt" style="color:inherit;font:inherit;padding:0;min-height:0;text-align:left">Synimi vjetor</button><div class="bar"><i id="gbar" style="width:0"></i></div></div>
 </header>
 
+<div id="lcBar" hidden></div>
 <main id="pgBm">
   <div class="cols">
     <section class="card" id="instCard" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
@@ -1264,6 +1268,14 @@ html body .stick .bxMini{background:var(--bg)!important}html body .stick .bxMini
   <div id="txlList"></div>
   <button class="btn p" id="txlAdd" style="width:100%;margin-top:8px">+ Shto</button>
   <button class="btn g" data-close style="width:100%;margin-top:6px">Mbyll</button>
+</div></div>
+<div class="sheet" id="sh-lic" role="dialog" aria-modal="true" aria-labelledby="lich"><div class="pane">
+  <h2 id="lich">🔑 Licenca e biznesit</h2>
+  <div id="licSt"></div>
+  <div class="lf"><label for="licC">Kodi i licencës</label><textarea class="fld" id="licC" rows="4" placeholder="BX1.…" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></div>
+  <button class="btn p" id="licGo" style="width:100%;min-height:50px;margin-top:10px">🔓 Aktivizo</button>
+  <p class="note">Kodin e merr nga shitësi i aplikacionit. Kodi është i lidhur me emrin dhe NUI-n e biznesit tënd, që dalin në fatura. Pjesa personale/familjare mbetet gjithmonë falas.</p>
+  <div class="row" style="margin-top:6px"><button class="btn g" id="licBack">Kthehu</button></div>
 </div></div>
 <div class="sheet" id="sh-rce" role="dialog" aria-modal="true" aria-labelledby="rceh"><div class="pane">
   <h2 id="rceh">🔁 Ndrysho përsëritjen</h2><p class="sub">Ndryshimi vlen nga ky muaj e tutje. Lëvizjet e kaluara mbeten siç janë.</p>
@@ -2945,6 +2957,38 @@ function rcOpen(id){const r=(S.rec||[]).find(x=>x.id===id);if(!r)return;rcId=id;
     persist();recRender();render();closeAll();toast(TR("U ndryshua"),()=>{Object.assign(r,oldR);if(tx&&oldT)Object.assign(tx,oldT);persist();recRender();render()})};
   const _te=teOpen;teOpen=function(id,from){_te(id,from);const t=S.tx.find(x=>x.id===id),has=!!(t&&t.rid&&(S.rec||[]).some(r=>r.id===t.rid));$("teRW").hidden=!has;$("teR").checked=true};
   recRender()})();
+
+/* ===== Licenca e biznesit (pa server: kod i nënshkruar ECDSA P-256) ===== */
+const LIC_PUB={"kty":"EC","crv":"P-256","x":"ICnfs0bApDe1JH6jftx7iXtaxTPauWNcNorJklSHh4U","y":"61hmVOLxsx_vtIC4i0DOhMrhvsnhwqdmU0AA82-EvbU"},LIC_TRIAL=30;
+const b64u=a=>{const s=atob(a.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((a.length+3)%4));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+let lcInfo=null,lcKey=null;
+async function lcVerify(code){try{code=String(code||"").replace(/\s+/g,"");const m=code.match(/^BX1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);if(!m)return null;
+  lcKey=lcKey||await crypto.subtle.importKey("jwk",Object.assign({ext:true},LIC_PUB),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+  const ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},lcKey,b64u(m[2]),new TextEncoder().encode(m[1]));if(!ok)return null;
+  const p=JSON.parse(new TextDecoder().decode(b64u(m[1])));if(p.v!==1||!p.n)return null;return p}catch(e){return null}}
+function lcBiz(){return(S.prof||"fam")==="biz"}
+function lcTrialLeft(){const R=S.reg=S.reg||{};if(!R.lt0){R.lt0=ds(today);persist()}return LIC_TRIAL-Math.round((today-new Date(R.lt0+"T00:00"))/864e5)}
+function lcValid(){if(!lcInfo)return false;return!lcInfo.e||lcInfo.e>=ds(today)}
+function lcBind(){if(!lcInfo)return;S.bp=S.bp||{};let ch=0;if(S.bp.n!==lcInfo.n){S.bp.n=lcInfo.n;ch=1}if(lcInfo.u&&S.bp.nui!==lcInfo.u){S.bp.nui=lcInfo.u;ch=1}if(ch)persist();
+  ["bp_n","bp_nui"].forEach(id=>{const f=$(id);if(f){f.readOnly=id==="bp_n"||!!lcInfo.u;f.title=f.readOnly?TR("I lidhur me licencën"):"";if(f.readOnly)f.value=id==="bp_n"?lcInfo.n:lcInfo.u}})}
+function lcApply(){const bar=$("lcBar");if(!bar)return;const biz=lcBiz();let lock=false;
+  if(!biz){bar.hidden=true;document.body.classList.remove("lcLock");return}
+  if(lcValid()){bar.hidden=true;lcBind()}
+  else{const L=lcTrialLeft();lock=L<=0;bar.hidden=false;bar.classList.toggle("x",lock);
+    bar.innerHTML=`<span>${lock?"🔒 "+TR("Prova falas përfundoi. Të dhënat i sheh, por për të shtuar të reja duhet kodi i licencës."):"🔑 "+TR("Prova falas e pjesës së biznesit")+": "+TR("edhe")+" "+L+" "+TR("ditë")}</span><button type="button" id="lcOpen">${TR("Fut kodin")}</button>`;$("lcOpen").onclick=lcOpenSheet}
+  document.body.classList.toggle("lcLock",lock)}
+function lcOpenSheet(){const st=$("licSt");st.innerHTML=lcValid()?`<div class="licOk">✅ ${TR("Licenca aktive")}: <b>${esc(lcInfo.n)}</b>${lcInfo.u?" · NUI "+esc(lcInfo.u):""} · ${lcInfo.e?TR("deri më")+" "+fmtD(new Date(lcInfo.e+"T00:00")):TR("përgjithmonë")}</div>`:"";$("licC").value="";open("sh-lic")}
+async function lcLoad(){const c=S.reg&&S.reg.lic;lcInfo=c?await lcVerify(c):null;lcApply();lcSet()}
+function lcSet(){const B=$("bpCard")||$("meCard");let el=$("lcSetRow");if(!lcBiz()){if(el)el.remove();return}if(!el&&$("bpPart")){el=document.createElement("div");el.id="lcSetRow";el.style.margin="10px 0";$("bpPart").prepend(el)}if(!el)return;
+  el.innerHTML=lcValid()?`<div class="licOk">🔑 ${TR("Licenca aktive")}: <b>${esc(lcInfo.n)}</b> · ${lcInfo.e?TR("deri më")+" "+fmtD(new Date(lcInfo.e+"T00:00")):TR("përgjithmonë")}</div>`:`<button class="btn g" type="button" id="lcSetBtn" style="width:100%">🔑 ${TR("Fut kodin e licencës")}</button>`;const b=$("lcSetBtn");if(b)b.onclick=lcOpenSheet}
+(function(){if(!$("sh-lic"))return;
+  $("licBack").onclick=()=>closeAll();
+  $("licGo").onclick=async()=>{const c=$("licC").value.replace(/\s+/g,""),p=await lcVerify(c);if(!p){toast(TR("Kodi nuk është i vlefshëm – kontrolloje a e ke kopjuar të plotë"));return}if(p.e&&p.e<ds(today)){toast(TR("Ky kod ka skaduar"));return}
+    S.reg=S.reg||{};S.reg.lic=c;lcInfo=p;persist();lcApply();lcSet();try{bpRender()}catch(_){}closeAll();toast("✅ "+TR("Licenca u aktivizua")+": "+p.n)};
+  document.addEventListener("click",e=>{if(!document.body.classList.contains("lcLock"))return;const b=e.target.closest("button,input[type=checkbox],select,label.ck,.tx,[data-redit]");if(!b)return;const mn=b.closest("main");if(!mn||mn.id==="pgI"||mn.id==="pgN")return;
+    if(b.matches("[data-tab],[data-ivs],[data-rg],[data-ipdf],[data-iprt],[data-kst],[data-ofp],#bdDash,#dsPdf,[data-close],#ivPdf,#ivCsv,#ivSB,#ivPB,#ivPrev,#ivNext,.seg button,#stLook,#bdRep"))return;e.preventDefault();e.stopPropagation();toast("🔒 "+TR("Për këtë duhet kodi i licencës"));setTimeout(lcOpenSheet,600)},true);
+  const _bpr=bpRender;bpRender=function(){_bpr();lcBind();lcSet()};
+  lcLoad()})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -3229,7 +3273,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=110";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=111";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -4439,7 +4483,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061842";
+<script>const APP_VER="202612061847";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
