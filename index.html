@@ -351,7 +351,7 @@ body.dzOn #syncCard{display:none!important}
       <div class="stats4" id="pwStats" style="margin-top:8px"></div>
       <p class="note" id="pwNote"></p>
     </section>
-    <section class="famOnly smHide card" id="wkCard" style="grid-column:1/-1" hidden>
+    <section class="card" id="wkCard" style="display:none!important" hidden aria-hidden="true">
       <h2>👷 Punëtorët</h2><p class="sub" id="wkSub">Shto punëtorët dhe sa kushton ushqimi i tyre në ditë.</p>
       <div class="uin" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><input class="fld" id="wkN" maxlength="30" placeholder="Emri" style="font-size:16px;font-family:var(--ff,Nunito);font-weight:700"><input class="fld" id="wkF" inputmode="decimal" placeholder="Ushqimi €/ditë"></div>
       <button class="btn g" id="wkAdd" style="width:100%;margin-top:8px">+ Shto punëtor</button>
@@ -2243,7 +2243,7 @@ $("qAmt").addEventListener("keydown",e=>{if(e.key==="Enter")$("qGo").click()});$
 $("qToday").addEventListener("click",e=>{const b=e.target.closest("[data-qd]");if(!b)return;const old=S.tx.slice();S.tx=S.tx.filter(t=>t.id!==b.dataset.qd);persist();render();qRender();toast("U fshi",()=>{S.tx=old;persist();render();qRender()})});
 // ===== Profili dhe punëtorët =====
 const WKO=[["wk_trusti","Trusti 5% (punëdhënësi)"],["wk_transport","Transporti"],["wk_veshje","Veshja e punës / mbrojtja"],["wk_bonus","Bonuse dhe dhurata festash"],["wk_shendet","Sigurimi shëndetësor"],["wk_tel","Telefoni i punës"],["wk_trajnim","Trajnime dhe certifikime"],["wk_akomodim","Akomodimi"]];
-function profRender(){const p=S.prof||"fam";document.querySelectorAll("#profSeg button").forEach(b=>b.classList.toggle("on",b.dataset.pf===p));$("wkCard").hidden=p!=="biz";
+function profRender(){const p=S.prof||"fam";document.querySelectorAll("#profSeg button").forEach(b=>b.classList.toggle("on",b.dataset.pf===p));$("wkCard").hidden=true;
   $("profNote").textContent=p==="biz"?"Kategoritë e biznesit janë shtuar: shitjet, furnitorët, pagat dhe ushqimi i punëtorëve, qiraja e lokalit, tatimet, reklama.":"Kategoritë për familje. Ke biznes? Zgjidh «Biznes» dhe shtohen kategoritë për shitjet, furnitorët dhe punëtorët.";
   if(p==="biz")wkRender()}
 $("profSeg").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b||(S.prof||"fam")===b.dataset.pf)return;S.prof=b.dataset.pf;persist();toast("Po ndërrohet profili…");setTimeout(()=>location.reload(),400)});
@@ -3515,7 +3515,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061232";
+<script>const APP_VER="202612061233";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
