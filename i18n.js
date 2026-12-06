@@ -1,5 +1,14 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["+ Shto përdoruesin", "+ Add user", "+ Ajouter l'utilisateur", "+ Benutzer hinzufügen"],
+[": faturat dalëse, ofertat, klientët, borxhet, stoku", ": outgoing invoices, quotes, clients, debts, stock", " : factures émises, devis, clients, créances, stock", ": Ausgangsrechnungen, Angebote, Kunden, Forderungen, Bestand"],
+[": faturat, TVSH-ja, librat, arka dhe banka, raportet, dashboard-i, pagat", ": invoices, VAT, ledgers, cash and bank, reports, dashboard, payroll", " : factures, TVA, journaux, caisse et banque, rapports, tableau de bord, paie", ": Rechnungen, MwSt., Bücher, Kasse und Bank, Berichte, Dashboard, Löhne"],
+[": punëtorët, pagat, pushimet, kalkulatori i pagës", ": employees, payroll, leave, wage calculator", " : employés, paie, congés, calculateur de salaire", ": Mitarbeiter, Löhne, Urlaub, Lohnrechner"],
+[": stoku, inventura, faturat hyrëse, furnitorët", ": stock, stocktake, incoming invoices, suppliers", " : stock, inventaire, factures reçues, fournisseurs", ": Bestand, Inventur, Eingangsrechnungen, Lieferanten"],
+["Kyçja", "Sign-in", "Connexion", "Anmeldung"],
+["Mënyra e arkëtarit", "Cashier mode", "Mode caissier", "Kassenmodus"],
+["👷 Burimet njerëzore", "👷 Human resources", "👷 Ressources humaines", "👷 Personal"],
+["🔐 Kyçja me PIN në këtë pajisje", "🔐 PIN sign-in on this device", "🔐 Connexion par code sur cet appareil", "🔐 PIN-Anmeldung auf diesem Gerät"],
 ["✨ Stili me xham (kartat gjysmë të tejdukshme)", "✨ Glass style (translucent cards)", "✨ Style verre (cartes translucides)", "✨ Glas-Stil (durchscheinende Karten)"],
 ["% kundrejt periudhës së kaluar", "% vs previous period", "% vs période précédente", "% ggü. Vorperiode"],
 ["Shtimi me zë u aktivizua", "Voice entry turned on", "Saisie vocale activée", "Spracheingabe aktiviert"],
@@ -1753,6 +1762,7 @@ window.I18N=[
 ];
 // Copëza që përkthehen brenda teksteve me numra
 window.I18NP=[
+[/^(\d+) fatura$/,["$1 invoice(s)","$1 facture(s)","$1 Rechnung(en)"]],
 [/^Vetëm kanalizim \(pa ujë\) – (.+)$/,["Sewerage only (no water) – $1","Assainissement seul (sans eau) – $1","Nur Abwasser (ohne Wasser) – $1"]],
 [/^(\d+) ditë$/,["$1 days", "$1 jours", "$1 Tage"]],
 [/^(\d+) ditë pune$/,["$1 working days", "$1 jours ouvrés", "$1 Arbeitstage"]],
