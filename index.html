@@ -385,6 +385,8 @@ html.glass body .stick .bxMini,html body .stick .bxMini{background:color-mix(in 
 .vlStat{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:6px 0 12px}.vlStat div{border:1px solid var(--line);border-radius:14px;padding:9px 11px;background:color-mix(in srgb,var(--card) 70%,transparent)}.vlStat small{display:block;opacity:.7;font-size:11.5px;font-weight:700}.vlStat b{font-size:16px}
 .vlR{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.vlR .ic{font-size:20px;width:30px;text-align:center;flex:none}.vlR .vlI{flex:1;min-width:0;display:block;border:0;padding:0}.vlR .vlI b{display:block}.vlR .vlI small{opacity:.75;display:block;overflow-wrap:anywhere;margin-top:2px}.vlR .am{font-weight:800;white-space:nowrap}.vlR .dl{border:0;background:none;color:var(--ink);opacity:.5;font-size:16px;cursor:pointer;padding:2px 4px}.vlY{font-weight:800;font-size:12.5px;opacity:.7;margin:12px 0 2px}
 html.nMode #ivSeg{display:none!important}
+.vgOff{display:none!important}#vgSeg{display:flex;overflow-x:auto;scrollbar-width:none}#vgSeg::-webkit-scrollbar{display:none}#vgSeg button{font-size:12.5px;white-space:nowrap;flex:1 0 auto}
+.vsG{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}.vsT{border:1px solid var(--line);border-radius:16px;padding:11px 12px;background:color-mix(in srgb,var(--card) 70%,transparent);text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:block;width:100%}.vsT small{display:block;opacity:.7;font-weight:700;font-size:12px}.vsT b{display:block;font-size:18px;margin-top:2px}.vsT i{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:3px}.vsT.w{border-color:#e0a020;background:color-mix(in srgb,#ffd36a 22%,var(--card))}.vsT.r{border-color:var(--red,#d33);background:color-mix(in srgb,#ff8a8a 18%,var(--card))}
 </style>
 <script>try{(function(){var u=JSON.parse(localStorage.getItem("bx_ui")||"{}"),P={pink:["#ef8fa8","#d9678a","#2a1b2e"],blu:["#6fa8dc","#3d7ab8","#14243a"],gjelber:["#6cc39a","#3f9a6b","#15302a"],portokalli:["#f0a25a","#d9772f","#33200f"],vjollce:["#b39ddb","#8a6cc8","#231a3a"],gri:["#9aa5b1","#6b7785","#1f2429"],kuqe:["#e57373", "#c62828", "#2b1212"],ari:["#e0b341", "#a87b06", "#2a220c"],tirkiz:["#4dd0e1", "#00838f", "#0d2a2e"],kafe:["#c49a6c", "#8d6e4f", "#2b2018"],fuksia:["#f06292", "#c2185b", "#2a0f1d"],indigo:["#7986cb", "#3949ab", "#151a33"],lime:["#9ccc65", "#558b2f", "#1a2610"],nate:["#90a4ae", "#546e7a", "#0d1117"]},c=P[u.c]||P.pink,r=document.documentElement;r.style.setProperty("--pink",c[0]);r.style.setProperty("--pinkd",c[1]);r.style.setProperty("--plum",c[2]);var T={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,T[u.c]||T.pink);r.classList.add("tabB");if(u.ga!=null)r.style.setProperty("--ga",u.ga+"%");try{var w=localStorage.getItem("bx_wall");if(w){r.classList.add("wall");r.style.setProperty("--wall","url("+w+")");r.style.setProperty("--wd",u.wd!=null?u.wd:.15);r.style.setProperty("--wa",(u.wa!=null?u.wa:80)+"%")}}catch(e){}var FO={sys:["system-ui","system-ui",""],poppins:["Poppins","Poppins","Poppins:wght@400;600;800"],roboto:["Roboto","Roboto Slab","Roboto:wght@400;500;700&family=Roboto+Slab:wght@600;800"],lexend:["Lexend","Lexend","Lexend:wght@400;600;800"],quick:["Quicksand","Comfortaa","Quicksand:wght@400;600;700&family=Comfortaa:wght@600;700"],serif:["Source Serif 4","Playfair Display","Source+Serif+4:wght@400;600;800&family=Playfair+Display:wght@700;800"],read:["Atkinson Hyperlegible","Atkinson Hyperlegible","Atkinson+Hyperlegible:wght@400;700"],hand:["Nunito","Caveat","Caveat:wght@600;700"],mono:["ui-monospace, Menlo, Consolas, monospace","ui-monospace, Menlo, Consolas, monospace",""]},fo=FO[u.fo];if(fo){r.style.setProperty("--ff",fo[0].indexOf(",")>0?fo[0]:'"'+fo[0]+'"');r.style.setProperty("--fh",fo[1].indexOf(",")>0?fo[1]:'"'+fo[1]+'"');if(fo[2])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+fo[2]+'&display=swap">')}r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(u.m)r.dataset.theme=u.m;if(u.f&&u.f!=1)r.style.zoom=u.f;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=c[2]})()}catch(e){}</script>
 </head>
@@ -843,16 +845,18 @@ html.nMode #ivSeg{display:none!important}
     </section>
 </div></main>
 <main id="pgV" hidden><div class="cols">
-    <section class="card" id="garCard" style="grid-column:1/-1">
+    <div class="seg vgSeg" id="vgSeg" style="grid-column:1/-1;margin-bottom:-6px"><button data-vg="S" class="on">📋 Përmbledhja</button><button data-vg="F">⛽ Karburanti</button><button data-vg="C">🚗 Harxhimi</button><button data-vg="A">🔧 Afatet</button><button data-vg="H">📒 Historia</button></div>
+    <section class="card vgS" id="vsCard" style="grid-column:1/-1"><h2 id="vsH">📋 Përmbledhja e veturës</h2><div id="vsBody"></div></section>
+    <section class="card vgS" id="garCard" style="grid-column:1/-1">
       <h2>🚘 Veturat</h2><p class="sub" id="garSub">Shto sa vetura të duash – secila me mbushjet, kilometrat, servisin, sigurimin dhe regjistrimin e vet.</p>
       <div id="garBox"></div>
     </section>
-    <section class="card" id="k_cmimet_e_karburantit" style="grid-column:1/-1">
+    <section class="card vgF" id="k_cmimet_e_karburantit" style="grid-column:1/-1">
       <h2>Çmimet e karburantit sot</h2>
       <div class="fuel3" id="fuelList" style="margin-top:8px"></div>
       <p class="note" id="fuelSrc"></p>
     </section>
-    <section class="card" id="evCard" style="grid-column:1/-1">
+    <section class="card vgF" id="evCard" style="grid-column:1/-1">
       <h2>⚡ Vetura elektrike</h2><p class="sub">Sa të kushton karikimi në muaj dhe sa kursen kundrejt naftës. Shkruaj vetëm ato që i di – të tjerat i plotësoj me vlera mesatare.</p>
       <div class="uin"><div><label for="evC">Harxhimi (kWh / 100 km)</label><input class="fld" id="evC" inputmode="decimal" placeholder="16"></div><div><label for="evK">Km në muaj</label><input class="fld" id="evK" inputmode="decimal" placeholder="1200"></div></div>
       <div class="uin"><div><label for="evH">Rryma në shtëpi (€/kWh)</label><input class="fld" id="evH" inputmode="decimal"></div><div><label for="evP">Karikuesi publik (€/kWh)</label><input class="fld" id="evP" inputmode="decimal" placeholder="çmimi i stacionit"></div></div>
@@ -866,7 +870,7 @@ html.nMode #ivSeg{display:none!important}
       </details>
       <p class="note">Rryma në shtëpi: vendos çmimin nga fatura jote (me TVSH). Çmimi te stacionet publike ndryshon nga operatori – shkruaj atë që paguan. Krahasimi me naftën përdor 6 l/100 km dhe çmimin mesatar të sotëm.</p>
     </section>
-    <section class="card" id="vcCard" style="grid-column:1/-1">
+    <section class="card vgC" id="vcCard" style="grid-column:1/-1">
       <h2>🚗 Harxhimi dhe kostoja</h2><div class="seg" id="vcSeg"><button data-vc="k_sa_litra_harxhon" class="on">⛽ Harxhimi</button><button data-vc="k_mbushjet_e_mia">Mbushjet</button><button data-vc="k_te_dhenat_e_vetures">Të dhënat</button><button data-vc="k_sa_te_kushton_vetura">Kostoja</button></div>
     <section class="cpane card" id="k_sa_litra_harxhon" style="grid-column:1/-1">
       <h2>Sa litra harxhon?</h2><p class="sub">Zgjidh veturën dhe shkruaj kilometrat – harxhimin e gjej unë.</p>
@@ -915,7 +919,7 @@ html.nMode #ivSeg{display:none!important}
       <p class="ufrom" id="cTripR" style="color:var(--ink);font-size:18px"></p>
     </section>
     </section>
-    <section class="card" style="grid-column:1/-1" id="vehCard">
+    <section class="card vgA" style="grid-column:1/-1" id="vehCard">
       <h2>🔧 Kilometrazhi, servisi, sigurimi, regjistrimi</h2><p class="sub" id="vehSub">Shkruaji njëherë, aplikacioni të tregon kur të vjen radha.</p>
       <div id="vehAlert"></div>
       <div class="lf">
@@ -934,7 +938,7 @@ html.nMode #ivSeg{display:none!important}
       <div class="links"><button id="vCal">📅 Afatet në kalendar</button></div>
       <p class="note">Çmimet e sigurimit dhe regjistrimit janë të përafërta, sipas fuqisë së motorit. Sigurimi TPL kushton rreth 80–300 € në vit. Te regjistrimi hyjnë taksa rrugore (30–150 €), kontrolli teknik (25–40 €) dhe sigurimi. Shuma e saktë del te kompania e sigurimit dhe te qendra e regjistrimit. Kur e shkruan sa pagove, ajo shumë hyn te «Sa të kushton vetura».</p>
     </section>
-    <section class="card" style="grid-column:1/-1" id="vlCard">
+    <section class="card vgH" style="grid-column:1/-1" id="vlCard">
       <h2>📒 Historia e veturës</h2><p class="sub" id="vlSub">Çdo servis, ndërrim gomash, regjistrim, sigurim, riparim dhe km – me datë dhe kosto. Ruhet veç për secilën veturë.</p>
       <div id="vlStat" class="vlStat"></div>
       <div class="lf">
@@ -2861,6 +2865,36 @@ function vlAdd(){const d=$("vlD").value||ds(today),km=num($("vlK").value),e=num(
 /* Monedhat si meny më vete: vetëm gjërat e monedhave, pa Profilin/Cilësimet */
 (function(){const _s4=showTab;showTab=function(x){_s4(x);const n=x==="N",H=document.documentElement;H.classList.toggle("nMode",n);const tn=$("tbarN");if(tn)tn.hidden=!n;if(n){$("tbarI").hidden=true;try{localStorage.setItem("bx_tab","N")}catch(e){}}
   const own=!document.querySelector('nav.tabs [data-tab="N"]')?.classList.contains("uHide"),mb=document.querySelector('#ivSeg [data-iv="M"]');if(mb)mb.hidden=own;if(!n&&x==="I"&&own&&ivCur==="M")ivShow("P");try{tbDeco&&tbDeco()}catch(e){}}})();
+
+/* Vetura: nënmenytë + përmbledhja në një vend */
+let vgCur="S";try{vgCur=localStorage.getItem("bx_vg")||"S"}catch(e){}
+function vgShow(v){vgCur=v;document.querySelectorAll("#vgSeg [data-vg]").forEach(b=>b.classList.toggle("on",b.dataset.vg===v));["S","F","C","A","H"].forEach(k=>document.querySelectorAll("#pgV .vg"+k).forEach(x=>x.classList.toggle("vgOff",k!==v)));try{localStorage.setItem("bx_vg",v)}catch(e){}if(v==="S")vsRender();window.scrollTo(0,0)}
+function vsRender(){const B=$("vsBody");if(!B)return;const g=garCur(),V=S.veh||{},T=id=>($(id)?$(id).textContent.trim():"");
+  const kms=[num(V.odo)||0,...(S.fills||[]).map(f=>+f.odo||0),...(S.vlog||[]).map(x=>+x.km||0)],odo=Math.max(...kms);
+  const c=(()=>{try{return cons()}catch(e){return null}})(),y=String(today.getFullYear()),m=ds(today).slice(0,7);
+  const all=(S.vlog||[]).map(x=>({d:x.d,e:+x.e||0})).concat((S.fills||[]).map(f=>({d:f.d,e:+f.e||0})));const sY=all.filter(x=>(x.d||"").startsWith(y)).reduce((q,x)=>q+x.e,0),sM=all.filter(x=>(x.d||"").startsWith(m)).reduce((q,x)=>q+x.e,0);
+  const lastF=(S.fills||[]).slice().sort((a,b)=>(b.d||"").localeCompare(a.d||""))[0];
+  const st=(d)=>{if(!d)return "";const n=vDays(d);return n<0?"r":n<=30?"w":""};
+  const sk=num(V.sk),si=num(V.si)||15000,left=odo>0&&sk>0?sk+si-odo:null;
+  const ie=vPlusY(V.id),re=vPlusY(V.rd);const dl=d=>{const n=vDays(d);return n<0?TR("ka skaduar")+" "+(-n)+" "+TR("ditë më parë"):n===0?TR("skadon sot"):TR("edhe")+" "+n+" "+TR("ditë")};
+  const t=(go,lab,val,sub,cl)=>`<button type="button" class="vsT ${cl||""}" data-go="${go}"><small>${esc(TR(lab))}</small><b>${val}</b>${sub?`<i>${sub}</i>`:""}</button>`;
+  $("vsH").textContent="📋 "+(g&&g.n?g.n:TR("Përmbledhja e veturës"))+(g&&g.pl?" · "+g.pl:"");
+  B.innerHTML=`<div class="vsG">`+
+   t("A","Km tani",odo>0?nfmt(odo)+" km":"–",odo>0?"":esc(TR("Shkruaje te Afatet")))+
+   t("A","Servisi i ardhshëm",left==null?"–":left<=0?TR("ka kaluar"):nfmt(left)+" km",left==null?esc(TR("Shkruaj km te servisi i fundit")):esc(TR("te"))+" "+nfmt(sk+si)+" km",left==null?"":left<=0?"r":left<=1000?"w":"")+
+   t("A","Sigurimi",ie?fmtD(ie):"–",ie?esc(dl(ie)):esc(TR("Shkruaj datën")),st(ie))+
+   t("A","Regjistrimi",re?fmtD(re):"–",re?esc(dl(re)):esc(TR("Shkruaj datën")),st(re))+
+   t("C","Harxhimi",c&&c.v?c.v.toLocaleString("de-DE",{maximumFractionDigits:1})+" l/100 km":"–",c&&c.src?esc(TR(c.src)):"")+
+   t("C","Kostoja në muaj",T("cTot")||"–",(T("cTot")||"–")==="–"?esc(TR("Shkruaj sa km bën, te Harxhimi")):esc(T("cPerKm").split("·")[0]||""))+
+   t("H","Shpenzuar këtë muaj",eur(sM),esc(TR("karburant, servise etj.")))+
+   t("H","Shpenzuar këtë vit",eur(sY),"")+
+   t("F","Mbushja e fundit",lastF?fmtD(new Date(lastF.d+"T00:00")):"–",lastF?(lastF.l?nfmt(lastF.l)+" l":"")+(lastF.e?" · "+eur(+lastF.e):""):esc(TR("Ende pa mbushje")))+
+   `</div>`}
+(function(){if(!$("vgSeg"))return;$("vgSeg").addEventListener("click",e=>{const b=e.target.closest("[data-vg]");if(b)vgShow(b.dataset.vg)});
+  $("vsBody").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const go=b.dataset.go;vgShow(go==="F"&&$("k_mbushjet_e_mia")?"C":go);if(go==="F"){try{vcShow("k_mbushjet_e_mia")}catch(_){}}});
+  const _s5=showTab;showTab=function(x){_s5(x);if(x==="V")vgShow(vgCur)};
+  const _vc=vehCalc;vehCalc=function(){_vc();if(vgCur==="S")vsRender()};const _cc=carCalc;carCalc=function(){_cc();if(vgCur==="S")vsRender()};
+  vgShow(vgCur)})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -3145,7 +3179,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=107";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=108";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -4355,7 +4389,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612061828";
+<script>const APP_VER="202612061832";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
