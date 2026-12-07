@@ -1,5 +1,12 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Sot ende pa lëvizje", "No entries today yet", "Pas encore d'écritures aujourd'hui", "Heute noch keine Buchungen"],
+["Këtë javë ende pa lëvizje", "No entries this week yet", "Pas encore d'écritures cette semaine", "Diese Woche noch keine Buchungen"],
+["Këtë muaj ende pa lëvizje", "No entries this month yet", "Pas encore d'écritures ce mois", "Diesen Monat noch keine Buchungen"],
+["Këtë vit ende pa lëvizje", "No entries this year yet", "Pas encore d'écritures cette année", "Dieses Jahr noch keine Buchungen"],
+["Ende pa lëvizje", "No entries yet", "Pas encore d'écritures", "Noch keine Buchungen"],
+["ja 10 të fundit", "here are the last 10", "voici les 10 dernières", "hier die letzten 10"],
+["Lëvizjet e fundit", "Latest entries", "Dernières écritures", "Letzte Buchungen"],
 ["📱 Menyja poshtë (në telefon)", "📱 Bottom menu (on phone)", "📱 Menu du bas (sur téléphone)", "📱 Untere Leiste (am Handy)"],
 ["Klasik", "Classic", "Classique", "Klassisch"],
 ["Rreth xhami", "Glass circle", "Cercle en verre", "Glaskreis"],
