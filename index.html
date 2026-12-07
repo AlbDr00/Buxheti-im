@@ -508,7 +508,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
       <p class="note" style="margin:10px 0 0">Shkruaj çdo gjë që paguan – aplikacioni llogarit vetë sa të ka mbetur. <button id="smMore" style="padding:0;min-height:0;color:var(--pinkd);font-weight:700;text-decoration:underline">⚙️ Më shumë mundësi</button></p>
     </section>
     <section class="card" id="cloudCard" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
-      <h2>☁️ Ruaj të dhënat në cloud</h2><p class="sub">Që të mos humbësh asgjë nëse e ndërron ose e humb telefonin, dhe që t'i kesh njësoj në telefon e PC. Kyçu me llogaritë që i ke – mirë është me 2 (p.sh. Google + Microsoft). Ne nuk kemi qasje në të dhënat e tua.</p>
+      <h2>☁️ Ruaj të dhënat në cloud</h2><p class="sub">Që të mos humbësh asgjë nëse e ndërron ose e humb telefonin, dhe që t'i kesh njësoj në telefon e PC. Kyçu me llogaritë që i ke – mirë është me 2 (p.sh. Google + Dropbox). Ne nuk kemi qasje në të dhënat e tua.</p>
       <div class="smBtns" style="grid-template-columns:1fr 1fr 1fr"><button class="btn g" data-cl="g">Google<br><small>Gmail</small></button><button class="btn g" data-cl="o">Microsoft<br><small>Outlook, Hotmail</small></button><button class="btn g" data-cl="d">Dropbox</button></div>
       <div class="links" style="margin-top:6px"><button id="clLater">Më vonë</button></div>
     </section>
@@ -807,7 +807,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
       <div class="links"><button id="dbtAdd">+ Shto borxh / hua</button><button id="dbtShowClosed">Shfaq të mbyllurat</button></div>
     </section>
     <section class="famOnly card" style="grid-column:1/-1" id="evCard">
-      <h2>💍 Dasma, synet, aheng</h2><p class="sub">Planifiko buxhetin e festës: çka kushton, çka është paguar, sa mbetet.</p>
+      <h2>💍 Dasma, fejesa, aheng</h2><p class="sub">Planifiko buxhetin e festës: çka kushton, çka është paguar, sa mbetet.</p>
       <div id="evTabs" class="chips"></div>
       <div id="evBody"></div>
       <div class="links"><button id="evNew">+ Festë e re</button></div>
@@ -1161,7 +1161,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
         <button class="btn p" id="bkPasteGo" style="width:100%;margin-top:8px">Rikthe nga kodi</button></details>
       <div id="cloudBox" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
         <p class="sub" style="font-weight:800;color:var(--ink);margin:0 0 6px">☁️ Lidhe me cloud-in tënd</p>
-        <button class="btn p" id="clOpen" style="width:100%;min-height:52px">☁️ Kyçu: Google, Microsoft ose Dropbox</button><p class="note" style="margin-top:4px">Ruhet dhe sinkronizohet vetë. Në PC mund të ruash kopje edhe në diskun e kompanisë.</p><div hidden><button id="gdBtn"></button><button id="icBtn"></button></div>
+        <button class="btn p" id="clOpen" style="width:100%;min-height:52px">☁️ Kyçu: Google ose Dropbox</button><p class="note" style="margin-top:4px">Ruhet dhe sinkronizohet vetë. Në PC mund të ruash kopje edhe në diskun e kompanisë.</p><div hidden><button id="gdBtn"></button><button id="icBtn"></button></div>
         <div id="gdBox" hidden style="margin-top:8px">
           <p class="note" id="gdInfo" style="margin:4px 0"></p>
           <div class="row" style="margin-top:4px"><button class="btn p" id="gdSave">⬆ Ruaj tani në Drive</button><button class="btn g" id="gdLoad">⬇ Rikthe nga Drive</button></div>
@@ -1588,7 +1588,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
 </div></div>
 <div class="sheet" id="sh-ev" role="dialog" aria-modal="true" aria-labelledby="evh"><div class="pane">
   <h2 id="evh">Festë e re</h2>
-  <div class="lf"><label for="eT">Lloji</label><select class="fld" id="eT"><option>Dasmë</option><option>Synet</option><option>Fejesë</option><option>Ditëlindje</option><option>Tjetër</option></select>
+  <div class="lf"><label for="eT">Lloji</label><select class="fld" id="eT"><option>Dasmë</option><option>Fejesë</option><option>Ditëlindje</option><option>Tjetër</option></select>
   <label for="eN">Emri</label><input class="fld" id="eN" maxlength="40" placeholder="p.sh. Dasma e Arbenit">
   <div class="uin"><div><label for="eD">Data</label><input class="fld" id="eD" type="date"></div><div><label for="eG">Mysafirë</label><input class="fld" id="eG" inputmode="numeric" placeholder="p.sh. 250"></div></div>
   <label for="eB">Buxheti i përgjithshëm (€) <small>– opsionale</small></label><input class="fld" id="eB" inputmode="decimal" placeholder="p.sh. 15000"></div>
@@ -3504,6 +3504,9 @@ function aptHtml(){const L=svR().apt,d0=aptDay||ds(today),base=new Date(d0+"T00:
 /* Stili i menysë poshtë: zgjedh përdoruesi */
 function navApply(){const v=(S.ui&&S.ui.nav)||"gl";document.documentElement.dataset.nav=v;document.querySelectorAll("#navPick [data-nv]").forEach(b=>b.classList.toggle("on",b.dataset.nv===v))}
 (function(){const P=$("navPick");if(P)P.addEventListener("click",e=>{const b=e.target.closest("[data-nv]");if(!b)return;S.ui=S.ui||{};S.ui.nav=b.dataset.nv;persist();navApply();toast(TR("Menyja u ndryshua"))});navApply()})();
+
+/* Microsoft (OneDrive) fshihet derisa të aktivizohet */
+setTimeout(function(){try{if(MS_CLIENT)return}catch(e){}document.querySelectorAll('[data-cl="o"],[data-dt="o"],[data-dzgo="o"],[data-bkp="o"]').forEach(b=>{const p=b.parentElement;b.remove();if(p&&/1fr 1fr 1fr/.test(p.getAttribute("style")||""))p.style.gridTemplateColumns="1fr 1fr"})},0);
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -3788,7 +3791,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=122";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=123";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -4041,7 +4044,7 @@ function infRender(){const ep=(n,p)=>/€\/(kWh|m³|l)\)/.test(n)?p.toLocaleStri
 function shortcutGo(){if(!/[?&]shto=1/.test(location.search))return;try{history.replaceState(null,"",location.pathname)}catch(e){}setTimeout(()=>{if(typeof showTab==="function")showTab("B");const q=$("qAmt");if(q){q.scrollIntoView({block:"center"});q.focus()}},300)}
 
 /* ===== Pushimet në Kosovë ===== */
-const TPR={car:[["fuel","⛽ Karburanti + autostradat (vajtje-ardhje)","t",450],["vin","🛣️ Vinjetat + sigurimi kufitar","t",80]],air:[["fly","✈️ Biletat (për person, vajtje-ardhje)","p",280],["rent","🚙 Vetura me qira (në ditë)","d",25]],all:[["gift","🎁 Dhuratat për familjen","t",400],["food","🍽️ Dalje, kafe, restorante (në ditë)","d",35],["loc","⛽ Lëvizjet nëpër Kosovë (në ditë)","d",10],["wed","💍 Dasma / synet (gjithsej për dhurata)","t",300],["oth","🧾 Të tjera (blerje, telefon, rezervë)","t",200]]};
+const TPR={car:[["fuel","⛽ Karburanti + autostradat (vajtje-ardhje)","t",450],["vin","🛣️ Vinjetat + sigurimi kufitar","t",80]],air:[["fly","✈️ Biletat (për person, vajtje-ardhje)","p",280],["rent","🚙 Vetura me qira (në ditë)","d",25]],all:[["gift","🎁 Dhuratat për familjen","t",400],["food","🍽️ Dalje, kafe, restorante (në ditë)","d",35],["loc","⛽ Lëvizjet nëpër Kosovë (në ditë)","d",10],["wed","💍 Dasma / aheng (gjithsej për dhurata)","t",300],["oth","🧾 Të tjera (blerje, telefon, rezervë)","t",200]]};
 const TPCH=["Pasaportat / letërnjoftimet – a skadojnë?","Patenta dhe librezat e veturës","Sigurimi shëndetësor për udhëtim","Sigurimi kufitar i veturës (kontrollo kushtet aktuale)","Vinjetat për shtetet që kalon (kontrollo para nisjes)","Servisi i veturës para rrugës","Dhuratat dhe lista e familjarëve","Rezervimi i biletave / hotelit në rrugë","Paratë e gatshme në euro"];
 function tpRowsAll(){const T=S.trip||{};return TPR[T.m||"car"].concat(TPR.all)}
 function tpHtml(){const T=S.trip||{},v=T.v||{};$("tpRows").innerHTML=tpRowsAll().map(r=>`<div class="lf"><label for="tp_${r[0]}">${r[1]}</label><input class="fld" id="tp_${r[0]}" data-tp="${r[0]}" inputmode="decimal" placeholder="${r[3]} €" value="${v[r[0]]!=null?String(v[r[0]]).replace(".",","):""}"></div>`).join("")}
@@ -5013,7 +5016,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612070653";
+<script>const APP_VER="202612070656";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
