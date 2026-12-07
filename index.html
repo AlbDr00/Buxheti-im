@@ -3,7 +3,7 @@
 <head><script>(function(){var u=navigator.userAgent;if(/Safari\//.test(u)&&!/Chrome|Chromium|CriOS|FxiOS|Edg\//.test(u)&&!(navigator.maxTouchPoints>1)&&/Macintosh/.test(u))document.documentElement.classList.add("nobf")})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2a1b2e">
+<meta name="theme-color" content="#1f2429">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,8 +21,8 @@
    COLOUR and TYPE: deep plum ground for the hero, piggy pink support, coin gold accent; Baloo 2 + Nunito
    LAYOUT: phone-first single column: hero pig, add button, categories, list; two columns above 900px */
 :root{color-scheme:light dark;
---bg:light-dark(#fff8f3,#17101a);--card:light-dark(#ffffff,#241a28);--ink:light-dark(#2a1b2e,#f6ecf2);--mute:light-dark(#7b6a7f,#b9a8bd);
---line:light-dark(#efe2e8,#3a2c3f);--plum:#2a1b2e;--pink:#ef8fa8;--pinkd:#d9678a;--gold:#f2b134;--red:#d9463b;--ok:#3f9a6b}
+--bg:light-dark(#f5f6f7,#121416);--card:light-dark(#ffffff,#1c2024);--ink:light-dark(#1f2429,#eef1f4);--mute:light-dark(#6b7480,#a9b1bb);
+--line:light-dark(#e1e4e8,#30353b);--plum:#1f2429;--pink:#9aa5b1;--pinkd:#6b7785;--gold:#f2b134;--red:#d9463b;--ok:#3f9a6b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ff,Nunito),system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(160px + env(safe-area-inset-bottom))}
@@ -1635,7 +1635,8 @@ function label(v,r){const[a,b]=range(v,r);
   if(v==="y")return "Viti "+a.getFullYear();
   return MONTHS[a.getMonth()]+" "+a.getFullYear()}
 function sampleTx(){const y=today.getFullYear(),m=pad(today.getMonth()+1),last=Math.min(dim(today),today.getDate());const L=[[2,"in","paga",750,"Paga e muajit"],[2,"in","paga",600,"Paga e dytë"],[3,"out","qira",250,"Qiraja"],[3,"out","kursim",150,"Në kumbara"],[5,"out","ushqim",86.4,"Pazari i javës"],[8,"out","fatura",72,"Rryma"],[9,"out","transport",40,"Karburant"],[12,"out","ushqim",64.2,"Market"],[14,"out","femijet",35,"Libra për shkollë"],[15,"out","net",35,"Interneti"],[18,"out","argetim",28,"Pica me familjen"],[20,"in","shtese",60,"Punë anësore"]];return L.filter(r=>r[0]<=last).map((r,i)=>({id:"s"+i,d:`${y}-${m}-${pad(r[0])}`,type:r[1],cat:r[2],amt:r[3],note:r[4],sample:true}))}
-const FIGS=[["pig","Derrkuci"],["jar","Kavanozi"],["safe","Kasaforta"],["tree","Pema"],["house","Shtëpia"]];
+function figK(){return S.figU?(S.fig||"jar"):(S.fig&&S.fig!=="pig"?S.fig:"jar")}
+const FIGS=[["jar","Kavanozi"],["pig","Derrkuci"],["safe","Kasaforta"],["tree","Pema"],["house","Shtëpia"]];
 function fig(k,p,x){const q=Math.max(0,Math.min(1,p)),id=s=>x+s;
   const coin=`<g id="${x?id("c"):"coin"}"><circle cx="120" cy="16" r="13" fill="#f2b134" stroke="#c98a10" stroke-width="3"/><text x="120" y="21.5" text-anchor="middle" font-size="14" font-weight="800" fill="#7a5206" font-family="Nunito">€</text></g>`;
   const gold=`<linearGradient id="${id("g")}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#e09a1c"/></linearGradient>`;
@@ -1693,7 +1694,7 @@ const OLDPL={qira:250,fatura:120,net:35,ushqim:380,transport:120,femijet:80,shen
 const FMR={head:{n:"Kryefamiljari",i:"👨",all:1},sp:{n:"Bashkëshortja / Bashkëshorti",i:"👩",all:1},kid:{n:"Fëmijë",i:"🧒"},oth:{n:"Tjetër anëtar",i:"🧓"}};
 const FMC=["#7b4fd6","#e0457b","#2a9d8f","#f4a261","#3a86ff","#8ac926","#ff595e","#6d597a"];
 let fmHid=null,fmKnown=null;
-const DEF={loan:{P:0,R:0,N:0,F:0,D:""},fig:"pig",plans:{qira:0,fatura:0,net:0,ushqim:0,transport:0,femijet:0,shendet:0,veshje:0,argetim:0,kursim:0,tjera:0},goal:0,tx:[]};
+const DEF={loan:{P:0,R:0,N:0,F:0,D:""},fig:"jar",plans:{qira:0,fatura:0,net:0,ushqim:0,transport:0,femijet:0,shendet:0,veshje:0,argetim:0,kursim:0,tjera:0},goal:0,tx:[]};
 let S=JSON.parse(JSON.stringify(DEF)),docRef=null,saveT=null;
 try{const v=localStorage.getItem("kumbara");if(v)S=Object.assign({},DEF,JSON.parse(v))}catch(e){}
 /* Buxhete të ndara: personal (fam) dhe biznes (biz). S.txs ruhet; S.tx tregon listën e profilit aktiv */
@@ -1742,7 +1743,7 @@ function render(){if(typeof qRender==="function"&&$("qCats").innerHTML)setTimeou
   const Y=a.getFullYear();const ys=sums(S.tx.filter(t=>t.d.startsWith(Y+"-")));const saved=Math.max(0,ys.i-ys.o),p=S.goal>0?Math.min(1,saved/S.goal):0;
   $("gbar").style.width=(p*100).toFixed(1)+"%";
   $("gtxt").textContent=!S.goal?"Prek këtu për të vendosur synimin e kursimit":p>=1?`Bravo! E arrite synimin e vitit: ${eur(saved)}`:`Kursyer në ${Y}: ${eur(saved)} nga ${eur(S.goal)} (${Math.round(p*100)}%)`;
-  const fq=baseI>0?Math.max(0,Math.min(1,shown/baseI)):0;$("figSvg").innerHTML=fig(S.fig||"pig",fq,"");
+  const fq=baseI>0?Math.max(0,Math.min(1,shown/baseI)):0;$("figSvg").innerHTML=fig(figK(),fq,"");
   const pN={d:"këtë muaj",w:"këtë javë",m:"këtë muaj",y:"këtë vit"}[view],gP=S.goal>0?S.goal/({d:12,w:52,m:12,y:1}[view]):0,gN={d:"mujor",w:"javor",m:"mujor",y:"vjetor"}[view];
   const pL={d:"Kursyer këtë muaj",w:"Kursyer këtë javë",m:"Kursyer këtë muaj",y:"Kursyer këtë vit"}[view];
   $("figCap").innerHTML=`<span class="lab">${pL}</span><b>${eur(baseS)}</b>${gP>0?`<small>${Math.round(Math.min(999,baseS/gP*100))}% e synimit ${gN} (${eur(Math.round(gP))})</small><span class="fcBar"><i style="width:${Math.min(100,baseS/gP*100).toFixed(1)}%"></i></span>`:`<small>${baseI>0?"mbetur "+Math.round(Math.max(0,shown)/baseI*100)+"% e të ardhurave":"vendos synimin më poshtë"}</small>`}`;
@@ -1850,8 +1851,8 @@ document.querySelectorAll(".per button").forEach(b=>b.onclick=()=>{view=b.datase
 $("sum4").addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(!b)return;view=b.dataset.sv;ref=new Date(today);render();window.scrollTo({top:0,behavior:"smooth"})});
 $("openPlan").onclick=()=>{$("plans").innerHTML=catsUse().map(c=>`<label class="plan"><span><span class="dot" style="background:${c[2]};display:inline-block;margin-right:8px"></span>${esc(c[1])}</span><input class="fld" inputmode="decimal" data-p="${c[0]}" value="${esc(S.plans[c[0]]||0)}" aria-label="${esc(c[1])}"></label>`).join("");open("sh-plan")};
 $("savePlan").onclick=()=>{document.querySelectorAll("[data-p]").forEach(i=>{const v=num(i.value);S.plans[i.dataset.p]=v>=0?v:0});persist();closeAll();render();toast("Plani u ruajt")};
-function figPick(){$("figs").innerHTML=FIGS.map(([k,n],i)=>`<button data-fig="${k}" class="${(S.fig||"pig")===k?"on":""}" aria-label="${esc(n)}"><svg viewBox="0 0 240 190">${fig(k,.6,"t"+i)}</svg><small>${esc(n)}</small></button>`).join("")}
-$("figs").addEventListener("click",e=>{const b=e.target.closest("[data-fig]");if(!b)return;S.fig=b.dataset.fig;persist();figPick();render()});
+function figPick(){$("figs").innerHTML=FIGS.map(([k,n],i)=>`<button data-fig="${k}" class="${figK()===k?"on":""}" aria-label="${esc(n)}"><svg viewBox="0 0 240 190">${fig(k,.6,"t"+i)}</svg><small>${esc(n)}</small></button>`).join("")}
+$("figs").addEventListener("click",e=>{const b=e.target.closest("[data-fig]");if(!b)return;S.fig=b.dataset.fig;S.figU=1;persist();figPick();render()});
 $("openGoal").onclick=()=>{$("goalIn").value=S.goal;figPick();open("sh-goal")};
 $("figBtn").onclick=()=>$("openGoal").click();
 $("saveGoal").onclick=()=>{const v=num($("goalIn").value);S.goal=v>0?v:0;persist();closeAll();render();toast("Synimi u ruajt")};
@@ -4116,11 +4117,11 @@ const UIX=["instCard","dueRemind","bkRemind","wkCard","uiCard","k_kopja_rezerve"
 const UIPG={pgBm:"Buxheti",pgK:"Paga dhe kursimet",pgP:"Planet",pgF:"Faturat",pgV:"Vetura",pgA:"Analiza",pgI:"Më shumë"};
 function uiGet(){try{return JSON.parse(localStorage.getItem("bx_ui")||"{}")}catch(e){return{}}}
 function uiSet(u){try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiApply();uiRender()}
-function uiApply(){const u=uiGet();document.body.classList.toggle("bxSimple",!!u.sm);if(u.sm)setTimeout(()=>{try{if(view!=="m"){const b=document.querySelector('.per [data-v="m"]');if(b)b.click()}}catch(e){}},0);document.querySelectorAll("#uiSm [data-sm]").forEach(b=>b.classList.toggle("on",+b.dataset.sm===(u.sm?1:0)));const c=UIP[u.c]||UIP.pink,r=document.documentElement;r.style.setProperty("--pink",c[1]);r.style.setProperty("--pinkd",c[2]);r.style.setProperty("--plum",c[3]);
-  const UIT={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,UIT[u.c]||UIT.pink);if(u.m)r.dataset.theme=u.m;else delete r.dataset.theme;r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.style.zoom=u.f&&u.f!=1?u.f:"";const mt=document.querySelector("meta[name=theme-color]");if(mt)mt.content=c[3];
+function uiApply(){const u=uiGet();document.body.classList.toggle("bxSimple",!!u.sm);if(u.sm)setTimeout(()=>{try{if(view!=="m"){const b=document.querySelector('.per [data-v="m"]');if(b)b.click()}}catch(e){}},0);document.querySelectorAll("#uiSm [data-sm]").forEach(b=>b.classList.toggle("on",+b.dataset.sm===(u.sm?1:0)));const c=UIP[u.c]||UIP.gri,r=document.documentElement;r.style.setProperty("--pink",c[1]);r.style.setProperty("--pinkd",c[2]);r.style.setProperty("--plum",c[3]);
+  const UIT={"pink": ["#fff8f3", "#17101a", "#ffffff", "#241a28", "#efe2e8", "#3a2c3f"], "blu": ["#f3f7fc", "#0f1722", "#ffffff", "#182334", "#dde7f2", "#2a3a4f"], "gjelber": ["#f3faf6", "#0f1a15", "#ffffff", "#17261f", "#dcefe4", "#29413a"], "portokalli": ["#fff7f0", "#1c130b", "#ffffff", "#2a1d12", "#f3e3d3", "#3f2e1e"], "vjollce": ["#f7f4fc", "#15101f", "#ffffff", "#211a30", "#e6def5", "#352a4a"], "gri": ["#f5f6f7", "#121416", "#ffffff", "#1c2024", "#e1e4e8", "#30353b"],"kuqe":["#fdf7f7", "#200e0e", "#ffffff", "#3c2525", "#fae3e3", "#5a2a2a"],"ari":["#fdfaf4", "#201a09", "#ffffff", "#3b341f", "#f9f0d9", "#584619"],"tirkiz":["#f4fcfd", "#0a2022", "#ffffff", "#203b3f", "#dbf6f9", "#1d545b"],"kafe":["#fbf9f6", "#201812", "#ffffff", "#3c322a", "#f3ebe2", "#513e2d"],"fuksia":["#fef6f8", "#200b16", "#ffffff", "#3b222f", "#fce0e9", "#5c243a"],"indigo":["#f7f8fc", "#101426", "#ffffff", "#282c43", "#e4e7f5", "#2e3559"],"lime":["#f9fcf6", "#141c0c", "#ffffff", "#2c3723", "#ebf5e0", "#3a5025"],"nate":["#f8fafa", "#0a0d11", "#ffffff", "#20242a", "#e9edef", "#2e363d"]};(function(r,t){r.style.setProperty("--bg","light-dark("+t[0]+","+t[1]+")");r.style.setProperty("--card","light-dark("+t[2]+","+t[3]+")");r.style.setProperty("--line","light-dark("+t[4]+","+t[5]+")")})(r,UIT[u.c]||UIT.gri);if(u.m)r.dataset.theme=u.m;else delete r.dataset.theme;r.dataset.eff=u.m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.style.zoom=u.f&&u.f!=1?u.f:"";const mt=document.querySelector("meta[name=theme-color]");if(mt)mt.content=c[3];
   uiTabsApply(u);uiOrderApply(u);const H=u.h||[];document.querySelectorAll("main section.card[id]:not(.cpane)").forEach(x=>x.classList.toggle("uHide",H.includes(x.id)))}
 function uiRender(){const u=uiGet(),H=u.h||[];
-  $("uiCol").innerHTML=Object.entries(UIP).map(([k,v])=>`<button class="uiDot${(u.c||"pink")===k?" on":""}" data-uc="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:linear-gradient(135deg,${v[1]} 50%,${v[3]} 50%)"></button>`).join("");
+  $("uiCol").innerHTML=Object.entries(UIP).map(([k,v])=>`<button class="uiDot${(u.c||"gri")===k?" on":""}" data-uc="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:linear-gradient(135deg,${v[1]} 50%,${v[3]} 50%)"></button>`).join("");
   document.querySelectorAll("#uiMode [data-um]").forEach(b=>b.classList.toggle("on",b.dataset.um===(u.m||"")));
   document.querySelectorAll("#uiFs [data-uf]").forEach(b=>b.classList.toggle("on",+b.dataset.uf===(+u.f||1)));
   let h="";Object.entries(UIPG).forEach(([pg,nm])=>{const L=[...document.querySelectorAll("#"+pg+" section.card[id]")].filter(x=>!UIX.includes(x.id)&&!x.classList.contains("cpane")&&!(x.hidden&&(x.classList.contains("bzOnly")||x.classList.contains("famOnly"))));if(!L.length)return;
@@ -5061,7 +5062,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612070923";
+<script>const APP_VER="202612071150";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
