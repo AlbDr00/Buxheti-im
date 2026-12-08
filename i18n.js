@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ruaj ndryshimet", "Save changes", "Enregistrer les modifications", "Änderungen speichern"],
+["Ndryshimet u ruajtën", "Changes saved", "Modifications enregistrées", "Änderungen gespeichert"],
+["Norma duhet të jetë 0–100%", "Rate must be 0–100%", "Le taux doit être entre 0 et 100 %", "Satz muss 0–100 % sein"],
+["Amortizimi llogaritet në mënyrë lineare (e njëjta shumë çdo vit). Normat janë propozim – mund t'i ndryshosh me ✏️ te çdo pasuri; konfirmoji me kontabilistin.", "Depreciation is straight-line (the same amount every year). Rates are suggestions – edit them with ✏️ on each asset; confirm with your accountant.", "L'amortissement est linéaire (le même montant chaque année). Les taux sont indicatifs – modifiez-les avec ✏️ sur chaque actif ; confirmez avec votre comptable.", "Lineare Abschreibung (jedes Jahr derselbe Betrag). Die Sätze sind Vorschläge – mit ✏️ je Anlage änderbar; mit dem Steuerberater abstimmen."],
 ["+ Shto vendin", "+ Add location", "+ Ajouter le lieu", "+ Standort hinzufügen"],
 ["E-mail", "Email", "E-mail", "E-Mail"],
 ["Klientët e dyqanit mbledhin pikë për çdo blerje dhe marrin zbritje.", "Shop customers collect points on every purchase and get discounts.", "Les clients cumulent des points à chaque achat et obtiennent des remises.", "Kunden sammeln bei jedem Einkauf Punkte und erhalten Rabatte."],
