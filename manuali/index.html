@@ -113,6 +113,7 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <p>Te <b>Cilësimet e biznesit</b> shkruan: emrin, NUI/Nr. fiskal, adresën, telefonin, logon, llogarinë bankare dhe zgjedh llojin e veprimtarisë:</p>
 <ul><li><b>Produkte</b> (dyqan, shitje malli), <b>Shërbime</b> (instalime, riparime, konsulencë), ose <b>Të dyja</b>.</li></ul>
 <p>Paneli i biznesit tregon qarkullimin, fitimin, faturat e papaguara, stokun e ulët dhe afatet.</p>
+<div class="box"><b>🎬 Demo:</b> te <b>Më shumë → Profili</b> prek «Provo demo-n». Hapet një firmë shembull me fatura, stok, punë dhe klientë, që ta provosh ose t'ia tregosh dikujt programin. Të dhënat e tua ruhen anash dhe kthehen kur prek «Dil nga demo-ja». Në demo asgjë nuk sinkronizohet.</div>
 
 <h2>8. Faturat dhe ofertat</h2>
 <div class="shots"><figure><img src="3_fatura.jpg"><figcaption>Fatura / oferta</figcaption></figure></div>
@@ -127,6 +128,11 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <li><b>Numri serik dhe garancia</b>: te artikulli prek «🛡 Nr. serik / garancia». Më vonë, te Stoku → Veglat → «🔎 Numri serik / garancia», gjen kujt i është shitur pajisja dhe a vlen ende garancia.</li>
 <li><b>Çmimet sipas klientit</b>: te Faturat → Partnerët prek klientin dhe zgjedh «Shumicë» ose një zbritje të përhershme. Te fatura këto vendosen vetë.</li>
 <li>Pagesat e faturave shënohen pjesë-pjesë; programi tregon kush është në vonesë.</li>
+<li><b>📦 Porosia e klientit</b>: te lloji i dokumentit zgjedh «Porosi». Malli që porositet <b>rezervohet</b> në stok (shihet te artikulli si «rezervuar»), por ende nuk zbritet. Kur klienti e merr, te «Porositë e hapura» prek <b>→ Faturë</b>. Mund të printosh edhe fletëdërgesën 🚚 ose ta anulosh porosinë.</li>
+<li><b>📅 Pagesa me këste</b>: te fatura zgjedh numrin e kësteve (2–24) dhe datën e këstit të parë. Fatura printohet me planin e kësteve. Te lista prek butonin <b>📅</b> sa herë paguan klienti një këst. Programi e regjistron hyrjen dhe kalon te kësti i radhës.</li>
+<li><b>📦↩ Kthimi i mallit</b>: te fatura prek «📦↩», zgjedh sa copë kthehen. Malli kthehet në stok, krijohet <b>fatura korrigjuese (KR-…)</b> dhe, nëse fatura ishte paguar, paratë që i kthehen klientit shënohen te shpenzimet.</li>
+<li><b>🎨 Pamja e faturës</b>: Klasik, Modern ose Minimal, ngjyra e firmës dhe një tekst në fund (p.sh. kushtet e garancisë). Vlen për të gjitha dokumentet që printon.</li>
+<li><b>📊 Raporti i shitjeve</b>: për këtë muaj, muajin e kaluar ose vitin – sipas artikujve (sasia, shitja, fitimi), sipas klientëve (sa kanë blerë, sa kanë borxh) dhe sipas punëtorëve (shitjet dhe orët e punës). Shkarkohet në Excel.</li>
 </ul>
 
 <h2>9. Stoku, arka dhe arkëtarët</h2>
@@ -136,7 +142,13 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <li><b>Barkodi</b>: skano me kamerën e telefonit ose me lexues barkodi në PC.</li>
 <li><b>Arka</b>: ndërrimet e arkëtarëve; në fund të ndërrimit <b>Mbyll ndërrimin</b> me shifrat nga Z-raporti i arkës fiskale, dhe programi tregon sa duhet të jetë në arkë e sa është.</li>
 <li><b>Furnizimet</b>: hyrjet e mallit nga furnitorët dhe porositë.</li>
+<li><b>🏬 Depot dhe dyqanet</b>: nëse ke më shumë se një vend (p.sh. dyqani dhe magazina), shtoji te Stoku → Veglat. Stoku mbahet veç e veç për çdo vend, fatura zbret nga vendi që zgjedh, dhe me <b>🔁 Transfero</b> e kalon mallin nga një vend në tjetrin.</li>
+<li><b>📄 Lista e çmimeve</b>: printon ose ruan si PDF listën e artikujve (pakicë ose shumicë, me ose pa TVSH, sipas grupit, edhe me shërbimet) për t'ua dërguar klientëve.</li>
 </ul>
+<h3>Pasuritë e firmës dhe amortizimi</h3>
+<p>Te faqja e biznesit, karta <b>🏗 Pasuritë e firmës</b>: shton kompjuterët, veturat, makineritë dhe mobiljet me vlerën dhe datën e blerjes. Programi llogarit amortizimin vjetor (linear) dhe vlerën e mbetur. Regjistri hyn vetë në paketën për kontabilistin.</p>
+<h3>Kartela e besnikërisë</h3>
+<p>Karta <b>🎁 Kartela e besnikërisë</b>: cakton sa pikë merr klienti për çdo € dhe sa vlejnë 100 pikë. Shton anëtarët (emri, telefoni), u printon kartelën me kod QR, shton pikët në çdo blerje (ose vetë, kur i bën faturë anëtarit) dhe, kur ka 100 pikë e më shumë, ia jep zbritjen me 🎁.</p>
 
 <h2>10. Shërbimet</h2>
 <table><tr><th>Pjesa</th><th>Çka bën</th></tr>
@@ -157,7 +169,7 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <p>Veturat e kompanisë regjistrohen te profili i biznesit dhe janë të ndara nga veturat private. Kur kompania ia jep veturën një punëtori, ai si <b>Shofer</b> e hap programin në telefon dhe shënon mbushjet me naftë. Pronari sheh shpenzimet dhe harxhimin për çdo veturë dhe çdo shofer.</p>
 
 <h3>Paketa për kontabilistin</h3>
-<p>Te <b>Faturat</b>, poshtë listës, prek <b>📦 Paketa për kontabilistin</b>. Merr një skedar ZIP për muajin e zgjedhur, me librin e shitjeve dhe të blerjeve, TVSH-në, pagat, hyrjet e daljet, stokun dhe faturat e papaguara, të gjitha në Excel. Ia dërgon kontabilistit me një email.</p>
+<p>Te <b>Faturat</b>, poshtë listës, prek <b>📦 Paketa për kontabilistin</b>. Merr një skedar ZIP për muajin e zgjedhur, me librin e shitjeve dhe të blerjeve, TVSH-në, pagat, hyrjet e daljet, stokun, faturat e papaguara dhe regjistrin e pasurive, të gjitha në Excel. Ia dërgon kontabilistit me një email.</p>
 
 <h2 class="pb">13. Licenca dhe periudha provuese</h2>
 <ul>
