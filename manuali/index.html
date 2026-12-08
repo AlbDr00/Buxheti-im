@@ -114,6 +114,7 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <ul><li><b>Produkte</b> (dyqan, shitje malli), <b>Shërbime</b> (instalime, riparime, konsulencë), ose <b>Të dyja</b>.</li></ul>
 <p>Paneli i biznesit tregon qarkullimin, fitimin, faturat e papaguara, stokun e ulët dhe afatet.</p>
 <div class="box"><b>🎬 Demo:</b> te <b>Më shumë → Profili</b> prek «Provo demo-n». Hapet një firmë shembull me fatura, stok, punë dhe klientë, që ta provosh ose t'ia tregosh dikujt programin. Të dhënat e tua ruhen anash dhe kthehen kur prek «Dil nga demo-ja». Në demo asgjë nuk sinkronizohet.</div>
+<div class="box"><b>🏢 Disa firma:</b> te <b>Më shumë → Profili → Biznesi</b>, «+ Firmë e re». Çdo firmë ka të dhënat, licencën, sinkronizimin (me e-mailin e vet) dhe kopjet e veta; kalon nga njëra te tjetra te lista «Firma». Pjesa personale mbetet e përbashkët.</div>
 
 <h2>8. Faturat dhe ofertat</h2>
 <div class="shots"><figure><img src="3_fatura.jpg"><figcaption>Fatura / oferta</figcaption></figure></div>
@@ -131,7 +132,12 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <li><b>📦 Porosia e klientit</b>: te lloji i dokumentit zgjedh «Porosi». Malli që porositet <b>rezervohet</b> në stok (shihet te artikulli si «rezervuar»), por ende nuk zbritet. Kur klienti e merr, te «Porositë e hapura» prek <b>→ Faturë</b>. Mund të printosh edhe fletëdërgesën 🚚 ose ta anulosh porosinë.</li>
 <li><b>📅 Pagesa me këste</b>: te fatura zgjedh numrin e kësteve (2–24) dhe datën e këstit të parë. Fatura printohet me planin e kësteve. Te lista prek butonin <b>📅</b> sa herë paguan klienti një këst. Programi e regjistron hyrjen dhe kalon te kësti i radhës.</li>
 <li><b>📦↩ Kthimi i mallit</b>: te fatura prek «📦↩», zgjedh sa copë kthehen. Malli kthehet në stok, krijohet <b>fatura korrigjuese (KR-…)</b> dhe, nëse fatura ishte paguar, paratë që i kthehen klientit shënohen te shpenzimet.</li>
-<li><b>🎨 Pamja e faturës</b>: Klasik, Modern ose Minimal, ngjyra e firmës dhe një tekst në fund (p.sh. kushtet e garancisë). Vlen për të gjitha dokumentet që printon.</li>
+<li><b>🎨 Pamja e faturës</b>: Klasik, Modern ose Minimal, ngjyra e firmës dhe një tekst në fund (p.sh. kushtet e garancisë). Vlen për të gjitha dokumentet që printon. Aty mund të shtosh edhe shënimin <i>«Dokument i brendshëm – kuponi fiskal lëshohet nga arka fiskale»</i> (konfirmoje me kontabilistin kur duhet).</li>
+<li><b>📄 Kartela e klientit / furnitorit</b>: te Partnerët prek 📄. Zgjedh periudhën (me saldon fillestare) dhe, nëse do, shton <b>konfirmimin e saldos</b> që pala tjetër e nënshkruan dhe ta kthen. Printohet ose ruhet në Excel.</li>
+<li><b>📨 Kujtuesit e pagesave</b>: nga fatura ose nga «Kujtuesit e pagesave» (një mesazh për çdo klient me të gjitha faturat me vonesë). Mesazhi mund të ndryshohet dhe dërgohet me <b>email, WhatsApp ose SMS</b>.</li>
+<li><b>🏦 Barazimi me bankën</b>: ngarkon ekstraktin nga e-banking (Excel ose CSV) ose ngjit rreshtat. Programi i lidh pagesat me faturat (sipas shumës, numrit të faturës dhe emrit) dhe ti vetëm konfirmon. Lëvizjet e regjistruara njëherë nuk regjistrohen dy herë.</li>
+<li><b>💧 Parashikimi i parave (90 ditë)</b>: sa pritet të hyjë e të dalë në 0–30, 31–60 dhe 61–90 ditë – nga faturat, këstet, abonentët, kontratat, faturat hyrëse, pagat dhe shpenzimet e zakonshme – dhe sa para do të kesh.</li>
+<li><b>✍️ Nënshkrimi në ekran</b>: kur printon fletëdërgesën, fletë-punën ose fletën e servisit, klienti mund të nënshkruajë me gisht në telefon. Nënshkrimi ruhet dhe del në dokument.</li>
 <li><b>📊 Raporti i shitjeve</b>: për këtë muaj, muajin e kaluar ose vitin – sipas artikujve (sasia, shitja, fitimi), sipas klientëve (sa kanë blerë, sa kanë borxh) dhe sipas punëtorëve (shitjet dhe orët e punës). Shkarkohet në Excel.</li>
 </ul>
 
@@ -143,6 +149,9 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <li><b>Arka</b>: ndërrimet e arkëtarëve; në fund të ndërrimit <b>Mbyll ndërrimin</b> me shifrat nga Z-raporti i arkës fiskale, dhe programi tregon sa duhet të jetë në arkë e sa është.</li>
 <li><b>Furnizimet</b>: hyrjet e mallit nga furnitorët dhe porositë.</li>
 <li><b>🏬 Depot dhe dyqanet</b>: nëse ke më shumë se një vend (p.sh. dyqani dhe magazina), shtoji te Stoku → Veglat. Stoku mbahet veç e veç për çdo vend, fatura zbret nga vendi që zgjedh, dhe me <b>🔁 Transfero</b> e kalon mallin nga një vend në tjetrin.</li>
+<li><b>📋 Inventura</b>: numëron me barkod ose me dorë; nëse ke disa depo/dyqane, numëron veç për secilin vend. Çdo inventurë ruhet dhe printohet si <b>procesverbal</b> (me mungesën dhe tepricën) ose në Excel, te «🗂 Inventurat e mëparshme».</li>
+<li><b>⏳ Afati i skadimit dhe LOT</b>: te artikulli shkruan partinë dhe afatin. Malli që skadon brenda 30 ditëve shënohet me ⏳, ka filtrin «Skadojnë» dhe del te paneli i biznesit.</li>
+<li><b>💲 Ndrysho çmimet</b>: për një grup ose për të gjithë – me përqindje, me shumë në € ose me marzhë mbi koston, me rrumbullakim (p.sh. 2,49). Para se t'i aplikosh i sheh çmimet e reja dhe marzhën. Pastaj <b>🏷 Etiketat e çmimeve</b> printon etiketat A4 me çmimin me TVSH dhe barkodin.</li>
 <li><b>📄 Lista e çmimeve</b>: printon ose ruan si PDF listën e artikujve (pakicë ose shumicë, me ose pa TVSH, sipas grupit, edhe me shërbimet) për t'ua dërguar klientëve.</li>
 </ul>
 <h3>Pasuritë e firmës dhe amortizimi</h3>
@@ -155,7 +164,9 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <tr><td><b>Katalogu</b></td><td>Shërbimet me çmim për orë, copë ose muaj (p.sh. Instalim rrjeti 25 €/orë).</td></tr>
 <tr><td><b>Punët</b></td><td>Çdo punë te një klient: orët e kujt, materialet e harxhuara, statusi. Mund të shënosh <b>avansin</b> që e merr para punës dhe të printosh <b>📝 fletë-punën</b> që e nënshkruan klienti. Në fund kthehet në faturë, me avansin të zbritur vetë.</td></tr>
 <tr><td><b>Abonentët</b></td><td>Klientët me pagesë mujore (internet, mirëmbajtje). Çdo muaj programi i përgatit faturat që t'i shqyrtosh dhe t'i lëshosh.</td></tr>
-<tr><td><b>Terminet</b></td><td>Kalendari i takimeve dhe vizitave te klientët.</td></tr></table>
+<tr><td><b>Terminet</b></td><td>Kalendari i takimeve dhe vizitave te klientët.</td></tr>
+<tr><td><b>🧰 Servisi</b></td><td>Pajisjet që klientët i sjellin për riparim: numri SRV-…, nr. serik (programi gjen kujt i është shitur dhe a është në garanci), problemi, aksesorët. Statusi: Pranuar → Në punë → Te furnitori → Gati → Dorëzuar. Printon <b>fletëpranimin</b> dhe <b>fletëdorëzimin</b> (me nënshkrim në ekran), e njofton klientin me WhatsApp/SMS dhe e kthen në faturë.</td></tr>
+<tr><td><b>📑 Kontratat</b></td><td>Kontratat e mirëmbajtjes: afati, vlera mujore/vjetore dhe vizitat e rregullta. Programi të kujton para rinovimit dhe vizitës, e rinovon me një klik dhe krijon faturën.</td></tr></table>
 
 <h2>11. Punëtorët, strukturat dhe rolet</h2>
 <p>Te <b>Punëtorët</b> mban pagat, <b>avanset</b> (zbriten vetë nga paga e muajit), orët shtesë, pushimet dhe kalkulatorët e HR-së. Te <b>Struktura</b> ndërton kompaninë në dy nivele (p.sh. Divizion → Departament) dhe shton përdoruesit.</p>
@@ -196,6 +207,7 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <li>Edhe me dorë: <b>⬇ Ruaj kopjen</b> ruan skedarin te Shkarkimet (Downloads).</li>
 <li>Kjo punon <b>edhe pa internet</b>.</li>
 <li>Për ta kthyer: <b>Kopja rezervë → ⬆ Rikthe nga kopja</b> dhe zgjedh skedarin.</li>
+<li><b>🔐 Fjalëkalimi i kopjeve</b>: nëse nuk përdor sinkronizimin, vendos një fjalëkalim dhe kopjet ruhen të koduara. Pa të nuk hapen – mos e harro.</li>
 </ul>
 <div class="box warn">Rekomandim: përdor <b>edhe cloud-in edhe backup-in në PC</b>. Nëse prishet kompjuteri, kopja në cloud ose në USB t'i shpëton të dhënat.</div>
 
@@ -208,6 +220,7 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <li><b>Pamja</b>: e ndritshme ose e errët, dhe sfondi (wallpaper).</li>
 <li><b>Menyja poshtë</b>: Klasik, Rreth xhami, Rreth me ngjyrë, Dritë nga lart – zgjedh atë që të pëlqen.</li>
 <li><b>Monedha</b> dhe kursi i këmbimit.</li>
+<li><b>🔒 Kyçja me PIN</b> (dhe Face ID / gjurmë gishti): kyçet kur del nga aplikacioni dhe, nëse do, edhe <b>kur s'e prek</b> për 2–15 minuta – p.sh. kur e lë kompjuterin e arkës pa mbikëqyrje.</li>
 </ul>
 
 <h2>19. Privatësia</h2>
