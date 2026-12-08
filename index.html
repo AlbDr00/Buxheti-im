@@ -451,6 +451,13 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
 .stNm{all:unset;cursor:pointer;display:block;text-align:left;min-width:0;flex:1}.stNm:focus-visible{outline:2px solid var(--pinkd);border-radius:6px}.stR{align-items:center}.stLow .stNm b,.stLow .stNm{color:var(--red)}
 .stT td{vertical-align:middle}
 .buyR{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}.buyR:focus-visible{outline:2px solid var(--pinkd);border-radius:8px}
+/* ===== Telefonat që palosen (Fold/Flip) dhe ekranet e ngushta ===== */
+@media(max-width:380px){.mini{grid-template-columns:1fr!important;gap:6px!important}.mini>div{padding:6px 10px!important}.mini b{font-size:17px}.hgrid{gap:10px!important}#bal{font-size:clamp(30px,10vw,40px)}}
+@media(max-width:360px){.tabs button{font-size:0!important;gap:0!important;min-height:48px}.tabs button svg{width:22px!important;height:22px!important}.tstrip .dt span{font-size:11px}}
+@media(min-width:600px) and (max-width:1099px){.cols{grid-template-columns:1fr 1fr!important;align-items:start}.cols>.card[style*="1/-1"],.cols>.card{grid-column:auto!important}.cols>#bzDash,.cols>#bzInvCard,.cols>#bzEmp,.cols>.card.wide,.cols>.card.ccOn:not(.cc){grid-column:1/-1!important}#pgI .cols>.card.ivI,#pgI #inList>.card{grid-column:1/-1!important}}
+@media(min-width:600px){.cols.msn{grid-auto-rows:6px;row-gap:0!important;align-items:start}.cols.msn>*{margin-bottom:18px}}
+@media(horizontal-viewport-segments:2){.cols{column-gap:calc(env(viewport-segment-left 1 0,0px) - env(viewport-segment-right 0 0,0px) + 18px)!important}}
+@media(vertical-viewport-segments:2){.hero.heroBody{min-height:calc(env(viewport-segment-height 0 0,50vh) - 120px)}.sheet .pane{max-height:env(viewport-segment-height 1 0,60vh);margin-top:auto}}
 </style>
 <script>try{document.documentElement.dataset.nav=((JSON.parse(localStorage.getItem("kumbara")||"{}").ui||{}).nav)||"gl"}catch(e){}</script>
 <script>/* Sinkronizimi veç për profil: biznesi me llogarinë e kompanisë, personalja me llogarinë private */
@@ -2231,7 +2238,7 @@ const WD_FULL=["E diel","E hënë","E martë","E mërkurë","E enjte","E premte"
 const WXC=c=>c===0?["☀️","Kthjellët"]:c<=2?["🌤","Pjesërisht me re"]:c===3?["☁️","Vranët"]:c<=48?["🌫","Mjegull"]:c<=57?["🌦","Vesë"]:c<=67?["🌧","Shi"]:c<=77?["🌨","Borë"]:c<=82?["🌦","Rrebeshe shiu"]:c<=86?["🌨","Rrebeshe bore"]:["⛈","Stuhi"];
 let WX=null;try{WX=JSON.parse(localStorage.getItem("bx_wx")||"null")}catch(e){}
 const wxCity=()=>{try{return JSON.parse(localStorage.getItem("bx_city")||"null")}catch(e){return null}};
-function clockTick(){const d=new Date();$("tsTime").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$("tsDate").textContent=`${WD_FULL[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`}
+function clockTick(){const d=new Date();$("tsTime").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$("tsDate").textContent=innerWidth<400?`${WD[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`:`${WD_FULL[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`}
 function wxShow(){const b=$("tsWx");if(WX&&WX.cur){const[i,t]=WXC(WX.cur.weather_code);b.innerHTML=`<span class="wi">${i}</span><b>${Math.round(WX.cur.temperature_2m)}°</b><span class="wc">${esc(WX.city||"")}</span>`;b.title=t}else{b.innerHTML=`<span class="wi">🌡</span><b>–°</b><span class="wc">${esc((wxCity()||{}).n||"Zgjidh qytetin")}</span>`}
   if(WX&&WX.daily){const D=WX.daily;$("wxNow").innerHTML=`<div class="big" style="font-size:44px">${WXC(WX.cur.weather_code)[0]} ${Math.round(WX.cur.temperature_2m)}°C</div><div class="lab">${esc(WXC(WX.cur.weather_code)[1])} · era ${Math.round(WX.cur.wind_speed_10m)} km/h · ${esc(WX.city||"")}</div>`;
     $("wxDays").innerHTML=D.time.slice(0,5).map((t,i)=>{const d=new Date(t+"T00:00");return `<div class="sum4b"><small>${i===0?"Sot":(w=>w[0].toUpperCase()+w.slice(1))(WD_FULL[d.getDay()].replace("E ",""))}</small><b>${WXC(D.weather_code[i])[0]}</b><em>${Math.round(D.temperature_2m_max[i])}° / ${Math.round(D.temperature_2m_min[i])}°</em></div>`}).join("");
@@ -2999,7 +3006,7 @@ try{if(sessionStorage.getItem("bx_tab")==="V"){sessionStorage.removeItem("bx_tab
 (function(){const st=document.querySelector(".stick");if(!st)return;let last=st;[...st.querySelectorAll("header.tbar")].forEach(h=>{h.classList.add("out");last.after(h);last=h})})();
 
 /* Masonry në PC: kartat mbushin vendet bosh në dy kolona */
-(function(){const mq=matchMedia("(min-width:1100px)");let ro=null;
+(function(){const mq=matchMedia("(min-width:600px)");let ro=null;
   function kids(c){const o=[];[...c.children].forEach(x=>{if(getComputedStyle(x).display==="contents")o.push(...x.children);else o.push(x)});return o}
   function lay(c){if(!mq.matches){c.classList.remove("msn");kids(c).forEach(x=>x.style.gridRowEnd="");return}c.classList.add("msn");kids(c).forEach(x=>{if(x.hidden||getComputedStyle(x).display==="none"){x.style.gridRowEnd="";return}const h=x.getBoundingClientRect().height;x.style.gridRowEnd="span "+Math.max(1,Math.ceil((h+18)/6))})}
   function all(){document.querySelectorAll("main:not([hidden]) .cols").forEach(lay)}
@@ -3635,6 +3642,7 @@ $("buyBack").onclick=buyBack;
 $("buyBox").addEventListener("click",e=>{const r=e.target.closest("[data-buy]");if(r){buyOpen(r.dataset.buy);return}if(e.target.closest("#buyMore")){buyN+=10;buyRender()}});
 /* Njoftimet: rifresko të dhënat për njoftime sa hapet aplikacioni */
 setTimeout(()=>{try{if(S.notif&&S.notif.on)ntSync().then(ntRun)}catch(e){}},2500);
+addEventListener("resize",()=>{try{lockTick()}catch(e){}});
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -5162,7 +5170,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612081324";
+<script>const APP_VER="202612081330";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
