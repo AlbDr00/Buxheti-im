@@ -2602,7 +2602,7 @@ setTimeout(()=>{try{if((S.prof||"fam")!=="biz"&&!/[?&](shto|kartat|ushqim|fature
 function ivRemind(x){const R=S.reg,p=(R.par||[]).find(q=>q.n.trim().toLowerCase()===String(x.c).trim().toLowerCase()),bn=(S.bp||{}).n||"",dd=d=>d.split("-").reverse().join("."),late=Math.round((today-new Date(x.due+"T00:00"))/864e5);
   const T=IVL[x.lg||R.invLg||"sq"]||IVL.sq,owe=Math.round((ivOwe(x))*100)/100,nos=x.no?T.nr+x.no:"",sub=`${T.rS}${nos} – ${fmtE(owe)}`,hi=T.rH.endsWith(",")?T.rH:`${T.rH} ${x.c},`,body=`${hi}\n\n${T.rB.replace("{no}",nos).replace("{d}",dd(x.d)).replace("{a}",fmtE(owe)).replace("{due}",dd(x.due)).replace("{n}",late)}\n\n${T.rB2}\n\n${T.rT}${bn?"\n"+bn:""}`;
   if(p&&p.em){location.href=`mailto:${encodeURIComponent(p.em)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;x.rm=ds(today);persist();return}
-  if(navigator.share){navigator.share({title:sub,text:body}).catch(()=>{})}else{try{navigator.clipboard.writeText(body);toast(TR("Mesazhi u kopjua – ngjite ku të duash"))}catch(e){prompt("",body)}}x.rm=ds(today);persist();
+  if(navigator.share){navigator.share({title:sub,text:body}).catch(()=>{})}else{bxCopy(body,TR("Mesazhi u kopjua – ngjite ku të duash"))}x.rm=ds(today);persist();
   if(!p||!p.em)setTimeout(()=>toast(TR("Shto emailin e klientit te Partnerët që herën tjetër të hapet emaili vetë")),1500)}
 
 /* ===== Abonimet ===== */
@@ -2948,7 +2948,7 @@ function poItems(){return(S.reg.stk||[]).filter(k=>num(String(poSel[k.id]||""))>
 function poText(p){const bn=(S.bp||{}).n||"",L=poItems();return `Përshëndetje${p?" "+p.n:""},\n\nJu lutemi të na dërgoni mallin e mëposhtëm:\n\n${L.map((x,i)=>`${i+1}. ${x.k.n}${x.k.bc?" ("+x.k.bc+")":""} – ${nfmt(x.q)} copë`).join("\n")}\n\nJu faleminderit!${bn?"\n"+bn:""}`}
 document.addEventListener("click",e=>{const b=e.target.closest("#poMail,#poPrint");if(!b)return;const L=poItems();if(!L.length){toast(TR("Shkruaj sasinë për të paktën një artikull"));return}const p=(S.reg.par||[]).find(x=>x.id===$("poSup").value);
   (S.reg.po=S.reg.po||[]).push({d:ds(today),s:p?p.n:"",it:L.map(x=>({n:x.k.n,q:x.q}))});if(S.reg.po.length>100)S.reg.po=S.reg.po.slice(-100);persist();
-  if(b.id==="poMail"){const sub=`Porosi – ${(S.bp||{}).n||""} – ${ds(today).split("-").reverse().join(".")}`,body=poText(p);if(p&&p.em)location.href=`mailto:${encodeURIComponent(p.em)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;else if(navigator.share)navigator.share({title:sub,text:body}).catch(()=>{});else{try{navigator.clipboard.writeText(body);toast(TR("Mesazhi u kopjua – ngjite ku të duash"))}catch(x){}}return}
+  if(b.id==="poMail"){const sub=`Porosi – ${(S.bp||{}).n||""} – ${ds(today).split("-").reverse().join(".")}`,body=poText(p);if(p&&p.em)location.href=`mailto:${encodeURIComponent(p.em)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;else if(navigator.share)navigator.share({title:sub,text:body}).catch(()=>{});else{bxCopy(body,TR("Mesazhi u kopjua – ngjite ku të duash"))}return}
   const E=v=>esc(String(v==null?"":v)),bn=(S.bp||{}).n||"";prtHtml(`<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8"><title>Porosi</title><style>@page{size:A4;margin:14mm}body{font-family:Arial,sans-serif;font-size:13px;color:#222}h1{font-size:22px;border-top:6px solid #f2b134;padding-top:10px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #ddd;padding:7px;text-align:left}th{background:#f6f1ea}td.r,th.r{text-align:right}</style></head><body><h1>POROSI</h1><p><b>${E(bn)}</b><br>Data: ${ds(today).split("-").reverse().join(".")}</p><p>Për: <b>${E(p?p.n:"")}</b></p><table><tr><th>#</th><th>Artikulli</th><th>Barkodi</th><th class="r">Sasia</th></tr>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${E(x.k.n)}</td><td>${E(x.k.bc||"")}</td><td class="r">${E(nfmt(x.q))}</td></tr>`).join("")}</table><p style="color:#999;margin-top:30px">Krijuar me Buxheti Im</p></body></html>`)});
 
 /* Shtimi me zë: vetëm nëse përdoruesi e aktivizon te Cilësimet */
@@ -3641,6 +3641,7 @@ $("buyBox").addEventListener("click",e=>{const r=e.target.closest("[data-buy]");
 /* Njoftimet: rifresko të dhënat për njoftime sa hapet aplikacioni */
 setTimeout(()=>{try{if(S.notif&&S.notif.on)ntSync().then(ntRun)}catch(e){}},2500);
 addEventListener("resize",()=>{try{lockTick()}catch(e){}});
+function bxCopy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg),()=>{try{prompt(TR("Kopjo tekstin:"),t)}catch(e){}})}
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -3925,7 +3926,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=129";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=130";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -4327,7 +4328,7 @@ function rgClick(e){const R=S.reg,b=e.target.closest("button");if(!b)return;cons
   if(b.dataset.bp){const x=R.inb.find(v=>v.id===b.dataset.bp);if(!x)return;x.p=1;const id=x.id+"inb";S.tx.push({id,d:ds(today),type:"out",cat:CATS.find(c=>c[0]==="biz_mall")?"biz_mall":"tjera",amt:x.a,note:"Fatura hyrëse – "+x.s+(x.no?" nr. "+x.no:"")});persist();render();rgRender();toast(`−${e2(x.a)} te shpenzimet`,()=>{x.p=0;S.tx=S.tx.filter(t=>t.id!==id);persist();render();rgRender()})}
   if(b.dataset.bd){const i=R.inb.findIndex(v=>v.id===b.dataset.bd);if(i<0)return;const[rm]=R.inb.splice(i,1);stkUndo(rm);persist();rgRender();toast("Fatura u fshi",()=>{R.inb.push(rm);stkRedo(rm);persist();rgRender()})}
   if(b.dataset.rk){const n=b.dataset.rk,L=R.inv.filter(x=>!x.p&&x.c===n),a=L.reduce((s,x)=>s+x.a,0),bn=(S.bp||{}).n||"";const T=IVL[(L.find(x=>x.lg)||{}).lg||R.invLg||"sq"]||IVL.sq,a2=L.reduce((q,x)=>q+ivOwe(x),0),nos=L.map(x=>x.no).filter(Boolean).join(", "),hi=T.rH.endsWith(",")?T.rH:`${T.rH} ${n},`;const msg=`${hi}\n\n${T.rB.replace("{no}",nos?T.nr+nos:"").replace(/ (e datës|dated|vom|du) \{d\},?/,"").replace("{a}",fmtE(a2)).replace(/,? (me afat pagese|due on|fällig am|échue le) \{due\},?/,"").replace(/ \(\{n\}[^)]*\)/,"")}\n\n${T.rB2}\n\n${T.rT}${bn?"\n"+bn:""}`;
-    if(navigator.share){navigator.share({text:msg}).catch(()=>{})}else{try{navigator.clipboard.writeText(msg);toast("Mesazhi u kopjua – ngjite ku të duash")}catch(e){prompt("Kopjo mesazhin:",msg)}}return}
+    if(navigator.share){navigator.share({text:msg}).catch(()=>{})}else{bxCopy(msg,"Mesazhi u kopjua – ngjite ku të duash")}return}
   if(b.id==="docNew")return docOpen();
   if(b.id==="cClose"){const td=ds(today),c=R.cash[td];if(!c)return;const T=S.tx.filter(t=>t.d===td),i=T.filter(t=>t.type==="in").reduce((a,t)=>a+t.amt,0),o=T.filter(t=>t.type==="out").reduce((a,t)=>a+t.amt,0),ex=bzN(c.o)+i-o-bzN(c.k);c.df=Math.round((bzN(c.a)-ex)*100)/100;const n=new Date();c.cl=pad(n.getHours())+":"+pad(n.getMinutes());const tm=new Date(today.getTime()+864e5);R.cash[ds(tm)]=R.cash[ds(tm)]||{o:c.a};persist();rgRender();toast(`🔒 ${TR("Dita u mbyll")}${Math.abs(c.df)<.01?" · ✔":" · "+(c.df>0?TR("tepricë"):TR("mungesë"))+" "+e2(Math.abs(c.df))} · ${TR("nesër fillon me")} ${e2(bzN(c.a))}`);return}
   if(b.dataset.isto){const x=R.inv.find(v=>v.id===b.dataset.isto);if(!x)return;const max=Math.round((x.a-(x.st||0))*100)/100;
@@ -4814,7 +4815,7 @@ function mrHtml(D){const L=[],nm=MONTHS[D.m]+" "+D.y;
   return`<h2>📊 ${esc(nm)}</h2><div style="display:grid;gap:8px;margin:8px 0 12px;font-size:16px;line-height:1.35">${L.map(x=>`<div>${x}</div>`).join("")}</div>`}
 let mrCur=null;function mrOpen(y,m){mrCur=[y,m];$("mrBody").innerHTML=mrHtml(mrData(y,m));open("sh-mr")}
 $("mrPrev").onclick=()=>{const[y,m]=mrCur;const d=new Date(y,m-1,1);mrOpen(d.getFullYear(),d.getMonth())};$("mrNext").onclick=()=>{const[y,m]=mrCur;const d=new Date(y,m+1,1);if(d<=today)mrOpen(d.getFullYear(),d.getMonth())};
-$("mrShare").onclick=()=>{const t=$("mrBody").innerText.trim()+"\n\n— Buxheti Im";if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast(TR("U kopjua"))}catch(e){}}};
+$("mrShare").onclick=()=>{const t=$("mrBody").innerText.trim()+"\n\n— Buxheti Im";if(navigator.share)navigator.share({text:t}).catch(()=>{});else{bxCopy(t,TR("U kopjua"))}};
 $("mrBtn").onclick=()=>{const d=new Date(today.getFullYear(),today.getMonth()-(today.getDate()<5?1:0),1);mrOpen(d.getFullYear(),d.getMonth())};
 setTimeout(()=>{try{const p=new Date(today.getFullYear(),today.getMonth()-1,1),k=p.getFullYear()+"-"+p.getMonth();if(localStorage.getItem("bx_mr")===k||document.querySelector(".sheet.on"))return;if(txIn(p,new Date(today.getFullYear(),today.getMonth(),1)).length<5)return;localStorage.setItem("bx_mr",k);mrOpen(p.getFullYear(),p.getMonth())}catch(e){}},2500);
 /* Arritjet */
@@ -4832,7 +4833,7 @@ function yrRender(){if(!$("yrBox"))return;const y=today.getMonth()===0&&today.ge
     ${top.length?`<div>🧾 ${TR("Më së shumë")}: ${top.map(([k,v])=>`<b>${esc(catOf("out",k)[1])}</b> ${e2(v)}`).join(" · ")}</div>`:""}
     ${hi?`<div>📈 ${TR("Muaji më i shtrenjtë")}: <b>${MONTHS[hi[0]]}</b> (${e2(hi[1])})</div>`:""}${lo&&act.length>1?`<div>📉 ${TR("Muaji më i lirë")}: <b>${MONTHS[lo[0]]}</b> (${e2(lo[1])})</div>`:""}
     ${act.length?`<div>📊 ${TR("Mesatarja mujore e shpenzimeve")}: <b>${e2(s.o/act.length)}</b></div>`:""}${s.s?`<div>🐷 ${TR("Kursime")}: <b>${e2(s.s)}</b></div>`:""}<div>✍️ ${T.length} ${TR("regjistrime")}</div></div>`}
-$("yrShare").onclick=()=>{const t=$("yrH").textContent+"\n"+$("yrBox").innerText.trim()+"\n\n— Buxheti Im";if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast(TR("U kopjua"))}catch(e){}}};
+$("yrShare").onclick=()=>{const t=$("yrH").textContent+"\n"+$("yrBox").innerText.trim()+"\n\n— Buxheti Im";if(navigator.share)navigator.share({text:t}).catch(()=>{});else{bxCopy(t,TR("U kopjua"))}};
 /* Kush e shtoi (buxhet i përbashkët) */
 var dzKnown=null;setTimeout(()=>{dzKnown=new Set((S.tx||[]).map(t=>t.id))},0);
 function dzDev(){try{return localStorage.getItem("bx_dev")||""}catch(e){return""}}
@@ -4957,7 +4958,7 @@ $("splBox").addEventListener("click",e=>{const t=e.target,G=S.spl,g=G.find(x=>x.
   if(b=t.closest("[data-spp]")){const[f,to,a]=b.dataset.spp.split("|");g.x.push({id:Date.now().toString(36),d:ds(today),a:+a,p:f,to});persist();splRender();toast(TR("U shënua pagesa"));return}
   if(b=t.closest("[data-spx]")){g.x=g.x.filter(x=>x.id!==b.dataset.spx);persist();return splRender()}
   if(t.closest("#spDel")){if(!confirm(TR("Ta fshij grupin?")))return;S.spl=G.filter(x=>x.id!==splCur);splCur=null;persist();return splRender()}
-  if(t.closest("#spShare")){const st=splSettle(splBal(g));const txt=`${g.n}\n`+(st.length?st.map(([f,to,a])=>`${f} → ${to}: ${e2(a)}`).join("\n"):TR("Të gjithë janë të barabartë."))+"\n\n— Buxheti Im";if(navigator.share)navigator.share({text:txt}).catch(()=>{});else{try{navigator.clipboard.writeText(txt);toast(TR("U kopjua"))}catch(x){}}}});
+  if(t.closest("#spShare")){const st=splSettle(splBal(g));const txt=`${g.n}\n`+(st.length?st.map(([f,to,a])=>`${f} → ${to}: ${e2(a)}`).join("\n"):TR("Të gjithë janë të barabartë."))+"\n\n— Buxheti Im";if(navigator.share)navigator.share({text:txt}).catch(()=>{});else{bxCopy(txt,TR("U kopjua"))}}});
 /* Buxheti i semestrit */
 function smRender(){if(!$("semCard"))return;const M=S.sem||{};if(M.a&&!$("smA").value){$("smA").value=String(M.a).replace(".",",");$("smF").value=M.f;$("smT").value=M.t}
   if(!M.a||!M.f||!M.t){$("smOut").innerHTML="";return}const a=new Date(M.f+"T00:00"),b=new Date(M.t+"T00:00");b.setDate(b.getDate()+1);
@@ -5161,7 +5162,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612081351";
+<script>const APP_VER="202612081356";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

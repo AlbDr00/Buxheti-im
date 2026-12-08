@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kopjo tekstin:", "Copy the text:", "Copiez le texte :", "Text kopieren:"],
 ["Plani i muajit: kur një kategori arrin 90% dhe kur e kalon planin", "Monthly plan: when a category reaches 90% and when it goes over", "Budget du mois : quand une catégorie atteint 90 % et quand elle dépasse", "Monatsplan: wenn eine Kategorie 90 % erreicht und wenn sie überschritten wird"],
 ["Faturat: klientët që s'kanë paguar në afat dhe faturat hyrëse për pagesë", "Invoices: clients who haven't paid on time and bills to pay", "Factures : clients en retard de paiement et factures à payer", "Rechnungen: Kunden, die nicht pünktlich gezahlt haben, und zu zahlende Rechnungen"],
 ["Përmbledhja e mbrëmjes (ora 20): sa shpenzove sot dhe sa të mbeten", "Evening summary (8 pm): what you spent today and what's left", "Résumé du soir (20 h) : vos dépenses du jour et ce qu'il reste", "Abendübersicht (20 Uhr): heutige Ausgaben und was übrig bleibt"],
