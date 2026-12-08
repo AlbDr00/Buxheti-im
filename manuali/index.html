@@ -120,13 +120,18 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <li>Krijon <b>faturë</b> ose <b>ofertë (profaturë)</b>. Oferta kthehet në faturë me një klik.</li>
 <li>Klientët ruhen dhe plotësohen vetë herën tjetër (NUI, adresa, e-maili).</li>
 <li>Artikujt merren nga stoku ose nga katalogu i shërbimeve, me TVSH (0/8/18%) dhe zbritje.</li>
-<li>Fatura printohet ose ruhet si PDF, në shqip ose në anglisht, me <b>vendin për nënshkrim dhe vulë</b> (lëshoi / pranoi).</li>
+<li>Fatura printohet ose ruhet si PDF, në shqip, anglisht, gjermanisht ose frëngjisht, me <b>vendin për nënshkrim dhe vulë</b> (lëshoi / pranoi).</li>
+<li><b>Monedha tjetër</b> (CHF, USD, GBP…): zgjedh monedhën dhe kursin. Klienti e sheh faturën në atë monedhë, ndërsa në libra ruhet në EUR.</li>
+<li><b>Avansi</b>: nëse klienti ka paguar diçka paraprakisht, shkruaje te «Avansi». Fatura e tregon dhe mbetja për pagesë llogaritet vetë.</li>
+<li><b>🚚 Fletëdërgesa</b>: nga fatura ose nga lista e faturave printon fletëdërgesën pa çmime, me vendin për nënshkrim «Dorëzoi / Pranoi».</li>
+<li><b>Numri serik dhe garancia</b>: te artikulli prek «🛡 Nr. serik / garancia». Më vonë, te Stoku → Veglat → «🔎 Numri serik / garancia», gjen kujt i është shitur pajisja dhe a vlen ende garancia.</li>
+<li><b>Çmimet sipas klientit</b>: te Faturat → Partnerët prek klientin dhe zgjedh «Shumicë» ose një zbritje të përhershme. Te fatura këto vendosen vetë.</li>
 <li>Pagesat e faturave shënohen pjesë-pjesë; programi tregon kush është në vonesë.</li>
 </ul>
 
 <h2>9. Stoku, arka dhe arkëtarët</h2>
 <ul>
-<li><b>Stoku</b>: artikujt me çmim blerjeje e shitjeje, sasi dhe kufi minimal. Kur shitet, stoku zbritet vetë.</li>
+<li><b>Stoku</b>: artikujt me çmim blerjeje, shitjeje dhe shumice, sasi, <b>njësi matëse</b> (copë, m, kg, l, pako…), <b>grup</b> dhe kufi minimal. Kur shitet, stoku zbritet vetë. Lista ka kërkim, filtër «Për porosi» dhe filtër sipas grupit.</li>
 <li><b>Importo artikuj (Excel)</b>: shton shumë artikuj njëherësh – zgjedh skedarin Excel (.xlsx) ose CSV, ose kopjon qelizat në Excel dhe i ngjit. Programi i njeh kolonat vetë (emri, barkodi, sasia, kostoja, çmimi i shitjes, minimumi).</li>
 <li><b>Barkodi</b>: skano me kamerën e telefonit ose me lexues barkodi në PC.</li>
 <li><b>Arka</b>: ndërrimet e arkëtarëve; në fund të ndërrimit <b>Mbyll ndërrimin</b> me shifrat nga Z-raporti i arkës fiskale, dhe programi tregon sa duhet të jetë në arkë e sa është.</li>
@@ -136,12 +141,12 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <h2>10. Shërbimet</h2>
 <table><tr><th>Pjesa</th><th>Çka bën</th></tr>
 <tr><td><b>Katalogu</b></td><td>Shërbimet me çmim për orë, copë ose muaj (p.sh. Instalim rrjeti 25 €/orë).</td></tr>
-<tr><td><b>Punët</b></td><td>Çdo punë te një klient: orët e kujt, materialet e harxhuara, statusi. Në fund kthehet në faturë.</td></tr>
+<tr><td><b>Punët</b></td><td>Çdo punë te një klient: orët e kujt, materialet e harxhuara, statusi. Mund të shënosh <b>avansin</b> që e merr para punës dhe të printosh <b>📝 fletë-punën</b> që e nënshkruan klienti. Në fund kthehet në faturë, me avansin të zbritur vetë.</td></tr>
 <tr><td><b>Abonentët</b></td><td>Klientët me pagesë mujore (internet, mirëmbajtje). Çdo muaj programi i përgatit faturat që t'i shqyrtosh dhe t'i lëshosh.</td></tr>
 <tr><td><b>Terminet</b></td><td>Kalendari i takimeve dhe vizitave te klientët.</td></tr></table>
 
 <h2>11. Punëtorët, strukturat dhe rolet</h2>
-<p>Te <b>Punëtorët</b> mban pagat, avancat dhe pagesat. Te <b>Struktura</b> ndërton kompaninë në dy nivele (p.sh. Divizion → Departament) dhe shton përdoruesit.</p>
+<p>Te <b>Punëtorët</b> mban pagat, <b>avanset</b> (zbriten vetë nga paga e muajit), orët shtesë, pushimet dhe kalkulatorët e HR-së. Te <b>Struktura</b> ndërton kompaninë në dy nivele (p.sh. Divizion → Departament) dhe shton përdoruesit.</p>
 <table><tr><th>Roli</th><th>Qasja</th></tr>
 <tr><td>Pronari</td><td>Gjithçka, përfshirë licencën, auditimin dhe përdoruesit.</td></tr>
 <tr><td>Shitja, Magazina, Financat, Burimet njerëzore, Arka</td><td>Vetëm pjesa e vet dhe vetëm njësia e vet.</td></tr>
@@ -150,6 +155,9 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 
 <h2>12. Veturat e kompanisë dhe shoferët</h2>
 <p>Veturat e kompanisë regjistrohen te profili i biznesit dhe janë të ndara nga veturat private. Kur kompania ia jep veturën një punëtori, ai si <b>Shofer</b> e hap programin në telefon dhe shënon mbushjet me naftë. Pronari sheh shpenzimet dhe harxhimin për çdo veturë dhe çdo shofer.</p>
+
+<h3>Paketa për kontabilistin</h3>
+<p>Te <b>Faturat</b>, poshtë listës, prek <b>📦 Paketa për kontabilistin</b>. Merr një skedar ZIP për muajin e zgjedhur, me librin e shitjeve dhe të blerjeve, TVSH-në, pagat, hyrjet e daljet, stokun dhe faturat e papaguara, të gjitha në Excel. Ia dërgon kontabilistit me një email.</p>
 
 <h2 class="pb">13. Licenca dhe periudha provuese</h2>
 <ul>
