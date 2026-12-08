@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Plani i muajit: kur një kategori arrin 90% dhe kur e kalon planin", "Monthly plan: when a category reaches 90% and when it goes over", "Budget du mois : quand une catégorie atteint 90 % et quand elle dépasse", "Monatsplan: wenn eine Kategorie 90 % erreicht und wenn sie überschritten wird"],
+["Faturat: klientët që s'kanë paguar në afat dhe faturat hyrëse për pagesë", "Invoices: clients who haven't paid on time and bills to pay", "Factures : clients en retard de paiement et factures à payer", "Rechnungen: Kunden, die nicht pünktlich gezahlt haben, und zu zahlende Rechnungen"],
+["Përmbledhja e mbrëmjes (ora 20): sa shpenzove sot dhe sa të mbeten", "Evening summary (8 pm): what you spent today and what's left", "Résumé du soir (20 h) : vos dépenses du jour et ce qu'il reste", "Abendübersicht (20 Uhr): heutige Ausgaben und was übrig bleibt"],
 ["Blerjet e mia", "My purchases", "Mes achats", "Meine Einkäufe"],
 ["Prek një pazar për të shtuar, hequr ose ndryshuar artikujt.", "Tap a purchase to add, remove or change items.", "Touchez un achat pour ajouter, retirer ou modifier des articles.", "Tippe auf einen Einkauf, um Artikel hinzuzufügen, zu entfernen oder zu ändern."],
 ["Shto, hiq ose ndrysho artikujt – totali te shpenzimet përditësohet vetë.", "Add, remove or change items – the total in expenses updates itself.", "Ajoutez, retirez ou modifiez des articles – le total des dépenses se met à jour.", "Artikel hinzufügen, entfernen oder ändern – die Summe bei den Ausgaben passt sich an."],

@@ -1132,10 +1132,13 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
         <label class="ck"><input type="checkbox" id="ntDue" checked> Afatet e pagesave (një ditë para dhe në ditën e pagesës)</label>
         <label class="ck"><input type="checkbox" id="ntDebt" checked> Borxhet dhe huatë me afat</label>
         <label class="ck"><input type="checkbox" id="ntCar" checked> Sigurimi, regjistrimi dhe servisi i veturës</label>
+        <label class="ck famOnly"><input type="checkbox" id="ntPlan" checked> Plani i muajit: kur një kategori arrin 90% dhe kur e kalon planin</label>
+        <label class="ck bzOnly"><input type="checkbox" id="ntInv" checked> Faturat: klientët që s'kanë paguar në afat dhe faturat hyrëse për pagesë</label>
+        <label class="ck"><input type="checkbox" id="ntSum"> Përmbledhja e mbrëmjes (ora 20): sa shpenzove sot dhe sa të mbeten</label>
         <label class="ck"><input type="checkbox" id="ntDay"> Kujtesë në mbrëmje: «A i shënove shpenzimet e sotme?»</label>
         <button class="btn g" id="ntTest" style="width:100%;margin-top:8px">Provo një njoftim</button>
       </div>
-      <p class="note" id="ntNote">Njoftimet krijohen në telefonin tënd: asgjë nuk dërgohet te ne. Në Android punojnë edhe kur aplikacioni është i mbyllur. Në iPhone dalin kur e hap aplikacionin; për kujtesa të sigurta në iPhone përdor «📅 kalendar».</p>
+      <p class="note" id="ntNote">Njoftimet krijohen në telefonin tënd: asgjë nuk dërgohet te ne. Në Android punojnë edhe kur aplikacioni është i mbyllur. Në iPhone dalin kur e hap aplikacionin; për kujtesa të sigurta në iPhone përdor «📅 kalendar».<br>⌚ <b>Ora e mençur</b> (Huawei, Samsung, Xiaomi, Garmin, Apple Watch) i shfaq vetë këto njoftime, nëse te aplikacioni i orës (p.sh. Huawei Health → Njoftimet) e lejon Chrome-in / Buxheti Im.</p>
     </section>
     <section class="card ivS" id="syncCard">
       <h2>📲 Dërgo te pajisja tjetër</h2><p class="sub">Kalo të dhënat nga telefoni në kompjuter, tablet ose anasjelltas. Skedari mbyllet me kod. Pa kodin s'e hap dot askush, as ne.</p>
@@ -3630,6 +3633,8 @@ $("buyDel").onclick=()=>{const i=(S.buys||[]).findIndex(x=>x.id===buyEd);if(i<0)
 $("buyTx").onclick=()=>{const b=(S.buys||[]).find(x=>x.id===buyEd);if(b)teOpen(b.tx,buyFrom,1)};
 $("buyBack").onclick=buyBack;
 $("buyBox").addEventListener("click",e=>{const r=e.target.closest("[data-buy]");if(r){buyOpen(r.dataset.buy);return}if(e.target.closest("#buyMore")){buyN+=10;buyRender()}});
+/* Njoftimet: rifresko të dhënat për njoftime sa hapet aplikacioni */
+setTimeout(()=>{try{if(S.notif&&S.notif.on)ntSync().then(ntRun)}catch(e){}},2500);
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -3914,7 +3919,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=127";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=128";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -3923,17 +3928,22 @@ $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_
     window.__tr=trS;walk(document.body);setTimeout(()=>{["render","qRender","subRender","lnRender","shRender","rgRender","bdRender","mlRender","wlRender","dueRender"].forEach(f=>{try{if(typeof window[f]==="function")window[f]()}catch(e){}})},50);new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==="characterData")tn(m.target);else if(m.type==="attributes")ta(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]})};
   document.head.appendChild(sc)})();
 // ===== Njoftimet (lokale, pa server) =====
-function ntCfg(){return Object.assign({due:true,debt:true,car:true,day:false},S.notif||{})}
+function ntCfg(){return Object.assign({due:true,debt:true,car:true,day:false,plan:true,inv:true,sum:false},S.notif||{})}
 async function ntSync(){if(!("caches" in window))return;try{const c=ntCfg();const k=ymOf(today);
   const data={cfg:c,on:!!(S.notif&&S.notif.on),dues:(S.dues||[]).map(d=>({id:d.id,n:d.name,a:d.amt||0,day:d.day})),paid:S.duePaid||{},
    debts:(S.debts||[]).filter(b=>!b.closed&&b.due).map(b=>({id:b.id,n:b.name,dir:b.dir,due:b.due,left:dbtLeft(b)})),
    veh:S.veh?{id:S.veh.id||"",rd:S.veh.rd||"",odo:+S.veh.odo||0,sk:+S.veh.sk||0,si:+S.veh.si||15000}:null,
    todayTx:S.tx.filter(t=>t.d===ds(today)).length,date:ds(today),lang:LANG};
+  try{const ym=ds(today).slice(0,7),M=S.tx.filter(t=>t.d.startsWith(ym)),biz=(S.prof||"fam")==="biz";data.biz=biz;
+    if(!biz){data.plans=CATS.filter(c=>(S.plans||{})[c[0]]>0).map(c=>({k:c[0],n:TR(c[1]),pl:S.plans[c[0]],sp:Math.round(M.filter(t=>t.type==="out"&&t.cat===c[0]).reduce((a,t)=>a+t.amt,0)*100)/100}))}
+    const o=M.filter(t=>t.type==="out"&&t.cat!=="kursim").reduce((a,t)=>a+t.amt,0),i=M.filter(t=>t.type==="in").reduce((a,t)=>a+t.amt,0),sv=M.filter(t=>t.cat==="kursim").reduce((a,t)=>a+t.amt,0);
+    data.sum={today:Math.round(S.tx.filter(t=>t.d===ds(today)&&t.type==="out"&&t.cat!=="kursim").reduce((a,t)=>a+t.amt,0)*100)/100,left:i>0?Math.round((i-o-sv)*100)/100:null};
+    const R=S.reg||{};if(biz){data.inv=(R.inv||[]).filter(x=>!x.p&&!x.cr&&x.due&&ivOwe(x)>0).map(x=>({id:x.id,no:x.no||"",c:x.c,due:x.due,a:ivOwe(x)})).slice(-200);data.inb=(R.inb||[]).filter(x=>!x.p&&x.due).map(x=>({id:x.id,s:x.s,due:x.due,a:+x.a||0})).slice(-200)}}catch(e){}
   const cc=await caches.open("bx-data");await cc.put("/bx-reminders.json",new Response(JSON.stringify(data),{headers:{"Content-Type":"application/json"}}))}catch(e){}}
 async function ntRun(){try{const r=await navigator.serviceWorker.ready;if(r.active)r.active.postMessage({t:"bx-check"})}catch(e){}}
 function ntRender(){const on=!!(S.notif&&S.notif.on)&&"Notification" in window&&Notification.permission==="granted";const c=ntCfg();
   $("ntOn").textContent=on?"✔ Njoftimet janë aktive – çaktivizo":"🔔 Aktivizo njoftimet";$("ntOpts").hidden=!on;
-  $("ntDue").checked=c.due;$("ntDebt").checked=c.debt;$("ntCar").checked=c.car;$("ntDay").checked=c.day;
+  $("ntDue").checked=c.due;$("ntDebt").checked=c.debt;$("ntCar").checked=c.car;$("ntDay").checked=c.day;$("ntPlan").checked=c.plan;$("ntInv").checked=c.inv;$("ntSum").checked=c.sum;
   if(!("Notification" in window))$("ntSub").textContent="Ky shfletues nuk i mbështet njoftimet. Përdor «📅 kalendar» te afatet.";
   else if(Notification.permission==="denied")$("ntSub").textContent="Njoftimet janë bllokuar te cilësimet e telefonit. Lejoji te Cilësimet → Aplikacionet → Buxheti Im → Njoftimet."}
 $("ntOn").onclick=async()=>{if(!("Notification" in window)){toast("Ky shfletues nuk i mbështet njoftimet");return}
@@ -3942,7 +3952,7 @@ $("ntOn").onclick=async()=>{if(!("Notification" in window)){toast("Ky shfletues 
   S.notif=Object.assign(ntCfg(),{on:true});persist();ntRender();await ntSync();
   try{const r=await navigator.serviceWorker.ready;if(r.periodicSync){try{await r.periodicSync.register("bx-remind",{minInterval:6*3600*1000})}catch(e){}}}catch(e){}
   toast("Njoftimet u aktivizuan");ntRun()};
-["ntDue","ntDebt","ntCar","ntDay"].forEach(id=>$(id).addEventListener("change",()=>{S.notif=Object.assign(ntCfg(),{on:true},{[{ntDue:"due",ntDebt:"debt",ntCar:"car",ntDay:"day"}[id]]:$(id).checked});persist();ntSync()}));
+["ntDue","ntDebt","ntCar","ntDay","ntPlan","ntInv","ntSum"].forEach(id=>$(id).addEventListener("change",()=>{S.notif=Object.assign(ntCfg(),{on:true},{[{ntDue:"due",ntDebt:"debt",ntCar:"car",ntDay:"day",ntPlan:"plan",ntInv:"inv",ntSum:"sum"}[id]]:$(id).checked});persist();ntSync()}));
 $("ntTest").onclick=async()=>{try{const r=await navigator.serviceWorker.ready;await r.showNotification("Buxheti Im",{body:TR("Kështu do të duken njoftimet. 👍"),icon:"icon-192.png?v=2",badge:"icon-192.png?v=2",tag:"bx-test"})}catch(e){toast("Njoftimi nuk u shfaq")}};
 // ===== Shtoje si aplikacion =====
 var instEvt=null;
@@ -5152,7 +5162,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612072124";
+<script>const APP_VER="202612081324";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
