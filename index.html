@@ -520,7 +520,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
     </section>
     <section class="card" id="cloudCard" style="grid-column:1/-1;border:2px solid var(--gold)" hidden>
       <h2>☁️ Ruaj të dhënat në cloud</h2><p class="sub">Që të mos humbësh asgjë nëse e ndërron ose e humb telefonin, dhe që t'i kesh njësoj në telefon e PC. Kyçu me llogaritë që i ke – mirë është me 2 (p.sh. Google + Dropbox). Ne nuk kemi qasje në të dhënat e tua.</p>
-      <div class="smBtns" style="grid-template-columns:1fr 1fr 1fr"><button class="btn g" data-cl="g">Google<br><small>Gmail</small></button><button class="btn g" data-cl="o">Microsoft<br><small>Outlook, Hotmail</small></button><button class="btn g" data-cl="d">Dropbox</button></div>
+      <div class="smBtns" style="grid-template-columns:1fr 1fr"><button class="btn g" data-cl="g">Google<br><small>Gmail</small></button><button class="btn g" data-cl="d">Dropbox</button></div>
       <div class="links" style="margin-top:6px"><button id="clLater">Më vonë</button></div>
     </section>
     <section class="card" id="qCard" style="grid-column:1/-1">
@@ -1168,7 +1168,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
       <p class="note">Kujdes: të dhënat e kësaj pajisjeje zëvendësohen me ato të pajisjes tjetër. Skedarin mund ta dërgosh vetes me AirDrop, WhatsApp, e-mail ose USB.</p>
     </section>
     <section class="card ivS" id="k_kopja_rezerve">
-      <h2>Kopja rezervë</h2><p class="sub">Të dhënat e tua ruhen vetëm në këtë pajisje – ne nuk kemi qasje në to dhe nuk mund t'i rikthejmë nëse humbin. Prandaj ruaje kopjen rregullisht: në telefon, tablet, kompjuter ose në cloud-in tënd (iCloud, Google Drive, OneDrive).</p>
+      <h2>Kopja rezervë</h2><p class="sub">Të dhënat e tua ruhen vetëm në këtë pajisje – ne nuk kemi qasje në to dhe nuk mund t'i rikthejmë nëse humbin. Prandaj ruaje kopjen rregullisht: në telefon, tablet, kompjuter ose në cloud-in tënd (iCloud, Google Drive, Dropbox).</p>
       <div class="row" style="margin-top:6px"><button class="btn p" id="bkSave">⬇ Ruaj kopjen</button><label class="btn g" style="display:flex;align-items:center;justify-content:center;cursor:pointer">⬆ Rikthe nga kopja<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div>
       <details class="am"><summary>Mënyrë tjetër: kopjo/ngjit si tekst</summary>
         <button class="btn g" id="bkCopy" style="width:100%;margin-top:4px">Kopjo kodin e të dhënave</button>
@@ -1261,7 +1261,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
 <div class="sheet" id="sh-sync" role="dialog" aria-modal="true" aria-label="Cloud"><div class="pane" id="dzSec">
       <h2>☁️ Ruaj në cloud dhe sinkronizo</h2><p class="sub">Telefoni, tableti dhe programi në PC mbahen njësoj vetë, përmes cloud-it tënd. Ne nuk kemi qasje në të dhënat e tua.</p>
       <div id="dzOffBox"><div class="emW" style="margin:4px 0 10px"><div>🛡️ <b>Për siguri përdor të paktën 2 llogari:</b> njëra për sinkronizim, tjetra për kopje rezervë (p.sh. Google Drive + Dropbox). Nëse njëra ka problem, të dhënat i ke te tjetra.</div></div><p style="font-weight:800;margin:4px 0 8px">Hapi 1 nga 2 – kyçu me llogarinë e parë:</p>
-        <div style="display:grid;gap:8px"><button class="btn p" data-dzgo="g" style="min-height:54px">🔵 Kyçu me Google <small>(Gmail)</small></button><button class="btn p" data-dzgo="o" style="min-height:54px">🟦 Kyçu me Microsoft <small>(Outlook, Hotmail, Live)</small></button><button class="btn p" data-dzgo="d" style="min-height:54px">🟦 Kyçu me Dropbox</button></div>
+        <div style="display:grid;gap:8px"><button class="btn p" data-dzgo="g" style="min-height:54px">🔵 Kyçu me Google <small>(Gmail)</small></button><button class="btn p" data-dzgo="d" style="min-height:54px">🟦 Kyçu me Dropbox</button></div>
         <p class="note">Në çdo pajisje kyçu me të njëjtën llogari. Të dhënat ruhen në cloud-in tënd privat – ne s'kemi qasje.</p>
         <details class="am"><summary>🔒 Mbrojtje shtesë me kod (opsionale)</summary><p class="note" style="margin:6px 0">Me kod, të dhënat kodohen para se të dalin nga telefoni – as kompania e cloud-it s'i lexon. Të njëjtin kod duhet ta shkruash në çdo pajisje; nëse e harron, s'ka rikthim.</p><input class="fld" id="dzCode" type="password" autocomplete="new-password" maxlength="64" placeholder="Kodi (të paktën 6 shenja) – shkruaje para se të kyçesh"></details>
         <button class="btn g" id="dzLater" style="width:100%;margin-top:8px">Kaloje këtë hap – e bëj më vonë</button>
@@ -3553,8 +3553,6 @@ function aptHtml(){const L=svR().apt,d0=aptDay||ds(today),base=new Date(d0+"T00:
 function navApply(){const v=(S.ui&&S.ui.nav)||"gl";document.documentElement.dataset.nav=v;document.querySelectorAll("#navPick [data-nv]").forEach(b=>b.classList.toggle("on",b.dataset.nv===v))}
 (function(){const P=$("navPick");if(P)P.addEventListener("click",e=>{const b=e.target.closest("[data-nv]");if(!b)return;S.ui=S.ui||{};S.ui.nav=b.dataset.nv;persist();navApply();toast(TR("Menyja u ndryshua"))});navApply()})();
 
-/* Microsoft (OneDrive) fshihet derisa të aktivizohet */
-setTimeout(function(){try{if(MS_CLIENT)return}catch(e){}document.querySelectorAll('[data-cl="o"],[data-dt="o"],[data-dzgo="o"],[data-bkp="o"]').forEach(b=>{const p=b.parentElement;b.remove();if(p&&/1fr 1fr 1fr/.test(p.getAttribute("style")||""))p.style.gridTemplateColumns="1fr 1fr"})},0);
 /* ===== Importi i artikujve në stok (Excel .xlsx / CSV / ngjitje nga Excel) ===== */
 let stiHead=null,stiRows=null,stiHdr=true;
 const stiNum=v=>{let s=String(v==null?"":v).replace(/[€\s ]/g,"");if(!s)return 0;if(s.includes(",")&&s.includes(".")){if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(/,/g,"")}else s=s.replace(",",".");const n=parseFloat(s);return isFinite(n)?n:0};
@@ -3927,7 +3925,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=128";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=129";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue)n.nodeValue=v};
@@ -4055,14 +4053,13 @@ function dzHdr(st){try{dzBtn(st)}catch(e){}const b=$("tsSync");if(!b)return;cons
 function dzHasT(){const c=dzCfg()||{},p=c.p||"g";return p==="g"?!!(gdTok&&Date.now()<gdExp):!!(pvTokGet(p)||{}).at}
 function dzStatus(st){if(st==="err"&&!dzHasT())st="needauth";dzState=st;try{dzHdr(st)}catch(e){}const c=dzCfg();if(!$("dzInfo"))return;$("dzAsk").hidden=!(st==="needcode"||st==="badcode");const t=c&&c.last?new Date(c.last):null;
   const pn=c&&PV[c.p||"g"]?" · "+PV[c.p||"g"].n:"";$("dzInfo").innerHTML=st==="ok"&&t?`✔ ${TR("Sinkronizuar")}${pn} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:st==="busy"?"⏳ "+TR("Po sinkronizohet…")+pn:st==="needauth"?"🔑 "+(c&&c.p&&c.p!=="g"?TR("Kyçu me email-in dhe fjalëkalimin e llogarisë – hapet faqja zyrtare e saj.")+pn:TR("Kyçu me email-in dhe fjalëkalimin e llogarisë – hapet faqja zyrtare e saj.")):st==="needcode"?"🔒 "+TR("Të dhënat në cloud janë të mbrojtura me kod. Shkruaje kodin:"):st==="badcode"?`<span style="color:var(--red)">⚠️ ${TR("Kodi nuk përputhet. Shkruaj kodin e saktë:")}</span>`:st==="err"?"⚠️ "+TR("S'u sinkronizua (pa internet?) – provohet prapë vetë.")+` <small style="opacity:.6">(${esc(String(window.__dzErr||""))})</small>`:(t?`✔ ${TR("Sinkronizuar")} ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"")}
-/* Ofruesit e cloud-it: Google Drive (g), OneDrive (o), Dropbox (d) – pa server, me PKCE */
-const DB_CLIENT="6uea9xsl2ginq6c",MS_CLIENT="";
+/* Ofruesit e cloud-it: Google Drive (g), Dropbox (d) – pa server, me PKCE */
+const DB_CLIENT="6uea9xsl2ginq6c";
 const pvErr=(r,m)=>{const e=new Error(m||("http"+r.status));e.status=r.status;return e};
 const pvB64u=b=>dzB64(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function pvTokGet(p){try{return JSON.parse(localStorage.getItem("bx_ptok_"+p)||"null")}catch(e){return null}}
 function pvTokSet(p,o){try{o?localStorage.setItem("bx_ptok_"+p,JSON.stringify(o)):localStorage.removeItem("bx_ptok_"+p)}catch(e){}}
-const PVA={d:{auth:"https://www.dropbox.com/oauth2/authorize",tok:"https://api.dropboxapi.com/oauth2/token",cid:()=>DB_CLIENT,extra:{token_access_type:"offline",force_reauthentication:"true"}},
-  o:{auth:"https://login.microsoftonline.com/common/oauth2/v2.0/authorize",tok:"https://login.microsoftonline.com/common/oauth2/v2.0/token",cid:()=>MS_CLIENT,extra:{scope:"Files.ReadWrite.AppFolder offline_access",response_mode:"query",prompt:"select_account"}}};
+const PVA={d:{auth:"https://www.dropbox.com/oauth2/authorize",tok:"https://api.dropboxapi.com/oauth2/token",cid:()=>DB_CLIENT,extra:{token_access_type:"offline",force_reauthentication:"true"}}};
 async function pvStart(p){const A=PVA[p],v=pvB64u(crypto.getRandomValues(new Uint8Array(48))),ch=pvB64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v))),st=Math.random().toString(36).slice(2);
   try{localStorage.setItem("bx_pk",JSON.stringify({p,v,st}))}catch(e){}
   location.href=A.auth+"?"+new URLSearchParams(Object.assign({client_id:A.cid(),response_type:"code",redirect_uri:GD_REDIR,code_challenge:ch,code_challenge_method:"S256",state:st},A.extra)).toString()}
@@ -4085,11 +4082,7 @@ const PV={
   d:{n:"Dropbox",ok:()=>!!DB_CLIENT,async ready(i){return!!(await pvToken("d",i))},
     async peek(){const r=await pvF("d","https://api.dropboxapi.com/2/files/get_metadata",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:"/"+SY_FILE()})});if(r.status===409)return null;if(!r.ok)throw pvErr(r);return(await r.json()).rev},
     async get(){const r=await pvF("d","https://content.dropboxapi.com/2/files/download",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+SY_FILE()})}});if(r.status===409)return null;if(!r.ok)throw pvErr(r);let m={};try{m=JSON.parse(r.headers.get("Dropbox-API-Result")||"{}")}catch(e){}return{t:await r.text(),ver:m.rev}},
-    async put(body,cur){const mode=cur&&cur.ver?{".tag":"update",update:cur.ver}:{".tag":"add"};const r=await pvF("d","https://content.dropboxapi.com/2/files/upload",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+SY_FILE(),mode,mute:true}),"Content-Type":"application/octet-stream"},body});if(r.status===409)throw{conflict:1};if(!r.ok)throw pvErr(r)}},
-  o:{n:"OneDrive",ok:()=>!!MS_CLIENT,async ready(i){return!!(await pvToken("o",i))},
-    async peek(){const r=await pvF("o",`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${SY_FILE()}?$select=eTag`);if(r.status===404)return null;if(!r.ok)throw pvErr(r);return(await r.json()).eTag},
-    async get(){const u=`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${SY_FILE()}`;const r=await pvF("o",u);if(r.status===404)return null;if(!r.ok)throw pvErr(r);const m=await r.json();const c=await pvF("o",u+":/content");if(!c.ok)throw pvErr(c);return{t:await c.text(),ver:m.eTag}},
-    async put(body,cur){const r=await pvF("o",`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${SY_FILE()}:/content`,{method:"PUT",headers:Object.assign({"Content-Type":"application/octet-stream"},cur&&cur.ver?{"If-Match":cur.ver}:{"If-None-Match":"*"}),body});if(r.status===412||r.status===409)throw{conflict:1};if(!r.ok)throw pvErr(r)}}};
+    async put(body,cur){const mode=cur&&cur.ver?{".tag":"update",update:cur.ver}:{".tag":"add"};const r=await pvF("d","https://content.dropboxapi.com/2/files/upload",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+SY_FILE(),mode,mute:true}),"Content-Type":"application/octet-stream"},body});if(r.status===409)throw{conflict:1};if(!r.ok)throw pvErr(r)}}};
 async function dzNow(interactive,tries){const c=dzCfg();if(!c||!c.on)return false;if(dzBusy){dzAgain=true;return false}dzBusy=true;tries=tries||0;const P=PV[c.p||"g"];
   try{if(!(await P.ready(interactive))){dzStatus("needauth");return false}
     if(!interactive&&c.rv&&tries===0){let dirty=true;try{dirty=localStorage.getItem("bx_sbase")!==JSON.stringify(syPart(JSON.parse(JSON.stringify(S)),window.__bxIsBiz()))}catch(e){}if(!dirty){const v=await P.peek();if(v===c.rv){if(dzState!=="ok")dzStatus("ok");return true}}}
@@ -4116,7 +4109,7 @@ async function dzStart(p){if(!PV[p].ok()){toast(PV[p].n+" – "+TR("aktivizohet 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dzgo]");if(b)dzStart(b.dataset.dzgo)});
 $("dzCodeOk").onclick=()=>{const v=$("dzCode2").value.trim();if(v.length<6){toast("Kodi duhet të ketë të paktën 6 shenja");return}dzSet(Object.assign(dzCfg()||{},{code:v}));$("dzCode2").value="";dzNow(true)};
 $("dzNowB").onclick=()=>dzNow(true);
-$("dzOffB").onclick=()=>{if(!confirm("Ta ndal sinkronizimin në këtë pajisje? Të dhënat mbeten këtu dhe në cloud."))return;["d","o"].forEach(p=>pvTokSet(p,null));dzSet(null);try{localStorage.removeItem("bx_sbase")}catch(e){}dzRender();toast("Sinkronizimi u ndal në këtë pajisje")};
+$("dzOffB").onclick=()=>{if(!confirm("Ta ndal sinkronizimin në këtë pajisje? Të dhënat mbeten këtu dhe në cloud."))return;["d"].forEach(p=>pvTokSet(p,null));dzSet(null);try{localStorage.removeItem("bx_sbase")}catch(e){}dzRender();toast("Sinkronizimi u ndal në këtë pajisje")};
 dzRender();
 (function(){const c=dzCfg();if(!c||!c.on)return;if(pvBack){dzStatus("busy");pvBack.then(r=>{if(r==="ok"){dzNow(false).then(ok=>{const k=dzCfg()||{};if(ok&&!k.bk){try{bkRender();open("sh-sync")}catch(e){}}});const k=dzCfg()||{};if(k.bk&&!k.bkLast)setTimeout(()=>bkRun(false,true),2500)}else dzStatus("needauth")});return}
   if(c.p&&c.p!=="g"){setTimeout(()=>dzNow(false),1200);return}if(!gdIOS){gdLib().catch(()=>{})}
@@ -4862,9 +4855,7 @@ const BKP={g:{async put(b){const id=await bkGFind();if(id){await gdApi(`https://
     const x="bx"+Date.now(),mp=`--${x}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:BK_FILE(),mimeType:"application/octet-stream"})}\r\n--${x}\r\nContent-Type: application/octet-stream\r\n\r\n${b}\r\n--${x}--`;await gdApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",{method:"POST",headers:{"Content-Type":`multipart/related; boundary=${x}`},body:mp})},
     async get(){const id=await bkGFind();return id?await(await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).text():null}},
   d:{async put(b){const r=await pvF("d","https://content.dropboxapi.com/2/files/upload",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+BK_FILE(),mode:"overwrite",mute:true}),"Content-Type":"application/octet-stream"},body:b});if(!r.ok)throw pvErr(r)},
-    async get(){const r=await pvF("d","https://content.dropboxapi.com/2/files/download",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+BK_FILE()})}});if(r.status===409)return null;if(!r.ok)throw pvErr(r);return r.text()}},
-  o:{async put(b){const r=await pvF("o",`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${BK_FILE()}:/content`,{method:"PUT",headers:{"Content-Type":"application/octet-stream"},body:b});if(!r.ok)throw pvErr(r)},
-    async get(){const r=await pvF("o",`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${BK_FILE()}:/content`);if(r.status===404)return null;if(!r.ok)throw pvErr(r);return r.text()}}};
+    async get(){const r=await pvF("d","https://content.dropboxapi.com/2/files/download",{method:"POST",headers:{"Dropbox-API-Arg":JSON.stringify({path:"/"+BK_FILE()})}});if(r.status===409)return null;if(!r.ok)throw pvErr(r);return r.text()}}};
 var bkBusy=false;
 async function bkRun(interactive,force){const c=dzCfg()||{};if(!c.bk||bkBusy)return;if(!force&&!bxDue(c.bkLast))return;bkBusy=true;
   try{if(!(await PV[c.bk].ready(interactive))){bkRender("needauth");return}const salt=c.salt||dzB64(crypto.getRandomValues(new Uint8Array(16)));
@@ -4872,7 +4863,7 @@ async function bkRun(interactive,force){const c=dzCfg()||{};if(!c.bk||bkBusy)ret
     dzSet(Object.assign(dzCfg()||{},{bkLast:new Date().toISOString(),salt}));bkRender("ok");if(force)toast(TR("Kopja rezervë u ruajt"))}
   catch(e){bkRender("err")}finally{bkBusy=false}}
 function bkRender(st){const c=dzCfg()||{},on=!!c.on;$("bkCloud").hidden=!on;if(!on)return;const P=c.p||"g";
-  $("bkPick").innerHTML=["g","o","d"].filter(p=>p!==P).map(p=>`<button class="btn ${c.bk===p?"p":"g"}" data-bkp="${p}">${PV[p].n}</button>`).join("");
+  $("bkPick").innerHTML=["g","d"].filter(p=>p!==P).map(p=>`<button class="btn ${c.bk===p?"p":"g"}" data-bkp="${p}">${PV[p].n}</button>`).join("");
   const t=c.bkLast?new Date(c.bkLast):null;try{lbkRender()}catch(e){}$("bkInfo").innerHTML=!c.bk?TR("Zgjidh ku të ruhet kopja:"):st==="needauth"?"🔑 "+TR("Prek «Ruaj kopjen tash» për t'u kyçur.")+" · "+PV[c.bk].n:st==="err"?"⚠️ "+TR("Kopja nuk u ruajt – provohet prapë."):t?`✔ ${TR("Kopja e fundit")} · ${PV[c.bk].n} · ${fmtD(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:"";
   $("bkAct").hidden=!c.bk;let lt=0;try{lt=+localStorage.getItem("bx_bk2later")||0}catch(e){}$("bkStep2").hidden=!!c.bk||Date.now()-lt<14*864e5;$("bkLater").hidden=$("bkStep2").hidden}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bkp]");if(!b)return;const p=b.dataset.bkp;if(!PV[p].ok()){toast(PV[p].n+" – "+TR("aktivizohet së shpejti. Provo Google Drive."));return}
@@ -5170,7 +5161,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612081330";
+<script>const APP_VER="202612081351";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
