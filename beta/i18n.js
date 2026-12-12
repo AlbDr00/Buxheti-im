@@ -1,5 +1,14 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["🕗 Orari: fillon", "🕗 Schedule: starts", "🕗 Horaire : début", "🕗 Arbeitszeit: Beginn"],
+["përfundon", "ends", "fin", "Ende"],
+["Fillova në", "I started at", "J'ai commencé à", "Ich habe angefangen um"],
+["Përfundova në", "I finished at", "J'ai fini à", "Ich habe aufgehört um"],
+["Shtesë", "Overtime", "Heures sup.", "Überstunden"],
+["shtesë", "overtime", "heures sup.", "Überstunden"],
+["min", "min", "min", "Min."],
+["sek", "sec", "s", "Sek."],
+["Ende pa orë shtesë – kontrollo orarin dhe kur përfundove", "No overtime yet – check your schedule and finish time", "Pas encore d'heures sup. – vérifiez l'horaire et l'heure de fin", "Noch keine Überstunden – prüfe Arbeitszeit und Ende"],
 ["Në 7 ditët e ardhshme mungojnë para", "Cash shortfall in the next 7 days", "Manque de trésorerie dans les 7 prochains jours", "Geldlücke in den nächsten 7 Tagen"],
 ["paguan", "you pay", "vous payez", "du zahlst"],
 ["pret", "you expect", "vous attendez", "du erwartest"],
