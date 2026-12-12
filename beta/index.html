@@ -4750,6 +4750,15 @@ function hmRender(){const PR=[[$("hmCare"),$("hmToday"),0],[$("bzCare"),$("bzTod
 /* Tekstet ndihmëse: të fshehura, hapen me ⓘ */
 function hlpInit(){document.querySelectorAll("main section.card>h2+p.sub:not([id]):not([data-hl])").forEach(p=>{p.dataset.hl=1;if((p.textContent||"").trim().length<70)return;p.classList.add("hlpOff");const h=p.previousElementSibling,b=document.createElement("button");b.type="button";b.className="hlpB";b.textContent="ⓘ";b.setAttribute("aria-label",TR("Ndihmë"));b.onclick=e=>{e.stopPropagation();p.classList.toggle("hlpOff")};h.appendChild(b)})}
 (function(){const st=document.createElement("style");st.textContent=`.hlpOff{display:none!important}.hlpB{margin-left:8px;min-height:0;padding:0 7px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:14px;line-height:22px;vertical-align:middle;cursor:pointer;opacity:.7}`;document.head.appendChild(st);setTimeout(()=>{try{hlpInit()}catch(e){}},400);const _sh2=showTab;showTab=function(x){const r=_sh2.apply(this,arguments);setTimeout(()=>{try{hlpInit()}catch(e){}},50);return r}})();
+/* Vetura: «Mbushjet e mia» vetëm te biznesi; te personalja hapet vetëm me «⛽ Shto mbushje» */
+(function(){const c=$("k_mbushjet_e_mia");if(!c)return;const st=document.createElement("style");st.textContent=".fPers{display:none!important}.fCl{float:right;min-height:30px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}";document.head.appendChild(st);
+  const h=c.querySelector("h2"),cl=document.createElement("button");cl.type="button";cl.className="fCl";cl.textContent="✕";cl.setAttribute("aria-label",TR("Mbyll"));if(h)h.appendChild(cl);
+  const upd=()=>{const p=!isBiz();c.classList.toggle("fPers",p&&!c.dataset.op);cl.hidden=!p};
+  cl.onclick=e=>{e.stopPropagation();delete c.dataset.op;upd()};
+  const _vs=vgShow;vgShow=function(){const r=_vs.apply(this,arguments);upd();return r};
+  const fb=$("vsFill");if(fb)fb.addEventListener("click",()=>{if(!isBiz()){c.dataset.op=1;upd()}},true);
+  const fa=$("fAdd");if(fa)fa.addEventListener("click",()=>{const n=(S.fills||[]).length;setTimeout(()=>{if(!isBiz()&&(S.fills||[]).length>n){delete c.dataset.op;upd()}},400)});
+  const _st=showTab;showTab=function(x){if(x!=="V"&&!isBiz())delete c.dataset.op;const r=_st.apply(this,arguments);upd();return r};upd()})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -6277,7 +6286,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612122320";
+<script>const APP_VER="202612122326";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
