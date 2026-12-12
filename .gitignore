@@ -1,3 +1,9 @@
 desktop/src-tauri/target/
 desktop/src-tauri/icons/
 desktop/src-tauri/gen/
+_s.html
+_vt.html
+_c.html
+_f.html
+_w.html
+beta/_*.html
