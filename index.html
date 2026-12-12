@@ -2453,7 +2453,7 @@ $("fbSend").onclick=async()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){t
   catch(e){$("fbNote").textContent="Nuk u dërgua – kontrollo internetin dhe provo përsëri.";toast("Nuk u dërgua")}
   btn.disabled=false;btn.textContent="Dërgo mendimin"};
 fbRender();
-function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}if(seen)return;try{localStorage.setItem("bx_wel","1")}catch(e){}if(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)return;const u=uiGet();if(innerWidth<760){u.sm=1;uiSet(u);uiTabsApply(u)}setTimeout(()=>open("sh-wel"),600)}
+function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}const used=!!(S.welSeen||S.tx.length||Object.values(S.plans||{}).some(v=>v>0)||S.goal||(S.prof||"fam")==="biz"||(S.reg&&((S.reg.inv||[]).length||(S.reg.stk||[]).length||(S.reg.par||[]).length))||(S.bp&&S.bp.n)||(S.fills||[]).length);try{localStorage.setItem("bx_wel","1")}catch(e){}if(seen||used){if(!S.welSeen){S.welSeen=1;try{persist()}catch(e){}}return}S.welSeen=1;try{persist()}catch(e){}const u=uiGet();if(innerWidth<760){u.sm=1;uiSet(u);uiTabsApply(u)}setTimeout(()=>open("sh-wel"),600)}
 let wPf="fam";$("wProf").onclick=e=>{const b=e.target.closest("[data-wp]");if(!b)return;wPf=b.dataset.wp;$("wProf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("wIncL").textContent=TR(wPf==="biz"?"2. Sa janë të hyrat mujore (afërsisht)?":"2. Sa është paga jote mujore?")};
 function welDone(go){const a=num($("wInc").value);if(a>0){S.tx.push({id:Date.now().toString(36),d:ds(today),type:"in",cat:wPf==="biz"?"biz_shitje":"paga",amt:Math.round(a*100)/100,note:""})}const ch=(S.prof||"fam")!==wPf;S.prof=wPf;persist();closeAll();
   if(ch){try{localStorage.setItem("bx_welgo",go?"1":"")}catch(e){}toast("Po përgatitet…");return setTimeout(()=>location.reload(),300)}render();if(go)setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},250);else setTimeout(()=>tipShow("B"),400)}
@@ -6015,7 +6015,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612121945";
+<script>const APP_VER="202612122005";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

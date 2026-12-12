@@ -387,7 +387,7 @@ html.glass body .stick .bxMini,html body .stick .bxMini{background:color-mix(in 
 html.nMode #ivSeg{display:none!important}
 .vgOff{display:none!important}#vgSeg{display:flex;overflow-x:auto;scrollbar-width:none}#vgSeg::-webkit-scrollbar{display:none}#vgSeg button{font-size:12.5px;white-space:nowrap;flex:1 0 auto}
 .vsG{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}.vsT{border:1px solid var(--line);border-radius:16px;padding:11px 12px;background:color-mix(in srgb,var(--card) 70%,transparent);text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:block;width:100%}.vsT small{display:block;opacity:.7;font-weight:700;font-size:12px}.vsT b{display:block;font-size:18px;margin-top:2px}.vsT i{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:3px}.vsT.w{border-color:#e0a020;background:color-mix(in srgb,#ffd36a 22%,var(--card))}.vsT.r{border-color:var(--red,#d33);background:color-mix(in srgb,#ff8a8a 18%,var(--card))}
-#pgV .fuelStk{position:sticky;top:calc(var(--stkH,64px) + 6px);z-index:6;padding:10px 14px!important;margin-top:20px}#pgV>.cols{margin-top:18px}#pgV .fuelStk{position:static!important;margin-top:0!important}#pgV .fuelStk.evOff{display:none!important}#pgV .fuelStk h2{font-size:14px;margin:0}#pgV .fuelStk .fuel3{margin-top:6px!important}#pgV .fuelStk .sum4b{padding:6px 8px}#pgV .fuelStk .sum4b b{font-size:17px}#pgV .fuelStk .sum4b em{display:none}#pgV .fuelStk .note{margin:4px 0 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pgV .fuelStk{position:sticky;top:calc(var(--stkH,64px) + 6px);z-index:6;padding:10px 14px!important;margin-top:20px}#pgV>.cols{margin-top:18px}#pgV .cols>section.card,#pgV .cols>.vgSeg{grid-column:1/-1!important}#pgV .fuelStk{position:static!important;margin-top:0!important}#pgV .fuelStk.evOff{display:none!important}#pgV .fuelStk h2{font-size:14px;margin:0}#pgV .fuelStk .fuel3{margin-top:6px!important}#pgV .fuelStk .sum4b{padding:6px 8px}#pgV .fuelStk .sum4b b{font-size:17px}#pgV .fuelStk .sum4b em{display:none}#pgV .fuelStk .note{margin:4px 0 0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.glass #pgV .fuelStk{background:color-mix(in srgb,var(--card) 82%,transparent)!important}
 #pgV .fuelStk .sum4b b{font-family:inherit}#pgV #garCard{grid-column:1/-1!important}
 .gDue{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.gDue span{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 8px;background:color-mix(in srgb,var(--line) 60%,transparent)}.gDue .w{background:#ffe7a8;color:#6b4300}.gDue .r{background:#ffd0d0;color:#8a1010}
@@ -2475,7 +2475,7 @@ $("fbSend").onclick=async()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){t
   catch(e){$("fbNote").textContent="Nuk u dërgua – kontrollo internetin dhe provo përsëri.";toast("Nuk u dërgua")}
   btn.disabled=false;btn.textContent="Dërgo mendimin"};
 fbRender();
-function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}if(seen)return;try{localStorage.setItem("bx_wel","1")}catch(e){}if(S.tx.length||Object.values(S.plans).some(v=>v>0)||S.goal)return;const u=uiGet();if(innerWidth<760){u.sm=1;uiSet(u);uiTabsApply(u)}setTimeout(()=>open("sh-wel"),600)}
+function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}const used=!!(S.welSeen||S.tx.length||Object.values(S.plans||{}).some(v=>v>0)||S.goal||(S.prof||"fam")==="biz"||(S.reg&&((S.reg.inv||[]).length||(S.reg.stk||[]).length||(S.reg.par||[]).length))||(S.bp&&S.bp.n)||(S.fills||[]).length);try{localStorage.setItem("bx_wel","1")}catch(e){}if(seen||used){if(!S.welSeen){S.welSeen=1;try{persist()}catch(e){}}return}S.welSeen=1;try{persist()}catch(e){}const u=uiGet();if(innerWidth<760){u.sm=1;uiSet(u);uiTabsApply(u)}setTimeout(()=>open("sh-wel"),600)}
 let wPf="fam";$("wProf").onclick=e=>{const b=e.target.closest("[data-wp]");if(!b)return;wPf=b.dataset.wp;$("wProf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("wIncL").textContent=TR(wPf==="biz"?"2. Sa janë të hyrat mujore (afërsisht)?":"2. Sa është paga jote mujore?")};
 function welDone(go){const a=num($("wInc").value);if(a>0){S.tx.push({id:Date.now().toString(36),d:ds(today),type:"in",cat:wPf==="biz"?"biz_shitje":"paga",amt:Math.round(a*100)/100,note:""})}const ch=(S.prof||"fam")!==wPf;S.prof=wPf;persist();closeAll();
   if(ch){try{localStorage.setItem("bx_welgo",go?"1":"")}catch(e){}toast("Po përgatitet…");return setTimeout(()=>location.reload(),300)}render();if(go)setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},250);else setTimeout(()=>tipShow("B"),400)}
@@ -6167,7 +6167,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612121957";
+<script>const APP_VER="202612122005";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
