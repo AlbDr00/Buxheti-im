@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Naftë (Eurodiesel)", "Diesel (Eurodiesel)", "Gazole (Eurodiesel)", "Diesel (Eurodiesel)"],
+["Naftë premium", "Premium diesel", "Gazole premium", "Premium-Diesel"],
+["Benzinë 95", "Petrol 95", "Essence SP95", "Benzin 95"],
+["Benzinë 98/100", "Petrol 98/100", "Essence SP98/100", "Benzin 98/100"],
+["Lloji që mbush", "Fuel you use", "Carburant utilisé", "Getankte Sorte"],
+["shkruaj çmimin", "enter the price", "indiquez le prix", "Preis eingeben"],
 ["Sa pagove (€)", "Amount paid (€)", "Montant payé (€)", "Bezahlt (€)"],
 ["Këtë muaj ende pa mbushje.", "No fill-ups this month yet.", "Aucun plein ce mois-ci.", "Diesen Monat noch nicht getankt."],
 ["Shkruaj sa pagove", "Enter how much you paid", "Indiquez le montant payé", "Gib den bezahlten Betrag ein"],
