@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["💶 Shiko çmimet →", "💶 See prices →", "💶 Voir les tarifs →", "💶 Preise ansehen →"],
 ["🧮 Kalkulatorët e HR – sa kushton një punëtor, orët shtesë, pushimi vjetor", "🧮 HR calculators – what an employee costs, overtime, annual leave", "🧮 Calculateurs RH – coût d'un salarié, heures sup., congés annuels", "🧮 HR-Rechner – was ein Mitarbeiter kostet, Überstunden, Jahresurlaub"],
 ["Netflix, Spotify, palestra, interneti… sa të kushtojnë në vit dhe kur tërhiqen paratë.", "Netflix, Spotify, gym, internet… what they cost per year and when the money is taken.", "Netflix, Spotify, salle de sport, internet… combien ils coûtent par an et quand l'argent est prélevé.", "Netflix, Spotify, Fitnessstudio, Internet… was sie pro Jahr kosten und wann abgebucht wird."],
 ["📋 Përmbledhja e veturës", "📋 Car summary", "📋 Récapitulatif du véhicule", "📋 Fahrzeugübersicht"],
