@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["🧰 Më shumë mjete", "🧰 More tools", "🧰 Plus d'outils", "🧰 Weitere Werkzeuge"],
+["🧰 Më shumë plane", "🧰 More plans", "🧰 Plus de plans", "🧰 Weitere Pläne"],
+["🧰 Pagesat e tjera", "🧰 Other payments", "🧰 Autres paiements", "🧰 Weitere Zahlungen"],
 ["Prek një pjesë për ta hapur.", "Tap a part to open it.", "Touchez une partie pour l'ouvrir.", "Tippe auf einen Bereich, um ihn zu öffnen."],
 ["🧰 Të gjitha mjetet e biznesit", "🧰 All business tools", "🧰 Tous les outils de l'entreprise", "🧰 Alle Geschäftswerkzeuge"],
 ["📊 Më shumë analiza", "📊 More analysis", "📊 Plus d'analyses", "📊 Weitere Analysen"],
