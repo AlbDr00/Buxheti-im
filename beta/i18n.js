@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Sa pagove (€)", "Amount paid (€)", "Montant payé (€)", "Bezahlt (€)"],
+["Këtë muaj ende pa mbushje.", "No fill-ups this month yet.", "Aucun plein ce mois-ci.", "Diesen Monat noch nicht getankt."],
+["Shkruaj sa pagove", "Enter how much you paid", "Indiquez le montant payé", "Gib den bezahlten Betrag ein"],
+["Ta fshij këtë mbushje?", "Delete this fill-up?", "Supprimer ce plein ?", "Diese Tankfüllung löschen?"],
 ["Fatura për t'i paguar", "Bills to pay", "Factures à payer", "Zu zahlende Rechnungen"],
 ["Pagat e punëtorëve", "Staff salaries", "Salaires du personnel", "Löhne der Mitarbeiter"],
 ["ende pa paguar këtë muaj", "not paid yet this month", "pas encore payés ce mois-ci", "diesen Monat noch nicht bezahlt"],
