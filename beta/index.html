@@ -1145,7 +1145,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
       <h2>🎨 Pamja dhe menytë</h2><p class="sub">Zgjidh ngjyrat, madhësinë e shkronjave dhe çfarë do të shohësh në secilën faqe.</p>
       <label class="ck" style="margin:8px 0"><input type="checkbox" id="glassOn"> ✨ Stili me xham (kartat gjysmë të tejdukshme)</label>
       <p style="font-weight:800;margin:10px 0 4px">📱 Menyja poshtë (në telefon)</p><div class="navPick" id="navPick"><button type="button" data-nv="cl"><i class="nvP cl"><span></span><span class="a"></span><span></span></i>Klasik</button><button type="button" data-nv="gl"><i class="nvP gl"><span></span><span class="a"></span><span></span></i>Rreth xhami</button><button type="button" data-nv="cc"><i class="nvP cc"><span></span><span class="a"></span><span></span></i>Rreth me ngjyrë</button><button type="button" data-nv="sp"><i class="nvP sp"><span></span><span class="a"></span><span></span></i>Dritë nga lart</button></div>
-      <label class="ck" style="margin:8px 0"><input type="checkbox" id="voiceOn"> 🎤 Shtimi me zë (thuaj p.sh. «5 euro kafe»)</label>
+      <label class="ck" style="margin:8px 0" hidden><input type="checkbox" id="voiceOn"> 🎤 Shtimi me zë (thuaj p.sh. «5 euro kafe»)</label>
       <div class="lf"><label for="langSel">🌐 Gjuha / Language</label><select class="fld" id="langSel"><option value="sq">🇦🇱 Shqip</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></div>
       <div class="lf"><label>Mënyra e përdorimit</label><div class="seg" id="uiSm"><button data-sm="1">🙂 E thjeshtë</button><button data-sm="0">🧰 E plotë</button></div><p class="note" style="margin-top:4px">E thjeshtë: vetëm Buxheti me butonat për shpenzime e të ardhura. E plotë: të gjitha pjesët (Analiza, Plane, Faturat, Kartat…).</p></div>
       <div class="lf"><label>Ngjyra</label><div class="chips" id="uiCol" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
@@ -3157,7 +3157,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("#poMail,#poPrint
   const E=v=>esc(String(v==null?"":v)),bn=(S.bp||{}).n||"";prtHtml(`<!DOCTYPE html><html lang="sq"><head><meta charset="utf-8"><title>Porosi</title><style>@page{size:A4;margin:14mm}body{font-family:Arial,sans-serif;font-size:13px;color:#222}h1{font-size:22px;border-top:6px solid #f2b134;padding-top:10px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #ddd;padding:7px;text-align:left}th{background:#f6f1ea}td.r,th.r{text-align:right}</style></head><body><h1>POROSI</h1><p><b>${E(bn)}</b><br>Data: ${ds(today).split("-").reverse().join(".")}</p><p>Për: <b>${E(p?p.n:"")}</b></p><table><tr><th>#</th><th>Artikulli</th><th>Barkodi</th><th class="r">Sasia</th></tr>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${E(x.k.n)}</td><td>${E(x.k.bc||"")}</td><td class="r">${E(nfmt(x.q))}</td></tr>`).join("")}</table><p style="color:#999;margin-top:30px">Krijuar me Buxheti Im</p></body></html>`)});
 
 /* Shtimi me zë: vetëm nëse përdoruesi e aktivizon te Cilësimet */
-function voiceApply(){const on=!!(S.ui&&S.ui.voice);document.querySelectorAll(".vcOpt").forEach(b=>b.hidden=!on);if($("voiceOn"))$("voiceOn").checked=on}
+function voiceApply(){const on=false;document.querySelectorAll(".vcOpt").forEach(b=>b.hidden=!on);if($("voiceOn"))$("voiceOn").checked=on}
 $("voiceOn").addEventListener("change",()=>{S.ui=S.ui||{};S.ui.voice=$("voiceOn").checked?1:0;persist();voiceApply();toast($("voiceOn").checked?TR("Shtimi me zë u aktivizua"):TR("Shtimi me zë u hoq nga menytë"))});
 voiceApply();
 
@@ -6363,7 +6363,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612130004";
+<script>const APP_VER="202612130010";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
