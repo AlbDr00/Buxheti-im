@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Çmimi për litër (€)", "Price per litre (€)", "Prix par litre (€)", "Preis pro Liter (€)"],
+["Ku (stacioni)", "Where (station)", "Où (station)", "Wo (Tankstelle)"],
+["litra", "litres", "litres", "Liter"],
 ["Naftë (Eurodiesel)", "Diesel (Eurodiesel)", "Gazole (Eurodiesel)", "Diesel (Eurodiesel)"],
 ["Naftë premium", "Premium diesel", "Gazole premium", "Premium-Diesel"],
 ["Benzinë 95", "Petrol 95", "Essence SP95", "Benzin 95"],

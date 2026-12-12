@@ -4764,18 +4764,57 @@ function fuName(id){const t=fuTypes().find(x=>x.id===id);return t?TR(t.n):""}
 /* Vetura: te personalja «Mbushjet e mia» = listë e thjeshtë (shuma + data); te biznesi formulari i plotë */
 (function(){const c=$("k_mbushjet_e_mia");if(!c)return;const st=document.createElement("style");st.textContent=".fpOn>h2 .hlpB,.fpOn>.sub,.fpOn>.lf,.fpOn>#fAdd,.fpOn>#fAvg,.fpOn>#fList{display:none!important}#fpBox{display:none}.fpOn>#fpBox{display:block}#fpBox .uin{margin-top:4px}.fpSum{font-weight:800;font-size:16px;margin:14px 0 6px}";document.head.appendChild(st);
   const B=document.createElement("div");B.id="fpBox";B.innerHTML=`<p class="fpSum" id="fpSum"></p><div id="fpList"></div>`;c.appendChild(B);
-  const SH=document.createElement("div");SH.className="sheet";SH.id="sh-fp";SH.setAttribute("role","dialog");SH.setAttribute("aria-modal","true");SH.innerHTML=`<div class="pane"><h2>⛽ ${esc(TR("Shto mbushje"))}</h2><div id="fpTW"><label for="fpT">${esc(TR("Lloji"))}</label><select class="fld" id="fpT"></select></div><div class="uin"><div><label for="fpE">${esc(TR("Sa pagove (€)"))}</label><input class="fld" id="fpE" inputmode="decimal" placeholder="p.sh. 50"></div><div><label for="fpD">${esc(TR("Data"))}</label><input class="fld" id="fpD" type="date"></div></div><button class="btn p" id="fpAdd" style="width:100%;margin-top:14px">${esc(TR("Ruaj mbushjen"))}</button><button class="btn g" id="fpNo" style="width:100%;margin-top:8px">${esc(TR("Anulo"))}</button></div>`;document.body.appendChild(SH);$("fpNo").onclick=()=>SH.classList.remove("on");SH.addEventListener("click",e=>{if(e.target===SH)SH.classList.remove("on")});
+  const SH=document.createElement("div");SH.className="sheet";SH.id="sh-fp";SH.setAttribute("role","dialog");SH.setAttribute("aria-modal","true");SH.innerHTML=`<div class="pane"><h2>⛽ ${esc(TR("Shto mbushje"))}</h2><div class="uin"><div><label for="fpT">${esc(TR("Lloji"))}</label><select class="fld" id="fpT"></select></div><div><label for="fpP">${esc(TR("Çmimi për litër (€)"))}</label><input class="fld" id="fpP" inputmode="decimal" placeholder="1,66"></div></div><div class="uin"><div><label for="fpE">${esc(TR("Sa pagove (€)"))}</label><input class="fld" id="fpE" inputmode="decimal" placeholder="p.sh. 50"></div><div><label for="fpD">${esc(TR("Data"))}</label><input class="fld" id="fpD" type="date"></div></div><label for="fpS">${esc(TR("Ku (stacioni)"))}</label><input class="fld" id="fpS" list="fpSL" maxlength="40" placeholder="p.sh. HIB Petrol"><datalist id="fpSL"></datalist><p class="note" id="fpL" style="margin:8px 0 0;font-weight:700"></p><button class="btn p" id="fpAdd" style="width:100%;margin-top:14px">${esc(TR("Ruaj mbushjen"))}</button><button class="btn g" id="fpNo" style="width:100%;margin-top:8px">${esc(TR("Anulo"))}</button></div>`;document.body.appendChild(SH);$("fpNo").onclick=()=>SH.classList.remove("on");SH.addEventListener("click",e=>{if(e.target===SH)SH.classList.remove("on")});
   const isF=t=>t.type==="out"&&(t.fu||/^Karburant\b/.test(t.note||""));
+  const lastOf=ft=>(S.tx||[]).filter(t=>t.fu&&t.ft===ft&&t.pr>0).sort((a,b)=>b.d.localeCompare(a.d))[0];
+  const setP=()=>{const ft=$("fpT").value,l=lastOf(ft),t=fuTypes().find(x=>x.id===ft);const v=l?l.pr:(t&&t.p>0?t.p:"");$("fpP").value=v?String(v).replace(".",","):"";calcL()};
+  const calcL=()=>{const p=num($("fpP").value),e=num($("fpE").value);$("fpL").textContent=p>0&&e>0?"≈ "+nfmt(Math.round(e/p*10)/10)+" "+TR("litra"):""};
+  $("fpT").addEventListener("change",setP);$("fpP").addEventListener("input",calcL);$("fpE").addEventListener("input",calcL);
   const draw=()=>{if(isBiz())return;const mon=ds(today).slice(0,7),L=(S.tx||[]).filter(t=>isF(t)&&t.d.startsWith(mon)).sort((x,y)=>y.d.localeCompare(x.d)),sum=L.reduce((q,t)=>q+t.amt,0);
     $("fpSum").textContent=L.length?TR("Këtë muaj")+": "+L.length+" "+TR(L.length===1?"mbushje":"mbushje")+" · "+e2(sum):TR("Këtë muaj ende pa mbushje.");
-    $("fpList").innerHTML=L.map(t=>`<div class="tx"><span class="dot" style="background:var(--gold)"></span><div><div class="t">⛽ ${esc(t.ft&&fuName(t.ft)||TR("Mbushje"))}</div><div class="d">${esc(fmtD(new Date(t.d+"T00:00")))}</div></div><span class="v">${esc(e2(t.amt))}</span><button class="x" data-fpdel="${esc(t.id)}" aria-label="${esc(TR("Fshi"))}">✕</button></div>`).join("")};
+    $("fpList").innerHTML=L.map(t=>`<div class="tx"><span class="dot" style="background:var(--gold)"></span><div><div class="t">⛽ ${esc(t.ft&&fuName(t.ft)||TR("Mbushje"))}</div><div class="d">${esc([fmtD(new Date(t.d+"T00:00")),t.st,t.l?nfmt(t.l)+" l":"",t.pr?e2(t.pr)+"/l":""].filter(Boolean).join(" · "))}</div></div><span class="v">${esc(e2(t.amt))}</span><button class="x" data-fpdel="${esc(t.id)}" aria-label="${esc(TR("Fshi"))}">✕</button></div>`).join("")};
   const upd=()=>{const p=!isBiz();c.classList.toggle("fpOn",p);if(p)draw()};
-  $("fpAdd").onclick=()=>{const e=num($("fpE").value);if(!(e>0)){toast(TR("Shkruaj sa pagove"));return}const d=$("fpD").value||ds(today);const ft=$("fpT").value,fn=fuName(ft);S.tx.push({id:Date.now().toString(36)+"p",d,type:"out",cat:"transport",amt:Math.round(e*100)/100,note:"Karburant"+(fn?" – "+fn:""),fu:1,ft:ft||undefined});persist();render();$("fpE").value="";$("fpD").value=ds(today);SH.classList.remove("on");draw();toast(TR("Mbushja u ruajt"))};
+  $("fpAdd").onclick=()=>{const e=num($("fpE").value);if(!(e>0)){toast(TR("Shkruaj sa pagove"));return}const d=$("fpD").value||ds(today);const ft=$("fpT").value,fn=fuName(ft),pr=num($("fpP").value),stn=$("fpS").value.trim(),l=pr>0?Math.round(e/pr*10)/10:0;S.tx.push({id:Date.now().toString(36)+"p",d,type:"out",cat:"transport",amt:Math.round(e*100)/100,note:"Karburant"+(fn?" – "+fn:"")+(stn?" · "+stn:""),fu:1,ft:ft||undefined,pr:pr>0?pr:undefined,st:stn||undefined,l:l||undefined});persist();render();$("fpE").value="";$("fpD").value=ds(today);SH.classList.remove("on");draw();toast(TR("Mbushja u ruajt"))};
   $("fpList").addEventListener("click",e=>{const b=e.target.closest("[data-fpdel]");if(!b)return;if(!confirm(TR("Ta fshij këtë mbushje?")))return;S.tx=S.tx.filter(t=>t.id!==b.dataset.fpdel);persist();render();draw()});
-  const fb=$("vsFill");if(fb)fb.addEventListener("click",e=>{if(isBiz()||car().f==="e")return;e.stopImmediatePropagation();$("fpD").value=ds(today);$("fpE").value="";const c=car(),L=fuTypes().filter(t=>t.b!=="e");$("fpT").innerHTML=L.map(t=>`<option value="${esc(t.id)}">${esc(TR(t.n))}</option>`).join("");$("fpT").value=(L.find(t=>t.id===c.ft&&t.b===c.f)||L.find(t=>t.b===c.f)||L[0]||{}).id||"";SH.classList.add("on");setTimeout(()=>{try{$("fpE").focus()}catch(_){}},250)},true);
+  const fb=$("vsFill");if(fb)fb.addEventListener("click",e=>{if(isBiz()||car().f==="e")return;e.stopImmediatePropagation();$("fpD").value=ds(today);$("fpE").value="";const c=car(),L=fuTypes().filter(t=>t.b!=="e");$("fpT").innerHTML=L.map(t=>`<option value="${esc(t.id)}">${esc(TR(t.n))}</option>`).join("");$("fpT").value=(L.find(t=>t.id===c.ft&&t.b===c.f)||L.find(t=>t.b===c.f)||L[0]||{}).id||"";const sts=[...new Set((S.tx||[]).filter(t=>t.fu&&t.st).sort((a,b)=>b.d.localeCompare(a.d)).map(t=>t.st).concat(["HIB Petrol","Kastrati","Petrol Company","Eurogas","Shell","Gas Petrol","Lukoil","OMV"]))];$("fpSL").innerHTML=sts.map(n=>`<option value="${esc(n)}">`).join("");const ls=(S.tx||[]).filter(t=>t.fu&&t.st).sort((a,b)=>b.d.localeCompare(a.d))[0];$("fpS").value=ls?ls.st:"";setP();SH.classList.add("on");setTimeout(()=>{try{$("fpE").focus()}catch(_){}},250)},true);
   const _vs=vgShow;vgShow=function(){const r=_vs.apply(this,arguments);upd();return r};
   const _rn=render;render=function(){const r=_rn.apply(this,arguments);try{upd()}catch(e){}return r};
   const _st=showTab;showTab=function(x){const r=_st.apply(this,arguments);try{upd()}catch(e){}return r};upd()})();
+/* ===== Stili minimal (si Apple): përmbajtja e pastër, xhami te shiritat ===== */
+(function(){document.documentElement.classList.add("ap");const st=document.createElement("style");st.id="apCss";st.textContent=`
+:root.ap{--ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;--fh:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--line:light-dark(rgba(60,60,67,.13),rgba(84,84,88,.5));--ink:light-dark(#000,#fff);--mute:light-dark(rgba(60,60,67,.6),rgba(235,235,245,.6));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24))}
+.ap body{font-family:var(--ff)!important;background:var(--bg)!important;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.ap :is(h1,h2,h3,.big,.fld,button,input,select,textarea){font-family:var(--ff)!important}
+.ap h1{font-size:32px!important;font-weight:800!important;letter-spacing:-.03em}
+.ap .tbar p,.ap .hero>p{display:none!important}
+.ap main .card{background:var(--card)!important;border:0!important;border-radius:18px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:18px!important}
+.ap main .card>h2,.ap .pane>h2{font-size:20px!important;font-weight:700!important;letter-spacing:-.02em}
+.ap .card>.sub,.ap .note,.ap small{color:var(--mute)}
+.ap [id^="fh_"]>.sub{display:none!important}
+.ap .fhGrid{display:flex!important;flex-direction:column!important;gap:0!important;margin-top:8px}
+.ap .fhGrid .fhT{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;min-height:50px!important;border:0!important;border-radius:0!important;padding:8px 2px!important;gap:12px!important;background:transparent!important;text-align:left!important;position:relative;box-shadow:none!important}
+.ap .fhGrid .fhT+.fhT::before{content:"";position:absolute;left:46px;right:0;top:0;height:1px;background:var(--line)}
+.ap .fhGrid .fhT span{font-size:18px!important;width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--fill)}
+.ap .fhGrid .fhT b{font-size:16px!important;font-weight:500!important;flex:1}
+.ap .fhGrid .fhT::after{content:"›";font-size:22px;line-height:1;color:var(--mute);padding-right:4px}
+.ap .seg{background:var(--fill)!important;border-radius:10px!important;padding:2px!important;border:0!important}
+.ap .seg button{border-radius:8px!important;font-weight:600!important;min-height:34px;background:transparent!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+.ap .seg button.on{background:light-dark(#fff,#636366)!important;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04)!important}
+.ap .btn{border-radius:12px!important;font-weight:600!important;letter-spacing:-.01em;box-shadow:none!important}
+.ap .btn.g,.ap .links button{background:var(--fill)!important;border:0!important;color:var(--ink)!important;font-weight:600!important;border-radius:12px!important}
+.ap .fld{border:0!important;background:var(--fill)!important;border-radius:10px!important;font-weight:500!important;font-size:17px!important}
+.ap .hmB,.ap .bdB1 .fhT{border:0!important;border-radius:16px!important;background:var(--fill)!important;color:var(--ink)!important}
+.ap .hmB.p,.ap .bdB1 .fhT.p{background:var(--ink)!important;color:var(--card)!important}
+.ap .hmB span,.ap .bdB1 .fhT span{font-size:24px!important}.ap .hmB b,.ap .bdB1 .fhT b{font-weight:600!important;font-size:16px!important}
+.ap .bdB2 .fhT{border:0!important;background:var(--fill)!important;border-radius:12px!important;box-shadow:none!important}
+.ap .hmR{border:0!important;border-radius:0!important;background:transparent!important;padding:10px 2px!important;position:relative}
+.ap .hmL{gap:0!important}.ap .hmR+.hmR::before{content:"";position:absolute;left:44px;right:0;top:0;height:1px;background:var(--line)}
+.ap .hmT b{font-weight:600!important}.ap .hmH{font-size:13px!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.02em;color:var(--mute);margin-top:18px!important}
+.ap .tx{border-color:var(--line)!important}
+.ap .ivTools>summary,.ap details.am>summary{border:0!important;background:var(--fill)!important;border-radius:12px!important;font-weight:600!important}
+.ap .sum4b,.ap .stats4>div{border:0!important;background:var(--fill)!important;border-radius:12px!important}
+.ap .tabs,.ap .tbar,.ap .hero,.ap .pane{-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+`;document.head.appendChild(st)})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -5060,7 +5099,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=151";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=152";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue){if(p.nodeName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.nodeValue.trim().replace(/\s+/g," "));n.nodeValue=v}};
@@ -6303,7 +6342,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612122339";
+<script>const APP_VER="202612122344";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
