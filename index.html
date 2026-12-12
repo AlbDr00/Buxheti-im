@@ -4669,7 +4669,7 @@ function kdRender(){const B=$("kidList");if(!B)return;const L=kdL();$("dlKid").i
     if(b.dataset.kdp){const tid=k.id+"-"+per;k.pd[per]=ds(today);S.tx.push({id:tid,d:ds(today),type:"out",cat:"femijet",amt:+k.a||0,note:TR("Kursi")+": "+k.n+(k.ch?" – "+k.ch:"")});persist();try{render()}catch(_){}kdRender();toast("✔ "+e2(+k.a||0)+" "+TR("u shtua te shpenzimet"),()=>{delete k.pd[per];S.tx=S.tx.filter(t=>t.id!==tid);persist();try{render()}catch(_){}kdRender()});return}
     if(b.dataset.kdu){if(!(await uiConfirm(TR("Ta shënoj si të papaguar? Shpenzimi hiqet."))))return;delete k.pd[per];S.tx=S.tx.filter(t=>t.id!==k.id+"-"+per);persist();try{render()}catch(_){}kdRender();return}
     if(!(await uiConfirm(TR("Ta fshij këtë kurs? Pagesat e kaluara mbeten te shpenzimet."))))return;S.kids=L.filter(x=>x.id!==k.id);persist();kdRender()});
-  const _sk=showTab;showTab=function(x){_sk(x);if(x==="F")kdRender()};kdRender()})();
+  const _sk=showTab;showTab=function(x){_sk(x);if(x==="F")kdRender()};setTimeout(()=>{try{kdRender()}catch(e){}},0)})();
 /* ===== Faqe të thjeshta: ballina me butona, çdo pjesë hapet veç («← Kthehu») ===== */
 const FH={pgK:{on:()=>isBiz(),keep:["bzDash"],t:"🧰 Të gjitha mjetet e biznesit"},pgA:{on:()=>true,keep:["fmSumCard","k_shpenzimet_deri_tani"],t:"📊 Më shumë analiza"},pgI:{on:()=>{const b=document.querySelector("#ivSeg .on");return!!b&&b.dataset.iv==="S"},keep:[],t:"⚙️ Cilësimet"}};
 const FH_RX=/^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:️|‍(?:\p{Extended_Pictographic})️?)*)\s*/u;
@@ -6252,7 +6252,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612122102";
+<script>const APP_VER="202612122108";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
