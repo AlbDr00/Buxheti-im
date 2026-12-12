@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Politika e privatësisë – Buxheti Im</title>
+<style>body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8f3;color:#2a1b2e}
+header{background:#2a1b2e;color:#fff;padding:28px 20px}header h1{margin:0;font-size:28px}header p{margin:6px 0 0;color:#e9d7e4}
+main{max-width:760px;margin:0 auto;padding:20px}h2{font-size:21px;margin:28px 0 6px}a{color:#c2456c;font-weight:700}
+.box{background:#fff;border:1px solid #efe2e8;border-radius:16px;padding:16px 18px;margin-top:16px}small{color:#7b6a7f}
+@media(prefers-color-scheme:dark){body{background:#17101a;color:#f6ecf2}.box{background:#241a28;border-color:#3a2c3f}}</style></head>
+<body><header><h1>Politika e privatësisë</h1><p>Buxheti Im · e përditësuar më 6 dhjetor 2026</p></header>
+<main>
+<p>Kjo politikë vlen për aplikacionin «Buxheti Im» në internet (albdr00.github.io/Buxheti-im) dhe për aplikacionin Android në Google Play (com.buxhetiim.app).</p>
+<div class="box"><b>Shkurt:</b> të dhënat e tua ruhen vetëm në pajisjen tënde. Ne nuk kemi qasje në to: nuk i mbledhim, nuk i shohim, nuk i ruajmë dhe nuk i shesim. Aplikacioni shërben vetëm për llogaritje dhe informata. Kopjen rezervë e ruan vetë ti.</div>
+
+<h2>1. Çka ruan aplikacioni dhe ku</h2>
+<p>Të gjitha të dhënat që shkruan – të ardhurat, shpenzimet, planet, synimet e kursimit, borxhet, afatet e pagesave, të dhënat e veturës dhe kalkulatorëve – ruhen vetëm në memorien e shfletuesit (localStorage) në pajisjen tënde. Ato nuk dërgohen në asnjë server. Aplikacioni nuk ka llogari përdoruesi dhe nuk kërkon emër, email apo numër telefoni.</p>
+
+<p><b>Profili im</b> (te faqja Info): emri, komuna, telefoni, e-maili, adresa, numrat e konsumatorit, targat dhe kontakti i emergjencës dhe fotoja e profilit, si dhe profili i biznesit (emri, NUI, nr. i TVSH-së, adresa, kontakti, logoja) – nëse i plotëson – ruhen po ashtu vetëm në pajisjen tënde. Po ashtu edhe «Kartat e mia» (emri dhe numri i kartave të besnikërisë) dhe karikimet e veturës elektrike. Kartelat bankare (debit/kredit) ruhen të koduara me AES-256 dhe hapen me PIN-in që e zgjedh vetë përdoruesi ose me Face ID / gjurmë gishti (passkey i telefonit – të dhënat biometrike s'na arrijnë kurrë, i përpunon vetëm telefoni); pa këtë fjalëkalim nuk i lexon dot askush, as ne – as numrin, as skadimin, as kodin CVV. Edhe regjistri i punëtorëve (emri, numri personal, pozita, paga, banka dhe IBAN-i, kontrata, orët shtesë, pushimet) ruhet vetëm në pajisjen e pronarit të biznesit dhe në kopjen rezervë që e bën ai. Pronari i biznesit është përgjegjës për përpunimin e këtyre të dhënave sipas Ligjit për Mbrojtjen e të Dhënave Personale; ne nuk kemi qasje në to. Ato shfaqen në krye të raportit PDF që e shkarkon vetë. Nuk dërgohen askund dhe ne s'i shohim. I fshin kur të duash me «Fshije profilin».</p>
+<h2>2. Çka nuk bëjmë</h2>
+<p>Nuk përdorim reklama, nuk përdorim mjete analitike apo ndjekje (tracking), nuk vendosim cookies për ndjekje dhe nuk ua japim të dhëna palëve të treta.</p>
+
+<h2>3. Kur lidhet aplikacioni me internetin</h2>
+<p>Vetëm për këto shërbime publike, pa dërguar asnjë të dhënë tënde financiare apo personale:</p>
+<ul>
+<li><b>Moti</b> – Open-Meteo (open-meteo.com): dërgohen vetëm koordinatat e qytetit që zgjedh. Nëse përdor «Vendndodhja ime», telefoni të kërkon leje; vendndodhja rrumbullakohet në zonë të përafërt (rreth 10 km) dhe përdoret vetëm për motin; nuk ruhet te ne.</li>
+<li><b>Kursi i valutave</b> – ExchangeRate-API (open.er-api.com).</li>
+<li><b>Çmimi i arit dhe metaleve</b> – gold-api.com.</li>
+<li><b>Faqja dhe përditësimet</b> shërbehen nga GitHub Pages (GitHub, Inc.), si çdo faqe interneti.</li>
+</ul>
+
+<h2>4. Njoftimet</h2>
+<p>Nëse i aktivizon njoftimet, telefoni të kërkon leje. Kujtesat (afatet e pagesave, borxhet, sigurimi, regjistrimi dhe servisi i veturës, kujtesa e mbrëmjes) llogariten dhe shfaqen vetëm në pajisjen tënde. Nuk përdorim server për njoftime dhe nuk dërgohet asnjë e dhënë. Njoftimet mund t'i çaktivizosh kur të duash në aplikacion ose te cilësimet e telefonit.</p>
+
+<h2>5. Kalimi në pajisje tjetër</h2>
+<p>Me «Dërgo te pajisja tjetër» krijohet një skedar i koduar (AES-256) me një kod që shfaqet vetëm në ekranin tënd. Skedarin e dërgon vetë ti (p.sh. me WhatsApp, e-mail ose Google Drive); ne nuk e marrim dhe nuk e shohim. Pa kodin, skedari nuk mund të hapet.</p>
+
+<h2>6. Vegzat e jashtme</h2>
+<p>Te faqja «Info» ka vegza drejt faqeve të institucioneve publike dhe kërkimit në Google. Kur i hap, kalon në faqe të tjera që kanë politikat e tyre të privatësisë. Aplikacioni nuk u dërgon atyre asnjë të dhënë tënde.</p>
+
+<h2>7. Mendimet që na dërgon</h2>
+<p>Nëse përdor formën «Na thuaj mendimin», na vjen vetëm ajo që shkruan vetë (teksti, yjet dhe lloji i mendimit), pa emër, pa kontakt, pa të dhëna të pajisjes dhe pa asnjë të dhënë nga buxheti yt. Mendimi dërgohet përmes shërbimit Web3Forms (web3forms.com) në emailin tonë dhe përdoret vetëm për ta përmirësuar aplikacionin. Mos shkruaj aty të dhëna financiare apo personale.</p>
+
+<h2>8. Kopja rezervë</h2>
+<p>Meqë të dhënat janë vetëm në pajisjen tënde, ne nuk mund t'i rikthejmë nëse e humb ose e ndërron telefonin, apo nëse e fshin aplikacionin. Prandaj aplikacioni të udhëzon ta ruash kopjen rezervë rregullisht, vetë: në telefon, tablet, kompjuter ose në cloud-in tënd personal (p.sh. iCloud, Google Drive, Dropbox). Kopja nuk vjen asnjëherë te ne.</p>
+
+<h2>8c. Klientët, partnerët dhe kyçja e aplikacionit</h2>
+<p>Lista e klientëve dhe furnitorëve (emri, NUI, adresa, telefoni), faturat dhe ofertat që krijon, grupet për ndarjen e shpenzimeve dhe fletëpagesat ruhen vetëm në pajisjen tënde (dhe në cloud-in tënd nëse e aktivizon sinkronizimin). PDF-në e faturës ia dërgon vetë klientit. PIN-i i kyçjes së aplikacionit nuk ruhet – ruhet vetëm një gjurmë e koduar (PBKDF2) në pajisje; Face ID / gjurma e gishtit verifikohet nga vetë telefoni dhe nuk na arrin kurrë.</p>
+<h2>8b. Sinkronizimi mes pajisjeve (opsional)</h2>
+<p>Nëse kyçesh vetë me Google ose Dropbox, të dhënat ruhen si një skedar në cloud-in tënd privat, në një vend ku aplikacioni ka qasje vetëm te skedarët që krijon vetë (Google: «drive.file»; Dropbox: dosja e aplikacionit). Lidhja bëhet drejtpërdrejt nga pajisja jote te kompania e cloud-it, pa kaluar nga ne – ne nuk kemi qasje në të dhënat e tua. Skedari mbrohet nga llogaria jote dhe rregullat e privatësisë së asaj kompanie.</p>
+<p>Opsionalisht mund të vendosësh një kod mbrojtjeje: atëherë të dhënat kodohen në pajisjen tënde (AES-256-GCM, me çelës nga kodi yt me PBKDF2) para se të dalin, dhe as kompania e cloud-it nuk mund t'i lexojë. Kodi ruhet vetëm në pajisjet e tua. Sinkronizimin mund ta ndalësh në çdo kohë; skedari në cloud mbetet në kontrollin tënd dhe mund ta fshish vetë.</p>
+<h2>8a. Google Drive dhe iCloud (opsionale)</h2>
+<p>Nëse e lidh aplikacionin me <b>Google Drive</b>, kopja rezervë dërgohet drejtpërdrejt nga pajisja jote në Google Drive-in tënd, si skedari «Buxheti-Im-kopja.json». Aplikacioni kërkon vetëm lejen «drive.file», që i lejon qasje vetëm te skedarët që i krijon vetë – jo te dokumentet e tjera në Drive-in tënd. Kopja nuk kalon përmes asnjë serveri tonë dhe ne nuk kemi qasje në të. Lidhjen mund ta shkëpusësh kur të duash në aplikacion ose te <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p>Te <b>iCloud</b>, kopjen e ruan vetë ti përmes «Save to Files» në iCloud Drive-in tënd; aplikacioni nuk lidhet me llogarinë tënde Apple.</p>
+
+<h2>8d. Të dhënat e biznesit: punëtorët, klientët, fotot dhe arkatarët</h2>
+<p>Në pjesën e biznesit mund të ruash të dhëna të punëtorëve (emri, paga, kontrata, pushimet, numri personal ose IBAN nëse i shkruan), të klientëve dhe furnitorëve (emri, NUI, adresa, emaili), fotot e kuponave dhe të faturave hyrëse, si dhe arkatarët me PIN dhe ndërrimet e tyre. Edhe këto ruhen vetëm në pajisje dhe në cloud-in tënd, nëse e aktivizon. Fotot ruhen vetëm në pajisjen ku i bën dhe nuk sinkronizohen. PIN-et ruhen të koduara (hash), jo si tekst. Ne nuk kemi qasje në asnjë prej tyre. Biznesi që i ruan është kontrollues i këtyre të dhënave dhe duhet t'i informojë punëtorët dhe klientët sipas ligjit për mbrojtjen e të dhënave personale.</p>
+<p>Shih edhe <a href="kushtet.html">Kushtet e përdorimit</a>.</p>
+
+<h2>8e. Familja: anëtarët dhe PIN-et</h2>
+<p>Nëse aktivizon «Familja», ruhen emrat e anëtarëve, roli i tyre (kryefamiljar, bashkëshort/e, fëmijë, tjetër) dhe PIN-i i secilit vetëm si «hash» (jo vetë PIN-i). Çdo regjistrim shënohet me anëtarin që e shtoi. Këto të dhëna sinkronizohen vetëm me llogarinë cloud që lidh familja. Fëmijët shohin në aplikacion vetëm regjistrimet e tyre dhe synimet; të gjitha të dhënat e familjes ruhen megjithatë në çdo pajisje të lidhur.</p>
+<h2>8f. Veturat, shoferët dhe pompat</h2>
+<p>Për veturat ruhen mbushjet (data, litrat, shuma, km, pompa), servisi, regjistrimi, sigurimi dhe personi që e përdor veturën. Në biznes, «Shoferi» sheh vetëm veturat që i janë caktuar. Asgjë nga këto nuk dërgohet te ne.</p>
+<h2>8g. Licenca e biznesit</h2>
+<p>Kodi i licencës përmban emrin e biznesit dhe NUI-n dhe kontrollohet vetëm në pajisje, pa internet dhe pa server. Ne ruajmë vetëm listën e licencave që kemi dhënë (emri i biznesit, NUI, data), për t'i shërbyer klientit.</p>
+<h2>8h. Auditimi</h2>
+<p>Aplikacioni ruan një regjistër të veprimeve (shtim, ndryshim, fshirje), me datën, orën, emrin e përdoruesit ose të anëtarit dhe emrin e pajisjes. Regjistri ruhet bashkë me të dhënat e profilit (biznes ose familje), në pajisje dhe në cloud-in e lidhur, dhe e sheh vetëm pronari/kryefamiljari dhe të rriturit. Mbahen deri në 4000 veprimet e fundit.</p>
+<h2>8i. Sinkronizimi i ndarë sipas profilit</h2>
+<p>Pjesa e biznesit dhe pjesa personale/familjare sinkronizohen veç e veç, secila me llogarinë cloud që lidh në atë profil (p.sh. email-i i kompanisë për biznesin, email-i privat për familjen). Kopjet rezervë ndahen njësoj.</p>
+
+<h2>9. Fshirja e të dhënave</h2>
+<p>Mund t'i fshish të dhënat kur të duash: te aplikacioni «Rifillo buxhetin», ose duke fshirë aplikacionin (në Android: Cilësimet → Aplikacionet → Buxheti Im → Hapësira → Pastro të dhënat) apo të dhënat e faqes nga shfletuesi. Meqë ne nuk i kemi të dhënat, nuk kemi çka të fshijmë nga ana jonë.</p>
+
+<h2>10. Fëmijët</h2>
+<p>Aplikacioni nuk mbledh të dhëna personale nga askush, përfshirë fëmijët.</p>
+
+<h2>11. Ndryshimet e kësaj politike</h2>
+<p>Nëse e ndryshojmë këtë politikë, data nalt përditësohet dhe versioni i ri publikohet në këtë faqe.</p>
+
+<h2>12. Kontakti</h2>
+<p>Për pyetje rreth privatësisë: <a href="mailto:buxhetiim.app@gmail.com">buxhetiim.app@gmail.com</a>, ose përmes formës «Na thuaj mendimin» në aplikacion.</p>
+
+<p style="margin-top:30px"><a href="./">← Kthehu te aplikacioni</a></p>
+<p><small>Llogaritjet në aplikacion janë informative dhe nuk përbëjnë këshillë financiare, ligjore apo tatimore.</small></p>
+</main></body></html>

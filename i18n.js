@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Veçori të personalizuara për këtë firmë", "Custom features for this company", "Fonctions personnalisées pour cette entreprise", "Individuelle Funktionen für diese Firma"],
+["Po përdor versionin e provës (beta). Të dhënat janë të njëjta.", "You are using the test version (beta). Your data is the same.", "Vous utilisez la version de test (bêta). Vos données sont les mêmes.", "Du nutzt die Testversion (Beta). Deine Daten sind dieselben."],
+["Kthehu te versioni i rregullt", "Back to the regular version", "Revenir à la version normale", "Zurück zur regulären Version"],
+["Provo versionin e ri (beta)", "Try the new version (beta)", "Essayer la nouvelle version (bêta)", "Neue Version testen (Beta)"],
+["Versioni i provës ka ndryshimet më të reja para se t'i marrin të gjithë. Të dhënat e tua mbeten të njëjta. Mund të kthehesh kur të duash. Vazhdo?", "The test version has the newest changes before everyone gets them. Your data stays the same. You can go back anytime. Continue?", "La version de test reçoit les nouveautés avant tout le monde. Vos données restent les mêmes. Vous pouvez revenir à tout moment. Continuer ?", "Die Testversion bekommt Neuerungen vor allen anderen. Deine Daten bleiben gleich. Du kannst jederzeit zurück. Weiter?"],
+["versioni i provës", "test version", "version de test", "Testversion"],
 ["Po", "Yes", "Oui", "Ja"],
 ["12 muajve të fundit", "last 12 months", "12 derniers mois", "letzten 12 Monate"],
 ["3 muajve të fundit", "last 3 months", "3 derniers mois", "letzten 3 Monate"],
