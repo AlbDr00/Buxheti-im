@@ -1,5 +1,14 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kujdes", "Heads up", "Attention", "Achtung"],
+["ditësh", "days", "jours", "Tagen"],
+["Sigurimi i veturës", "Car insurance", "Assurance auto", "Kfz-Versicherung"],
+["Regjistrimi i veturës", "Car registration", "Immatriculation", "Kfz-Zulassung"],
+["Klientë me vonesë", "Late customers", "Clients en retard", "Kunden im Verzug"],
+["Shiko të gjitha", "See all", "Tout voir", "Alle ansehen"],
+["Sot s'ke shënuar asgjë. Prek «Shpenzim» kur paguan diçka.", "Nothing recorded today. Tap «Expense» when you pay for something.", "Rien noté aujourd'hui. Touchez « Dépense » quand vous payez quelque chose.", "Heute noch nichts erfasst. Tippe auf „Ausgabe“, wenn du etwas bezahlst."],
+["Ndihmë", "Help", "Aide", "Hilfe"],
+["🧰 Më shumë", "🧰 More", "🧰 Plus", "🧰 Mehr"],
 ["🧰 Më shumë mjete", "🧰 More tools", "🧰 Plus d'outils", "🧰 Weitere Werkzeuge"],
 ["🧰 Më shumë plane", "🧰 More plans", "🧰 Plus de plans", "🧰 Weitere Pläne"],
 ["🧰 Pagesat e tjera", "🧰 Other payments", "🧰 Autres paiements", "🧰 Weitere Zahlungen"],
