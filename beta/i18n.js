@@ -1,5 +1,11 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Fatura për t'i paguar", "Bills to pay", "Factures à payer", "Zu zahlende Rechnungen"],
+["Pagat e punëtorëve", "Staff salaries", "Salaires du personnel", "Löhne der Mitarbeiter"],
+["ende pa paguar këtë muaj", "not paid yet this month", "pas encore payés ce mois-ci", "diesen Monat noch nicht bezahlt"],
+["Deklarimi i TVSH-së", "VAT return", "Déclaration de TVA", "USt-Voranmeldung"],
+["Sot s'ke shënuar asgjë. Prek «Shitje» kur shet diçka.", "Nothing recorded today. Tap «Sale» when you sell something.", "Rien noté aujourd'hui. Touchez « Vente » quand vous vendez quelque chose.", "Heute noch nichts erfasst. Tippe auf „Verkauf“, wenn du etwas verkaufst."],
+["Librat, raportet dhe mjetet", "Books, reports and tools", "Registres, rapports et outils", "Bücher, Berichte und Werkzeuge"],
 ["Kujdes", "Heads up", "Attention", "Achtung"],
 ["ditësh", "days", "jours", "Tagen"],
 ["Sigurimi i veturës", "Car insurance", "Assurance auto", "Kfz-Versicherung"],
