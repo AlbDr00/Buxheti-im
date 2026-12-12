@@ -1,5 +1,14 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ruaj kopjen e të dhënave", "Back up your data", "Sauvegardez vos données", "Daten sichern"],
+["që të mos humbësh asgjë", "so you never lose anything", "pour ne rien perdre", "damit nichts verloren geht"],
+["Paga dhe kreditë", "Salary and loans", "Salaire et crédits", "Gehalt und Kredite"],
+["Mbushje veture", "Car fill-up", "Plein d'essence", "Tankfüllung"],
+["Ballina", "Home", "Accueil", "Start"],
+["ende pa kopje rezervë", "no backup yet", "pas encore de sauvegarde", "noch keine Sicherung"],
+["🧰 Të gjitha pagesat dhe planet", "🧰 All payments and plans", "🧰 Tous les paiements et projets", "🧰 Alle Zahlungen und Pläne"],
+["📊 Analiza dhe mjetet", "📊 Analysis and tools", "📊 Analyses et outils", "📊 Analysen und Werkzeuge"],
+["Ruaj të dhënat në cloud", "Save your data to the cloud", "Sauvegardez vos données dans le cloud", "Daten in der Cloud sichern"],
 ["Çmimi për litër (€)", "Price per litre (€)", "Prix par litre (€)", "Preis pro Liter (€)"],
 ["Ku (stacioni)", "Where (station)", "Où (station)", "Wo (Tankstelle)"],
 ["litra", "litres", "litres", "Liter"],
@@ -3218,6 +3227,8 @@ window.I18NP=[
 [/^Kursen rreth (.+?) në muaj · (.+?) në vit kundrejt një veture me naftë\.$/,["You save about $1 a month · $2 a year compared with a diesel car.", "Vous économisez environ $1 par mois · $2 par an par rapport à un diesel.", "Du sparst etwa $1 im Monat · $2 im Jahr gegenüber einem Diesel."]],
 [/^Kursi i tregut (?:Sot|Today): (.+)$/,["Market rate today: $1", "Taux du marché aujourd'hui : $1", "Marktkurs heute: $1"]],
 [/^Shpenzim mesatar: (.+?) në ditë$/,["Average spending: $1 a day", "Dépense moyenne : $1 par jour", "Durchschnitt: $1 pro Tag"]],
+[/^Shpenzim mesatar: (.+?) në javë$/,["Average spending: $1 a week", "Dépense moyenne : $1 par semaine", "Durchschnitt: $1 pro Woche"]],
+[/^Shpenzim mesatar: (.+?) në muaj$/,["Average spending: $1 a month", "Dépense moyenne : $1 par mois", "Durchschnitt: $1 pro Monat"]],
 [/^Te «(.+?)» këtë muaj ke shënuar (.+?)\. Mesatarja reale del pasi të kesh të dhëna për muajt e kaluar\.$/,["Under «$1» you've recorded $2 this month. The real average appears once you have data for past months.", "Dans «$1» vous avez saisi $2 ce mois-ci. La vraie moyenne apparaîtra avec les mois passés.", "Unter «$1» hast du diesen Monat $2 erfasst. Der echte Durchschnitt erscheint mit Daten früherer Monate."]],
 [/^Sa ditë në muaj arrin të mos shpenzosh asgjë\? Synimi: (\d+) ditë\.$/,["How many days a month can you spend nothing? Goal: $1 days.", "Combien de jours par mois sans dépense ? Objectif : $1 jours.", "An wie vielen Tagen im Monat gibst du nichts aus? Ziel: $1 Tage."]],
 [/^Çdo javë kurse aq euro sa është numri i javës\. Pas një viti: (.+)\.$/,["Each week save as many euros as the week number. After a year: $1.", "Chaque semaine, épargnez autant d'euros que le numéro de la semaine. Après un an : $1.", "Spare jede Woche so viele Euro wie die Wochennummer. Nach einem Jahr: $1."]],
