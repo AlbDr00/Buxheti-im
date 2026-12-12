@@ -4752,15 +4752,16 @@ function hlpInit(){document.querySelectorAll("main section.card>h2+p.sub:not([id
 (function(){const st=document.createElement("style");st.textContent=`.hlpOff{display:none!important}.hlpB{margin-left:8px;min-height:0;padding:0 7px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:14px;line-height:22px;vertical-align:middle;cursor:pointer;opacity:.7}`;document.head.appendChild(st);setTimeout(()=>{try{hlpInit()}catch(e){}},400);const _sh2=showTab;showTab=function(x){const r=_sh2.apply(this,arguments);setTimeout(()=>{try{hlpInit()}catch(e){}},50);return r}})();
 /* Vetura: te personalja «Mbushjet e mia» = listë e thjeshtë (shuma + data); te biznesi formulari i plotë */
 (function(){const c=$("k_mbushjet_e_mia");if(!c)return;const st=document.createElement("style");st.textContent=".fpOn>h2 .hlpB,.fpOn>.sub,.fpOn>.lf,.fpOn>#fAdd,.fpOn>#fAvg,.fpOn>#fList{display:none!important}#fpBox{display:none}.fpOn>#fpBox{display:block}#fpBox .uin{margin-top:4px}.fpSum{font-weight:800;font-size:16px;margin:14px 0 6px}";document.head.appendChild(st);
-  const B=document.createElement("div");B.id="fpBox";B.innerHTML=`<div class="uin"><div><label for="fpE">${esc(TR("Sa pagove (€)"))}</label><input class="fld" id="fpE" inputmode="decimal" placeholder="p.sh. 50"></div><div><label for="fpD">${esc(TR("Data"))}</label><input class="fld" id="fpD" type="date"></div></div><button class="btn p" id="fpAdd" style="width:100%;margin-top:12px">${esc(TR("Ruaj mbushjen"))}</button><p class="fpSum" id="fpSum"></p><div id="fpList"></div>`;c.appendChild(B);
+  const B=document.createElement("div");B.id="fpBox";B.innerHTML=`<p class="fpSum" id="fpSum"></p><div id="fpList"></div>`;c.appendChild(B);
+  const SH=document.createElement("div");SH.className="sheet";SH.id="sh-fp";SH.setAttribute("role","dialog");SH.setAttribute("aria-modal","true");SH.innerHTML=`<div class="pane"><h2>⛽ ${esc(TR("Shto mbushje"))}</h2><div class="uin"><div><label for="fpE">${esc(TR("Sa pagove (€)"))}</label><input class="fld" id="fpE" inputmode="decimal" placeholder="p.sh. 50"></div><div><label for="fpD">${esc(TR("Data"))}</label><input class="fld" id="fpD" type="date"></div></div><button class="btn p" id="fpAdd" style="width:100%;margin-top:14px">${esc(TR("Ruaj mbushjen"))}</button><button class="btn g" id="fpNo" style="width:100%;margin-top:8px">${esc(TR("Anulo"))}</button></div>`;document.body.appendChild(SH);$("fpNo").onclick=()=>SH.classList.remove("on");SH.addEventListener("click",e=>{if(e.target===SH)SH.classList.remove("on")});
   const isF=t=>t.type==="out"&&(t.fu||/^Karburant\b/.test(t.note||""));
   const draw=()=>{if(isBiz())return;const mon=ds(today).slice(0,7),L=(S.tx||[]).filter(t=>isF(t)&&t.d.startsWith(mon)).sort((x,y)=>y.d.localeCompare(x.d)),sum=L.reduce((q,t)=>q+t.amt,0);
     $("fpSum").textContent=L.length?TR("Këtë muaj")+": "+L.length+" "+TR(L.length===1?"mbushje":"mbushje")+" · "+e2(sum):TR("Këtë muaj ende pa mbushje.");
     $("fpList").innerHTML=L.map(t=>`<div class="tx"><span class="dot" style="background:var(--gold)"></span><div><div class="t">⛽ ${esc(TR("Mbushje"))}</div><div class="d">${esc(fmtD(new Date(t.d+"T00:00")))}</div></div><span class="v">${esc(e2(t.amt))}</span><button class="x" data-fpdel="${esc(t.id)}" aria-label="${esc(TR("Fshi"))}">✕</button></div>`).join("")};
-  const upd=()=>{const p=!isBiz();c.classList.toggle("fpOn",p);if(p){if(!$("fpD").value)$("fpD").value=ds(today);draw()}};
-  $("fpAdd").onclick=()=>{const e=num($("fpE").value);if(!(e>0)){toast(TR("Shkruaj sa pagove"));return}const d=$("fpD").value||ds(today);S.tx.push({id:Date.now().toString(36)+"p",d,type:"out",cat:"transport",amt:Math.round(e*100)/100,note:"Karburant",fu:1});persist();render();$("fpE").value="";$("fpD").value=ds(today);draw();toast(TR("Mbushja u ruajt"))};
+  const upd=()=>{const p=!isBiz();c.classList.toggle("fpOn",p);if(p)draw()};
+  $("fpAdd").onclick=()=>{const e=num($("fpE").value);if(!(e>0)){toast(TR("Shkruaj sa pagove"));return}const d=$("fpD").value||ds(today);S.tx.push({id:Date.now().toString(36)+"p",d,type:"out",cat:"transport",amt:Math.round(e*100)/100,note:"Karburant",fu:1});persist();render();$("fpE").value="";$("fpD").value=ds(today);SH.classList.remove("on");draw();toast(TR("Mbushja u ruajt"))};
   $("fpList").addEventListener("click",e=>{const b=e.target.closest("[data-fpdel]");if(!b)return;if(!confirm(TR("Ta fshij këtë mbushje?")))return;S.tx=S.tx.filter(t=>t.id!==b.dataset.fpdel);persist();render();draw()});
-  const fb=$("vsFill");if(fb)fb.addEventListener("click",()=>{if(!isBiz())setTimeout(()=>{try{$("fpE").focus()}catch(_){}},450)});
+  const fb=$("vsFill");if(fb)fb.addEventListener("click",e=>{if(isBiz()||car().f==="e")return;e.stopImmediatePropagation();$("fpD").value=ds(today);$("fpE").value="";SH.classList.add("on");setTimeout(()=>{try{$("fpE").focus()}catch(_){}},250)},true);
   const _vs=vgShow;vgShow=function(){const r=_vs.apply(this,arguments);upd();return r};
   const _rn=render;render=function(){const r=_rn.apply(this,arguments);try{upd()}catch(e){}return r};
   const _st=showTab;showTab=function(x){const r=_st.apply(this,arguments);try{upd()}catch(e){}return r};upd()})();
@@ -6291,7 +6292,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612122330";
+<script>const APP_VER="202612122331";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
