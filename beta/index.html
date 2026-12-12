@@ -4600,6 +4600,46 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
 function dcAuto(i){const it=docItems[i];if(!it)return;const k=stkFind(it.w);if(!k)return;const q=num(String(it.q))||0,a=autoDisc(k,q),cur=num(String(it.d||""))||0;if(!(cur===0||it.da))return;const nd=a.d;it.d=nd>0?String(nd).replace(".",","):"";it.da=nd>0?1:0;const f=document.querySelector(`#dcIt [data-di="${i}"][data-dk="d"]`);if(f){f.value=it.d;f.title=nd>0?a.why:""}try{docTot()}catch(_){}}
 $("dcIt").addEventListener("input",e=>{const f=e.target.closest("[data-di]");if(!f)return;const i=+f.dataset.di;if(f.dataset.dk==="d"){if(docItems[i])docItems[i].da=0;return}if(f.dataset.dk==="q"){if(docItems[i])docItems[i].q=f.value;dcAuto(i)}});
 $("dcIt").addEventListener("change",e=>{const f=e.target.closest('[data-dk="w"]');if(!f)return;const i=+f.dataset.di;setTimeout(()=>dcAuto(i),0)});
+/* ===== Kompensimi mes bizneseve (pa lëvizje parash) ===== */
+function cmpK(n){return String(n||"").trim().toLowerCase()}
+function cmpR2(v){return Math.round(v*100)/100}
+function cmpPairs(){const R=S.reg||{},m={};(R.inv||[]).filter(x=>!x.p&&ivOwe(x)>0).forEach(x=>{const k=cmpK(x.c);if(!k)return;(m[k]=m[k]||{n:x.c,r:0,p:0}).r+=ivOwe(x)});
+  (R.inb||[]).filter(x=>!x.p&&ivOwe(x)>0).forEach(x=>{const k=cmpK(x.s);if(!k)return;(m[k]=m[k]||{n:x.s,r:0,p:0}).p+=ivOwe(x)});
+  return Object.values(m).filter(x=>x.r>0.004&&x.p>0.004).map(x=>Object.assign(x,{r:cmpR2(x.r),p:cmpR2(x.p),a:cmpR2(Math.min(x.r,x.p))}))}
+function cmpInject(){if(typeof ivSub==="undefined"||ivSub!=="dbt")return;const sb=$("ivSB");if(!sb)return;const host=sb.parentElement;const old=$("cmpBox");if(old)old.remove();
+  const P=cmpPairs(),H=((S.reg||{}).cmp||[]).slice().reverse().slice(0,10);const d=document.createElement("div");d.id="cmpBox";
+  d.innerHTML=`<h3 style="margin:14px 0 4px">🔁 ${TR("Kompensimi")}</h3><p class="note" style="margin:0 0 6px">${TR("Kur një partner të ka borxh dhe ti i ke borxh atij, borxhet mbyllen me njëri-tjetrin pa lëvizje parash, me procesverbal kompensimi.")}</p>`+
+   (P.length?`<div class="phL">${P.map(x=>`<div class="phR"><div class="phN"><b>${esc(x.n)}</b><small class="note">${TR("Më ka borxh")} ${e2(x.r)} · ${TR("I kam borxh")} ${e2(x.p)}</small></div><div class="phV"><button class="btn p" data-cmp="${esc(x.n)}" style="min-height:32px;padding:0 10px">🔁 ${TR("Kompenso")} ${e2(x.a)}</button></div></div>`).join("")}</div>`:`<p class="note">${TR("Asnjë partner me borxh në të dy anët.")}</p>`)+
+   (H.length?`<p style="font-weight:800;margin:10px 0 4px">${TR("Kompensimet e bëra")}</p><div class="phL">${H.map(c=>`<div class="phR"><div class="phN"><b>${esc(c.no)} · ${esc(c.n)}</b><small class="note">${dd3(c.d)} · ${e2(c.a)}</small></div><div class="phV"><button class="btn" data-cmpp="${c.id}" style="min-height:30px;padding:0 10px">📄 PDF</button><button class="btn" data-cmpu="${c.id}" style="min-height:30px;padding:0 8px" aria-label="${TR("Anulo kompensimin")}">↺</button></div></div>`).join("")}</div>`:"");
+  host.parentElement.insertBefore(d,host)}
+async function cmpDo(name){const P=cmpPairs().find(x=>cmpK(x.n)===cmpK(name));if(!P)return;
+  if(!(await uiConfirm(`${TR("Kompensim me")} ${P.n}: ${e2(P.a)}.\n${TR("Faturat më të vjetra mbyllen të parat, në të dy anët. Nuk krijohet asnjë lëvizje parash. Vazhdo?")}`)))return;
+  const R=S.reg,take=(L,who)=>{let left=P.a;const used=[];L.filter(x=>!x.p&&ivOwe(x)>0&&cmpK(x[who])===cmpK(P.n)).sort((a,b)=>(a.due||a.d).localeCompare(b.due||b.d)).forEach(x=>{if(left<=0.004)return;const t=cmpR2(Math.min(left,ivOwe(x)));x.pd=cmpR2((x.pd||0)+t);x.cpa=cmpR2((x.cpa||0)+t);if(ivOwe(x)<0.005){x.p=1;x.pdd=ds(today)}left=cmpR2(left-t);used.push({id:x.id,no:x.no||"",d:x.d,a:+x.a||0,t})});return used};
+  const y=today.getFullYear();R.cmpn={y,n:((R.cmpn&&R.cmpn.y===y)?R.cmpn.n:0)+1};
+  const rec={id:"cp"+Date.now().toString(36),no:`KOMP-${y}-${String(R.cmpn.n).padStart(3,"0")}`,d:ds(today),n:P.n,a:P.a,ri:take(R.inv||[],"c"),pi:take(R.inb||[],"s")};
+  (R.cmp=R.cmp||[]).push(rec);persist();try{render()}catch(_){}rgRender();cmpPdf(rec);toast("✔ "+TR("Kompensimi u bë")+" – "+rec.no)}
+async function cmpUndo(id){const R=S.reg,c=(R.cmp||[]).find(x=>x.id===id);if(!c)return;
+  if(!(await uiConfirm(`${TR("Ta anuloj kompensimin")} ${c.no}? ${TR("Faturat kthehen siç ishin para tij.")}`)))return;
+  const back=(L,U)=>U.forEach(u=>{const x=L.find(v=>v.id===u.id);if(!x)return;x.pd=cmpR2(Math.max(0,(x.pd||0)-u.t));x.cpa=cmpR2(Math.max(0,(x.cpa||0)-u.t));if(!x.cpa)delete x.cpa;if(ivOwe(x)>0.004){x.p=0;delete x.pdd}});
+  back(R.inv||[],c.ri);back(R.inb||[],c.pi);R.cmp=R.cmp.filter(x=>x.id!==id);persist();try{render()}catch(_){}rgRender();toast(TR("Kompensimi u anulua"))}
+function cmpPdf(c){const PB=S.bp||{},R=S.reg||{},pr=(R.par||[]).find(p=>cmpK(p.n)===cmpK(c.n))||{},pages=[];let ops=[],y=50;const plum=[0.165,0.106,0.18],mute=[0.48,0.42,0.5],gold=[0.95,0.69,0.2];
+  const clean=v=>String(v==null?"":v).replace(/→/g,"->").replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu,"");
+  const txt=(v,x,yy,o={})=>{v=clean(v);const s2=o.s||10;ops.push({t:"text",v,x:o.a==="r"?x-tw(v,s2):o.a==="c"?x-tw(v,s2)/2:x,y:yy,s:s2,b:o.b,c:o.c})};
+  const wrap=(v,x,w,s2,o={})=>{const W=clean(v).split(/\s+/);let line="";W.forEach(t=>{const tst=line?line+" "+t:t;if(tw(tst,s2)>w&&line){txt(line,x,y,Object.assign({s:s2},o));y+=s2+4;line=t}else line=tst});if(line){txt(line,x,y,Object.assign({s:s2},o));y+=s2+4}};
+  const np=h=>{if(y+h>790){pages.push(ops);ops=[];y=50}};
+  ops.push({t:"rect",x:0,y:0,w:595.28,h:8,c:gold});txt("PROCESVERBAL I KOMPENSIMIT",297.6,y+12,{s:17,b:1,c:plum,a:"c"});y+=30;txt("Nr. "+c.no+"   ·   Data: "+dd3(c.d),297.6,y,{s:10,a:"c",c:mute});y+=28;
+  const party=(lab,n,nui,ad,x)=>{let yy=y;txt(lab,x,yy,{s:8.5,c:mute,b:1});yy+=14;txt(n||"–",x,yy,{s:11,b:1});yy+=14;if(nui){txt("NUI: "+nui,x,yy,{s:9});yy+=12}if(ad){txt(String(ad).slice(0,48),x,yy,{s:9,c:mute});yy+=12}return yy};
+  const y1=party("PALA 1",PB.n||"",PB.nui||"",PB.ad||PB.a||"",40),y2=party("PALA 2",c.n,pr.nui||"",pr.ad||"",310);y=Math.max(y1,y2)+14;
+  wrap("Palët konstatojnë se kanë detyrime të ndërsjella të papaguara dhe pajtohen që t'i kompensojnë ato deri në shumën prej "+fmtE(c.a)+", sipas faturave të mëposhtme. Me këtë procesverbal detyrimet e listuara konsiderohen të shlyera deri në shumën e kompensuar, pa pagesë në para.",40,515,10);y+=8;
+  const tbl=(title,U)=>{np(60);txt(title,40,y,{s:11,b:1,c:plum});y+=8;ops.push({t:"rect",x:40,y,w:515,h:20,c:plum});[["Nr. i faturës",46],["Data",170],["Vlera e faturës",400,"r"],["Kompensuar",549,"r"]].forEach(h=>txt(h[0],h[1],y+14,{s:8.5,b:1,c:[1,1,1],a:h[2]}));y+=20;let T=0;
+    U.forEach((u,i)=>{np(18);if(i%2)ops.push({t:"rect",x:40,y,w:515,h:17,c:[0.985,0.97,0.975]});txt(u.no||"–",46,y+12,{s:9});txt(dd3(u.d),170,y+12,{s:9});txt(fmtE(u.a),400,y+12,{s:9,a:"r"});txt(fmtE(u.t),549,y+12,{s:9,a:"r",b:1});T+=u.t;y+=17});
+    ops.push({t:"rect",x:40,y,w:515,h:19,c:[0.95,0.92,0.94]});txt("Gjithsej",46,y+13,{s:9,b:1});txt(fmtE(T),549,y+13,{s:9,b:1,a:"r"});y+=32};
+  tbl("A. Faturat e Palës 1 ndaj Palës 2 (Pala 2 detyrohet)",c.ri);tbl("B. Faturat e Palës 2 ndaj Palës 1 (Pala 1 detyrohet)",c.pi);
+  np(40);txt("Shuma e kompensuar: "+fmtE(c.a),40,y,{s:12,b:1,c:plum});y+=18;wrap("Pjesa e mbetur e detyrimeve, nëse ka, mbetet për t'u paguar sipas kushteve të faturave. Procesverbali është hartuar në dy kopje të njëjta, nga një për secilën palë.",40,515,9,{c:mute});
+  np(90);y+=34;[[40,"Për Palën 1",PB.n],[330,"Për Palën 2",c.n]].forEach(([x,l,n])=>{txt(l,x,y,{s:9,b:1});txt(String(n||"").slice(0,40),x,y+13,{s:9,c:mute});ops.push({t:"rect",x,y:y+48,w:200,h:0.8,c:[0.4,0.4,0.4]});txt("Emri, nënshkrimi dhe vula",x,y+60,{s:8,c:mute})});y+=80;
+  txt("Krijuar me Buxheti Im",40,815,{s:8,c:mute});pages.push(ops);saveFile("Kompensimi-"+c.no+".pdf",makePdf(pages),"application/pdf")}
+(function(){const _rgC=rgRender;rgRender=function(){const r=_rgC.apply(this,arguments);try{cmpInject()}catch(e){}return r};
+  document.addEventListener("click",e=>{const a=e.target.closest("[data-cmp]");if(a){cmpDo(a.dataset.cmp);return}const p=e.target.closest("[data-cmpp]");if(p){const c=((S.reg||{}).cmp||[]).find(x=>x.id===p.dataset.cmpp);if(c)cmpPdf(c);return}const u=e.target.closest("[data-cmpu]");if(u)cmpUndo(u.dataset.cmpu)})})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -4884,7 +4924,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=142";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=143";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue){if(p.nodeName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.nodeValue.trim().replace(/\s+/g," "));n.nodeValue=v}};
@@ -6127,7 +6167,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612121953";
+<script>const APP_VER="202612121957";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
