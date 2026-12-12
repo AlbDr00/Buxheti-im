@@ -461,6 +461,7 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
 #demoBar{position:fixed;top:0;left:0;right:0;z-index:60;background:#b35c00;color:#fff;font-size:13px;padding:6px 10px calc(6px) 10px;text-align:center}#demoBar button{background:#fff;color:#b35c00;border-radius:999px;padding:3px 10px;font-weight:800;margin-left:6px;min-height:0}body:has(#demoBar){padding-top:34px}
 .uiDlg{position:fixed;inset:0;z-index:2147483000;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px}.uiDlgB{background:var(--card,#fff);color:var(--ink,#222);border:1px solid var(--line,#ddd);border-radius:18px;max-width:440px;width:100%;padding:18px;box-shadow:0 12px 40px #0007}.uiDlgM{white-space:pre-wrap;line-height:1.45;max-height:60vh;overflow:auto;font-size:15px}.uiDlgI{margin-top:12px;width:100%}.uiDlgA{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.uiDlgA .btn{min-width:100px;min-height:44px}
 #rows .arow{scroll-margin-bottom:190px;scroll-margin-top:20px}#rows .arow input{scroll-margin-bottom:190px}
+.uiAmt{align-items:flex-start;padding-top:12vh}
 </style>
 <script>try{document.documentElement.dataset.nav=((JSON.parse(localStorage.getItem("kumbara")||"{}").ui||{}).nav)||"gl"}catch(e){}</script>
 <script>/* Sinkronizimi veç për profil: biznesi me llogarinë e kompanisë, personalja me llogarinë private */
@@ -2028,7 +2029,7 @@ function chips(){const L=ty==="in"?INC.filter(c=>(S.prof||"fam")==="biz"||!/^biz
   $("tExp").classList.toggle("on",ty==="out");$("tInc").classList.toggle("on",ty==="in")}
 function rowsHtml(){$("rows").innerHTML=draft.map((r,i)=>{const c=catOf(r.type,r.cat);return `<div class="arow${r.note?" f":""}" data-i="${i}"><span class="dot" style="background:${c[2]}"></span><button class="nm" data-nt="${i}">${esc(c[1])}<small>${r.type==="in"?"të ardhura":"shpenzim"} · prek për shënim</small></button><input class="fld a" inputmode="decimal" placeholder="0 €" data-a="${i}" value="${esc(r.amt)}" aria-label="Shuma për ${esc(c[1])}"><button class="rm" data-rm="${i}" aria-label="Hiq">×</button><input class="fld nn" placeholder="Shënim (p.sh. market)" maxlength="60" data-n="${i}" value="${esc(r.note)}" aria-label="Shënim"></div>`}).join("")||`<p class="hint">Prek një kategori lart për ta shtuar këtu.<br>Mund të shtosh sa të duash para se t'i ruash.</p>`;bsum();chips()}
 function bsum(){let i=0,o=0,n=0;draft.forEach(r=>{const v=num(r.amt);if(v>0){n++;r.type==="in"?i+=v:o+=v}});$("bIn").textContent=eur(i);$("bOut").textContent=eur(o);$("bN").textContent=n;$("save").textContent=n?`Ruaj të gjitha (${n})`:"Ruaj të gjitha"}
-$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;draft.push({type:ty,cat:b.dataset.c,amt:"",note:""});rowsHtml();const ins=document.querySelectorAll("#rows [data-a]"),el=ins[ins.length-1];if(el){el.focus({preventScroll:true});const r=el.closest(".arow")||el;setTimeout(()=>r.scrollIntoView({block:"center",behavior:"smooth"}),60);setTimeout(()=>r.scrollIntoView({block:"center"}),450)}});
+$("chips").addEventListener("click",async e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=catOf(ty,b.dataset.c);const r=await uiAmt(c[1],c[2],ty);if(!r)return;draft.push({type:ty,cat:b.dataset.c,amt:r.amt,note:r.note});rowsHtml();try{bsum()}catch(_){}toast(`✔ ${c[1]}: ${r.amt} €`)});
 $("rows").addEventListener("input",e=>{const t=e.target;if(t.dataset.a!==undefined){draft[+t.dataset.a].amt=t.value;bsum()}if(t.dataset.n!==undefined)draft[+t.dataset.n].note=t.value});
 $("rows").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){draft.splice(+rm.dataset.rm,1);rowsHtml();return}
   const nt=e.target.closest("[data-nt]");if(nt){const row=nt.closest(".arow");row.classList.toggle("f");if(row.classList.contains("f"))row.querySelector(".nn").focus()}});
@@ -4456,7 +4457,14 @@ function uiDlg(kind,msg,def){return new Promise(res=>{const o=document.createEle
   const yes=()=>done(kind==="c"?true:kind==="p"?inp.value:undefined),no=()=>done(kind==="c"?false:kind==="p"?null:undefined);
   o.querySelector(".uiDlgY").addEventListener("click",ev=>{ev.stopPropagation();yes()});const n=o.querySelector(".uiDlgN");if(n)n.addEventListener("click",ev=>{ev.stopPropagation();no()});o.addEventListener("click",ev=>{ev.stopPropagation();if(ev.target===o)no()});
   const kd=ev=>{if(ev.key==="Escape"){ev.preventDefault();ev.stopImmediatePropagation();no()}else if(ev.key==="Enter"&&(kind!=="p"||ev.target===inp)){ev.preventDefault();ev.stopImmediatePropagation();yes()}else if(ev.key==="Tab"){const f=[...o.querySelectorAll("input,button")],i=f.indexOf(document.activeElement);ev.preventDefault();f[(i+(ev.shiftKey?-1:1)+f.length)%f.length].focus()}};
-  document.addEventListener("keydown",kd,true);document.body.appendChild(o);setTimeout(()=>{if(inp){inp.focus();inp.select()}else o.querySelector(".uiDlgY").focus()},30)})}
+  document.addEventListener("keydown",kd,true);document.body.appendChild(o);if(inp){inp.focus();inp.select()}else o.querySelector(".uiDlgY").focus()})}
+function uiAmt(title,col,ty){return new Promise(res=>{const o=document.createElement("div");o.className="uiDlg uiAmt";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",title);
+  o.innerHTML=`<div class="uiDlgB"><div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px"><span class="dot" style="background:${col};width:12px;height:12px;border-radius:50%;display:inline-block"></span>${esc(title)}<small class="note" style="margin-left:auto">${TR(ty==="in"?"Të ardhura":"Shpenzim")}</small></div><input class="fld uiAmtA" inputmode="decimal" enterkeyhint="done" placeholder="0,00 €" aria-label="${TR("Shuma")}" style="font-size:28px;font-weight:800;text-align:right;margin-top:12px"><input class="fld uiAmtN" maxlength="60" placeholder="${TR("Shënim (opsional)")}" aria-label="${TR("Shënim")}" style="margin-top:8px"><div class="uiDlgA"><button type="button" class="btn g uiDlgN">${TR("Anulo")}</button><button type="button" class="btn p uiDlgY">✔ ${TR("Shto")}</button></div></div>`;
+  const a=o.querySelector(".uiAmtA"),n=o.querySelector(".uiAmtN");let fin=false;const done=v=>{if(fin)return;fin=true;document.removeEventListener("keydown",kd,true);o.remove();res(v)};
+  const yes=()=>{const v=num(a.value);if(!(v>0)){a.focus();a.style.borderColor="var(--red)";return}done({amt:a.value.trim(),note:n.value.trim()})};
+  o.querySelector(".uiDlgY").addEventListener("click",ev=>{ev.stopPropagation();yes()});o.querySelector(".uiDlgN").addEventListener("click",ev=>{ev.stopPropagation();done(null)});o.addEventListener("click",ev=>{ev.stopPropagation();if(ev.target===o)done(null)});
+  const kd=ev=>{if(ev.key==="Escape"){ev.preventDefault();ev.stopImmediatePropagation();done(null)}else if(ev.key==="Enter"){ev.preventDefault();ev.stopImmediatePropagation();yes()}};document.addEventListener("keydown",kd,true);
+  document.body.appendChild(o);a.focus()})}
 function uiConfirm(m){return uiDlg("c",m)}function uiPrompt(m,d){return uiDlg("p",m,d)}function uiAlert(m){return uiDlg("a",m)}
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
@@ -5985,7 +5993,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612121843";
+<script>const APP_VER="202612121845";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
