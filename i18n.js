@@ -1,5 +1,7 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Adresa", "Address", "Adresse", "Adresse"],
+["Nr. TVSH", "VAT no.", "N° TVA", "USt-Nr."],
 ["🧰 Më shumë mjete", "🧰 More tools", "🧰 Plus d'outils", "🧰 Weitere Werkzeuge"],
 ["🧰 Më shumë plane", "🧰 More plans", "🧰 Plus de plans", "🧰 Weitere Pläne"],
 ["🧰 Pagesat e tjera", "🧰 Other payments", "🧰 Autres paiements", "🧰 Weitere Zahlungen"],

@@ -1,5 +1,7 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Adresa", "Address", "Adresse", "Adresse"],
+["Nr. TVSH", "VAT no.", "N° TVA", "USt-Nr."],
 ["Ruaj kopjen e të dhënave", "Back up your data", "Sauvegardez vos données", "Daten sichern"],
 ["që të mos humbësh asgjë", "so you never lose anything", "pour ne rien perdre", "damit nichts verloren geht"],
 ["Paga dhe kreditë", "Salary and loans", "Salaire et crédits", "Gehalt und Kredite"],
