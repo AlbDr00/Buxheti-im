@@ -4846,7 +4846,7 @@ async function smAct(a){if(a.startsWith("rec:")){const k=a.slice(4),r=smRecurrin
 (function(){const st=document.createElement("style");st.textContent=`.otG{grid-template-columns:1fr 1fr!important}.otG>div{min-width:0}.otG .fld{width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;text-align:left;display:block}.otRes{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 16%,transparent);display:flex;justify-content:space-between;align-items:center;gap:10px}.otRes b{font-size:20px}`;document.head.appendChild(st)})();
 /* Orët shtesë: orari i punës + kur fillova/përfundova → orë, min, sek */
 let otBDirty=0;
-function otHms(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return(h?h+" "+TR("orë")+" ":"")+((h||m)?m+" "+TR("min")+" ":"")+s+" "+TR("sek")}
+function otHms(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return(h?h+" "+(typeof LANG==="undefined"||LANG==="sq"?"orë":LANG==="de"?"Std.":"h")+" ":"")+((h||m)?m+" "+TR("min")+" ":"")+s+" "+TR("sek")}
 function otT2s(v){if(!v)return null;const p=v.split(":").map(Number);return(p[0]||0)*3600+(p[1]||0)*60+(p[2]||0)}
 function otWin(){const c=S.payCfg||{};if(c.mode!=="s")return[$("otWs").value,$("otWe").value];const v=$("otS").value;if(v==="off")return null;const t=otShifts().find(x=>x.id===v)||otShifts()[0];return t?[t.a,t.b]:null}
 function otShifts(){const c=S.payCfg||{};return c.sh&&c.sh.length?c.sh:[{id:"p",n:"Paradite",a:"07:00",b:"15:00"},{id:"m",n:"Pasdite",a:"15:00",b:"23:00"},{id:"n",n:"Natë",a:"23:00",b:"07:00"},{id:"k",n:"Kujdestari 24 orë",a:"08:00",b:"08:00"}]}
@@ -6398,7 +6398,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612130020";
+<script>const APP_VER="202612130022";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
