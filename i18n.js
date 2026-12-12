@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Po", "Yes", "Oui", "Ja"],
 ["12 muajve të fundit", "last 12 months", "12 derniers mois", "letzten 12 Monate"],
 ["3 muajve të fundit", "last 3 months", "3 derniers mois", "letzten 3 Monate"],
 ["6 muajve të fundit", "last 6 months", "6 derniers mois", "letzten 6 Monate"],
