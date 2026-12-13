@@ -4928,8 +4928,8 @@ function smMore(t0){const out=[],biz=isBiz(),d=today.getDate(),mon=smMon(0);
     const im=new Image();im.onload=()=>{try{const W=innerWidth,H=innerHeight,sc=Math.max(W/im.width,H/im.height),dw=im.width*sc,dh=im.height*sc,cv=document.createElement("canvas");cv.width=60;cv.height=12;const g=cv.getContext("2d");
       /* pjesa e sipërme e ekranit (rreth 110 px), si te «center/cover» */g.drawImage(im,Math.max(0,(dw-W)/2/sc),Math.max(0,(dh-H)/2/sc),Math.min(im.width,W/sc),Math.min(im.height,110/sc),0,0,60,12);const D=g.getImageData(0,0,60,12).data;let r=0,gg=0,b=0,n=0;for(let k=0;k<D.length;k+=4){r+=D[k];gg+=D[k+1];b+=D[k+2];n++}wallKey=w;wallAvg=[r/n,gg/n,b/n];res(wallAvg)}catch(e){res(null)}};im.onerror=()=>res(null);im.src=w});
   const upd=async()=>{try{const el=document.querySelector(".stick");if(!el)return;let base=varColor("--bg").slice(0,3);const wa=await wallTop();if(wa){const wd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wd"))||.15;base=wa.map(v=>v*(1-wd))}
-    const sm=/saturate\(([\d.]+)/.exec(getComputedStyle(el).backdropFilter||getComputedStyle(el).webkitBackdropFilter||"");if(sm){const k=+sm[1],[R,G,B]=base;base=[(.213+.787*k)*R+(.715-.715*k)*G+(.072-.072*k)*B,(.213-.213*k)*R+(.715+.285*k)*G+(.072-.072*k)*B,(.213-.213*k)*R+(.715-.715*k)*G+(.072+.928*k)*B].map(v=>Math.max(0,Math.min(255,v)))}let c3=over(base,rgb(getComputedStyle(el).backgroundColor));const ts=el.querySelector(".tstrip");if(ts)c3=over(c3,rgb(getComputedStyle(ts).backgroundColor));
-    const c=`rgb(${c3.map(v=>Math.round(v)).join(",")})`;if(c===last)return;last=c;tb.style.background=c;st2.textContent=":root{--sbTint:"+c+"}";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",c))}catch(e){}};
+    const sm=/saturate\(([\d.]+)/.exec(getComputedStyle(el).backdropFilter||getComputedStyle(el).webkitBackdropFilter||"");if(sm){const k=+sm[1],[R,G,B]=base;base=[(.213+.787*k)*R+(.715-.715*k)*G+(.072-.072*k)*B,(.213-.213*k)*R+(.715+.285*k)*G+(.072-.072*k)*B,(.213-.213*k)*R+(.715-.715*k)*G+(.072+.928*k)*B].map(v=>Math.max(0,Math.min(255,v)))}let c3=over(base,rgb(getComputedStyle(el).backgroundColor));
+    const c=`rgb(${c3.map(v=>Math.round(v)).join(",")})`;if(c===last)return;last=c;tb.style.background=c;st2.textContent=":root{--sbTint:"+c+"}html body .stick>.tstrip.tstrip{background:"+c+"!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",c))}catch(e){}};
   const later=()=>{clearTimeout(window.__sbM);window.__sbM=setTimeout(upd,400)};upd();new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:["class","style","data-theme","data-eff"]});window.addEventListener("scroll",later,{passive:true});setTimeout(upd,600)})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
@@ -6458,7 +6458,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612131636";
+<script>const APP_VER="202612131948";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
