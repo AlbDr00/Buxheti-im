@@ -1,5 +1,7 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ngjyra ime", "My colour", "Ma couleur", "Meine Farbe"],
+["🌈 Rrethi me ylber: zgjidh çdo ngjyrë që do.", "🌈 Rainbow circle: pick any colour you like.", "🌈 Cercle arc-en-ciel : choisissez n'importe quelle couleur.", "🌈 Regenbogen-Kreis: wähle jede beliebige Farbe."],
 ["Zakonisht përfundon në", "You usually finish at", "Vous finissez d'habitude à", "Du hörst meist auf um"],
 ["Për orët shtesë të këtij muaji të takojnë", "This month's overtime is worth", "Les heures sup. de ce mois valent", "Die Überstunden dieses Monats ergeben"],
 ["bruto", "gross", "brut", "brutto"],
