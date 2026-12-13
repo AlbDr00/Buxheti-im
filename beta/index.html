@@ -4918,6 +4918,11 @@ function smMore(t0){const out=[],biz=isBiz(),d=today.getDate(),mon=smMon(0);
   return out}
 /* Mbushja: shumë më e shtrenjtë se zakonisht */
 (function(){const _r=render;render=function(){const r=_r.apply(this,arguments);try{const el=$("fpTip");if(!el)return r;const F=(S.tx||[]).filter(t=>t.fu).sort((a,b)=>a.d.localeCompare(b.d));if(F.length>=4){const last=F[F.length-1],prev=F.slice(-6,-1).map(t=>t.amt),avg=prev.reduce((q,v)=>q+v,0)/prev.length;if(last.amt>avg*1.5){const p="⚠️ "+TR("Mbushja e fundit")+" ("+e2(last.amt)+") "+TR("është shumë më e lartë se zakonisht")+" (≈ "+e2(avg)+")";if(!el.innerHTML.includes(p)){el.innerHTML=(el.innerHTML?el.innerHTML+"<br>":"")+p;el.hidden=false}}}}catch(e){}return r}})();
+/* Shiriti i statusit (lart, te ora e telefonit) me të njëjtën ngjyrë si pjesa e sipërme e aplikacionit */
+(function(){const st=document.createElement("style");st.textContent="html:not(.wall){background-color:var(--sbTint,var(--bg))}#sbTint{position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),1px);background:var(--hdr,var(--plum,#1f2429));z-index:9;pointer-events:none}";document.head.appendChild(st);const tb=document.createElement("div");tb.id="sbTint";document.body.prepend(tb);
+  const rgb=c=>{c=String(c);const m=(c.match(/[\d.]+/g)||[]).map(Number);if(/^color\(srgb/.test(c)){return[m[0]*255,m[1]*255,m[2]*255,m.length>3?m[3]:1]}return m};const st2=document.createElement("style");document.head.appendChild(st2);let last="";
+  const upd=()=>{try{const el=document.querySelector(".stick");if(!el)return;const a=rgb(getComputedStyle(el).backgroundColor),pr=document.createElement("i");pr.style.color="var(--bg)";pr.style.cssText="color:var(--bg)";document.body.appendChild(pr);const b=rgb(getComputedStyle(pr).color);pr.remove();const al=a.length>3?a[3]:1;const mix=[0,1,2].map(k=>Math.round((a[k]||0)*al+(b[k]||0)*(1-al)));const c=`rgb(${mix.join(",")})`;if(c===last)return;last=c;tb.style.background=c;st2.textContent=":root{--sbTint:"+c+"}";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",c))}catch(e){}};
+  upd();new MutationObserver(()=>setTimeout(upd,30)).observe(document.documentElement,{attributes:true,attributeFilter:["class","data-theme","data-eff"]});setTimeout(upd,600)})();
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -6445,7 +6450,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612131432";
+<script>const APP_VER="202612131630";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
