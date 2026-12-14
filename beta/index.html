@@ -4931,6 +4931,59 @@ function smMore(t0){const out=[],biz=isBiz(),d=today.getDate(),mon=smMon(0);
   const chk=()=>{if(sig()===sg0)return;sg0=sig();clearTimeout(window.__sbR);window.__sbR=setTimeout(()=>{scrollTo(0,0);setTimeout(()=>{upd();try{sessionStorage.setItem("bx_back","ui")}catch(e){}location.reload()},300)},500)};
   const unh=()=>{const h=document.getElementById("bxHide");if(h)h.remove()};setTimeout(unh,2500);try{if(sessionStorage.getItem("bx_back")==="ui"){sessionStorage.removeItem("bx_back");setTimeout(()=>{try{showTab("I");const b=document.querySelector('#ivSeg [data-iv="S"]');if(b)b.click();setTimeout(()=>{try{fhGo("uiCard")}catch(e){}const x=document.getElementById("uiCol");if(x)x.scrollIntoView({block:"center"});setTimeout(unh,80)},120)}catch(e){unh()}},250)}else unh()}catch(e){unh()}
   const later=()=>{chk();clearTimeout(window.__sbM);window.__sbM=setTimeout(upd,400)};new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:["class","style","data-theme","data-eff"]});window.addEventListener("scroll",later,{passive:true});setTimeout(upd,600)})();
+/* ===== Skanimi i kuponit (foto → shuma, data, dyqani) ===== */
+function rcParse(txt){
+  const L=String(txt||"").split(/\r?\n/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
+  const amt=l=>{const r=[];const re=/(\d{1,3}(?:[ .]\d{3})+|\d+)\s?[.,]\s?(\d{2})(?![.,]?\d)/g;let m;while((m=re.exec(l))){const v=parseFloat(m[1].replace(/[ .]/g,"")+"."+m[2]);if(v>0&&v<100000)r.push(v)}return r};
+  const TK=/(TOTAL|GJITHSEJ|SHUMA\s*(P[EË]R\s*PAGES|TOTAL)|P[EË]R\s*PAGES[EË]|ZA\s*PLA[ĆC]ANJE|UKUPNO|SUMME|T0TAL)/i;
+  const NET=/(PA\s*TVSH|BAZ[AË]|NETO|N[EË]N\s*-?\s*TOTAL|SUBTOTAL|TVSH\s*\d|VAT\s*\d|TAX)/i;
+  const EX=/(KESH|CASH|PARA\s*T[EË]|KUSUR|KTHIM|NDRYSHIM|RESTO|KART[EË]L|CARD|NUI|NRF|ZBRITJ|SASIA|COP[EË]\s*X)/i;
+  let cand=[];
+  L.forEach((l,i)=>{if(!TK.test(l)||NET.test(l))return;let a=amt(l);if(!a.length&&L[i+1])a=amt(L[i+1]);if(a.length)cand.push(a[a.length-1])});
+  let t=cand.length?Math.max(...cand):0;
+  if(!t){const all=[];L.forEach(l=>{if(!EX.test(l)&&!NET.test(l))all.push(...amt(l))});t=all.length?Math.max(...all):0}
+  let d="";const now=new Date();
+  for(const l of L){const m=l.match(/(\d{1,2})\s?[.\/-]\s?(\d{1,2})\s?[.\/-]\s?(\d{4}|\d{2})(?!\d)/);if(!m)continue;let y=+m[3];if(y<100)y+=2000;const mo=+m[2],da=+m[1];const dt=new Date(y,mo-1,da);if(mo<1||mo>12||da<1||da>31||dt.getMonth()!==mo-1||y<2020||dt-now>864e5)continue;d=`${y}-${String(mo).padStart(2,"0")}-${String(da).padStart(2,"0")}`;break}
+  const SKIP=/(KUPON|FISKAL|NUI|NRF|ADRES|TEL\b|TEL\.|DATA|ORA|ARKA|KASA|FATUR|RRUGA|RR\.|WWW|HTTP|@|NR\.|^\d)/i;
+  let mer="";const top=L.slice(0,8);
+  const co=top.find(l=>/(SH\.?\s?P\.?\s?K|SHPK|L\.?L\.?C|\bB\.?I\.?\b|D\.?O\.?O|\bSH\.?A\b)/i.test(l));
+  if(co)mer=co;else mer=top.find(l=>!SKIP.test(l)&&(l.match(/[A-Za-zËÇëç]/g)||[]).length>=3)||"";
+  mer=mer.replace(/^[^A-Za-zËÇëç0-9]+|[^A-Za-zËÇëç0-9.)]+$/g,"").slice(0,40);
+  const nm=String(txt).match(/N\.?\s?U\.?\s?I\.?[\s:#.]*([0-9]{8,9})/i);
+  return{t:Math.round(t*100)/100,d,m:mer,nui:nm?nm[1]:""}}
+function rcCat(p,txt,biz){const s=(p.m+" "+txt).toUpperCase();
+  try{const g=smGuess(p.m,"out");if(g&&catsUse().some(c=>c[0]===g))return g}catch(e){}
+  const has=c=>catsUse().some(x=>x[0]===c);
+  const R=[[/(PETROL|BENZIN|DIESEL|DIZEL|NAFT[EË]|EURODIESEL|\bLPG\b|KARBURANT|\bOIL\b|GAS STATION|PUMP)/,biz?"biz_transport":"transport"],
+    [/(BARNATOR|FARMACI|APOTEK|PHARM)/,biz?"tjera":"shendet"],
+    [/(CAFE|CAFFE|KAFE|\bBAR\b|RESTORANT|RESTAURANT|PIZZ|QEBAP|BURGER|FAST ?FOOD|SNACK)/,biz?"tjera":"argetim"],
+    [/(FASHION|BOUTIQ|SHOES|K[EË]PUC|WAIKIKI|DEFACTO|ZARA|\bH&M\b|TEKSTIL)/,biz?"tjera":"veshje"],
+    [/(MARKET|MAXI|VIVA|\bETC\b|INTEREX|ALBI|SPAR|MEGA|HIPER|SUPER|FURR[EË]|BUK[EË]|MISHTOR|FRUT|PERIME|QUM[EË]SHT|DYQAN)/,biz?"tjera":"ushqim"]];
+  for(const [re,c] of R)if(re.test(s)&&has(c))return c;
+  return biz?"tjera":(has("ushqim")?"ushqim":"tjera")}
+let rcLib=null;
+function rcLoad(){if(window.Tesseract)return Promise.resolve();if(rcLib)return rcLib;rcLib=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";sc.onload=()=>ok();sc.onerror=()=>{rcLib=null;no(new Error("lib"))};document.head.appendChild(sc)});return rcLib}
+function rcPrep(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1600,k=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(im,0,0,w,h);try{const D=g.getImageData(0,0,w,h),a=D.data;let mn=255,mx=0;for(let i=0;i<a.length;i+=4){const y=a[i]*.299+a[i+1]*.587+a[i+2]*.114;a[i]=y;if(y<mn)mn=y;if(y>mx)mx=y}const r=Math.max(1,mx-mn);for(let i=0;i<a.length;i+=4){const v=Math.max(0,Math.min(255,(a[i]-mn)*255/r));a[i]=a[i+1]=a[i+2]=v}g.putImageData(D,0,0)}catch(e){}URL.revokeObjectURL(u);ok(c)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("img"))};im.src=u})}
+(function(){
+  const st=document.createElement("style");st.textContent="#kpBtn{width:100%;min-height:48px;margin:4px 0 8px;font-weight:800}#kpPrev{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:var(--line,#eee);display:block}#kpProg{margin:10px 0;font-weight:700}#kpBar{height:8px;border-radius:8px;background:var(--line,#ddd);overflow:hidden}#kpBar i{display:block;height:100%;width:0;background:var(--gold,#f2b134);transition:width .3s}#kpCard[hidden],#kpWait[hidden]{display:none}";document.head.appendChild(st);
+  const SH=document.createElement("div");SH.className="sheet";SH.id="sh-kp";SH.setAttribute("role","dialog");SH.setAttribute("aria-modal","true");
+  SH.innerHTML=`<div class="pane"><h2>📷 ${esc(TR("Kuponi"))}</h2><img id="kpPrev" alt=""><div id="kpWait"><div id="kpProg">${esc(TR("Po e lexoj kuponin…"))}</div><div id="kpBar"><i></i></div></div>
+  <div id="kpCard" hidden><p class="note" id="kpNote"></p><div class="uin"><div><label for="kpM">${esc(TR("Dyqani"))}</label><input class="fld" id="kpM" autocomplete="off"></div><div><label for="kpT">${esc(TR("Shuma (€)"))}</label><input class="fld" id="kpT" inputmode="decimal"></div></div>
+  <div class="uin"><div><label for="kpD">${esc(TR("Data"))}</label><input class="fld" id="kpD" type="date"></div><div><label for="kpC">${esc(TR("Kategoria"))}</label><select class="fld" id="kpC"></select></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn g" data-close>${esc(TR("Anulo"))}</button><button class="btn p" id="kpGo" disabled>✓ ${esc(TR("Ruaj"))}</button></div></div>`;
+  document.body.appendChild(SH);SH.addEventListener("click",e=>{if(e.target===SH||e.target.hasAttribute("data-close"))SH.classList.remove("on")});
+  const fi=document.createElement("input");fi.type="file";fi.id="kpFile";fi.accept="image/*";fi.setAttribute("capture","environment");fi.hidden=true;document.body.appendChild(fi);
+  const h=$("addh");if(h){const b=document.createElement("button");b.type="button";b.className="btn";b.id="kpBtn";b.textContent="📷 "+TR("Skano kuponin");h.insertAdjacentElement("afterend",b);b.onclick=()=>{fi.value="";fi.click()}}
+  const card=(p,txt)=>{const biz=isBiz();$("kpC").innerHTML=catsUse().filter(c=>c[0]!=="kursim").map(c=>`<option value="${c[0]}">${esc(TR(c[1]))}</option>`).join("");$("kpC").value=rcCat(p,txt||"",biz);$("kpM").value=p.m||"";$("kpT").value=p.t?String(p.t).replace(".",","):"";$("kpD").value=p.d||ds(today);
+    $("kpNote").textContent=txt===null?TR("Kuponi nuk u lexua dot. Plotëso shumën me dorë."):(p.t?TR("Kontrollo të dhënat dhe ruaje."):TR("Shuma nuk u gjet – shkruaje me dorë."));
+    $("kpWait").hidden=true;$("kpCard").hidden=false;$("kpGo").disabled=false;if(!p.t)setTimeout(()=>$("kpT").focus(),50)};
+  fi.onchange=async()=>{const f=fi.files&&fi.files[0];if(!f)return;$("kpPrev").src=URL.createObjectURL(f);$("kpWait").hidden=false;$("kpCard").hidden=true;$("kpGo").disabled=true;$("kpBar").firstChild.style.width="5%";$("kpProg").textContent=TR("Po e lexoj kuponin…");SH.classList.add("on");
+    try{const cv=await rcPrep(f);await rcLoad();const w=await Tesseract.createWorker("sqi+eng",1,{logger:m=>{if(m&&typeof m.progress==="number"){$("kpBar").firstChild.style.width=Math.round(10+m.progress*90)+"%";if(m.status==="recognizing text")$("kpProg").textContent=TR("Po e lexoj kuponin…")+" "+Math.round(m.progress*100)+"%";else $("kpProg").textContent=TR("Po përgatitet leximi (vetëm herën e parë)…")}}});
+      const r=await w.recognize(cv);await w.terminate();const txt=(r&&r.data&&r.data.text)||"";card(rcParse(txt),txt)}
+    catch(e){card({t:0,d:"",m:""},null);if(!navigator.onLine)toast(TR("Herën e parë leximi i kuponit kërkon internet"))}};
+  $("kpGo").onclick=()=>{const a=num($("kpT").value);if(!(a>0)){toast(TR("Shkruaj shumën"));return}const m=$("kpM").value.trim();S.tx.push({id:Date.now().toString(36)+"r",d:$("kpD").value||ds(today),type:"out",cat:$("kpC").value||"tjera",amt:Math.round(a*100)/100,note:m||TR("Kupon"),rc:1});persist();render();SH.classList.remove("on");closeAll();toast("✅ "+TR("U shtua te shpenzimet"))};
+})();
+
 // ===== Festat =====
 const EVT={"Dasmë":["Salla","Ushqimi / menuja","Pijet","Muzika / orkestra","Fotografi dhe video","Veshja (nusja, dhëndri)","Ari dhe unazat","Dekorimi dhe lulet","Ftesat","Torta","Kosmetika / floktari","Transporti / veturat","Dhuratat për mysafirët","Të tjera"],
  "Synet":["Salla","Ushqimi / menuja","Pijet","Muzika","Fotografi dhe video","Veshja e djalit","Dekorimi","Ftesat","Torta","Të tjera"],
@@ -5215,7 +5268,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=162";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=163";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){const mm=s.match(/^([^\p{L}\d]+)(\p{L}[\s\S]*?)([\s:.…›»]*)$/u);if(mm&&M.has(mm[2])&&M.get(mm[2])!==undefined)r=mm[1]+M.get(mm[2])+mm[3]}if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue){if(p.nodeName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.nodeValue.trim().replace(/\s+/g," "));n.nodeValue=v}};
@@ -6458,7 +6511,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612141047";
+<script>const APP_VER="202612141314";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

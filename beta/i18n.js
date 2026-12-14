@@ -1,5 +1,16 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Skano kuponin", "Scan receipt", "Scanner le ticket", "Beleg scannen"],
+["Kuponi", "Receipt", "Ticket", "Beleg"],
+["Po e lexoj kuponin…", "Reading the receipt…", "Lecture du ticket…", "Beleg wird gelesen…"],
+["Po përgatitet leximi (vetëm herën e parë)…", "Preparing the reader (first time only)…", "Préparation de la lecture (première fois seulement)…", "Leser wird vorbereitet (nur beim ersten Mal)…"],
+["Dyqani", "Shop", "Magasin", "Geschäft"],
+["Kontrollo të dhënat dhe ruaje.", "Check the details and save.", "Vérifiez les données et enregistrez.", "Prüfe die Angaben und speichere."],
+["Shuma nuk u gjet – shkruaje me dorë.", "Amount not found – type it in.", "Montant introuvable – saisissez-le.", "Betrag nicht gefunden – bitte eintippen."],
+["Kuponi nuk u lexua dot. Plotëso shumën me dorë.", "The receipt could not be read. Enter the amount by hand.", "Le ticket n'a pas pu être lu. Saisissez le montant.", "Der Beleg konnte nicht gelesen werden. Betrag bitte eintippen."],
+["Herën e parë leximi i kuponit kërkon internet", "Reading receipts needs internet the first time", "La première lecture nécessite Internet", "Beim ersten Mal braucht das Lesen Internet"],
+["U shtua te shpenzimet", "Added to expenses", "Ajouté aux dépenses", "Zu den Ausgaben hinzugefügt"],
+["Kupon", "Receipt", "Ticket", "Beleg"],
 ["Ikona", "Icons", "Icônes", "Symbole"],
 ["Emrat", "Names", "Noms", "Namen"],
 ["Emrat te menyja", "Menu labels", "Libellés du menu", "Menü-Beschriftung"],
