@@ -1,5 +1,14 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Fotografo kuponin e plotë, të shtrirë dhe me dritë të mirë.", "Photograph the whole receipt, flat and in good light.", "Photographiez tout le ticket, à plat et bien éclairé.", "Fotografiere den ganzen Beleg, glatt und bei gutem Licht."],
+["Bëj foto", "Take photo", "Prendre une photo", "Foto aufnehmen"],
+["Nga fotot", "From photos", "Depuis les photos", "Aus Fotos"],
+["Po gjen skajet e kuponit…", "Finding the receipt edges…", "Recherche des bords du ticket…", "Belegränder werden gesucht…"],
+["Po përgatitet leximi…", "Preparing to read…", "Préparation de la lecture…", "Lesen wird vorbereitet…"],
+["Po skanon…", "Scanning…", "Analyse…", "Wird gescannt…"],
+["Totali", "Total", "Total", "Gesamt"],
+["Kontrollo të dhënat dhe shtoje.", "Check the details and add it.", "Vérifiez les données et ajoutez.", "Prüfe die Angaben und füge hinzu."],
+["Faqja u rihap pas kamerës. Provo «Nga fotot»: bëj foto me kamerën e telefonit dhe zgjidhe këtu.", "The page reloaded after the camera. Try «From photos»: take the photo with your camera app and pick it here.", "La page s'est rechargée après l'appareil photo. Essayez «Depuis les photos».", "Die Seite wurde nach der Kamera neu geladen. Versuche «Aus Fotos»."],
 ["Skano kuponin", "Scan receipt", "Scanner le ticket", "Beleg scannen"],
 ["Kuponi", "Receipt", "Ticket", "Beleg"],
 ["Po e lexoj kuponin…", "Reading the receipt…", "Lecture du ticket…", "Beleg wird gelesen…"],
