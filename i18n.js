@@ -1,5 +1,10 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Sa shpesh paguhet", "How often", "Fréquence", "Wie oft"],
+["Data e pagesës", "Payment date", "Date de paiement", "Zahlungsdatum"],
+["Zgjidh datën kur e ke paguar (p.sh. dje) – aplikacioni e llogarit vetë pagesën e radhës.", "Pick the date you paid (e.g. yesterday) – the app works out the next payment.", "Choisissez la date de paiement (p. ex. hier) – l'app calcule le prochain paiement.", "Wähle das Zahlungsdatum (z. B. gestern) – die App berechnet die nächste Zahlung."],
+["Ndrysho datën", "Change date", "Changer la date", "Datum ändern"],
+["data", "date", "date", "Datum"],
 ["Ikona", "Icons", "Icônes", "Symbole"],
 ["Emrat", "Names", "Noms", "Namen"],
 ["Emrat te menyja", "Menu labels", "Libellés du menu", "Menü-Beschriftung"],

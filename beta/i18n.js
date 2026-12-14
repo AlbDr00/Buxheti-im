@@ -1,5 +1,10 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Sa shpesh paguhet", "How often", "Fréquence", "Wie oft"],
+["Data e pagesës", "Payment date", "Date de paiement", "Zahlungsdatum"],
+["Zgjidh datën kur e ke paguar (p.sh. dje) – aplikacioni e llogarit vetë pagesën e radhës.", "Pick the date you paid (e.g. yesterday) – the app works out the next payment.", "Choisissez la date de paiement (p. ex. hier) – l'app calcule le prochain paiement.", "Wähle das Zahlungsdatum (z. B. gestern) – die App berechnet die nächste Zahlung."],
+["Ndrysho datën", "Change date", "Changer la date", "Datum ändern"],
+["data", "date", "date", "Datum"],
 ["Fotografo kuponin e plotë, të shtrirë dhe me dritë të mirë.", "Photograph the whole receipt, flat and in good light.", "Photographiez tout le ticket, à plat et bien éclairé.", "Fotografiere den ganzen Beleg, glatt und bei gutem Licht."],
 ["Bëj foto", "Take photo", "Prendre une photo", "Foto aufnehmen"],
 ["Nga fotot", "From photos", "Depuis les photos", "Aus Fotos"],
