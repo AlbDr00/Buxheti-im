@@ -4969,8 +4969,8 @@ function rcPrep(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(f
   const SH=document.createElement("div");SH.className="sheet";SH.id="sh-kp";SH.setAttribute("role","dialog");SH.setAttribute("aria-modal","true");
   SH.innerHTML=`<div class="pane"><h2>🧾 ${esc(TR("Skano kuponin"))}</h2>
   <div data-kp="pick"><p class="sub">${esc(TR("Fotografo kuponin e plotë, të shtrirë dhe me dritë të mirë."))}</p><div class="kpPick"><label><b>📷</b>${esc(TR("Bëj foto"))}<input type="file" id="kpCam" accept="image/*" capture="environment"></label><label><b>🖼</b>${esc(TR("Nga fotot"))}<input type="file" id="kpGal" accept="image/*"></label></div></div>
-  <div data-kp="scan" hidden><div id="kpStage"><img id="kpPrev" alt=""><div id="kpFrame"></div><div id="kpScan"></div></div><div id="kpProg">${esc(TR("Po gjen skajet e kuponit…"))}</div><div id="kpBar"><i></i></div></div>
-  <div data-kp="card" hidden><p class="note" id="kpNote"></p><div class="kpSum"><small>${esc(TR("Totali"))}</small><span id="kpTot">0,00</span></div>
+  <div data-kp="scan" hidden><div id="kpStage"><img id="kpPrev" alt=""><div id="kpFrame"></div><div id="kpScan"></div></div><div id="kpProg">${esc(TR("Po gjen skajet e kuponit…"))}</div><div id="kpBar"><i></i></div><small id="kpDbg" style="display:block;opacity:.6;margin-top:6px;text-align:center"></small></div>
+  <div data-kp="card" hidden><p class="note" id="kpNote"></p><small id="kpErr" style="display:block;opacity:.65;margin:-4px 0 8px;word-break:break-word"></small><div class="kpSum"><small>${esc(TR("Totali"))}</small><span id="kpTot">0,00</span></div>
   <div class="uin"><div><label for="kpM">${esc(TR("Dyqani"))}</label><input class="fld" id="kpM" autocomplete="off"></div><div><label for="kpT">${esc(TR("Shuma (€)"))}</label><input class="fld" id="kpT" inputmode="decimal"></div></div>
   <div class="uin"><div><label for="kpD">${esc(TR("Data"))}</label><input class="fld" id="kpD" type="date"></div><div><label for="kpC">${esc(TR("Kategoria"))}</label><select class="fld" id="kpC"></select></div></div></div>
   <div data-kp="ok" hidden><div id="kpOk"><b>✓</b><p>${esc(TR("U shtua te shpenzimet"))}</p><small id="kpOkS"></small></div></div>
@@ -4985,13 +4985,13 @@ function rcPrep(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(f
   const card=(p,txt)=>{const biz=isBiz();$("kpC").innerHTML=catsUse().filter(c=>c[0]!=="kursim").map(c=>`<option value="${c[0]}">${esc(TR(c[1]))}</option>`).join("");$("kpC").value=rcCat(p,txt||"",biz);$("kpM").value=p.m||"";$("kpT").value=p.t?String(p.t).replace(".",","):"";$("kpD").value=p.d||ds(today);totShow();
     $("kpNote").textContent=txt===null?TR("Kuponi nuk u lexua dot. Plotëso shumën me dorë."):(p.t?TR("Kontrollo të dhënat dhe shtoje."):TR("Shuma nuk u gjet – shkruaje me dorë."));step("card");if(!p.t)setTimeout(()=>$("kpT").focus(),60)};
   $("kpT").addEventListener("input",totShow);
-  let busy=false;
-  const run=async inp=>{const f=inp.files&&inp.files[0];if(!f||busy)return;busy=true;try{localStorage.removeItem("bx_kpw")}catch(e){}
+  let busy=false,kpL=[];const lg=t=>{kpL.push(t);const d=$("kpDbg");if(d)d.textContent=kpL.slice(-2).join(" · ")};
+  const run=async inp=>{const f=inp.files&&inp.files[0];if(!f||busy)return;busy=true;kpL=[];lg("foto "+Math.round((f.size||0)/1024)+" KB "+(f.type||"?"));try{localStorage.removeItem("bx_kpw")}catch(e){}
     try{$("kpPrev").src=URL.createObjectURL(f)}catch(e){}step("scan");bar(4);$("kpProg").textContent=TR("Po gjen skajet e kuponit…");SH.classList.add("on");
-    try{const cv=await rcPrep(f);bar(10);$("kpProg").textContent=TR("Po përgatitet leximi…");await rcLoad();
-      const w=await Tesseract.createWorker("sqi+eng",1,{logger:m=>{if(!m||typeof m.progress!=="number")return;if(m.status==="recognizing text"){bar(40+m.progress*60);$("kpProg").textContent=TR("Po skanon…")+" "+Math.round(m.progress*100)+"%"}else{bar(10+m.progress*30);$("kpProg").textContent=TR("Po përgatitet leximi (vetëm herën e parë)…")}}});
-      const r=await w.recognize(cv);await w.terminate();const txt=(r&&r.data&&r.data.text)||"";bar(100);card(rcParse(txt),txt)}
-    catch(e){card({t:0,d:"",m:""},null);if(!navigator.onLine)toast(TR("Herën e parë leximi i kuponit kërkon internet"))}
+    let to=null;const TO=new Promise((_,no)=>{to=setTimeout(()=>no(new Error("koha mbaroi")),90000)});try{const cv=await rcPrep(f);lg("foto ok "+cv.width+"×"+cv.height);bar(10);$("kpProg").textContent=TR("Po përgatitet leximi…");await Promise.race([TO,rcLoad()]);lg("programi u ngarkua");
+      const w=await Promise.race([TO,Tesseract.createWorker("sqi+eng",1,{logger:m=>{if(!m||typeof m.progress!=="number")return;if(m.status==="recognizing text"){bar(40+m.progress*60);$("kpProg").textContent=TR("Po skanon…")+" "+Math.round(m.progress*100)+"%"}else{bar(10+m.progress*30);$("kpProg").textContent=TR("Po përgatitet leximi (vetëm herën e parë)…")}}})]);lg("lexuesi gati");
+      const r=await Promise.race([w.recognize(cv),TO]);clearTimeout(to);w.terminate();const txt=(r&&r.data&&r.data.text)||"";lg("u lexuan "+txt.length+" shkronja");bar(100);card(rcParse(txt),txt);$("kpErr").textContent=txt.trim()?"":kpL.join(" · ")}
+    catch(e){clearTimeout(to);lg("gabim: "+((e&&e.message)||e));card({t:0,d:"",m:""},null);$("kpErr").textContent=kpL.join(" · ");if(!navigator.onLine)toast(TR("Herën e parë leximi i kuponit kërkon internet"))}
     finally{busy=false}};
   ["kpCam","kpGal"].forEach(id=>{const i=$(id);["change","input"].forEach(ev=>i.addEventListener(ev,()=>run(i)));i.addEventListener("click",()=>{try{localStorage.setItem("bx_kpw",String(Date.now()))}catch(e){}})});
   $("kpGo").onclick=()=>{const a=num($("kpT").value);if(!(a>0)){toast(TR("Shkruaj shumën"));return}const m=$("kpM").value.trim(),c=$("kpC").value||"tjera";S.tx.push({id:Date.now().toString(36)+"r",d:$("kpD").value||ds(today),type:"out",cat:c,amt:Math.round(a*100)/100,note:m||TR("Kupon"),rc:1});persist();render();
@@ -6525,7 +6525,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 }
 
 </script>
-<script>const APP_VER="202612141331";
+<script>const APP_VER="202612141337";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
