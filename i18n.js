@@ -1,5 +1,14 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Shpenzimet e mia të rregullta", "My regular expenses", "Mes dépenses régulières", "Meine regelmäßigen Ausgaben"],
+["Gjithçka që ke shtuar, sipas datës së pagesës.", "Everything you added, by payment date.", "Tout ce que vous avez ajouté, par date de paiement.", "Alles, was du hinzugefügt hast, nach Zahlungsdatum."],
+["Ende s'ke shtuar asgjë. Prek një ikonë poshtë: abonim, kurs, afat pagese…", "Nothing added yet. Tap an icon below: subscription, course, payment due…", "Rien encore. Touchez une icône ci-dessous : abonnement, cours, échéance…", "Noch nichts hinzugefügt. Tippe unten auf ein Symbol: Abo, Kurs, Fälligkeit…"],
+["➕ Shto ose menaxho", "➕ Add or manage", "➕ Ajouter ou gérer", "➕ Hinzufügen oder verwalten"],
+["7 ditët e ardhshme", "Next 7 days", "7 prochains jours", "Nächste 7 Tage"],
+["Në muaj", "Per month", "Par mois", "Pro Monat"],
+["Kurs", "Course", "Cours", "Kurs"],
+["aktiv", "active", "actif", "aktiv"],
+["e paguar", "paid", "payé", "bezahlt"],
 ["Sa shpesh paguhet", "How often", "Fréquence", "Wie oft"],
 ["Data e pagesës", "Payment date", "Date de paiement", "Zahlungsdatum"],
 ["Zgjidh datën kur e ke paguar (p.sh. dje) – aplikacioni e llogarit vetë pagesën e radhës.", "Pick the date you paid (e.g. yesterday) – the app works out the next payment.", "Choisissez la date de paiement (p. ex. hier) – l'app calcule le prochain paiement.", "Wähle das Zahlungsdatum (z. B. gestern) – die App berechnet die nächste Zahlung."],
