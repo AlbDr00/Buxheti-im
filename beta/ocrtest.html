@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>OCR test</title><body style="font:14px monospace"><img src="kupon-test.png" width="230"><pre id="o">start</pre>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script>
+function rcParse(txt){
+  const L=String(txt||"").split(/\r?\n/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
+  const amt=l=>{const r=[];const re=/(\d{1,3}(?:[ .]\d{3})+|\d+)\s?[.,]\s?(\d{2})(?![.,]?\d)/g;let m;while((m=re.exec(l))){const v=parseFloat(m[1].replace(/[ .]/g,"")+"."+m[2]);if(v>0&&v<100000)r.push(v)}return r};
+  const TK=/(TOTAL|GJITHSEJ|SHUMA\s*(P[EË]R\s*PAGES|TOTAL)|P[EË]R\s*PAGES[EË]|ZA\s*PLA[ĆC]ANJE|UKUPNO|SUMME|T0TAL)/i;
+  const NET=/(PA\s*TVSH|BAZ[AË]|NETO|N[EË]N\s*-?\s*TOTAL|SUBTOTAL|TVSH\s*\d|VAT\s*\d|TAX)/i;
+  const EX=/(KESH|CASH|PARA\s*T[EË]|KUSUR|KTHIM|NDRYSHIM|RESTO|KART[EË]L|CARD|NUI|NRF|ZBRITJ|SASIA|COP[EË]\s*X)/i;
+  let cand=[];
+  L.forEach((l,i)=>{if(!TK.test(l)||NET.test(l))return;let a=amt(l);if(!a.length&&L[i+1])a=amt(L[i+1]);if(a.length)cand.push(a[a.length-1])});
+  let t=cand.length?Math.max(...cand):0;
+  if(!t){const all=[];L.forEach(l=>{if(!EX.test(l)&&!NET.test(l))all.push(...amt(l))});t=all.length?Math.max(...all):0}
+  let d="";const now=new Date();
+  for(const l of L){const m=l.match(/(\d{1,2})\s?[.\/-]\s?(\d{1,2})\s?[.\/-]\s?(\d{4}|\d{2})(?!\d)/);if(!m)continue;let y=+m[3];if(y<100)y+=2000;const mo=+m[2],da=+m[1];const dt=new Date(y,mo-1,da);if(mo<1||mo>12||da<1||da>31||dt.getMonth()!==mo-1||y<2020||dt-now>864e5)continue;d=`${y}-${String(mo).padStart(2,"0")}-${String(da).padStart(2,"0")}`;break}
+  const SKIP=/(KUPON|FISKAL|NUI|NRF|ADRES|TEL\b|TEL\.|DATA|ORA|ARKA|KASA|FATUR|RRUGA|RR\.|WWW|HTTP|@|NR\.|^\d)/i;
+  let mer="";const top=L.slice(0,8);
+  const co=top.find(l=>/(SH\.?\s?P\.?\s?K|SHPK|L\.?L\.?C|\bB\.?I\.?\b|D\.?O\.?O|\bSH\.?A\b)/i.test(l));
+  if(co)mer=co;else mer=top.find(l=>!SKIP.test(l)&&(l.match(/[A-Za-zËÇëç]/g)||[]).length>=3)||"";
+  mer=mer.replace(/^[^A-Za-zËÇëç0-9]+|[^A-Za-zËÇëç0-9.)]+$/g,"").slice(0,40);
+  const nm=String(txt).match(/N\.?\s?U\.?\s?I\.?[\s:#.]*([0-9]{8,9})/i);
+  return{t:Math.round(t*100)/100,d,m:mer,nui:nm?nm[1]:""}}
+
+const o=document.getElementById("o");const log=t=>o.textContent+="\n"+t;
+(async()=>{try{log("lib:"+typeof Tesseract);const w=await Tesseract.createWorker("sqi+eng",1,{logger:m=>{if(m.progress===1||m.progress===0)log(m.status)}});const r=await w.recognize("kupon-test.png");log("TEXT:\n"+r.data.text);log("PARSED:"+JSON.stringify(rcParse(r.data.text)));await w.terminate();log("DONE")}catch(e){log("ERR:"+e+" "+(e&&e.stack))}})();
+</script>
