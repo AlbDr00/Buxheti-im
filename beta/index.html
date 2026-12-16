@@ -5311,7 +5311,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=167";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=168";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){const mm=s.match(/^([^\p{L}\d]+)(\p{L}[\s\S]*?)([\s:.…›»]*)$/u);if(mm&&M.has(mm[2])&&M.get(mm[2])!==undefined)r=mm[1]+M.get(mm[2])+mm[3]}if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue){if(p.nodeName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.nodeValue.trim().replace(/\s+/g," "));n.nodeValue=v}};
@@ -6681,6 +6681,58 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="dkSel"){dkO=t.value;dkReset();dkList()}if((t.id==="dkCam"||t.id==="dkFile")&&t.files&&t.files.length){dkAddFiles(t.files).finally(()=>{t.value=""})}});
 setTimeout(dkPump,8000);
 
+/* ===== Profili: kyçu në cloud (Google Drive / Dropbox) ===== */
+function meClRender(){try{const host=$("meCard");if(!host)return;let B=$("meCl");if(!B){B=document.createElement("div");B.id="meCl";B.style.margin="8px 0";const sub=host.querySelector(".sub");(sub||host.querySelector("h2")).after(B)}
+  const c=dzCfg()||{},biz=(S.prof||"fam")==="biz";
+  if(c.on){const g=(c.p||"g")==="g",em=g?gdEm():"";B.innerHTML=`<div class="dkC ok" style="margin:0">☁️ <b>${TR("I kyçur")}</b> – ${g?"Google Drive":"Dropbox"}${em?` · <b>${esc(em)}</b>`:""}<br><small>${biz?TR("Biznesi sinkronizohet me llogarinë e kompanisë."):TR("Të dhënat personale sinkronizohen me llogarinë tënde private.")}</small></div><button class="btn g" id="meClM" style="width:100%;margin-top:6px">⚙️ ${TR("Cloud-i dhe kopjet rezervë")}</button>`}
+  else B.innerHTML=`<div class="dkC no" style="margin:0 0 6px">☁️ ${TR("Kyçu një herë në cloud-in tënd – të dhënat ruhen dhe i sheh në çdo pajisje (telefon, tablet, PC).")}${biz?"<br><small>"+TR("Për biznesin përdor e-mailin e kompanisë.")+"</small>":""}</div><button class="btn p" data-dzgo="g" style="width:100%;min-height:50px">🔵 ${TR("Kyçu me Google (Gmail)")}</button><button class="btn g" data-dzgo="d" style="width:100%;margin-top:6px;min-height:46px">🟦 ${TR("Kyçu me Dropbox")}</button>`}catch(e){}}
+(function(){const _r=dzRender;dzRender=function(){const x=_r.apply(this,arguments);meClRender();return x};const _s=dzStatus;dzStatus=function(){const x=_s.apply(this,arguments);meClRender();return x};meClRender()})();
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#meClM");if(b){$("tsSync").click()}});
+
+/* ===== 🔍 Kërko në gjithë aplikacionin ===== */
+function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
+function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
+function gsOK(cid,tab){try{const u=umMe();if(!u||u.r==="own")return true;const R=UMR[u.r];if(!R||!R.pg)return false;if(tab&&!R.pg.includes(tab))return false;if(cid&&R.cd&&!R.cd.includes(cid))return false;return true}catch(e){return true}}
+function gsFlash(el){if(!el)return;el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("gsHit");setTimeout(()=>el.classList.remove("gsHit"),2600)}
+function gsFind(root,id){if(!root)return null;let first=null;for(const el of root.querySelectorAll("*")){for(const a of el.attributes||[]){if(a.name.startsWith("data-")&&a.value===String(id)){const r=el.closest(".phR,tr,.dkR,.tx");if(r)return r;first=first||el}}}return first}
+function gsGo(cid,after){const t=gsTab(cid);closeAll();try{if(t)showTab(t)}catch(e){}setTimeout(()=>{try{fhGo(cid)}catch(e){}setTimeout(()=>{try{after&&after()}catch(e){}},120)},120)}
+function gsItems(){const biz=(S.prof||"fam")==="biz",R=S.reg||{},I=[],dd=d=>d?String(d).split("-").reverse().join("."):"";
+  const add=(g,ic,t,s,k,go,cid)=>{if(cid&&!gsOK(cid,gsTab(cid)))return;I.push({g,ic,t,s,k:gsN(t+" "+s+" "+(k||"")),go})};
+  (S.tx||[]).forEach(x=>{const c=catOf(x.type,x.cat);add("💶 "+TR("Lëvizjet"),x.type==="in"?"⬆️":"⬇️",x.note||c[1],dd(x.d)+" · "+c[1]+" · "+(x.type==="in"?"+":"−")+eur(x.amt),String(x.amt).replace(".",",")+" "+x.amt,()=>{closeAll();teOpen(x.id)},biz?"bzReg":null)});
+  if(biz){
+    if(dkCan()){(S.emp||[]).forEach(e=>add("👤 "+TR("Punëtorët"),"👷",e.n,[e.pos,e.st?TR("nga")+" "+dd(e.st):""].filter(Boolean).join(" · "),e.pn,()=>gsGo("bzEmp",()=>{emTab="list";document.querySelectorAll("#emT [data-em]").forEach(b=>b.classList.toggle("on",b.dataset.em==="list"));emRender();gsFlash(gsFind($("emBox"),e.id))}),"bzEmp"));
+      dkL().forEach(r=>add("📎 "+TR("Dokumentet"),r.mt==="application/pdf"?"📄":"🖼️",TR(DKT[r.t]||DKT.x)+" – "+dkOwnN(r.o),[r.no,dd(r.d),r.n].filter(Boolean).join(" · "),r.d,()=>{closeAll();dkView(r.id)},"bzEmp"))}
+    (R.par||[]).forEach(p=>add("🤝 "+TR("Klientët / furnitorët"),p.k==="s"?"📥":"📤",p.n,[p.nui?"NUI "+p.nui:"",p.tel||p.ph||"",p.em||""].filter(Boolean).join(" · "),p.ad,()=>gsGo("bzInvCard",()=>{ivSub="par";rgRender();const el=gsFind($("ivHost"),p.id||"n:"+p.n);gsFlash(el);const b=el&&el.querySelector("[data-pe]");if(b)setTimeout(()=>b.click(),500)}),"bzInvCard"));
+    (R.inv||[]).forEach(x=>add("🧾 "+TR("Faturat"),"📤",(x.no?TR("Nr.")+" "+x.no+" – ":"")+x.c,dd(x.d)+" · "+e2(x.a)+(x.p?" · ✔ "+TR("paguar"):""),String(x.a).replace(".",","),()=>gsGo("bzInvCard",()=>{ivSub="out";ivM=String(x.d).slice(0,7);rgRender();gsFlash(gsFind($("ivHost"),x.id))}),"bzInvCard"));
+    (R.inb||[]).forEach(x=>add("🧾 "+TR("Faturat"),"📥",(x.no?TR("Nr.")+" "+x.no+" – ":"")+(x.s||""),dd(x.d)+" · "+e2(x.a),String(x.a).replace(".",","),()=>gsGo("bzInvCard",()=>{ivSub="in";ivM=String(x.d).slice(0,7);rgRender();gsFlash(gsFind($("ivHost"),x.id))}),"bzInvCard"));
+    (R.stk||[]).forEach(k=>add("📦 "+TR("Artikujt"),"📦",k.n,TR("Sasia")+" "+(k.q||0)+(k.p?" · "+e2(k.p):""),k.bc,()=>gsGo("bzReg",()=>{rgTab="stk";document.querySelectorAll("#rgT button").forEach(x=>x.classList.toggle("on",x.dataset.rg==="stk"));rgRender();const b=document.querySelector(`#rgBox [data-se="${k.id}"]`);gsFlash(b&&(b.closest("tr")||b));if(b)setTimeout(()=>b.click(),500)}),"bzReg"));
+    (R.job||[]).forEach(j=>add("🔧 "+TR("Punët"),"🔧",j.t||TR("Punë"),[j.c,dd(j.d)].filter(Boolean).join(" · "),"",()=>gsGo("svcCard",()=>{svTab="job";svRender();gsFlash(gsFind($("svBox"),j.id))}),"svcCard"))}
+  else{
+    (S.subs||[]).forEach(x=>add("📺 "+TR("Abonimet"),"📺",x.n,e2(+x.a||0)+(x.nx?" · "+TR("pagesa e radhës")+" "+dd(x.nx):""),"",()=>gsGo("subCard"),"subCard"));
+    (S.kids||[]).forEach(x=>add("📚 "+TR("Kurset e fëmijëve"),"📚",(x.ch?x.ch+" – ":"")+x.n,e2(+x.a||0),"",()=>gsGo("kidCard"),"kidCard"));
+    (S.dues||[]).forEach(x=>add("📅 "+TR("Afatet e pagesave"),"📅",x.name,e2(+x.amt||0)+(x.day?" · "+TR("dita")+" "+x.day:""),"",()=>gsGo("k_afatet_e_pagesave"),null));
+    (S.goals||[]).forEach(x=>add("🎯 "+TR("Synimet"),"🎯",x.n||"",e2(+x.s||0)+" / "+e2(+x.t||0),"",()=>{closeAll();showTab("P")},null))}
+  try{const G=garInit();(G.list||[]).forEach(v=>{let mk="";try{mk=String(((vdGet(v.id)||{}).car||{}).mk||"").replace("|"," ")}catch(e){}add("🚗 "+TR("Veturat"),"🚗",v.n||TR("Vetura"),[mk,v.pl].filter(Boolean).join(" · "),"",()=>{closeAll();showTab("V")},null)})}catch(e){}
+  return I}
+var gsT=null;
+function gsRun(){const q=gsN($("gsQ").value).trim(),B=$("gsR");if(q.length<2){B.innerHTML=`<p class="note" style="margin:10px 2px">${TR("Shkruaj të paktën 2 shkronja: emër, numër fature, artikull, shumë…")}</p>`;return}
+  const W=q.split(/\s+/).filter(Boolean).map(w=>w.length>4&&/[aeiu]$/.test(w)?w.slice(0,-1):w),hits=gsItems().filter(x=>W.every(w=>x.k.includes(w)));window.__gsHits=hits;
+  if(!hits.length){B.innerHTML=`<p class="note" style="margin:10px 2px">${TR("Asgjë nuk u gjet për")} «${esc($("gsQ").value.trim())}».</p>`;return}
+  const G={};hits.forEach((x,i)=>{(G[x.g]=G[x.g]||[]).push(i)});
+  B.innerHTML=Object.keys(G).map(g=>`<div class="gsG">${esc(g)} <small>${G[g].length}</small></div>`+G[g].slice(0,8).map(i=>{const x=hits[i];return`<button class="gsI" data-gsi="${i}"><span class="gsC">${x.ic}</span><span class="gsTx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="gsA">›</span></button>`}).join("")+(G[g].length>8?`<p class="note" style="margin:2px 4px 8px">+${G[g].length-8} ${TR("të tjera – shkruaj më shumë që ta ngushtosh")}</p>`:"")).join("")}
+(function(){const css=document.createElement("style");css.textContent=`#tsFind{position:relative;display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:999px;background:#ffffff14;color:#fff;flex:none;padding:0;opacity:.85}:root[data-eff=light] #tsFind{background:rgba(0,0,0,.06);color:var(--ink)}#gsQ{font-size:18px;min-height:52px}.gsG{font-weight:800;font-size:13px;color:var(--muted,#777);margin:12px 4px 4px;text-transform:none}.gsG small{font-weight:700;opacity:.7}.gsI{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 6px;min-height:52px;color:inherit;font:inherit;cursor:pointer}.gsC{font-size:22px;flex:0 0 auto}.gsTx{flex:1;min-width:0}.gsTx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gsTx small{display:block;font-size:12.5px;color:var(--muted,#777);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gsA{font-size:22px;opacity:.4}.gsHit{outline:3px solid var(--gold,#f2b233);outline-offset:2px;border-radius:12px;transition:outline-color .3s}#gsR{max-height:62vh;overflow:auto}@media(max-width:430px){#tsWx .wc{display:none}#tsWx{padding:0 12px 0 10px}}`;document.head.appendChild(css);
+  const sy=$("tsSync");if(sy&&!$("tsFind")){const b=document.createElement("button");b.id="tsFind";b.setAttribute("aria-label",TR("Kërko"));b.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>`;sy.before(b)}
+  const w=document.createElement("div");w.innerHTML=`<div class="sheet" id="sh-gs" role="dialog" aria-modal="true" aria-labelledby="gsH"><div class="pane"><h2 id="gsH">🔍 ${TR("Kërko")}</h2>
+  <input class="fld" id="gsQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="${TR("p.sh. Arben, kontratë, Viva, 12/2026, 49,90")}"><div id="gsR"></div>
+  <button class="btn g" data-close style="width:100%;margin-top:8px">${TR("Mbyll")}</button></div></div>`;document.body.appendChild(w.firstChild);
+  $("sh-gs").addEventListener("click",e=>{if(e.target===$("sh-gs")||e.target.hasAttribute("data-close"))$("sh-gs").classList.remove("on")});
+  $("gsQ").addEventListener("input",()=>{clearTimeout(gsT);gsT=setTimeout(gsRun,120)});
+  $("gsQ").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("gsR").querySelector("[data-gsi]");if(f)f.click()}})})();
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#tsFind,[data-gsi]");if(!b)return;
+  if(b.id==="tsFind"){closeAll();open("sh-gs");gsRun();setTimeout(()=>{try{$("gsQ").focus();$("gsQ").select()}catch(x){}},80);return}
+  const x=(window.__gsHits||[])[+b.dataset.gsi];if(x){$("sh-gs").classList.remove("on");x.go()}});
+
+
 (async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use("db"),u=await claude.use("user");if(!d||!u)return;
   const id=await u.id();if(!id)return;docRef=d.collection("data/users/"+id).doc("kumbara");
   const snap=await docRef.get();const val=snap&&(typeof snap.data==="function"?snap.data():snap);
@@ -6690,7 +6742,7 @@ setTimeout(dkPump,8000);
 }
 
 </script>
-<script>const APP_VER="202612160926";
+<script>const APP_VER="202612160949";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
