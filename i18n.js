@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kyçja nuk përfundoi", "Sign-in not finished", "Connexion non terminée", "Anmeldung nicht abgeschlossen"],
+["Nëse e mbyllë faqen e kyçjes, provo përsëri ose anuloje.", "If you closed the sign-in page, try again or cancel.", "Si vous avez fermé la page de connexion, réessayez ou annulez.", "Wenn du die Anmeldeseite geschlossen hast, versuche es erneut oder brich ab."],
+["Provo përsëri", "Try again", "Réessayer", "Erneut versuchen"],
 ["Llogaria", "Account", "Compte", "Konto"],
 ["Afatet e pagesave", "Payment due dates", "Échéances de paiement", "Zahlungsfristen"],
 ["Artikujt", "Items", "Articles", "Artikel"],

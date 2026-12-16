@@ -6550,7 +6550,7 @@ $("store").textContent="🔒 Të dhënat ruhen vetëm në këtë pajisje – ask
 function gdEm(){try{return localStorage.getItem("bx_gem")||""}catch(e){return""}}
 function gdHintOpt(){const em=gdEm();return em?{prompt:"",login_hint:em,hint:em}:{prompt:"select_account"}}
 (function(){const _k=gdKeep;gdKeep=function(){_k.apply(this,arguments);if(!gdEm()&&gdTok){fetch("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)",{headers:{Authorization:"Bearer "+gdTok}}).then(r=>r.ok?r.json():null).then(j=>{const m=j&&j.user&&j.user.emailAddress;if(m)try{localStorage.setItem("bx_gem",m)}catch(e){}}).catch(()=>{})}};
-  const _s=dzStart;dzStart=async function(p){if(!(dzCfg()||{}).on){try{localStorage.removeItem(p==="g"?"bx_gem":"bx_dem")}catch(e){}}return _s.apply(this,arguments)};
+  const _s=dzStart;dzStart=async function(p){const c0=dzCfg()||{};if(!c0.on||!c0.last||(c0.p||"g")!==p){try{localStorage.removeItem(p==="g"?"bx_gem":"bx_dem")}catch(e){}}try{dzBusy=false;dzAgain=false}catch(e){}if(c0.on&&!c0.last)dzSet(null);return _s.apply(this,arguments)};
   /* iPhone: kur e rihap aplikacionin dhe leja ka skaduar, rinovohet vetë (pa pyetur) */
   document.addEventListener("visibilitychange",()=>{try{if(document.visibilityState!=="visible"||!gdIOS||!gdEm()||!navigator.onLine||localStorage.getItem("bx_demo"))return;const c=dzCfg();if(!c||!c.on||(c.p&&c.p!=="g"))return;if(gdTok&&Date.now()<gdExp-60000)return;if(document.querySelector(".sheet.on")||document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;let t=0;try{t=+localStorage.getItem("bx_gsil")||0}catch(e){}if(Date.now()-t<10*60000)return;localStorage.setItem("bx_gsil",String(Date.now()));setTimeout(()=>gdRedirect(true),400)}catch(e){}})})();
 
@@ -6691,10 +6691,11 @@ async function meEmFetch(){const c=dzCfg()||{};if(!c.on||Date.now()-meEmT<60000|
 function meClRender(){try{const host=$("meCard");if(!host)return;let B=$("meCl");if(!B){B=document.createElement("div");B.id="meCl";B.style.margin="8px 0";const sub=host.querySelector(".sub");(sub||host.querySelector("h2")).after(B)}
   const c=dzCfg()||{},biz=(S.prof||"fam")==="biz";
   try{const ob=$("dzOnBox");if(ob){let L=$("dzEmL");if(!L){L=document.createElement("p");L.id="dzEmL";L.className="note";L.style.cssText="margin:0 0 8px;font-weight:700";ob.prepend(L)}const g2=(c.p||"g")==="g",e2m=g2?gdEm():dbEm();L.textContent=c.on?"👤 "+TR("Llogaria")+": "+(e2m||"…")+" ("+(g2?"Google Drive":"Dropbox")+")":""}}catch(e){}
+  if(c.on&&!c.last&&!c.rv){const g=(c.p||"g")==="g";B.innerHTML=`<div class="dkC no" style="margin:0 0 6px">⏳ <b>${TR("Kyçja nuk përfundoi")}</b> – ${g?"Google Drive":"Dropbox"}<br><small>${TR("Nëse e mbyllë faqen e kyçjes, provo përsëri ose anuloje.")}</small></div><button class="btn p" data-dzgo="${g?"g":"d"}" style="width:100%;min-height:48px">↻ ${TR("Provo përsëri")}</button><button class="btn g" id="meClX" style="width:100%;margin-top:6px">✖ ${TR("Anulo")}</button>`;return}
   if(c.on){const g=(c.p||"g")==="g",em=g?gdEm():dbEm();if(!em)setTimeout(meEmFetch,300);B.innerHTML=`<div class="dkC ok" style="margin:0">☁️ <b>${TR("I kyçur")}</b> – ${g?"Google Drive":"Dropbox"}${em?` · <b>${esc(em)}</b>`:""}<br><small>${biz?TR("Biznesi sinkronizohet me llogarinë e kompanisë."):TR("Të dhënat personale sinkronizohen me llogarinë tënde private.")}</small></div><button class="btn g" id="meClM" style="width:100%;margin-top:6px">⚙️ ${TR("Cloud-i dhe kopjet rezervë")}</button>`}
   else B.innerHTML=`<div class="dkC no" style="margin:0 0 6px">☁️ ${TR("Kyçu një herë në cloud-in tënd – të dhënat ruhen dhe i sheh në çdo pajisje (telefon, tablet, PC).")}${biz?"<br><small>"+TR("Për biznesin përdor e-mailin e kompanisë.")+"</small>":""}</div><button class="btn p" data-dzgo="g" style="width:100%;min-height:50px">🔵 ${TR("Kyçu me Google (Gmail)")}</button><button class="btn g" data-dzgo="d" style="width:100%;margin-top:6px;min-height:46px">🟦 ${TR("Kyçu me Dropbox")}</button>`}catch(e){}}
-(function(){const _r=dzRender;dzRender=function(){const x=_r.apply(this,arguments);meClRender();return x};const _s=dzStatus;dzStatus=function(){const x=_s.apply(this,arguments);meClRender();return x};meClRender()})();
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#meClM");if(b){$("tsSync").click()}});
+(function(){const _r=dzRender;dzRender=function(){const x=_r.apply(this,arguments);try{const c=dzCfg()||{};if(c.on&&!c.last&&!c.rv&&dzState!=="busy"){$("dzOffBox").hidden=false;$("dzOnBox").hidden=true}}catch(e){}meClRender();return x};const _s=dzStatus;dzStatus=function(){const x=_s.apply(this,arguments);meClRender();return x};meClRender()})();
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#meClM,#meClX");if(!b)return;if(b.id==="meClM"){$("tsSync").click();return}try{dzBusy=false;dzSet(null);dzRender();dzStatus("")}catch(x){}meClRender()});
 
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
@@ -6749,7 +6750,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612161023";
+<script>const APP_VER="202612161030";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
