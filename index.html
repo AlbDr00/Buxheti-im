@@ -6715,7 +6715,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
    <button class="btn" id="rtUse" hidden>${TR("Shtoje te të ardhurat e dhjetorit")}</button></div>
   <p class="note">${TR("Neto është vlerësim: tatimi llogaritet si diferencë e tatimit të muajit me dhe pa këtë pagesë. Pagesa pritet me pagën e dhjetorit. Mësimdhënësit: koeficienti 5,6 (1–9) ose 5,8 (10–12) × 105 € (2023) / 110 € (2024–2025), +0,5 në janar dhe +0,5 në korrik 2025.")}</p>`;
   anchor.after(sec)})();
-function rtNum(id){return num(($(id)||{}).value||"")}
+function rtNum(id){return num(($(id)||{}).value||"")||0}
 function rtFillBases(force){const p=$("rtP").value;if(p==="x")return;const k=p==="h"?5.8:5.6,v={rtB23:k*105,rtB24:k*110,rtB25a:(k+.5)*110,rtB25b:(k+1)*110};
   Object.keys(v).forEach(id=>{const el=$(id);if(force||!el.value)el.value=String(Math.round(v[id]*100)/100).replace(".",",")})}
 function rtCalc(){const out=$("rtRows"),N=$("rtN"),use=$("rtUse");if(!out)return;const sv=$("rtS").value;$("rtB23w").style.display=$("rtR").value==="23"?"":"none";
@@ -6761,12 +6761,12 @@ try{rtFillBases(false);rtCalc()}catch(e){}
   cols.appendChild(sec);$("imcD").value=ds(today)})();
 function imcExNew(v){if(v<=10000)return 400;if(v<=30000)return 400+(v-10000)*.10;return 2400+(v-30000)*.20}
 function imcExOld(cc,age){const col=age>=10?2:age>=9?1:0,T=cc>3000?[1000,1500,1800]:cc>2000?[400,600,800]:[400,600,700];return T[col]}
-function imcCalc(){const R=$("imcRows"),Tt=$("imcTot"),N=$("imcNote");if(!R)return;const P=num($("imcP").value),Tr=num($("imcT").value),eu=$("imcO").value==="eu",d=$("imcD").value||ds(today),nw=d>="2027-01-01";
+function imcCalc(){const R=$("imcRows"),Tt=$("imcTot"),N=$("imcNote");if(!R)return;const P=num($("imcP").value)||0,Tr=num($("imcT").value)||0,eu=$("imcO").value==="eu",d=$("imcD").value||ds(today),nw=d>="2027-01-01";
   const y=parseInt($("imcY").value,10),age=y>1950?Math.max(0,parseInt(d.slice(0,4),10)-y):null,cc=num($("imcC").value)||0,cert=$("imcCert").checked,exm=$("imcEx").checked;
   if(!(P>0)){Tt.textContent="–";R.innerHTML=`<div class="lrow"><span>${TR("Shkruaj çmimin e veturës")}</span><b></b></div>`;N.textContent="";return}
   const CV=Math.round((P+Tr)*100)/100;
   const calc=(newRules)=>{const duty=newRules?(eu?0:CV*.10):((eu&&cert)?0:CV*.10);const ex=exm?0:newRules?imcExNew(CV):imcExOld(cc,age==null?5:age);const vat=(CV+duty+ex)*.18;return{duty,ex,vat,tax:duty+ex+vat}};
-  const r=calc(nw),k=["imcK1","imcK2","imcK3","imcK4","imcK5"].map(i=>Math.max(0,num($(i).value))),reg=k.reduce((a,b)=>a+b,0);
+  const r=calc(nw),k=["imcK1","imcK2","imcK3","imcK4","imcK5"].map(i=>Math.max(0,num($(i).value)||0)),reg=k.reduce((a,b)=>a+b,0);
   const total=Math.round((P+Tr+r.tax+reg)*100)/100;Tt.textContent=e2(total);
   const row=(l,v,b)=>`<div class="lrow"${b?' style="border-top:1px solid #ffffff30;margin-top:4px;padding-top:6px"':""}><span>${l}</span><b>${v}</b></div>`;
   let h=row(TR("Vlera doganore (çmimi + transporti)"),e2(CV))+row(TR("Dogana")+(r.duty?" 10%":" – "+TR("pa doganë")),e2(r.duty))+row(TR("Akciza")+(exm?" – "+TR("e liruar"):nw?" ("+TR("sipas vlerës")+")":""),e2(r.ex))+row(TR("TVSH 18%"),e2(r.vat))+row("<b>"+TR("Taksat gjithsej")+"</b>","<b>"+e2(r.tax)+"</b>",1)+
@@ -6833,7 +6833,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612161517";
+<script>const APP_VER="202612161520";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
