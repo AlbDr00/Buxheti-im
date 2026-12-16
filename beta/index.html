@@ -6699,7 +6699,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 
 /* ===== Pagesa retroaktive për përvojën e punës (sektori publik, vendimi i 16.12.2026) ===== */
-(function(){const anchor=$("k_kalkulatori_i_pages");if(!anchor||$("retroCard"))return;const sec=document.createElement("section");sec.className="famOnly card";sec.id="retroCard";sec.style.gridColumn="1/-1";
+(function(){const anchor=$("k_kalkulatori_i_pages");if(!anchor||$("retroCard"))return;/* shfaqet deri më 31.01.2027 */if(new Date()>=new Date(2027,1,1))return;const sec=document.createElement("section");sec.className="famOnly card";sec.id="retroCard";sec.style.gridColumn="1/-1";
   sec.innerHTML=`<h2>🏛️ ${TR("Pagesa retroaktive për përvojën e punës")}</h2><p class="sub">${TR("Për punonjësit e sektorit publik. Merr diferencën 0,25% të pagës bazë për çdo vit të plotë përvojë (deri në 15 vjet), për çdo muaj të periudhës.")}</p>
   <div class="lf"><label for="rtS">${TR("Data e fillimit të përvojës")}</label><input class="fld" id="rtS" type="date">
   <label for="rtP">${TR("Pozita")}</label><select class="fld" id="rtP"><option value="t">${TR("Mësimdhënës – shkolla 1–5 ose 6–9")}</option><option value="h">${TR("Mësimdhënës – shkolla e mesme 10–12")}</option><option value="x">${TR("Tjetër – e shkruaj vetë pagën bazë")}</option></select>
@@ -6793,7 +6793,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612161425";
+<script>const APP_VER="202612161509";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
