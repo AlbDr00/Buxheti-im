@@ -6740,6 +6740,46 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   const id=Date.now().toString(36)+"rt";S.tx.push({id,d,type:"in",cat:"paga",amt:v,note:TR("Pagesa retroaktive – përvoja e punës")});persist();render();toast(`✔ ${TR("U shtua te të ardhurat")}: ${e2(v)}`,()=>{S.tx=S.tx.filter(x=>x.id!==id);persist();render()})});
 try{rtFillBases(false);rtCalc()}catch(e){}
 
+
+/* ===== Sa kushton vetura deri në tabela RKS (dogana, akciza, TVSH, regjistrimi) – vendimi i Qeverisë 16.12.2026 ===== */
+(function(){const cols=$("pgV")&&$("pgV").querySelector(".cols");if(!cols||$("imcCard"))return;const sec=document.createElement("section");sec.className="card";sec.id="imcCard";sec.style.gridColumn="1/-1";
+  const yNow=new Date().getFullYear();
+  sec.innerHTML=`<h2>🧮 ${TR("Sa kushton vetura deri në tabela RKS")}</h2><p class="sub">${TR("Dogana, akciza, TVSH-ja dhe regjistrimi për një veturë që e sjell nga jashtë – sipas vendimit të Qeverisë të 16 dhjetorit 2026.")}</p>
+  <div class="lf"><div class="uin"><div><label for="imcP">${TR("Çmimi i veturës (€)")}</label><input class="fld" id="imcP" inputmode="decimal" placeholder="p.sh. 9000"></div><div><label for="imcT">${TR("Transporti deri në kufi (€)")}</label><input class="fld" id="imcT" inputmode="decimal" placeholder="p.sh. 600"></div></div>
+  <label for="imcO">${TR("Nga vjen vetura")}</label><select class="fld" id="imcO"><option value="eu">${TR("Bashkimi Evropian, Zvicra, Norvegjia, Islanda, Lihtenshtajni, Britania")}</option><option value="x">${TR("Vend tjetër (p.sh. Kore, SHBA, Japoni, Turqi)")}</option></select>
+  <div class="uin"><div><label for="imcY">${TR("Viti i prodhimit")}</label><input class="fld" id="imcY" inputmode="numeric" placeholder="p.sh. ${yNow-6}"></div><div><label for="imcD">${TR("Data e zhdoganimit")}</label><input class="fld" id="imcD" type="date"></div></div></div>
+  <details class="am"><summary>${TR("Më shumë (jo e detyrueshme)")}</summary>
+   <label for="imcC">${TR("Cilindrata (cm³) – vetëm për rregullat e vjetra")}</label><input class="fld" id="imcC" inputmode="numeric" placeholder="p.sh. 1600">
+   <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="imcCert"> ${TR("Ka certifikatë origjine BE (rregullat deri 31.12.2026)")}</label>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="imcEx"> ${TR("Autoambulancë ose automjet i përshtatur për persona me aftësi të kufizuara (lirohet nga akciza)")}</label></details>
+  <details class="am"><summary>${TR("Kostot deri në tabela (vlerësime – ndryshoji)")}</summary>
+   <div class="uin"><div><label for="imcK1">${TR("Kontrolli teknik (€)")}</label><input class="fld" id="imcK1" inputmode="decimal" value="25"></div><div><label for="imcK2">${TR("Regjistrimi dhe targat (€)")}</label><input class="fld" id="imcK2" inputmode="decimal" value="70"></div></div>
+   <div class="uin"><div><label for="imcK3">${TR("Taksa rrugore vjetore (€)")}</label><input class="fld" id="imcK3" inputmode="decimal" value="40"></div><div><label for="imcK4">${TR("Sigurimi i detyrueshëm, 1 vit (€)")}</label><input class="fld" id="imcK4" inputmode="decimal" value="140"></div></div>
+   <label for="imcK5">${TR("Shpedicioni / agjenti doganor (€)")}</label><input class="fld" id="imcK5" inputmode="decimal" value="0"></details>
+  <div class="lres" style="margin-top:12px"><div class="lab">${TR("Gjithsej deri në tabela RKS")}</div><div class="big" id="imcTot">–</div><div id="imcRows" style="margin-top:8px"></div></div>
+  <p class="note" id="imcNote"></p>`;
+  cols.appendChild(sec);$("imcD").value=ds(today)})();
+function imcExNew(v){if(v<=10000)return 400;if(v<=30000)return 400+(v-10000)*.10;return 2400+(v-30000)*.20}
+function imcExOld(cc,age){const col=age>=10?2:age>=9?1:0,T=cc>3000?[1000,1500,1800]:cc>2000?[400,600,800]:[400,600,700];return T[col]}
+function imcCalc(){const R=$("imcRows"),Tt=$("imcTot"),N=$("imcNote");if(!R)return;const P=num($("imcP").value),Tr=num($("imcT").value),eu=$("imcO").value==="eu",d=$("imcD").value||ds(today),nw=d>="2027-01-01";
+  const y=parseInt($("imcY").value,10),age=y>1950?Math.max(0,parseInt(d.slice(0,4),10)-y):null,cc=num($("imcC").value)||0,cert=$("imcCert").checked,exm=$("imcEx").checked;
+  if(!(P>0)){Tt.textContent="–";R.innerHTML=`<div class="lrow"><span>${TR("Shkruaj çmimin e veturës")}</span><b></b></div>`;N.textContent="";return}
+  const CV=Math.round((P+Tr)*100)/100;
+  const calc=(newRules)=>{const duty=newRules?(eu?0:CV*.10):((eu&&cert)?0:CV*.10);const ex=exm?0:newRules?imcExNew(CV):imcExOld(cc,age==null?5:age);const vat=(CV+duty+ex)*.18;return{duty,ex,vat,tax:duty+ex+vat}};
+  const r=calc(nw),k=["imcK1","imcK2","imcK3","imcK4","imcK5"].map(i=>Math.max(0,num($(i).value))),reg=k.reduce((a,b)=>a+b,0);
+  const total=Math.round((P+Tr+r.tax+reg)*100)/100;Tt.textContent=e2(total);
+  const row=(l,v,b)=>`<div class="lrow"${b?' style="border-top:1px solid #ffffff30;margin-top:4px;padding-top:6px"':""}><span>${l}</span><b>${v}</b></div>`;
+  let h=row(TR("Vlera doganore (çmimi + transporti)"),e2(CV))+row(TR("Dogana")+(r.duty?" 10%":" – "+TR("pa doganë")),e2(r.duty))+row(TR("Akciza")+(exm?" – "+TR("e liruar"):nw?" ("+TR("sipas vlerës")+")":""),e2(r.ex))+row(TR("TVSH 18%"),e2(r.vat))+row("<b>"+TR("Taksat gjithsej")+"</b>","<b>"+e2(r.tax)+"</b>",1)+
+   row(TR("Kontrolli, regjistrimi, targat, taksa rrugore, sigurimi"),e2(reg))+row(TR("Vetura + transporti"),e2(P+Tr));
+  if(nw&&!exm&&(age!=null||cc)){const o=calc(false),df=Math.round((r.tax-o.tax)*100)/100;h+=row(TR("Me rregullat e vjetra taksat do të ishin"),e2(o.tax),1)+row(df<=0?TR("Me vendimin e ri kursen"):TR("Me vendimin e ri paguan më shumë"),e2(Math.abs(df)))}
+  R.innerHTML=h;
+  const w=[];if(age!=null&&age>10)w.push("⚠️ "+TR("Veturat më të vjetra se 10 vjet nuk lejohen të importohen dhe regjistrohen në Kosovë."));
+  if(!nw)w.push(TR("Data para 1.1.2027: llogaritet me rregullat e vjetra (dogana 10% pa certifikatë origjine, akciza sipas moshës dhe cilindratës)."));
+  w.push(TR("Taksat (dogana, akciza, TVSH) llogariten sipas vendimit të 16.12.2026; vlera doganore e saktë e përcakton Dogana. Kostot e regjistrimit janë vlerësime – ndryshoji sipas çmimeve në qytetin tënd."));N.textContent=w.join(" ")}
+document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#imcCard"))imcCalc()});
+document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#imcCard"))imcCalc()});
+try{imcCalc()}catch(e){}
+
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -6793,7 +6833,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612161509";
+<script>const APP_VER="202612161517";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
