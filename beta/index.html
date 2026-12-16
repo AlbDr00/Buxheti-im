@@ -138,7 +138,7 @@ main{padding:0 max(5vw,16px);max-width:1100px;margin:0 auto}
 .lrow{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0}.lrow b{white-space:nowrap}
 .lres .btn{width:100%;margin-top:12px;background:var(--gold);color:#2a1b2e;min-height:44px}
 details.am{margin-top:12px}details.am summary{cursor:pointer;font-weight:800;color:var(--pinkd);min-height:44px;display:flex;align-items:center}
-.amt2{width:100%;border-collapse:collapse;font-size:14px}.amt2 th,.amt2 td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.amt2 th:first-child,.amt2 td:first-child{text-align:left}
+.amt2{width:100%;border-collapse:collapse;font-size:14px}.amt2 th,.amt2 td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.amt2 th:first-child,.amt2 td:first-child{text-align:left}#atkBox{overflow-x:auto}#atkBox .amt2 td,#atkBox .amt2 th{white-space:normal}
 .amt2 th{color:var(--mute);font-weight:700;font-size:13px}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(var(--tabn,7),minmax(0,1fr));padding:4px 2px calc(4px + env(safe-area-inset-bottom));z-index:6}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mute);min-height:52px;justify-content:center;border-radius:12px}
@@ -2450,7 +2450,7 @@ const WD_FULL=["E diel","E hënë","E martë","E mërkurë","E enjte","E premte"
 const WXC=c=>c===0?["☀️","Kthjellët"]:c<=2?["🌤","Pjesërisht me re"]:c===3?["☁️","Vranët"]:c<=48?["🌫","Mjegull"]:c<=57?["🌦","Vesë"]:c<=67?["🌧","Shi"]:c<=77?["🌨","Borë"]:c<=82?["🌦","Rrebeshe shiu"]:c<=86?["🌨","Rrebeshe bore"]:["⛈","Stuhi"];
 let WX=null;try{WX=JSON.parse(localStorage.getItem("bx_wx")||"null")}catch(e){}
 const wxCity=()=>{try{return JSON.parse(localStorage.getItem("bx_city")||"null")}catch(e){return null}};
-function clockTick(){const d=new Date();$("tsTime").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$("tsDate").textContent=innerWidth<400?`${WD[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`:`${WD_FULL[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`}
+function clockTick(){const d=new Date();$("tsTime").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$("tsDate").textContent=innerWidth<400?`${WD[d.getDay()]}, ${d.getDate()} ${TR(MONTHS[d.getMonth()]).slice(0,3)}`:`${WD_FULL[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`}
 function wxShow(){const b=$("tsWx");if(WX&&WX.cur){const[i,t]=WXC(WX.cur.weather_code);b.innerHTML=`<span class="wi">${i}</span><b>${Math.round(WX.cur.temperature_2m)}°</b><span class="wc">${esc(WX.city||"")}</span>`;b.title=t}else{b.innerHTML=`<span class="wi">🌡</span><b>–°</b><span class="wc">${esc((wxCity()||{}).n||"Zgjidh qytetin")}</span>`}
   if(WX&&WX.daily){const D=WX.daily;$("wxNow").innerHTML=`<div class="big" style="font-size:44px">${WXC(WX.cur.weather_code)[0]} ${Math.round(WX.cur.temperature_2m)}°C</div><div class="lab">${esc(WXC(WX.cur.weather_code)[1])} · era ${Math.round(WX.cur.wind_speed_10m)} km/h · ${esc(WX.city||"")}</div>`;
     $("wxDays").innerHTML=D.time.slice(0,5).map((t,i)=>{const d=new Date(t+"T00:00");return `<div class="sum4b"><small>${i===0?"Sot":(w=>w[0].toUpperCase()+w.slice(1))(WD_FULL[d.getDay()].replace("E ",""))}</small><b>${WXC(D.weather_code[i])[0]}</b><em>${Math.round(D.temperature_2m_max[i])}° / ${Math.round(D.temperature_2m_min[i])}°</em></div>`}).join("");
@@ -6681,6 +6681,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="dkSel"){dkO=t.value;dkReset();dkList()}if((t.id==="dkCam"||t.id==="dkFile")&&t.files&&t.files.length){dkAddFiles(t.files).finally(()=>{t.value=""})}});
 setTimeout(dkPump,8000);
 
+/* Fatura: rreshtat rivizatohen pa gabim kur fusha është ende aktive (p.sh. zgjedhja nga lista në iPhone) */
+(function(){const _d=docDraw;let busy=false;docDraw=function(){if(busy)return;busy=true;try{const a=document.activeElement,box=$("dcIt");if(a&&box&&box.contains(a))a.blur();return _d.apply(this,arguments)}finally{busy=false}}})();
 /* ===== Profili: kyçu në cloud (Google Drive / Dropbox) ===== */
 function meClRender(){try{const host=$("meCard");if(!host)return;let B=$("meCl");if(!B){B=document.createElement("div");B.id="meCl";B.style.margin="8px 0";const sub=host.querySelector(".sub");(sub||host.querySelector("h2")).after(B)}
   const c=dzCfg()||{},biz=(S.prof||"fam")==="biz";
@@ -6742,7 +6744,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612160949";
+<script>const APP_VER="202612161002";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
