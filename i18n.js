@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Llogaria", "Account", "Compte", "Konto"],
 ["Afatet e pagesave", "Payment due dates", "Échéances de paiement", "Zahlungsfristen"],
 ["Artikujt", "Items", "Articles", "Artikel"],
 ["Asgjë nuk u gjet për", "Nothing found for", "Rien trouvé pour", "Nichts gefunden für"],
