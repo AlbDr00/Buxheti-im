@@ -5311,7 +5311,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=168";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=169";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){const mm=s.match(/^([^\p{L}\d]+)(\p{L}[\s\S]*?)([\s:.…›»]*)$/u);if(mm&&M.has(mm[2])&&M.get(mm[2])!==undefined)r=mm[1]+M.get(mm[2])+mm[3]}if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue){if(p.nodeName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.nodeValue.trim().replace(/\s+/g," "));n.nodeValue=v}};
@@ -5364,13 +5364,14 @@ var gdTok=null,gdExp=0,gdTC=null,gdResolve=null,gdTimer=null;
 function gdCfg(){try{return JSON.parse(localStorage.getItem("bx_gd")||"null")}catch(e){return null}}
 function gdSet(o){try{o?localStorage.setItem("bx_gd",JSON.stringify(o)):localStorage.removeItem("bx_gd")}catch(e){}}
 function gdLib(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=()=>ok();sc.onerror=()=>no(new Error("lib"));document.head.appendChild(sc)})}
-const gdIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||/^((?!chrome|chromium|crios|android|edg|opr).)*safari/i.test(navigator.userAgent)||/firefox|fxios/i.test(navigator.userAgent),GD_REDIR=location.origin+location.pathname.replace(/index\.html$/,"");
+/* Kyçja me Google: gjithmonë me ridrejtim (pa dritare popup) – punon njësoj në iPhone, Android, PC; adresa e kthimit është gjithmonë rrënja e regjistruar te Google (edhe nga beta) */
+const gdIOS=true,GD_REDIR=location.origin+location.pathname.replace(/index\.html$/,"").replace(/beta\/$/,"");
 function gdKeep(){try{localStorage.setItem("bx_gtok",JSON.stringify({t:gdTok,e:gdExp}))}catch(e){}}
 try{const k=JSON.parse(localStorage.getItem("bx_gtok")||"null");if(k&&k.t&&Date.now()<k.e-60000){gdTok=k.t;gdExp=k.e}}catch(e){}
-function gdRedirect(silent){const st=Math.random().toString(36).slice(2);try{localStorage.setItem("bx_oas",st)}catch(e){}
+function gdRedirect(silent){const st=Math.random().toString(36).slice(2);try{localStorage.setItem("bx_oas",st);localStorage.setItem("bx_oasm",silent?"1":"0")}catch(e){}
   location.href="https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:GD_CLIENT,redirect_uri:GD_REDIR,response_type:"token",scope:GD_SCOPE,include_granted_scopes:"true",state:st,...(silent?{prompt:"none"}:gdEm()?{}:{prompt:"select_account"}),...(gdEm()?{login_hint:gdEm()}:{})}).toString()}
 (function(){const h=location.hash;if(!/access_token=|error=/.test(h))return;const p=new URLSearchParams(h.slice(1));let st=null;try{st=localStorage.getItem("bx_oas");localStorage.removeItem("bx_oas")}catch(e){}
-  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(!st||p.get("state")!==st)return;
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}let sil=false;try{sil=localStorage.getItem("bx_oasm")==="1";localStorage.removeItem("bx_oasm")}catch(e){}window.__gdSil=sil;if(!st||p.get("state")!==st){if(p.get("access_token"))window.__gdBack="nostate";return}
   if(p.get("access_token")){gdTok=p.get("access_token");gdExp=Date.now()+(+p.get("expires_in")||3600)*1000;gdKeep();window.__gdBack="ok"}else{window.__gdBack=p.get("error")||"err";try{localStorage.setItem("bx_gsil",String(Date.now()))}catch(e){}}})();
 async function gdToken(interactive){if(gdTok&&Date.now()<gdExp-60000)return gdTok;if(!interactive)return null;if(!GD_CLIENT)throw new Error("noclient");
   if(gdIOS){gdRedirect(false);return new Promise(()=>{})}
@@ -5499,7 +5500,7 @@ $("dzOffB").onclick=async ()=>{if(!(await uiConfirm("Ta ndal sinkronizimin në k
 dzRender();
 (function(){const c=dzCfg();if(!c||!c.on)return;if(pvBack){dzStatus("busy");pvBack.then(r=>{if(r==="ok"){dzNow(false).then(ok=>{const k=dzCfg()||{};if(ok&&!k.bk){try{bkRender();open("sh-sync")}catch(e){}}});const k=dzCfg()||{};if(k.bk&&!k.bkLast)setTimeout(()=>bkRun(false,true),2500)}else dzStatus("needauth")});return}
   if(c.p&&c.p!=="g"){setTimeout(()=>dzNow(false),1200);return}if(!gdIOS){gdLib().catch(()=>{})}
-  if(window.__gdBack&&window.__gdBack!=="ok"){dzStatus("needauth");return}
+  if(window.__gdBack&&window.__gdBack!=="ok"){dzStatus("needauth");const er=window.__gdBack;if(!window.__gdSil||er==="nostate")setTimeout(()=>toast(er==="access_denied"?"🔑 "+TR("Kyçja me Google u ndal – u anulua ose llogaria nuk u lejua. Provo përsëri."):er==="nostate"?"🔑 "+TR("Kyçja me Google nuk u kthye te aplikacioni. Provo përsëri nga Profili."):"🔑 Google: "+er+" – "+TR("Provo përsëri.")),900);return}
   if(!gdTok&&gdIOS&&navigator.onLine){let t=0;try{t=+localStorage.getItem("bx_gsil")||0}catch(e){}if(Date.now()-t>15*60000){try{localStorage.setItem("bx_gsil",String(Date.now()))}catch(e){}setTimeout(()=>gdRedirect(true),600);return}}
   setTimeout(()=>dzNow(false).then(ok=>{const k=dzCfg()||{};if(ok&&window.__gdBack==="ok"&&!k.bk){try{bkRender();open("sh-sync")}catch(e){}}}),window.__gdBack==="ok"?300:1500)})();
 $("dzCode").addEventListener("focus",()=>{if(!gdIOS)gdLib().catch(()=>{})});
@@ -6846,7 +6847,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612170931";
+<script>const APP_VER="202612170946";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

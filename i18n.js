@@ -1,5 +1,8 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kyçja me Google u ndal – u anulua ose llogaria nuk u lejua. Provo përsëri.", "Google sign-in stopped – it was cancelled or the account was not allowed. Try again.", "La connexion Google a été interrompue – annulée ou compte non autorisé. Réessayez.", "Google-Anmeldung abgebrochen – abgebrochen oder Konto nicht zugelassen. Bitte erneut versuchen."],
+["Kyçja me Google nuk u kthye te aplikacioni. Provo përsëri nga Profili.", "Google sign-in did not return to the app. Try again from Profile.", "La connexion Google n'est pas revenue dans l'application. Réessayez depuis le Profil.", "Die Google-Anmeldung kam nicht zur App zurück. Bitte erneut im Profil versuchen."],
+["Provo përsëri.", "Try again.", "Réessayez.", "Bitte erneut versuchen."],
 ["Profilin e ndërron vetëm pronari", "Only the owner can switch the profile", "Seul le propriétaire peut changer de profil", "Nur der Inhaber kann das Profil wechseln"],
 ["Po kalon te Biznesi…", "Switching to Business…", "Passage à l'entreprise…", "Wechsel zum Unternehmen…"],
 ["Po kalon te Personalja…", "Switching to Personal…", "Passage au personnel…", "Wechsel zu Persönlich…"],
