@@ -5312,7 +5312,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=176";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=177";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){const mm=s.match(/^([^\p{L}\d]+)(\p{L}[\s\S]*?)([\s:.…›»]*)$/u);if(mm&&M.has(mm[2])&&M.get(mm[2])!==undefined)r=mm[1]+M.get(mm[2])+mm[3]}if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue){if(p.nodeName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.nodeValue.trim().replace(/\s+/g," "));n.nodeValue=v}};
@@ -6004,9 +6004,9 @@ function emRender(){const B=$("emBox");if(!B)return;const L=emL(),W=emWarn();let
   B.innerHTML=h}
 function emForm(e){emEdit=e?e.id:null;["n","pos","st","g","ce","yx","pn","bk","ib","sh","si"].forEach(k=>$("ef_"+k).value=e?(e[k]!=null?String(e[k]).replace(".",","):""):"");$("ef_ct").value=e?e.ct||"pa":"pa";$("ef_ceW").hidden=$("ef_ct").value!=="cak";$("efDel").hidden=!e;open("sh-emp")}
 $("ef_ct").onchange=()=>{$("ef_ceW").hidden=$("ef_ct").value!=="cak"};
-$("efSave").onclick=()=>{const n=$("ef_n").value.trim(),g=num($("ef_g").value);if(!n||!(g>0)){toast("Shkruaj emrin dhe pagën bruto");return}const pn=$("ef_pn").value.replace(/\D/g,""),ib=$("ef_ib").value.replace(/\s+/g,"").toUpperCase();if(pn&&pn.length!==10){toast("Numri personal ka 10 shifra");return}if(ib&&!ibanOk(ib)){toast("IBAN-i s'është i saktë – kontrolloje");return}
+$("efSave").onclick=()=>{const n=$("ef_n").value.trim(),g=num($("ef_g").value);if(!n||!(g>0)){toast("Shkruaj emrin dhe pagën bruto");return}const pn=$("ef_pn").value.replace(/\D/g,""),ib=$("ef_ib").value.replace(/\s+/g,"").toUpperCase();if(pn&&pn.length!==10){toast("Numri personal ka 10 shifra");return}const ibW=!!(ib&&!/^XK\d{18}$/.test(ib)&&!ibanOk(ib));
   const rec={pn,bk:$("ef_bk").value.trim(),ib,n,pos:$("ef_pos").value.trim(),st:$("ef_st").value,g:Math.round(g*100)/100,ct:$("ef_ct").value,ce:$("ef_ct").value==="cak"?$("ef_ce").value:"",yx:num($("ef_yx").value)||0,sh:Math.round((num($("ef_sh").value)||0)*100)/100,si:Math.round((num($("ef_si").value)||0)*100)/100};
-  if(emEdit)Object.assign(emL().find(x=>x.id===emEdit),rec);else emL().push(Object.assign({id:"e"+Date.now().toString(36),lv:[],ot:{}},rec));persist();closeAll();emRender();toast("✔ Punëtori u ruajt")};
+  if(emEdit)Object.assign(emL().find(x=>x.id===emEdit),rec);else emL().push(Object.assign({id:"e"+Date.now().toString(36),lv:[],ot:{}},rec));persist();closeAll();emRender();toast("✔ Punëtori u ruajt"+(ibW?" – "+TR("kontrollo numrin e llogarisë bankare"):""))};
 $("efDel").onclick=()=>{const L=emL(),i=L.findIndex(x=>x.id===emEdit);if(i<0)return;const[rm]=L.splice(i,1);persist();closeAll();emRender();toast("Punëtori u hoq",()=>{L.push(rm);persist();emRender()})};
 let emOtId=null;$("eoSave").onclick=()=>{const e=emL().find(x=>x.id===emOtId);if(!e)return;e.ot=e.ot||{};const o={};OTR.forEach(r=>{const v=num($("eo_"+r[0]).value);if(v>0)o[r[0]]=v});if(Object.keys(o).length)e.ot[emMonth]=o;else delete e.ot[emMonth];persist();closeAll();emRender();toast("Orët shtesë u ruajtën")};
 let emLvId=null;$("elSave").onclick=()=>{const e=emL().find(x=>x.id===emLvId),a=$("el_a").value,b=$("el_b").value||a;if(!e||!a||b<a){toast("Zgjidh datat e pushimit");return}let n=emWD(a,b)-(num($("el_h").value)||0);if(n<1)n=1;e.lv=e.lv||[];e.lv.push({a,b,n});persist();closeAll();emRender();toast(`Pushimi u shtua: ${n} ditë pune`)};
@@ -7009,7 +7009,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612171123";
+<script>const APP_VER="202612171133";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
