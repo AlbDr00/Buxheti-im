@@ -1,5 +1,7 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Mjekësor", "Sick", "Maladie", "Krank"],
+["aprovuar", "approved", "approuvé", "genehmigt"],
 ["Dërgo te menaxheri", "Send to manager", "Envoyer au responsable", "An Vorgesetzten senden"],
 ["Kërkesa u dërgua te menaxheri", "Request sent to the manager", "Demande envoyée au responsable", "Antrag an Vorgesetzten gesendet"],
 ["Shënim për menaxherin (opsional)", "Note for the manager (optional)", "Note pour le responsable (facultatif)", "Notiz für Vorgesetzten (optional)"],
