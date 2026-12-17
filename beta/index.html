@@ -6846,7 +6846,7 @@ html body .hero>*,html body .tbar>*{max-width:none!important}
 function pfCloud(biz){const sfx=biz?"_biz"+(window.__bxFirm&&window.__bxFirm!=="f0"?"_"+window.__bxFirm:""):"",R=k=>{try{return window.__lsRaw?window.__lsRaw(k+sfx):null}catch(e){return null}};let c={};try{c=JSON.parse(R("bx_sync")||"{}")||{}}catch(e){}const p=c.p||"g";return{on:!!(c.on&&(c.last||c.rv)),p,em:(p==="g"?R("bx_gem"):R("bx_dem"))||""}}
 (function(){const _m=meClRender;meClRender=function(){_m.apply(this,arguments);try{const B=$("meCl");if(!B||!window.__lsRaw)return;const biz=(S.prof||"fam")==="biz",ln=(b)=>{const c=pfCloud(b),cur=b===biz;return`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;${b?"border-top:1px solid var(--line)":""}"><span style="flex:1;min-width:0"><b>${b?"🏢 "+TR("Biznesi"):"👤 "+TR("Personalja")}</b><br><small class="note">${c.on?"☁️ "+(c.p==="g"?"Google Drive":"Dropbox")+(c.em?" · "+esc(c.em):""):TR("Pa cloud ende")}</small></span>${cur?`<small class="note">${TR("tani këtu")}</small>`:`<button class="btn g" data-pfgo="${b?"biz":"fam"}" style="min-height:34px;width:auto;padding:0 12px">${c.on?TR("Kalo"):TR("Kalo dhe kyçu")}</button>`}</div>`};
     let W=$("meClBoth");if(!W){W=document.createElement("div");W.id="meClBoth";W.style.cssText="margin-top:8px;padding:6px 12px;border:1px solid var(--line);border-radius:14px"}B.appendChild(W);
-    W.innerHTML=`<small class="note" style="display:block;margin:2px 0 2px;font-weight:700">${TR("Secili profil me llogarinë e vet – në të njëjtën pajisje:")}</small>${ln(false)}${ln(true)}`}catch(e){}}})();
+    W.innerHTML=`<small class="note" style="display:block;margin:2px 0 2px;font-weight:700">${TR("Secili profil me llogarinë e vet – në të njëjtën pajisje:")}</small>${ln(false)}${ln(true)}`}catch(e){}};setTimeout(()=>{try{meClRender()}catch(e){}},0)})();
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pfgo]");if(!b)return;try{pfSwitch(b.dataset.pfgo)}catch(x){}});
 
 /* ===== Pushimi mjekësor me raport + roli «Punëtor» me «Aplikimet e mia» ===== */
@@ -6980,7 +6980,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612171100";
+<script>const APP_VER="202612171102";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
