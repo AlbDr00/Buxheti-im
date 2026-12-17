@@ -1,5 +1,9 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Të dalësh nga", "Sign out of", "Se déconnecter de", "Abmelden von"],
+["Të dhënat mbeten në këtë pajisje dhe në cloud. Pastaj mund të kyçesh me email tjetër.", "Your data stays on this device and in the cloud. Then you can sign in with another email.", "Vos données restent sur cet appareil et dans le cloud. Vous pourrez ensuite vous connecter avec un autre e-mail.", "Deine Daten bleiben auf diesem Gerät und in der Cloud. Danach kannst du dich mit einer anderen E-Mail anmelden."],
+["U dole nga llogaria", "Signed out", "Déconnecté", "Abgemeldet"],
+["Dil nga llogaria", "Sign out", "Se déconnecter", "Abmelden"],
 ["Mjekësor", "Sick", "Maladie", "Krank"],
 ["aprovuar", "approved", "approuvé", "genehmigt"],
 ["Dërgo te menaxheri", "Send to manager", "Envoyer au responsable", "An Vorgesetzten senden"],
