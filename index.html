@@ -715,6 +715,13 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
       <div class="lres" style="margin-top:12px"><div class="lab" id="sLab">Paga neto (në dorë)</div><div class="big" id="sNet">–</div><div id="sRows" style="margin-top:8px"></div>
         <button class="btn" id="sUse">Shtoje si pagë mujore te buxheti</button></div>
     </section>
+    <section class="card famOnly" id="myLvCard" style="grid-column:1/-1">
+      <h2>🏖️ Pushimi im në punë</h2><p class="sub">Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.</p>
+      <div class="uin"><div><label for="mlY">Vite përvojë pune</label><input class="fld" id="mlY" inputmode="decimal" placeholder="0"></div><div><label for="mlE">Ditë pushim vjetor që të takojnë</label><input class="fld" id="mlE" inputmode="numeric"></div></div>
+      <div id="mlBox"></div>
+      <div class="row" style="margin-top:8px"><button class="btn p" data-mla="v">+ Pushim vjetor</button><button class="btn g" data-mla="s">+ Pushim mjekësor</button></div>
+      <p class="note">Sipas Ligjit të Punës: pushimi vjetor të paktën 20 ditë pune, plus 1 ditë për çdo 5 vjet përvojë; pushimi mjekësor deri në 20 ditë pune në vit me pagë të plotë nga punëdhënësi. Kontrata jote mund të japë më shumë – ndrysho numrin lart.</p>
+    </section>
     <section class="famOnly card" style="grid-column:1/-1" id="trustCard">
       <h2>👴 Trusti – sa do të kesh në pension</h2><p class="sub">Mjafton mosha jote. Paga merret vetë nga «Çdo muaj» te Buxheti.</p>
       <div class="loan"><div class="lf">
@@ -861,13 +868,6 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
       <div id="smOut"></div>
     </section>
     <section class="famOnly card" id="acCard" style="grid-column:1/-1"><h2>🏅 Arritjet</h2><p class="sub">Fitohen vetë sa më rregullisht që e mban buxhetin.</p><div id="acBox"></div></section>
-    <section class="card famOnly" id="myLvCard" style="grid-column:1/-1">
-      <h2>🏖️ Pushimi im në punë</h2><p class="sub">Sa ditë pushim vjetor dhe mjekësor ke këtë vit, sa ke marrë dhe sa të kanë mbetur.</p>
-      <div class="uin"><div><label for="mlY">Vite përvojë pune</label><input class="fld" id="mlY" inputmode="decimal" placeholder="0"></div><div><label for="mlE">Ditë pushim vjetor që të takojnë</label><input class="fld" id="mlE" inputmode="numeric"></div></div>
-      <div id="mlBox"></div>
-      <div class="row" style="margin-top:8px"><button class="btn p" data-mla="v">+ Pushim vjetor</button><button class="btn g" data-mla="s">+ Pushim mjekësor</button></div>
-      <p class="note">Sipas Ligjit të Punës: pushimi vjetor të paktën 20 ditë pune, plus 1 ditë për çdo 5 vjet përvojë; pushimi mjekësor deri në 20 ditë pune në vit me pagë të plotë nga punëdhënësi. Kontrata jote mund të japë më shumë – ndrysho numrin lart.</p>
-    </section>
     <section class="famOnly card" style="grid-column:1/-1" id="tripCard">
       <h2>✈️ Pushimet në Kosovë</h2><p class="sub">Sa kushton ardhja në vendlindje dhe sa duhet të kursesh çdo muaj deri në nisje. Shumat janë sugjerime – ndryshoji sipas vetes.</p>
       <div class="uin"><div><label for="tpD">Ditë në Kosovë</label><input class="fld" id="tpD" inputmode="numeric" placeholder="21"></div><div><label for="tpN">Persona</label><input class="fld" id="tpN" inputmode="numeric" placeholder="4"></div></div>
@@ -5312,7 +5312,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=173";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=174";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){const mm=s.match(/^([^\p{L}\d]+)(\p{L}[\s\S]*?)([\s:.…›»]*)$/u);if(mm&&M.has(mm[2])&&M.get(mm[2])!==undefined)r=mm[1]+M.get(mm[2])+mm[3]}if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue){if(p.nodeName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.nodeValue.trim().replace(/\s+/g," "));n.nodeValue=v}};
@@ -6881,15 +6881,20 @@ function lvrHtml(){const P=lvrPend();if(!P.length)return"";return`<div class="dk
 (function(){const _em=emRender;emRender=function(){_em.apply(this,arguments);try{const t=document.querySelector('#emT [data-em="lv"]');if(t){const n=lvrPend().length;t.textContent=TR("Pushimet")+(n?" ("+n+")":"")}if(emTab==="lv"){const B=$("emBox");if(B&&!$("lvrBox")){const d=document.createElement("div");d.id="lvrBox";d.innerHTML=lvrHtml();B.prepend(d)}}}catch(e){}}})();
 (function(){const _w=emWarn;emWarn=function(){const W=_w.apply(this,arguments);try{const n=lvrPend().length;if(n)W.unshift(`📨 <b>${n}</b> ${TR(n===1?"kërkesë për pushim në pritje":"kërkesa për pushim në pritje")} – ${TR("te «Pushimet»")}`)}catch(e){}return W}})();
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("[data-lvok],[data-lvno]");if(!b)return;const r=lvrL().find(x=>x.id===(b.dataset.lvok||b.dataset.lvno));if(!r||r.st!=="p")return;let by="";try{const u=umMe();by=u?u.n:TR("Pronari")}catch(e){}
-  if(b.dataset.lvok){const e=emL().find(x=>x.id===r.e);if(!e){toast(TR("Punëtori nuk u gjet"));return}const L={a:r.a,b:r.b,n:r.n,rq:r.id};if(r.t==="s")L.t="s";if(r.dk)L.dk=r.dk;e.lv=e.lv||[];e.lv.push(L);Object.assign(r,{st:"ok",dt:Date.now(),by});persist();emRender();toast("✔ "+TR("Pushimi u aprovua"))}
-  else{const why=await uiPrompt(TR("Arsyeja e refuzimit (opsionale):"),"");if(why===null)return;Object.assign(r,{st:"no",dt:Date.now(),by,why:(why||"").trim().slice(0,120)});persist();emRender();toast(TR("Kërkesa u refuzua"))}
+  if(b.dataset.lvok){const e=emL().find(x=>x.id===r.e);if(!e){toast(TR("Punëtori nuk u gjet"));return}const rep=await uiPrompt(TR("Përgjigje për punëtorin (opsionale):"),"");if(rep===null)return;const L={a:r.a,b:r.b,n:r.n,rq:r.id};if(r.t==="s")L.t="s";if(r.dk)L.dk=r.dk;e.lv=e.lv||[];e.lv.push(L);Object.assign(r,{st:"ok",dt:Date.now(),by,why:(rep||"").trim().slice(0,120)});persist();emRender();toast("✔ "+TR("Pushimi u aprovua"))}
+  else{const why=await uiPrompt(TR("Përgjigje për punëtorin – arsyeja e refuzimit (opsionale):"),"");if(why===null)return;Object.assign(r,{st:"no",dt:Date.now(),by,why:(why||"").trim().slice(0,120)});persist();emRender();toast(TR("Kërkesa u refuzua"))}
   try{dzKick(500)}catch(e){}});
 
 /* Roli «Punëtor»: sheh vetëm pushimin, aplikimet, pagën dhe dokumentet e veta */
 UMR.pun={n:"Punëtor (sheh vetëm të vetat)",i:"🙋",pg:["K"],cd:["myEmpCard"],hide:["tsFind","add"]};
 (function(){const host=$("bzEmp");if(!host||$("myEmpCard"))return;host.insertAdjacentHTML("afterend",`<section class="card" id="myEmpCard" style="grid-column:1/-1"><h2>🙋 ${TR("Unë në punë")}</h2><p class="sub">${TR("Pushimi, aplikimet, paga dhe dokumentet e mia.")}</p><div id="meEmpBox"></div></section>`)})();
 (function(){const st=document.createElement("style");st.textContent=`#myEmpCard{display:none}body.umPun #myEmpCard{display:block!important}body.umPun #myEmpCard.cc>*{display:revert!important}.lvS{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}.lvS>div{border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}.lvS small{display:block;color:var(--mute);font-weight:700}.lvS b{font-size:20px}.lvChip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800}.lvChip.p{background:color-mix(in srgb,var(--gold,#f2b134) 25%,transparent)}.lvChip.ok{background:color-mix(in srgb,#2e9e6a 20%,transparent);color:#1d7a4f}.lvChip.no{background:color-mix(in srgb,var(--red,#d33) 16%,transparent);color:var(--red,#c22)}`;document.head.appendChild(st)})();
-(function(){const _a=umApply;umApply=function(){_a.apply(this,arguments);try{const u=umMe();document.body.classList.toggle("umPun",!!(u&&u.r==="pun"));if(u&&u.r==="pun"){const c=$("myEmpCard");if(c)c.classList.remove("cc");meEmpRender()}}catch(e){}}})();
+(function(){const _a=umApply;umApply=function(){_a.apply(this,arguments);try{const u=umMe();document.body.classList.toggle("umPun",!!(u&&u.r==="pun"));if(u&&u.r==="pun"){const c=$("myEmpCard");if(c)c.classList.remove("cc");meEmpRender();setTimeout(lvNotify,1200)}}catch(e){}}})();
+function lvSeenK(){const u=umMe();return"bx_lvseen_"+(u?u.id:"")}
+function lvNew(r){try{return r.st!=="p"&&r.dt&&r.dt>(+localStorage.getItem(lvSeenK())||0)}catch(e){return false}}
+function lvNotify(){const e=meEmp();if(!e)return;const N=lvrL().filter(r=>r.e===e.id&&lvNew(r));if(!N.length)return;const r=N.sort((a,b)=>b.dt-a.dt)[0];
+  toast((r.st==="ok"?"✅ ":"❌ ")+lvtN(r.t)+" "+emDD(r.a)+"–"+emDD(r.b)+": "+(r.st==="ok"?TR("u aprovua"):TR("u refuzua"))+(N.length>1?" (+"+(N.length-1)+")":""));
+  setTimeout(()=>{try{localStorage.setItem(lvSeenK(),String(Date.now()))}catch(x){}},8000)}
 function meEmp(){const u=umMe();if(!u||u.r!=="pun")return null;return emL().find(x=>x.id===u.e)||null}
 function meEmpRender(){const B=$("meEmpBox");if(!B)return;const u=umMe();if(!u||u.r!=="pun"){B.innerHTML="";return}const e=meEmp();
   if(!e){B.innerHTML=`<p class="note">${TR("Llogaria jote nuk është lidhur ende me një punëtor. Kërkoji pronarit ose HR-së ta lidhë.")}</p>`;return}
@@ -6900,17 +6905,17 @@ function meEmpRender(){const B=$("meEmpBox");if(!B)return;const u=umMe();if(!u||
    <p class="note" style="margin:-4px 0 10px">🩺 ${TR("Pushim mjekësor këtë vit")}: <b>${sick}</b> ${TR("ditë pune")} (${TR("deri në 20 me pagë të plotë")})</p>
    <div class="row"><button class="btn p" data-lvq="v" style="min-height:50px">🏖️ ${TR("Apliko për pushim vjetor")}</button><button class="btn g" data-lvq="s" style="min-height:50px">🩺 ${TR("Apliko për pushim mjekësor")}</button></div>
    <p class="sub" style="margin:14px 0 4px;font-weight:800;color:var(--ink)">📨 ${TR("Aplikimet e mia")}</p>
-   ${R.length?`<div class="phL">${R.map(r=>`<div class="phR"><div class="phN"><b>${lvtN(r.t)}</b><small class="note">${emDD(r.a)} – ${emDD(r.b)} · ${r.n} ${TR("ditë pune")}${r.note?" · "+esc(r.note):""}${r.why?"<br>"+TR("Arsyeja")+": "+esc(r.why):""}</small>${r.dk?`<a href="#" data-dkv="${r.dk}" style="font-size:13px;font-weight:700">📎 ${TR("Raporti")}</a>`:""}</div><div class="phV">${chip(r)}${r.st==="p"?`<button class="btn" data-lvx="${r.id}" style="min-height:28px;padding:0 10px;margin-top:4px">${TR("Anulo")}</button>`:""}</div></div>`).join("")}</div>`:`<p class="note">${TR("Ende pa aplikime.")}</p>`}
+   ${R.length?`<div class="phL">${R.map(r=>`<div class="phR"><div class="phN"><b>${lvtN(r.t)}</b><small class="note">${emDD(r.a)} – ${emDD(r.b)} · ${r.n} ${TR("ditë pune")}${r.note?" · "+esc(r.note):""}${r.st!=="p"&&r.by?"<br>"+(r.st==="ok"?TR("Aprovuar nga"):TR("Refuzuar nga"))+" "+esc(r.by)+(r.dt?" · "+new Date(r.dt).toLocaleDateString("de-DE"):""):""}${r.why?"<br>💬 "+esc(r.why):""}${lvNew(r)?` <span class="lvChip p">${TR("E re")}</span>`:""}</small>${r.dk?`<a href="#" data-dkv="${r.dk}" style="font-size:13px;font-weight:700">📎 ${TR("Raporti")}</a>`:""}</div><div class="phV">${chip(r)}${r.st==="p"?`<button class="btn" data-lvx="${r.id}" style="min-height:28px;padding:0 10px;margin-top:4px">${TR("Anulo")}</button>`:""}</div></div>`).join("")}</div>`:`<p class="note">${TR("Ende pa aplikime.")}</p>`}
    <p class="sub" style="margin:14px 0 4px;font-weight:800;color:var(--ink)">💶 ${TR("Paga ime")} – ${TR(MONTHS[today.getMonth()])}</p><p class="note" style="margin:0">${TR("Bruto")}: <b>${eur(P.tot)}</b> · ${TR("Neto")}: <b>${eur(P.net)}</b> <small>(${TR("llogaritur sipas pagës dhe orëve shtesë")})</small></p>
    <p class="sub" style="margin:14px 0 4px;font-weight:800;color:var(--ink)">📎 ${TR("Dokumentet e mia")}</p>${D.length?`<div class="phL">${D.map(d=>`<div class="phR"><div class="phN"><b>${esc(TR(DKT[d.t]||DKT.x))}</b><small class="note">${emDD(d.d)}${d.n?" · "+esc(d.n):""}</small></div><div class="phV"><a href="#" data-dkv="${d.id}" class="btn g" style="min-height:32px;padding:0 12px;display:inline-flex;align-items:center">${TR("Hape")}</a></div></div>`).join("")}</div>`:`<p class="note">${TR("Ende pa dokumente.")}</p>`}`}
 (function(){const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(document.body.classList.contains("umPun"))meEmpRender()}catch(e){}return x}})();
 /* fleta e aplikimit */
 document.body.insertAdjacentHTML("beforeend",`<div class="sheet" id="sh-lvq" role="dialog" aria-modal="true" aria-labelledby="lvqH"><div class="pane"><h2 id="lvqH">${TR("Apliko për pushim")}</h2>
  <div class="uin"><div><label for="lvq_a">${TR("Nga")}</label><input class="fld" id="lvq_a" type="date"></div><div><label for="lvq_b">${TR("Deri")}</label><input class="fld" id="lvq_b" type="date"></div></div><p class="note" id="lvq_n" style="margin:4px 0"></p>
- <div class="lf"><label for="lvq_t">${TR("Shënim për HR-në (opsional)")}</label><input class="fld" id="lvq_t" maxlength="80"></div>
+ <div class="lf"><label for="lvq_t">${TR("Shënim për menaxherin (opsional)")}</label><input class="fld" id="lvq_t" maxlength="80"></div>
  <div id="lvq_rp" hidden style="margin-top:6px"><label style="font-weight:700;font-size:14px">${TR("Raporti mjekësor")}</label><div class="dkUp" style="margin-top:4px"><label class="btn g" for="lvq_cam">📷 ${TR("Fotografo raportin")}</label><input type="file" id="lvq_cam" accept="image/*" capture="environment"><label class="btn g" for="lvq_f">📁 ${TR("PDF ose foto")}</label><input type="file" id="lvq_f" accept="application/pdf,image/*" multiple></div><div id="lvq_rpn" class="note" style="margin-top:4px"></div></div>
- <div class="row" style="margin-top:12px"><button class="btn g" data-close>${TR("Anulo")}</button><button class="btn p" id="lvqSend">📨 ${TR("Dërgo te HR-ja")}</button></div></div></div>`);
-let lvqT="v",lvqF=[];function lvqUpd(){const a=$("lvq_a").value,b=$("lvq_b").value||a;$("lvq_n").textContent=a&&b>=a?`${emWD(a,b)} ${TR("ditë pune")}`:"";$("lvq_rp").hidden=lvqT!=="s";$("lvq_rpn").textContent=lvqF.length?"📎 "+lvqF.length+" "+TR("skedar(ë) gati"):(lvqT==="s"?TR("Fotografo raportin që HR-ja ta shohë."):"")}
+ <div class="row" style="margin-top:12px"><button class="btn g" data-close>${TR("Anulo")}</button><button class="btn p" id="lvqSend">📨 ${TR("Dërgo te menaxheri")}</button></div></div></div>`);
+let lvqT="v",lvqF=[];function lvqUpd(){const a=$("lvq_a").value,b=$("lvq_b").value||a;$("lvq_n").textContent=a&&b>=a?`${emWD(a,b)} ${TR("ditë pune")}`:"";$("lvq_rp").hidden=lvqT!=="s";$("lvq_rpn").textContent=lvqF.length?"📎 "+lvqF.length+" "+TR("skedar(ë) gati"):(lvqT==="s"?TR("Fotografo raportin që menaxheri ta shohë."):"")}
 ["lvq_a","lvq_b"].forEach(id=>$(id).addEventListener("change",lvqUpd));["lvq_cam","lvq_f"].forEach(id=>$(id).addEventListener("change",ev=>{lvqF.push(...ev.target.files);ev.target.value="";lvqUpd()}));
 document.addEventListener("click",async ev=>{const q=ev.target.closest&&ev.target.closest("[data-lvq],[data-lvx]");if(!q)return;
   if(q.dataset.lvx){const i=lvrL().findIndex(r=>r.id===q.dataset.lvx&&r.st==="p");if(i<0)return;if(!(await uiConfirm(TR("Ta anulosh këtë kërkesë?"))))return;lvrL().splice(i,1);persist();meEmpRender();try{dzKick(500)}catch(e){}return}
@@ -6919,7 +6924,7 @@ $("lvqSend").onclick=async()=>{const e=meEmp();if(!e){toast(TR("Llogaria jote nu
   const n=Math.max(1,emWD(a,b));if(lvqT==="v"){const left=emEnt(e)-emUsed(e,today.getFullYear());if(n>left&&!(await uiConfirm(TR("Ke vetëm")+" "+left+" "+TR("ditë të mbetura. Ta dërgosh kërkesën gjithsesi?"))))return}
   const btn=$("lvqSend");btn.disabled=true;try{const r={id:"lr"+Date.now().toString(36),e:e.id,t:lvqT,a,b,n,note:$("lvq_t").value.trim(),st:"p",at:Date.now()};
     if(lvqT==="s"&&lvqF.length)r.dk=await dkAddDirect(e.id,"m",lvqF,{d:a,n:TR("Pushim mjekësor")+" "+emDD(a)+"–"+emDD(b)});
-    lvrL().push(r);persist();closeAll();meEmpRender();try{dzKick(300)}catch(x){}toast("📨 "+TR("Kërkesa u dërgua te HR-ja"))}catch(x){toast(TR("Dërgimi dështoi – provo përsëri"))}finally{btn.disabled=false}};
+    lvrL().push(r);persist();closeAll();meEmpRender();try{dzKick(300)}catch(x){}toast("📨 "+TR("Kërkesa u dërgua te menaxheri"))}catch(x){toast(TR("Dërgimi dështoi – provo përsëri"))}finally{btn.disabled=false}};
 /* Shtimi i përdoruesit «Punëtor»: lidhet me punëtorin te lista */
 (function(){const _r=umRender;umRender=function(){_r.apply(this,arguments);try{const R=$("umR");if(!R||R.querySelector('[value="pun"]'))return;R.insertAdjacentHTML("beforeend",`<option value="pun">🙋 ${TR("Punëtor (sheh vetëm të vetat)")}</option>`);
   R.closest(".uin").insertAdjacentHTML("afterend",`<div class="lf" id="umEW" hidden style="margin-top:6px"><select class="fld" id="umE"><option value="">– ${TR("zgjidh punëtorin")} –</option>${emL().map(x=>`<option value="${x.id}">👤 ${esc(x.n)}</option>`).join("")}</select></div>`);
@@ -6980,7 +6985,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612171102";
+<script>const APP_VER="202612171110";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

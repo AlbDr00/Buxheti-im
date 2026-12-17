@@ -1,5 +1,16 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Dërgo te menaxheri", "Send to manager", "Envoyer au responsable", "An Vorgesetzten senden"],
+["Kërkesa u dërgua te menaxheri", "Request sent to the manager", "Demande envoyée au responsable", "Antrag an Vorgesetzten gesendet"],
+["Shënim për menaxherin (opsional)", "Note for the manager (optional)", "Note pour le responsable (facultatif)", "Notiz für Vorgesetzten (optional)"],
+["Fotografo raportin që menaxheri ta shohë.", "Photograph the report so the manager can see it.", "Photographiez le certificat pour le responsable.", "Fotografiere das Attest für den Vorgesetzten."],
+["Përgjigje për punëtorin (opsionale):", "Reply to the employee (optional):", "Réponse à l'employé (facultatif) :", "Antwort an den Mitarbeiter (optional):"],
+["Përgjigje për punëtorin – arsyeja e refuzimit (opsionale):", "Reply to the employee – reason for refusal (optional):", "Réponse à l'employé – motif du refus (facultatif) :", "Antwort an den Mitarbeiter – Ablehnungsgrund (optional):"],
+["Aprovuar nga", "Approved by", "Approuvé par", "Genehmigt von"],
+["Refuzuar nga", "Refused by", "Refusé par", "Abgelehnt von"],
+["E re", "New", "Nouveau", "Neu"],
+["u aprovua", "approved", "approuvé", "genehmigt"],
+["u refuzua", "refused", "refusé", "abgelehnt"],
 ["Aplikimet e mia", "My requests", "Mes demandes", "Meine Anträge"],
 ["Apliko për pushim", "Request leave", "Demander un congé", "Urlaub beantragen"],
 ["Apliko për pushim mjekësor", "Request sick leave", "Demander un congé maladie", "Krankenstand beantragen"],
