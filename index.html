@@ -6805,6 +6805,15 @@ async function syAll(){if(syAllBusy||localStorage.getItem("bx_demo"))return;cons
     toast(R.join(" · "))}finally{syAllBusy=false}}
 $("dzNowB").onclick=()=>syAll();
 $("tsSync").onclick=()=>{open("sh-sync");try{lbkRender()}catch(e){}const c=dzCfg();if(c&&c.on&&(c.last||c.rv))syAll()};
+/* ===== Menytë poshtë edhe në PC / web (si në telefon) ===== */
+(function(){const st=document.createElement("style");st.id="navBotPC";st.textContent=`@media(min-width:900px){
+body{padding-left:0!important;padding-bottom:112px!important}
+html nav.tabs.tabs{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;width:min(760px,calc(100% - 40px))!important;-webkit-transform:translateX(-50%)!important;transform:translateX(-50%)!important;grid-template-columns:repeat(var(--tabn,7),minmax(0,1fr))!important;grid-auto-rows:auto!important;align-content:stretch!important;gap:4px!important;padding:6px!important;border:1px solid var(--line)!important;border-radius:28px!important;box-shadow:0 12px 36px rgba(20,5,30,.22)}
+html nav.tabs.tabs button{min-height:60px!important;font-size:12.5px!important;gap:3px!important}
+html nav.tabs.tabs button:hover{transform:translateY(-2px)!important}
+html nav.tabs.tabs button svg{width:24px!important;height:24px!important}
+.fab{bottom:112px!important}
+.toast{bottom:124px!important}}`;document.head.appendChild(st)})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -6858,7 +6867,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612171002";
+<script>const APP_VER="202612171013";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
