@@ -1,5 +1,10 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Profilin e ndërron vetëm pronari", "Only the owner can switch the profile", "Seul le propriétaire peut changer de profil", "Nur der Inhaber kann das Profil wechseln"],
+["Po kalon te Biznesi…", "Switching to Business…", "Passage à l'entreprise…", "Wechsel zum Unternehmen…"],
+["Po kalon te Personalja…", "Switching to Personal…", "Passage au personnel…", "Wechsel zu Persönlich…"],
+["Je te Biznesi – prek për të kaluar te Personalja", "You're in Business – tap to switch to Personal", "Vous êtes en Entreprise – touchez pour passer au Personnel", "Du bist im Unternehmen – tippen für Persönlich"],
+["Je te Personalja – prek për të kaluar te Biznesi", "You're in Personal – tap to switch to Business", "Vous êtes en Personnel – touchez pour passer à l'Entreprise", "Du bist in Persönlich – tippen für Unternehmen"],
 ["Sa kushton vetura deri në tabela RKS", "What a car costs up to RKS plates", "Coût d'une voiture jusqu'aux plaques RKS", "Was ein Auto bis zu den RKS-Kennzeichen kostet"],
 ["Dogana, akciza, TVSH-ja dhe regjistrimi për një veturë që e sjell nga jashtë – sipas vendimit të Qeverisë të 16 dhjetorit 2026.", "Customs, excise, VAT and registration for a car you bring from abroad – per the Government decision of 16 December 2026.", "Douane, accise, TVA et immatriculation pour une voiture importée – selon la décision du gouvernement du 16 décembre 2026.", "Zoll, Verbrauchsteuer, MwSt. und Zulassung für ein importiertes Auto – laut Regierungsbeschluss vom 16. Dezember 2026."],
 ["Çmimi i veturës (€)", "Car price (€)", "Prix de la voiture (€)", "Autopreis (€)"],

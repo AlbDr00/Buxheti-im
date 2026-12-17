@@ -6780,6 +6780,19 @@ document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#im
 document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#imcCard"))imcCalc()});
 try{imcCalc()}catch(e){}
 
+/* ===== Një vend i vetëm për kalimin Personal ⇄ Biznes: ikona lart majtas ===== */
+function pfSwitch(to){const cur=(S.prof||"fam")==="biz"?"biz":"fam";if(!to)to=cur==="biz"?"fam":"biz";if(to===cur)return;
+  try{const u=umMe();if(u&&u.r!=="own"&&cur==="biz"){toast(TR("Profilin e ndërron vetëm pronari"));return}}catch(e){}
+  S.prof=to;persist();toast(to==="biz"?"🏢 "+TR("Po kalon te Biznesi…"):"👤 "+TR("Po kalon te Personalja…"));setTimeout(()=>location.reload(),350)}
+(function(){const _d=tbDeco;tbDeco=function(){_d.apply(this,arguments);const ti=$("tsIc");if(!ti)return;const bz=(S.prof||"fam")==="biz";ti.textContent=bz?"🏢":"👤";ti.hidden=false;ti.setAttribute("role","button");ti.setAttribute("tabindex","0");ti.removeAttribute("aria-hidden");
+  const lb=bz?TR("Je te Biznesi – prek për të kaluar te Personalja"):TR("Je te Personalja – prek për të kaluar te Biznesi");ti.setAttribute("aria-label",lb);ti.title=lb};
+  const css=document.createElement("style");css.textContent=`#tsIc{cursor:pointer;position:relative;transform:none}#tsIc::after{content:"⇄";position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1;background:var(--pink,#f2b233);color:#2a1b2e;box-shadow:0 1px 3px #0004}#tsIc:active{transform:scale(.94)}`;document.head.appendChild(css);
+  tbDeco();
+  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tsIc"))pfSwitch()});
+  document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.id==="tsIc"){e.preventDefault();pfSwitch()}});
+  /* Te Profili: i njëjti ndërprerës (ndërron profilin, jo vetëm pamjen) */
+  const mw=$("meWhich");if(mw){mw.addEventListener("click",e=>{const b=e.target.closest("[data-mw]");if(!b)return;const to=b.dataset.mw==="b"?"biz":"fam";if(to!==((S.prof||"fam")==="biz"?"biz":"fam"))pfSwitch(to)},true);try{meWhich((S.prof||"fam")==="biz"?"b":"p")}catch(e){}}})();
+
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -6833,7 +6846,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612161520";
+<script>const APP_VER="202612170931";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
