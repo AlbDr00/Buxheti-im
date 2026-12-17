@@ -5312,7 +5312,7 @@ function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
 $("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
-  const sc=document.createElement("script");sc.src="i18n.js?v=171";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
+  const sc=document.createElement("script");sc.src="i18n.js?v=172";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
     const trS0=t=>{const s=t.trim();if(!s||!/\p{L}/u.test(s))return t;let r=M.get(s);if(r===undefined){const mm=s.match(/^([^\p{L}\d]+)(\p{L}[\s\S]*?)([\s:.…›»]*)$/u);if(mm&&M.has(mm[2])&&M.get(mm[2])!==undefined)r=mm[1]+M.get(mm[2])+mm[3]}if(r===undefined){r=s;for(const[re,a,part]of P){if(re.test(r)){r=r.replace(re,a[LI-1]);if(!part)break}}W.forEach(([re,v])=>{r=r.replace(re,(m,a)=>a+v)});if(r===s)return t}return t.replace(s,r)};const trS=t=>{try{return trS0(t)}catch(e){return t}};
     const tn=n=>{if(n.__tr===n.nodeValue)return;const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest&&p.closest("[data-noi18n]"))return;const v=trS(n.nodeValue);n.__tr=v;if(v!==n.nodeValue){if(p.nodeName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",n.nodeValue.trim().replace(/\s+/g," "));n.nodeValue=v}};
@@ -6828,11 +6828,20 @@ html body .tbar .tbIc{width:40px!important;height:40px!important;font-size:22px!
 /* ===== Grafik i vogël lart djathtas në faqen e parë (vetëm në ekran të gjerë) ===== */
 function heroChart(rows){const host=document.querySelector("#pgB2 .hgrid");if(!host)return;let el=$("heroCh");if(!el){el=document.createElement("div");el.id="heroCh";host.appendChild(el)}
   const R=(rows||[]).filter(r=>r.sp>0&&r.c[0]!=="kursim"),T=R.reduce((s,r)=>s+r.sp,0);
-  if(!T){el.innerHTML=`<div class="hcT">📊 ${TR("Ku shkojnë paret")}</div><p class="hcE">${TR("Ende pa shpenzime në këtë periudhë.")}</p>`;return}
+  if(!T){el.innerHTML=`<div class="hcT">📊 ${TR("Ku shkojnë paret")}</div><div class="hcB"><svg viewBox="0 0 100 100" class="hcD"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-opacity=".12" stroke-width="14" fill="none"/><text x="50" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">0 €</text></svg><div class="hcE">${TR("Ende pa shpenzime në këtë periudhë.")}<br>${TR("Kur shënon shpenzime, këtu sheh ku shkojnë paret.")}</div></div>`;return}
   const top=R.slice(0,5),rest=T-top.reduce((s,r)=>s+r.sp,0),parts=top.map(r=>({n:TR(r.c[1]),v:r.sp,c:r.c[2]}));if(rest>0.005)parts.push({n:TR("Të tjera"),v:rest,c:"#a9a9b8"});
   let ang=-Math.PI/2;const arcs=parts.map(p=>{const f=p.v/T,a2=ang+f*Math.PI*2,lg=f>.5?1:0,r=42,x1=50+r*Math.cos(ang),y1=50+r*Math.sin(ang),x2=50+r*Math.cos(a2-1e-4),y2=50+r*Math.sin(a2-1e-4);ang=a2;return `<path d="M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" stroke="${p.c}" stroke-width="14" fill="none"/>`}).join("");
   el.innerHTML=`<div class="hcT">📊 ${TR("Ku shkojnë paret")}</div><div class="hcB"><svg viewBox="0 0 100 100" class="hcD">${arcs}<text x="50" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${esc(eur(Math.round(T)))}</text><text x="50" y="61" text-anchor="middle" font-size="8" fill="currentColor" opacity=".65">${esc(TR("shpenzuar"))}</text></svg><div class="hcL">${parts.map(p=>`<div><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${Math.round(p.v/T*100)}%</b></div>`).join("")}</div></div>`}
-(function(){const st=document.createElement("style");st.textContent=`#heroCh{display:none}@media(min-width:900px){#pgB2 .hgrid{grid-template-columns:260px 1fr minmax(300px,380px)!important}#heroCh{display:block;align-self:center;border-radius:20px;padding:12px 14px;background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.06)}:root[data-eff=dark] #heroCh{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1)}.hcT{font-weight:800;font-size:14px;margin-bottom:6px}.hcE{margin:0;font-size:13px;opacity:.7}.hcB{display:flex;align-items:center;gap:14px}.hcD{width:118px;height:118px;flex:0 0 auto}.hcL{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:13px}.hcL div{display:flex;align-items:center;gap:7px}.hcL i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}.hcL span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hcL b{font-weight:800}}`;document.head.appendChild(st)})();
+(function(){const st=document.createElement("style");st.textContent=`#heroCh{display:none}@media(min-width:900px){
+main{max-width:1500px!important}
+html body .hero,html body .tbar{padding-left:max(32px,calc((100% - 1436px)/2))!important;padding-right:max(32px,calc((100% - 1436px)/2))!important}
+html body .hero>*,html body .tbar>*{max-width:none!important}
+#pgB2 .hgrid{grid-template-columns:260px minmax(0,1fr) minmax(320px,420px)!important;align-items:center}
+#heroCh{display:block;border-radius:22px;padding:14px 16px;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 8px 24px rgba(20,5,30,.08)}
+.hcT{font-weight:800;font-size:15px;margin-bottom:8px}
+.hcB{display:flex;align-items:center;gap:16px}.hcD{width:132px;height:132px;flex:0 0 auto}
+.hcL{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}.hcL div{display:flex;align-items:center;gap:8px}.hcL i{width:11px;height:11px;border-radius:50%;flex:0 0 auto}.hcL span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hcL b{font-weight:800}
+.hcE{font-size:13px;color:var(--mute);line-height:1.4}}`;document.head.appendChild(st)})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -6886,7 +6895,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612171039";
+<script>const APP_VER="202612171042";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);

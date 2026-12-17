@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Kur shënon shpenzime, këtu sheh ku shkojnë paret.", "When you record spending, you'll see here where the money goes.", "Quand vous notez des dépenses, vous voyez ici où va l'argent.", "Wenn du Ausgaben einträgst, siehst du hier, wohin das Geld geht."],
 ["Ende pa shpenzime në këtë periudhë.", "No spending in this period yet.", "Pas encore de dépenses sur cette période.", "Noch keine Ausgaben in diesem Zeitraum."],
 ["PC", "PC", "PC", "PC"],
 ["Kyçja me Google u ndal – u anulua ose llogaria nuk u lejua. Provo përsëri.", "Google sign-in stopped – it was cancelled or the account was not allowed. Try again.", "La connexion Google a été interrompue – annulée ou compte non autorisé. Réessayez.", "Google-Anmeldung abgebrochen – abgebrochen oder Konto nicht zugelassen. Bitte erneut versuchen."],
