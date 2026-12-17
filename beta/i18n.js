@@ -1,5 +1,6 @@
 // Përkthimet e Buxheti Im: [shqip, English, Français, Deutsch]
 window.I18N=[
+["Ende pa shpenzime në këtë periudhë.", "No spending in this period yet.", "Pas encore de dépenses sur cette période.", "Noch keine Ausgaben in diesem Zeitraum."],
 ["PC", "PC", "PC", "PC"],
 ["Kyçja me Google u ndal – u anulua ose llogaria nuk u lejua. Provo përsëri.", "Google sign-in stopped – it was cancelled or the account was not allowed. Try again.", "La connexion Google a été interrompue – annulée ou compte non autorisé. Réessayez.", "Google-Anmeldung abgebrochen – abgebrochen oder Konto nicht zugelassen. Bitte erneut versuchen."],
 ["Kyçja me Google nuk u kthye te aplikacioni. Provo përsëri nga Profili.", "Google sign-in did not return to the app. Try again from Profile.", "La connexion Google n'est pas revenue dans l'application. Réessayez depuis le Profil.", "Die Google-Anmeldung kam nicht zur App zurück. Bitte erneut im Profil versuchen."],
