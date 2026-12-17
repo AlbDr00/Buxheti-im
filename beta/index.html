@@ -6832,7 +6832,7 @@ function heroChart(rows){const host=document.querySelector("#pgB2 .hgrid");if(!h
   const top=R.slice(0,5),rest=T-top.reduce((s,r)=>s+r.sp,0),parts=top.map(r=>({n:TR(r.c[1]),v:r.sp,c:r.c[2]}));if(rest>0.005)parts.push({n:TR("Të tjera"),v:rest,c:"#a9a9b8"});
   let ang=-Math.PI/2;const arcs=parts.map(p=>{const f=p.v/T,a2=ang+f*Math.PI*2,lg=f>.5?1:0,r=42,x1=50+r*Math.cos(ang),y1=50+r*Math.sin(ang),x2=50+r*Math.cos(a2-1e-4),y2=50+r*Math.sin(a2-1e-4);ang=a2;return `<path d="M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" stroke="${p.c}" stroke-width="14" fill="none"/>`}).join("");
   el.innerHTML=`<div class="hcT">📊 ${TR("Ku shkojnë paret")}</div><div class="hcB"><svg viewBox="0 0 100 100" class="hcD">${arcs}<text x="50" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${esc(eur(Math.round(T)))}</text><text x="50" y="61" text-anchor="middle" font-size="8" fill="currentColor" opacity=".65">${esc(TR("shpenzuar"))}</text></svg><div class="hcL">${parts.map(p=>`<div><i style="background:${p.c}"></i><span>${esc(p.n)}</span><b>${Math.round(p.v/T*100)}%</b></div>`).join("")}</div></div>`}
-(function(){const st=document.createElement("style");st.textContent=`#heroCh{display:none}@media(min-width:900px){
+(function(){const st=document.createElement("style");st.textContent=`#heroCh{display:none}@media(min-width:760px) and (max-width:899px){#pgB2 .hgrid{grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(250px,300px)!important;align-items:center}}@media(min-width:600px) and (max-width:759px){#heroCh{grid-column:1/-1}}@media(min-width:600px) and (max-width:899px){#heroCh{display:block;border-radius:20px;padding:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}#heroCh .hcT{font-weight:800;font-size:14px;margin-bottom:6px}#heroCh .hcB{display:flex;align-items:center;gap:10px}#heroCh .hcD{width:96px;height:96px;flex:0 0 auto}#heroCh .hcL{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px}#heroCh .hcL div{display:flex;align-items:center;gap:6px}#heroCh .hcL i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}#heroCh .hcL span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#heroCh .hcE{font-size:12px;color:var(--mute)}}@media(min-width:900px){
 main{max-width:1500px!important}
 html body .hero,html body .tbar{padding-left:max(32px,calc((100% - 1436px)/2))!important;padding-right:max(32px,calc((100% - 1436px)/2))!important}
 html body .hero>*,html body .tbar>*{max-width:none!important}
@@ -6895,7 +6895,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }
 
 </script>
-<script>const APP_VER="202612171042";
+<script>const APP_VER="202612171046";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
