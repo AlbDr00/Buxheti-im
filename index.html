@@ -7359,6 +7359,160 @@ const _bd=bdRender;bdRender=function(){const r=_bd.apply(this,arguments);try{bdA
 const _sh=showTab;showTab=function(x){const r=_sh.apply(this,arguments);try{if(x==="K"||x==="I")actApply()}catch(e){}return r};
 setTimeout(actApply,300);
 })();
+/* ===== Afatet, Detyrat, Kërkesat/ankesat, Përmbledhja e ditës ===== */
+(function(){
+const isB=()=>(S.prof||"fam")==="biz";const R=()=>{S.reg=S.reg||{};return S.reg};
+const td=()=>ds(today);const t0=()=>new Date(today.getFullYear(),today.getMonth(),today.getDate());
+const dn=s=>{if(!s)return 9999;const[y,m,d]=s.split("-").map(Number);return Math.round((new Date(y,m-1,d)-t0())/864e5)};
+const dTxt=n=>n<0?TR("ka kaluar")+" "+(-n)+" "+TR(-n===1?"ditë":"ditë"):n===0?TR("sot"):n===1?TR("nesër"):TR("pas")+" "+n+" "+TR("ditësh");
+const dF=s=>s?s.split("-").reverse().join("."):"";
+function goSec(id){const x=$(id);if(!x)return;const m=x.closest("main");if(!m)return;x.hidden=false;showTab(m.id.replace(/^pg/,"").replace(/m$/,""));setTimeout(()=>{try{fhGo(id)}catch(_){}x.scrollIntoView({block:"start"})},90)}
+window.goSec=goSec;
+function sec(id,host,after,h,sub,cls){if($(id))return $(id);const s=document.createElement("section");s.className="card "+(cls||"");s.id=id;s.style.gridColumn="1/-1";s.innerHTML=`<h2>${h}</h2><p class="sub">${TR(sub)}</p><div id="${id}B"></div>`;const a=$(after);if(a)a.after(s);else{const m=$(host);if(m)(m.querySelector(".cols")||m).appendChild(s)}return s}
+const waNum=p=>{let n=String(p||"").replace(/[^\d+]/g,"");if(n.startsWith("+"))n=n.slice(1);else if(n.startsWith("00"))n=n.slice(2);else if(n.startsWith("0"))n="383"+n.slice(1);return n};
+function share(txt,title){if(navigator.share){navigator.share({title:title||"Buxheti Im",text:txt}).catch(()=>{})}else{window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}}
+
+/* ---------- 1) AFATET ---------- */
+const PRE={fam:["Pasaporta","Letërnjoftimi","Patenta e shoferit","Regjistrimi i veturës","Sigurimi i veturës","Kontrolli teknik","Sigurimi shëndetësor","Garancia e pajisjes"],biz:["Licenca e punës","Leja mjedisore / sanitare","Sigurimi i lokalit","Kontrata e qirasë","Certifikata e biznesit","Kalibrimi i pajisjeve","Kontrolli i zjarrit","Domeni dhe hostingu"]};
+const DL=()=>(S.ddl=S.ddl||[]);const pf=()=>isB()?"biz":"fam";
+function ddlAuto(){const out=[];try{const V=S.veh||{};[[V.id,"🛡️","Sigurimi i veturës"],[V.rd,"📄","Regjistrimi i veturës"]].forEach(([d,ic,l])=>{const e=d&&vPlusY(d);if(e)out.push({auto:1,ic,n:TR(l),d:ds(e),go:"V"})})}catch(e){}
+ if(isB()){try{emL().forEach(e=>{if(e.ce)out.push({auto:1,ic:"👷",n:TR("Kontrata e punës")+": "+e.n,d:e.ce,go:"bzEmp"})})}catch(e){}}return out}
+function ddlAll(){const P=pf();return DL().filter(x=>(x.pf||"fam")===P&&!x.ok).map(x=>Object.assign({ic:"⏰"},x)).concat(ddlAuto()).sort((a,b)=>(a.d||"9").localeCompare(b.d||"9"))}
+function ics(x){const d=x.d.replace(/-/g,""),uid=(x.id||Date.now())+"@buxheti-im";const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Buxheti Im//SQ","BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;VALUE=DATE:"+d,"SUMMARY:"+String(x.n).replace(/[,;\n]/g," ")+" – "+TR("afati"),"BEGIN:VALARM","TRIGGER:-P"+(+x.rm||30)+"D","ACTION:DISPLAY","DESCRIPTION:"+String(x.n).replace(/[,;\n]/g," "),"END:VALARM","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:"+String(x.n).replace(/[,;\n]/g," "),"END:VALARM"].concat(x.rep?["RRULE:FREQ=YEARLY"]:[]).concat(["END:VEVENT","END:VCALENDAR"]);
+ const f=new File([L.join("\r\n")],"afati.ics",{type:"text/calendar"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:x.n}).catch(()=>{});return}const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download="afati.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function ddlRender(){const B=$("ddlCardB");if(!B)return;const L=ddlAll(),P=pf();const near=L.filter(x=>dn(x.d)<=30);
+ B.innerHTML=`${L.length?`<div class="phL">${L.map(x=>{const n=dn(x.d);const col=n<0?"var(--red)":n<=30?"#b35c00":"var(--mute)";return `<div class="phR" style="gap:8px;align-items:center"><span style="font-size:22px">${x.ic}</span><div class="phN" style="flex:1"><b>${esc(x.n)}</b><small style="color:${col}">${dF(x.d)} · ${dTxt(n)}${x.rep?" · "+TR("çdo vit"):""}${x.auto?" · "+TR("nga të dhënat"):""}</small>${x.nt?`<small class="note">${esc(x.nt)}</small>`:""}</div>
+ ${x.auto?`<button class="btn g" data-dgo="${x.go}" style="min-height:38px;padding:0 10px">›</button>`:`<button class="btn g" data-dok="${x.id}" title="${TR("U krye / u rinovua")}" style="min-height:38px;padding:0 10px">✔</button><button class="btn g" data-dcal="${x.id}" title="${TR("Shto në kalendarin e telefonit")}" style="min-height:38px;padding:0 10px">📅</button><button class="btn g" data-ded="${x.id}" style="min-height:38px;padding:0 10px">✏️</button>`}</div>`}).join("")}</div>`:`<p class="note">${TR("Asnjë afat ende. Shto dokumentet që skadojnë – aplikacioni të kujton te «Kujdes».")}</p>`}
+ <p class="note" style="margin:10px 0 4px">${TR("Shto shpejt")}:</p><div style="display:flex;flex-wrap:wrap;gap:6px">${PRE[P].map(p=>`<button class="btn g" data-dpre="${esc(p)}" style="min-height:36px;padding:0 10px;font-size:13px">+ ${esc(TR(p))}</button>`).join("")}<button class="btn p" data-dpre="" style="min-height:36px;padding:0 12px;font-size:13px">+ ${TR("Tjetër")}</button></div>
+ <p class="note" style="margin-top:8px">${TR("📅 e shton afatin në kalendarin e telefonit me kujtesë – të njofton edhe kur aplikacioni është i mbyllur.")}</p>`}
+function ddlEdit(x,preName){const o=x||{n:preName||"",d:"",rep:/Sigurim|Regjistrim|Kontroll|Licenc|Leja|Kalibrim|Domeni|Certifikat/.test(preName||"")?1:0,rm:30,nt:""};
+ const d=document.createElement("div");d.className="uiDlg";d.innerHTML=`<div class="pane" style="background:var(--card);border-radius:18px;padding:16px;max-width:420px;width:100%">
+ <h2 style="font-size:20px">${TR(x?"Ndrysho afatin":"Afat i ri")}</h2>
+ <div class="lf"><label>${TR("Çfarë skadon?")}</label><input class="fld" id="dlN" maxlength="60" value="${esc(o.n)}"></div>
+ <div class="lf"><label>${TR("Data e skadimit")}</label><input class="fld" type="date" id="dlD" value="${esc(o.d||"")}"></div>
+ <div class="lf"><label>${TR("Më kujto")}</label><select class="fld" id="dlR">${[7,14,30,60,90].map(v=>`<option value="${v}"${+o.rm===v?" selected":""}>${v} ${TR("ditë para")}</option>`).join("")}</select></div>
+ <label style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" id="dlY" ${o.rep?"checked":""} style="width:20px;height:20px"> ${TR("Përsëritet çdo vit")}</label>
+ <div class="lf"><label>${TR("Shënim (opsional)")}</label><input class="fld" id="dlT" maxlength="80" value="${esc(o.nt||"")}"></div>
+ <p id="dlE" style="color:var(--red);font-size:13px" hidden></p>
+ <div class="row" style="margin-top:8px">${x?`<button class="btn g" data-x="del" style="color:var(--red)">🗑</button>`:""}<button class="btn g" data-x="no">${TR("Anulo")}</button><button class="btn p" data-x="ok">${TR("Ruaj")}</button></div></div>`;
+ document.body.appendChild(d);setTimeout(()=>{const i=d.querySelector(o.n?"#dlD":"#dlN");i&&i.focus()},60);
+ d.addEventListener("click",async e=>{if(e.target===d)return d.remove();const b=e.target.closest("[data-x]");if(!b)return;const a=b.dataset.x;if(a==="no")return d.remove();
+  if(a==="del"){if(!(await uiConfirm(TR("Ta fshij afatin?"))))return;S.ddl=DL().filter(y=>y!==x);persist();d.remove();ddlRender();return}
+  const n=$("dlN").value.trim(),dt=$("dlD").value;if(!n||!dt){$("dlE").textContent=TR(!n?"Shkruaj çfarë skadon.":"Zgjidh datën.");$("dlE").hidden=false;return}
+  const v={n,d:dt,rm:+$("dlR").value,rep:$("dlY").checked?1:0,nt:$("dlT").value.trim()};if(x)Object.assign(x,v);else DL().push(Object.assign({id:"dl"+Date.now().toString(36),pf:pf()},v));persist();d.remove();ddlRender();toast("✔ "+TR("U ruajt afati"))})}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-dpre],[data-dok],[data-ded],[data-dcal],[data-dgo]");if(!b||!b.closest("#ddlCard"))return;const D=b.dataset;
+ if(D.dpre!==undefined)return ddlEdit(null,TR(D.dpre));if(D.dgo){const g=D.dgo;if(g.length===1)showTab(g);else goSec(g);return}
+ const x=DL().find(y=>y.id===(D.dok||D.ded||D.dcal));if(!x)return;if(D.ded)return ddlEdit(x);if(D.dcal)return ics(x);
+ if(D.dok){if(x.rep){const[y,m,dd]=x.d.split("-");x.d=(+y+1)+"-"+m+"-"+dd;toast("✔ "+TR("U rinovua – afati i ri")+" "+dF(x.d))}else{x.ok=td();toast("✔ "+TR("U krye"))}persist();ddlRender()}});
+
+/* ---------- 2) DETYRAT ---------- */
+const TK=()=>(R().tsk=R().tsk||[]);let tkW="";
+const who=id=>{if(!id)return TR("Pa person");if(id==="own")return TR("Pronari");const e=emL().find(x=>x.id===id);return e?e.n:TR("Pa person")};
+function tkRow(t,mine){const n=dn(t.due);return `<div class="phR" style="gap:8px;align-items:center;${t.st?"opacity:.6":""}"><button class="btn g" data-tdone="${t.id}" aria-label="${TR("Kryer")}" style="min-height:40px;min-width:40px;padding:0;font-size:18px">${t.st?"☑️":"⬜"}</button><div class="phN" style="flex:1"><b style="${t.st?"text-decoration:line-through":""}">${esc(t.t)}</b><small class="note">${mine?"":esc(who(t.w))+" · "}${t.due?`<span style="color:${!t.st&&n<0?"var(--red)":!t.st&&n===0?"#b35c00":"inherit"}">${dF(t.due)} (${dTxt(n)})</span>`:TR("pa afat")}${t.nt?" · "+esc(t.nt):""}</small></div>${mine?"":`<button class="btn g" data-ted="${t.id}" style="min-height:38px;padding:0 10px">✏️</button>`}</div>`}
+function tkRender(){const B=$("tskCardB");if(!B)return;const E=emL();let L=TK().slice();if(tkW)L=L.filter(t=>(t.w||"")===tkW);const open=L.filter(t=>!t.st).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")),done=L.filter(t=>t.st).sort((a,b)=>(b.dn||"").localeCompare(a.dn||"")).slice(0,10);
+ const late=open.filter(t=>t.due&&dn(t.due)<0).length,tod=open.filter(t=>t.due&&dn(t.due)===0).length;
+ B.innerHTML=`<div class="lf"><input class="fld" id="tkT" maxlength="100" placeholder="${TR("Çfarë duhet bërë? p.sh. Instalimi te klienti X")}"></div>
+ <div class="uin"><div><label for="tkW">${TR("Kush")}</label><select class="fld" id="tkW"><option value="">${TR("Pa person")}</option><option value="own">${TR("Pronari")}</option>${E.map(e=>`<option value="${esc(e.id)}">${esc(e.n)}</option>`).join("")}</select></div><div><label for="tkD">${TR("Afati")}</label><input class="fld" type="date" id="tkD"></div></div>
+ <button class="btn p" id="tkGo" style="width:100%;margin-top:4px">+ ${TR("Shto detyrën")}</button>
+ ${bzS([["Të hapura",String(open.length)],["Sot",String(tod)],["Me vonesë",`<span style="color:${late?"var(--red)":"inherit"}">${late}</span>`]])}
+ ${E.length?`<div class="seg" id="tkF" style="margin:6px 0;overflow-x:auto"><button data-tkf="" class="${tkW===""?"on":""}">${TR("Të gjitha")}</button><button data-tkf="own" class="${tkW==="own"?"on":""}">${TR("Pronari")}</button>${E.map(e=>`<button data-tkf="${esc(e.id)}" class="${tkW===e.id?"on":""}">${esc(String(e.n).split(" ")[0])}</button>`).join("")}</div>`:""}
+ <div class="phL">${open.map(t=>tkRow(t)).join("")||`<p class="note">${TR("Asnjë detyrë e hapur.")}</p>`}</div>
+ ${done.length?`<details style="margin-top:8px"><summary class="note" style="cursor:pointer">${TR("Të kryera së fundi")} (${done.length})</summary><div class="phL">${done.map(t=>tkRow(t)).join("")}</div></details>`:""}
+ <p class="note" style="margin-top:6px">${TR("Punëtori i sheh detyrat e veta te «Unë në punë» dhe i shënon të kryera.")}</p>`;
+ $("tkGo").onclick=()=>{const t=$("tkT").value.trim();if(!t){toast(TR("Shkruaj detyrën."));$("tkT").focus();return}TK().push({id:"tk"+Date.now().toString(36),t,w:$("tkW").value,due:$("tkD").value,st:0,d:td()});persist();tkRender();toast("✔ "+TR("U shtua detyra"))};
+ $("tkT").onkeydown=e=>{if(e.key==="Enter")$("tkGo").click()}}
+function tkEdit(t){const E=emL();const d=document.createElement("div");d.className="uiDlg";d.innerHTML=`<div class="pane" style="background:var(--card);border-radius:18px;padding:16px;max-width:420px;width:100%"><h2 style="font-size:20px">${TR("Ndrysho detyrën")}</h2>
+ <div class="lf"><label>${TR("Detyra")}</label><input class="fld" id="teT" value="${esc(t.t)}"></div><div class="lf"><label>${TR("Kush")}</label><select class="fld" id="teW"><option value="">${TR("Pa person")}</option><option value="own"${t.w==="own"?" selected":""}>${TR("Pronari")}</option>${E.map(e=>`<option value="${esc(e.id)}"${t.w===e.id?" selected":""}>${esc(e.n)}</option>`).join("")}</select></div>
+ <div class="lf"><label>${TR("Afati")}</label><input class="fld" type="date" id="teD" value="${esc(t.due||"")}"></div><div class="lf"><label>${TR("Shënim")}</label><input class="fld" id="teN" value="${esc(t.nt||"")}"></div>
+ <div class="row" style="margin-top:8px"><button class="btn g" data-x="del" style="color:var(--red)">🗑</button><button class="btn g" data-x="no">${TR("Anulo")}</button><button class="btn p" data-x="ok">${TR("Ruaj")}</button></div></div>`;document.body.appendChild(d);
+ d.addEventListener("click",async e=>{if(e.target===d)return d.remove();const b=e.target.closest("[data-x]");if(!b)return;if(b.dataset.x==="no")return d.remove();if(b.dataset.x==="del"){if(!(await uiConfirm(TR("Ta fshij detyrën?"))))return;R().tsk=TK().filter(y=>y!==t)}else{const v=$("teT").value.trim();if(!v)return;Object.assign(t,{t:v,w:$("teW").value,due:$("teD").value,nt:$("teN").value.trim()})}persist();d.remove();tkRender();meTk()})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-tdone],[data-ted],[data-tkf]");if(!b||!b.closest("#tskCard,#meTkBox"))return;const D=b.dataset;
+ if(D.tkf!==undefined){tkW=D.tkf;tkRender();return}const t=TK().find(x=>x.id===(D.tdone||D.ted));if(!t)return;if(D.ted)return tkEdit(t);t.st=t.st?0:1;t.dn=t.st?td():"";const me=umMe();if(t.st&&me)t.by=me.n||"";persist();tkRender();meTk();if(t.st)toast("✔ "+TR("Kryer")+": "+t.t)});
+function meTk(){const host=$("myEmpCard");if(!host)return;let b=$("meTkBox");const e=(typeof meEmp==="function")?meEmp():null;if(!e){if(b)b.remove();return}if(!b){b=document.createElement("div");b.id="meTkBox";b.style.marginTop="12px";host.appendChild(b)}
+ const L=TK().filter(t=>t.w===e.id&&(!t.st||t.dn===td())).sort((a,c)=>(a.due||"9").localeCompare(c.due||"9"));b.innerHTML=`<h3 style="margin:0 0 6px">✅ ${TR("Detyrat e mia")}</h3><div class="phL">${L.map(t=>tkRow(t,1)).join("")||`<p class="note">${TR("Asnjë detyrë për ty tani.")}</p>`}</div>`}
+
+/* ---------- 3) KËRKESAT DHE ANKESAT ---------- */
+const CQ=()=>(R().crq=R().crq||[]);const CT=["Kërkesë","Ankesë","Lajmërim","Pyetje"];const CS=[["e re","🆕"],["në proces","⏳"],["zgjidhur","✅"]];let cqF="hap",cqQ="";
+const cqDays=()=>+(R().crqD||7);
+function cqNo(){const y=today.getFullYear(),n=CQ().filter(x=>String(x.no||"").includes("-"+y+"-")).length+1;return "K-"+y+"-"+String(n).padStart(3,"0")}
+function cqRender(){const B=$("crqCardB");if(!B)return;const A=CQ();let L=A.slice();if(cqF==="hap")L=L.filter(x=>x.st!=="zgjidhur");else if(cqF==="zg")L=L.filter(x=>x.st==="zgjidhur");if(cqQ){const q=actNorm(cqQ);L=L.filter(x=>actNorm([x.no,x.n,x.ph,x.txt,x.tp].join(" ")).includes(q))}L.sort((a,b)=>(b.d||"").localeCompare(a.d||"")||String(b.no).localeCompare(String(a.no)));
+ const open=A.filter(x=>x.st!=="zgjidhur"),late=open.filter(x=>x.due&&dn(x.due)<0).length,mon=td().slice(0,7),sol=A.filter(x=>x.st==="zgjidhur"&&(x.da||"").startsWith(mon));const avg=sol.length?Math.round(sol.reduce((q,x)=>q+Math.max(0,Math.round((new Date(x.da)-new Date(x.d))/864e5)),0)/sol.length):null;
+ B.innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn p" id="cqNew" style="flex:1;min-width:150px">+ ${TR("Regjistro kërkesë / ankesë")}</button><button class="btn g" id="cqQR" style="flex:1;min-width:150px">🔳 ${TR("QR për klientët")}</button></div>
+ ${bzS([["Të hapura",String(open.length)],["Me vonesë",`<span style="color:${late?"var(--red)":"inherit"}">${late}</span>`],["Zgjidhur këtë muaj",String(sol.length)],["Mesatarja e zgjidhjes",avg==null?"–":avg+" "+TR("ditë")]])}
+ <input class="fld" id="cqS" type="search" placeholder="🔎 ${TR("Kërko numrin, emrin, tekstin")}" value="${esc(cqQ)}" style="width:100%;margin-top:8px"><div class="seg" id="cqFl" style="margin-top:6px"><button data-cqf="hap" class="${cqF==="hap"?"on":""}">${TR("Të hapura")}</button><button data-cqf="zg" class="${cqF==="zg"?"on":""}">${TR("Zgjidhur")}</button><button data-cqf="all" class="${cqF==="all"?"on":""}">${TR("Të gjitha")}</button></div>
+ <div class="phL" style="margin-top:6px">${L.slice(0,200).map(x=>{const n=dn(x.due),s=CS.find(c=>c[0]===x.st)||CS[0];return `<button class="phR" data-cqo="${x.id}" style="width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;gap:8px;cursor:pointer"><span style="font-size:20px">${s[1]}</span><div class="phN" style="flex:1"><b>${esc(x.no)} · ${esc(TR(x.tp))} · ${esc(x.n||TR("pa emër"))}</b><small class="note">${esc(String(x.txt||"").slice(0,90))}</small><small style="color:${x.st!=="zgjidhur"&&n<0?"var(--red)":"var(--mute)"}">${dF(x.d)}${x.st!=="zgjidhur"&&x.due?" · "+TR("afati")+" "+dTxt(n):x.da?" · "+TR("zgjidhur më")+" "+dF(x.da):""}</small></div></button>`}).join("")||`<p class="note">${A.length?TR("Asnjë me këtë filtër."):TR("Ende asnjë. Kur klienti telefonon, shkruan ose vjen, regjistroje këtu – merr numër dhe afat.")}</p>`}</div>
+ <details style="margin-top:8px"><summary class="note" style="cursor:pointer">⚙️ ${TR("Afati i zakonshëm për përgjigje")}: ${cqDays()} ${TR("ditë")}</summary><select class="fld" id="cqDd" style="margin-top:6px">${[1,3,5,7,10,15,30].map(v=>`<option value="${v}"${v===cqDays()?" selected":""}>${v} ${TR("ditë")}</option>`).join("")}</select></details>`;
+ $("cqNew").onclick=()=>cqEdit(null);$("cqQR").onclick=cqQR;$("cqDd").onchange=()=>{R().crqD=+$("cqDd").value;persist();cqRender()};
+ $("cqS").oninput=()=>{cqQ=$("cqS").value;clearTimeout(window.__cqT);window.__cqT=setTimeout(()=>{cqRender();const i=$("cqS");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}}
+function cqParse(t){const g=k=>{const m=t.match(new RegExp("^\\s*(?:"+k+")\\s*[:\\-]\\s*(.+)$","im"));return m?m[1].trim():""};return{n:g("Emri(?: dhe mbiemri)?"),ph:g("Telefoni|Tel|Nr\\.? tel"),tp:/ankes/i.test(t)?"Ankesë":/lajm/i.test(t)?"Lajmërim":/pyetj/i.test(t)?"Pyetje":"Kërkesë",txt:g("Përshkrimi|Pershkrimi|Mesazhi|Kërkesa|Ankesa")||t.trim()}}
+function cqEdit(x){const o=x||{tp:"Kërkesë",n:"",ph:"",em:"",txt:"",st:"e re",d:td(),due:"",ans:""};if(!x){const d=new Date(t0());d.setDate(d.getDate()+cqDays());o.due=ds(d)}
+ const d=document.createElement("div");d.className="uiDlg";d.innerHTML=`<div class="pane" style="background:var(--card);border-radius:18px;padding:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto"><h2 style="font-size:20px">${x?esc(x.no):TR("Kërkesë / ankesë e re")}</h2>
+ <div class="seg" id="ceTp" style="margin:6px 0">${CT.map(c=>`<button type="button" data-v="${c}" class="${o.tp===c?"on":""}">${TR(c)}</button>`).join("")}</div>
+ ${x?"":`<details style="margin:4px 0"><summary class="note" style="cursor:pointer">📋 ${TR("Ngjit mesazhin nga WhatsApp / e-mail")}</summary><textarea class="fld" id="cePs" rows="4" style="width:100%;font-size:14px" placeholder="${TR("Emri: ...\nTelefoni: ...\nPërshkrimi: ...")}"></textarea></details>`}
+ <div class="uin"><div><label>${TR("Emri i klientit")}</label><input class="fld" id="ceN" list="ceDl" value="${esc(o.n)}"><datalist id="ceDl">${(R().par||[]).map(p=>`<option value="${esc(p.n)}">`).join("")}</datalist></div><div><label>${TR("Telefoni")}</label><input class="fld" id="cePh" inputmode="tel" value="${esc(o.ph)}"></div></div>
+ <div class="lf"><label>${TR("Përshkrimi")}</label><textarea class="fld" id="ceT" rows="3" style="width:100%">${esc(o.txt)}</textarea></div>
+ <div class="uin"><div><label>${TR("Data")}</label><input class="fld" type="date" id="ceD" value="${esc(o.d)}"></div><div><label>${TR("Afati")}</label><input class="fld" type="date" id="ceDu" value="${esc(o.due||"")}"></div></div>
+ ${x?`<div class="seg" id="ceSt" style="margin:6px 0">${CS.map(c=>`<button type="button" data-v="${c[0]}" class="${o.st===c[0]?"on":""}">${c[1]} ${TR(c[0])}</button>`).join("")}</div>
+ <div class="lf"><label>${TR("Përgjigja / zgjidhja")}</label><textarea class="fld" id="ceA" rows="3" style="width:100%">${esc(o.ans||"")}</textarea></div>
+ <button type="button" class="btn g" id="ceSend" style="width:100%">📤 ${TR("Dërgoja përgjigjen klientit")}</button>`:""}
+ <p id="ceE" style="color:var(--red);font-size:13px" hidden></p>
+ <div class="row" style="margin-top:8px">${x?`<button class="btn g" data-x="del" style="color:var(--red)">🗑</button>`:""}<button class="btn g" data-x="no">${TR("Anulo")}</button><button class="btn p" data-x="ok">${TR("Ruaj")}</button></div></div>`;
+ document.body.appendChild(d);const segs=id=>{const s=d.querySelector("#"+id);if(s)s.onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;s.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===b))}};segs("ceTp");segs("ceSt");
+ const ps=d.querySelector("#cePs");if(ps)ps.oninput=()=>{const p=cqParse(ps.value);if(p.n)$("ceN").value=p.n;if(p.ph)$("cePh").value=p.ph;$("ceT").value=p.txt;d.querySelectorAll("#ceTp button").forEach(y=>y.classList.toggle("on",y.dataset.v===p.tp))};
+ const sv=d.querySelector("#ceSend");if(sv)sv.onclick=()=>{const a=$("ceA").value.trim();if(!a){toast(TR("Shkruaj përgjigjen."));return}const bn=(S.bp||{}).n||"";const msg=`${bn?bn+" – ":""}${x.no}\n${a}`;const ph=waNum($("cePh").value);if(ph)window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(msg),"_blank");else share(msg,x.no)};
+ d.addEventListener("click",async e=>{if(e.target===d)return d.remove();const b=e.target.closest("[data-x]");if(!b)return;const a=b.dataset.x;if(a==="no")return d.remove();
+  if(a==="del"){if(!(await uiConfirm(TR("Ta fshij këtë regjistrim?"))))return;R().crq=CQ().filter(y=>y!==x);persist();d.remove();cqRender();return}
+  const txt=$("ceT").value.trim();if(!txt){$("ceE").textContent=TR("Shkruaj përshkrimin.");$("ceE").hidden=false;return}
+  const v={tp:(d.querySelector("#ceTp .on")||{}).dataset?.v||"Kërkesë",n:$("ceN").value.trim(),ph:$("cePh").value.trim(),txt,d:$("ceD").value||td(),due:$("ceDu").value};
+  if(x){v.st=(d.querySelector("#ceSt .on")||{}).dataset?.v||x.st;v.ans=$("ceA").value.trim();if(v.st==="zgjidhur"&&x.st!=="zgjidhur")v.da=td();if(v.st!=="zgjidhur")v.da="";Object.assign(x,v)}else CQ().push(Object.assign({id:"cq"+Date.now().toString(36),no:cqNo(),st:"e re"},v));
+  persist();d.remove();cqRender();toast("✔ "+(x?TR("U ruajt"):TR("U regjistrua")+" "+CQ()[CQ().length-1].no))})}
+function cqQR(){const bp=S.bp||{},bn=bp.n||TR("Biznesi"),tpl=`${TR("Kërkesë / ankesë për")} ${bn}\n${TR("Emri")}: \n${TR("Telefoni")}: \n${TR("Përshkrimi")}: `;const ph=waNum(bp.t);let url="";if(ph)url="https://wa.me/"+ph+"?text="+encodeURIComponent(tpl);else if(bp.e)url="mailto:"+bp.e+"?subject="+encodeURIComponent(TR("Kërkesë / ankesë"))+"&body="+encodeURIComponent(tpl);
+ if(!url){toast(TR("Shto telefonin ose e-mailin e biznesit te Profili, pastaj krijo QR-në."));return}let svg="";try{svg=qrSvg(url)}catch(e){}
+ const w=window.open("","_blank");if(!w){toast(TR("Lejo dritaret e reja për ta printuar."));return}w.document.write(`<!doctype html><meta charset="utf-8"><title>QR</title><body style="font-family:system-ui,sans-serif;text-align:center;padding:30px"><h1 style="font-size:26px">${esc(bn)}</h1><p style="font-size:20px">${TR("Keni kërkesë, ankesë ose lajmërim?")}<br>${TR("Skanoni kodin dhe na shkruani.")}</p><div style="width:280px;margin:20px auto">${svg}</div><p style="font-size:14px;color:#555">${esc(ph?"WhatsApp: +"+ph:bp.e)}</p><script>setTimeout(()=>print(),400)<\/script></body>`);w.document.close()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cqo],[data-cqf]");if(!b||!b.closest("#crqCard"))return;if(b.dataset.cqf!==undefined){cqF=b.dataset.cqf;cqRender();return}const x=CQ().find(y=>y.id===b.dataset.cqo);if(x)cqEdit(x)});
+
+/* ---------- 4) PËRMBLEDHJA E DITËS ---------- */
+let dsD=null;
+function dsData(day){const Rg=R(),T=S.tx.filter(t=>t.d===day),inc=T.filter(t=>t.type==="in").reduce((q,t)=>q+t.amt,0),out=T.filter(t=>t.type!=="in").reduce((q,t)=>q+t.amt,0);
+ const od=(Rg.inv||[]).filter(x=>!x.p&&!x.cr&&x.due&&x.due<day),odS=od.reduce((q,x)=>q+ivOwe(x),0);const lim=new Date(day);lim.setDate(lim.getDate()+7);const ub=(Rg.inb||[]).filter(x=>!x.p&&x.due&&x.due<=ds(lim)),ubS=ub.reduce((q,x)=>q+ivOwe(x),0);
+ const low=(Rg.stk||[]).filter(x=>+x.m>0&&+x.q<=+x.m);const exp=(Rg.stk||[]).filter(x=>x.ex&&dn(x.ex)<=30&&+x.q>0);
+ const abs=emL().filter(e=>(e.lv||[]).some(l=>l.a<=day&&day<=l.b)).map(e=>e.n);
+ const tk=(Rg.tsk||[]).filter(t=>!t.st&&t.due&&t.due<=day);const cq=(Rg.crq||[]).filter(x=>x.st!=="zgjidhur"),cqL=cq.filter(x=>x.due&&x.due<day);
+ const dl=ddlAll().filter(x=>dn(x.d)<=7);return{inc,out,od,odS,ub,ubS,low,exp,abs,tk,cq,cqL,dl,n:T.length}}
+function dsText(day,D){const L=[`📋 ${(S.bp||{}).n||TR("Biznesi")} – ${dF(day)}`,`💰 ${TR("Shitjet / të hyrat")}: ${e2(D.inc)}`,`🧾 ${TR("Shpenzimet")}: ${e2(D.out)}`,`📈 ${TR("Fitimi i ditës")}: ${e2(D.inc-D.out)}`];
+ if(D.od.length)L.push(`⏰ ${TR("Klientë me vonesë")}: ${D.od.length} ${TR("fatura")} · ${e2(D.odS)}`);if(D.ub.length)L.push(`📥 ${TR("Për t'i paguar (7 ditë)")}: ${D.ub.length} · ${e2(D.ubS)}`);
+ if(D.low.length)L.push(`📦 ${TR("Stoku i ulët")}: ${D.low.slice(0,5).map(x=>x.n).join(", ")}${D.low.length>5?" …":""}`);if(D.exp.length)L.push(`⏳ ${TR("Skadojnë brenda 30 ditëve")}: ${D.exp.length} ${TR("artikuj")}`);
+ if(D.abs.length)L.push(`🏖 ${TR("Në pushim")}: ${D.abs.join(", ")}`);if(D.tk.length)L.push(`✅ ${TR("Detyra për sot/me vonesë")}: ${D.tk.length}`);if(D.cq.length)L.push(`📨 ${TR("Kërkesa të hapura")}: ${D.cq.length}${D.cqL.length?" ("+D.cqL.length+" "+TR("me vonesë")+")":""}`);
+ if(D.dl.length)L.push(`📅 ${TR("Afate brenda 7 ditëve")}: ${D.dl.map(x=>x.n).join(", ")}`);return L.join("\n")}
+function dsRender(){const B=$("dsCardB");if(!B)return;if(!dsD)dsD=td();const D=dsData(dsD);const row=(ic,t,v,go,c)=>`<button type="button" class="phR" ${go?`data-dsgo="${go}"`:""} style="width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;gap:8px;${go?"cursor:pointer":""}"><span style="font-size:20px">${ic}</span><div class="phN" style="flex:1"><b>${t}</b></div><b style="${c?"color:"+c:""}">${v}</b></button>`;
+ B.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><button class="btn g" data-dsd="-1" style="min-height:40px">‹</button><b>${dsD===td()?TR("Sot")+", ":""}${dF(dsD)}</b><button class="btn g" data-dsd="1" style="min-height:40px" ${dsD>=td()?"disabled":""}>›</button></div>
+ ${bzS([["Shitjet",e2(D.inc)],["Shpenzimet",e2(D.out)],["Fitimi",`<span style="color:${D.inc-D.out<0?"var(--red)":"var(--ok)"}">${e2(D.inc-D.out)}</span>`]])}
+ <div class="phL">${[D.od.length?row("⏰",TR("Klientë me vonesë")+" ("+D.od.length+")",e2(D.odS),"F","var(--red)"):"",D.ub.length?row("📥",TR("Për t'i paguar brenda 7 ditëve")+" ("+D.ub.length+")",e2(D.ubS),"F"):"",
+ D.low.length?row("📦",TR("Stoku i ulët")+": "+esc(D.low.slice(0,3).map(x=>x.n).join(", "))+(D.low.length>3?" …":""),String(D.low.length),"bzReg","#b35c00"):"",D.exp.length?row("⏳",TR("Skadojnë brenda 30 ditëve"),String(D.exp.length),"bzReg","#b35c00"):"",
+ D.abs.length?row("🏖",TR("Në pushim")+": "+esc(D.abs.join(", ")),String(D.abs.length),"bzEmp"):"",D.tk.length?row("✅",TR("Detyra për sot / me vonesë"),String(D.tk.length),"tskCard",D.tk.some(t=>t.due<dsD)?"var(--red)":""):"",
+ D.cq.length?row("📨",TR("Kërkesa / ankesa të hapura")+(D.cqL.length?" · "+D.cqL.length+" "+TR("me vonesë"):""),String(D.cq.length),"crqCard",D.cqL.length?"var(--red)":""):"",D.dl.length?row("📅",TR("Afate brenda 7 ditëve")+": "+esc(D.dl.map(x=>x.n).join(", ")),String(D.dl.length),"ddlCard"):""].join("")||`<p class="note">✔ ${TR("Asgjë që kërkon vëmendje.")}</p>`}</div>
+ <div style="display:flex;gap:6px;margin-top:8px"><button class="btn p" id="dsSh" style="flex:1">📤 ${TR("Dërgoje (WhatsApp, Viber, e-mail)")}</button><button class="btn g" id="dsCp" style="flex:none">📋</button></div>`;
+ $("dsSh").onclick=()=>share(dsText(dsD,D),TR("Përmbledhja e ditës"));$("dsCp").onclick=()=>{try{navigator.clipboard.writeText(dsText(dsD,D));toast("✔ "+TR("U kopjua"))}catch(e){}}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dsd],[data-dsgo]");if(!b||!b.closest("#dsCard"))return;if(b.dataset.dsd){const d=new Date(dsD);d.setDate(d.getDate()+ +b.dataset.dsd);const v=ds(d);if(v<=td()){dsD=v;dsRender()}return}const g=b.dataset.dsgo;if(g.length===1)showTab(g);else goSec(g)});
+
+/* ---------- Vendosja, «Kujdes» dhe panelin ---------- */
+function mount(){sec("ddlCard","pgF","k_afatet_e_pagesave","⏰ "+TR("Afatet dhe dokumentet"),"Pasaporta, patenta, sigurimet, licencat, kontratat – çfarë skadon dhe kur. Të kujton para afatit.");
+ sec("dsCard","pgK","bzDash","📋 "+TR("Përmbledhja e ditës"),"Shitjet, borxhet, stoku, mungesat, detyrat dhe afatet e ditës – në një faqe. Dërgoje me një prekje.","bzOnly");
+ sec("tskCard","pgK","dsCard","✅ "+TR("Detyrat e ekipit"),"Kush çfarë duhet të bëjë dhe deri kur.","bzOnly");
+ sec("crqCard","pgK","tskCard","📨 "+TR("Kërkesat dhe ankesat"),"Regjistri i kërkesave, ankesave dhe lajmërimeve të klientëve – me numër, afat dhe përgjigje.","bzOnly")}
+function allR(){mount();const b=isB();["dsCard","tskCard","crqCard"].forEach(id=>{const x=$(id);if(x)x.hidden=!b});try{ddlRender()}catch(e){console.warn(e)}if(b){try{dsRender()}catch(e){console.warn(e)}try{tkRender()}catch(e){console.warn(e)}try{cqRender()}catch(e){console.warn(e)}}try{meTk()}catch(e){}addTiles();try{hmRender()}catch(e){}}
+window.fourRender=allR;
+const _sm=smItems;smItems=function(t0x){let a=[];try{a=_sm.apply(this,arguments)||[]}catch(e){}try{ddlAll().forEach(x=>{const n=dn(x.d),rm=+x.rm||30;if(n<=Math.min(rm,30))a.push({n,ic:x.ic||"⏰",t:x.n,s:n<0?TR("ka skaduar"):dTxt(n),go:"X:ddlCard"})});
+  if(isB()){const Rg=R(),tk=(Rg.tsk||[]).filter(t=>!t.st&&t.due&&dn(t.due)<=0);if(tk.length)a.push({n:Math.min(...tk.map(t=>dn(t.due))),ic:"✅",t:TR("Detyra për sot / me vonesë"),s:tk.length+" "+TR("detyra"),go:"X:tskCard"});
+   const cq=(Rg.crq||[]).filter(x=>x.st!=="zgjidhur"&&x.due&&dn(x.due)<=1);if(cq.length)a.push({n:Math.min(...cq.map(x=>dn(x.due))),ic:"📨",t:TR("Kërkesa / ankesa pa përgjigje"),s:cq.length+" "+TR("me afat sot ose të kaluar"),go:"X:crqCard"})}}catch(e){}return a};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-hgo^="X:"]');if(!b)return;e.stopPropagation();e.preventDefault();goSec(b.dataset.hgo.slice(2))},true);
+function addTiles(){try{const g=$("bdActW")&&$("bdActW").querySelector(".bdB1");if(g&&!g.querySelector('[data-actgo="dsCard"]'))g.insertAdjacentHTML("beforeend",[["dsCard","📋","Përmbledhja e ditës"],["tskCard","✅","Detyrat"],["crqCard","📨","Kërkesat dhe ankesat"]].map(([k,i,t])=>`<button type="button" class="fhT" data-actgo="${k}"><span>${i}</span><b>${esc(TR(t))}</b></button>`).join(""))}catch(e){}}
+const _bd=bdRender;bdRender=function(){const r=_bd.apply(this,arguments);addTiles();return r};
+const _mr=meEmpRender;meEmpRender=function(){const r=_mr.apply(this,arguments);try{meTk()}catch(e){}return r};
+const _p=persist;persist=function(){const r=_p.apply(this,arguments);clearTimeout(window.__4T);window.__4T=setTimeout(()=>{try{if(!document.querySelector(".uiDlg"))allR()}catch(e){}},60);return r};
+const _st=showTab;showTab=function(x){const r=_st.apply(this,arguments);try{if("KFB".includes(x))allR()}catch(e){}return r};
+setTimeout(()=>{allR();try{bdRender()}catch(e){}try{hmRender()}catch(e){}try{fhRender("pgK");fhRender("pgF")}catch(e){}},400);
+})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -7416,7 +7570,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612191747";
+<script>const APP_VER="202612192110";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
