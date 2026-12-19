@@ -1,0 +1,73 @@
+name: Programi për Windows (më vete)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pc/**"
+      - ".github/workflows/pc.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Aplikacioni brenda programit
+        run: |
+          mkdir -p pc/web pc/build
+          cp index.html i18n.js qr.js sw.js manifest.webmanifest version.txt kushtet.html privatesia.html icon-192.png icon-512.png apple-touch-icon.png pc/web/
+          cp -r manuali biznes pc/web/
+          cp icon-512.png pc/build/icon.png
+          ls -la pc/web
+
+      - name: Instalimi i veglave
+        working-directory: pc
+        run: npm install --no-audit --no-fund
+
+      - name: Ndërtimi i instaluesit
+        working-directory: pc
+        run: npx electron-builder --win --publish never
+
+      - name: Prova me internet
+        continue-on-error: true
+        run: |
+          export BX_SMOKE=1 BX_OUT="$GITHUB_WORKSPACE/smoke"
+          timeout 150 "pc/dist/win-unpacked/Buxheti Im.exe" || true
+          ls -la smoke || true
+
+      - name: Prova pa internet
+        continue-on-error: true
+        run: |
+          export BX_SMOKE=1 BX_OFFLINE=1 BX_OUT="$GITHUB_WORKSPACE/smoke"
+          timeout 150 "pc/dist/win-unpacked/Buxheti Im.exe" || true
+          ls -la smoke || true
+
+      - name: Rezultatet e provës (dega pc-test)
+        if: always()
+        run: |
+          mkdir -p smoke && cd smoke
+          ls -la pc/dist 2>/dev/null; (ls -la ../pc/dist; du -h ../pc/dist/*.exe) > build.txt 2>&1 || true
+          git init -q && git checkout -q -b pc-test
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -q -m "Rezultatet e provës $GITHUB_SHA" || true
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pc-test
+
+      - name: Publikimi (lidhje publike për shkarkim)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f="pc/dist/BuxhetiIm-Setup.exe"
+          ls -la "$f"
+          gh release delete windows -y --cleanup-tag || true
+          gh release create windows "$f" -t "Buxheti Im për Windows" -n "Programi për Windows – instalohet si program më vete, pa shfletues. Punon edhe pa internet." --latest

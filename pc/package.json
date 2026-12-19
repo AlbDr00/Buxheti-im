@@ -1,0 +1,35 @@
+{
+  "name": "buxheti-im",
+  "productName": "Buxheti Im",
+  "version": "1.0.0",
+  "description": "Buxheti për familje dhe biznes",
+  "main": "main.js",
+  "author": "Buxheti Im",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.buxhetiim.desktop",
+    "productName": "Buxheti Im",
+    "copyright": "© 2026 Buxheti Im",
+    "files": ["main.js", "web/**/*"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "BuxhetiIm-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Buxheti Im",
+      "uninstallDisplayName": "Buxheti Im",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
