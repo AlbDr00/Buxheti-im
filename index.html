@@ -1853,7 +1853,20 @@ html[data-nav=sp] nav.tabs button.on::before{opacity:1;transform:none}html[data-
 <div class="toast" id="toast"><span id="ttxt"></span><button id="undo" hidden>Kthe</button></div>
 
 <script src="qr.js?v=1"></script>
-<script>
+<script type="text/bx" id="bxMain">/* ===== Ruajtja e madhe: kur localStorage mbushet (~5 MB), të dhënat kalojnë në IndexedDB pa humbur asgjë ===== */
+var bxQ=null,bxW=null,bxDBp=null;
+function bxDB(){return bxDBp=bxDBp||new Promise((res,rej)=>{const q=indexedDB.open("bx-data",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+function bxIdbSet(k,v){return bxDB().then(db=>new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>rej(t.error)}))}
+function bxIdbGet(k){return bxDB().then(db=>new Promise((res,rej)=>{const g=db.transaction("kv").objectStore("kv").get(k);g.onsuccess=()=>res(g.result);g.onerror=()=>rej(g.error)}))}
+function bxIdbDel(k){return bxDB().then(db=>new Promise(res=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").delete(k);t.oncomplete=t.onerror=()=>res()}))}
+function bxBig(){try{return localStorage.getItem("bx_big")==="1"}catch(e){return false}}
+function bxPut(v){let ok=false;if(!bxBig()){try{localStorage.setItem("kumbara",v);ok=true}catch(e){}}
+  if(ok)return;try{const o=JSON.parse(v);localStorage.setItem("kumbara",JSON.stringify({_big:1,v:o.v,prof:o.prof,firmA:o.firmA,ui:o.ui}));localStorage.setItem("bx_big","1")}catch(e){}
+  bxQ=v;if(!bxW)bxW=(async()=>{while(bxQ!=null){const x=bxQ;bxQ=null;try{await bxIdbSet("kumbara",x)}catch(e){try{toast("⚠️ "+TR("Ruajtja dështoi – bëj një kopje rezervë"))}catch(z){}}}bxW=null})()}
+function bxFlush(){return bxW||Promise.resolve()}
+function bxReload(){bxFlush().then(()=>location.reload(),()=>location.reload())}
+addEventListener("pagehide",()=>{try{if(bxBig()&&bxQ!=null)bxIdbSet("kumbara",bxQ)}catch(e){}});
+
 {
 const CATS=[["ushqim","Ushqimi","#e08a5b"],["qira","Qiraja","#7b5ea7"],["kredi","Kredia","#5e4b8b"],["fatura","Rryma","#f2b134"],["uji","Uji","#4fa3ac"],["ngrohje","Ngrohja","#e07a5f"],["mbet","Mbeturinat","#8d99ae"],["net","Interneti","#5b9bd5"],["tel","Telefoni","#3d7ab8"],["transport","Transporti","#8e9aaf"],["pune","Kafe në punë","#c27c4e"],["femijet","Fëmijët","#ef8fa8"],["shendet","Shëndeti","#3f9a6b"],["veshje","Veshmbathja","#c9a227"],["argetim","Argëtimi","#d9463b"],["kursim","Kursimet","#f2b134"],["tjera","Të tjera","#a5a5a5"]];
 const INC=[["paga","Paga","#3f9a6b"],["shtese","Të ardhura shtesë","#7bc47f"],["jashte","Para nga jashtë","#5b9bd5"],["tjera_i","Të tjera","#a5a5a5"]];
@@ -1944,7 +1957,7 @@ const FMC=["#7b4fd6","#e0457b","#2a9d8f","#f4a261","#3a86ff","#8ac926","#ff595e"
 let fmHid=null,fmKnown=null;
 const DEF={loan:{P:0,R:0,N:0,F:0,D:""},fig:"jar",plans:{qira:0,fatura:0,net:0,ushqim:0,transport:0,femijet:0,shendet:0,veshje:0,argetim:0,kursim:0,tjera:0},goal:0,tx:[]};
 let S=JSON.parse(JSON.stringify(DEF)),docRef=null,saveT=null;
-try{const v=localStorage.getItem("kumbara");if(v)S=Object.assign({},DEF,JSON.parse(v))}catch(e){}
+try{const v=window.__bxBigV||localStorage.getItem("kumbara");if(v)S=Object.assign({},DEF,JSON.parse(v));delete S._big}catch(e){}
 /* Buxhete të ndara: personal (fam) dhe biznes (biz). S.txs ruhet; S.tx tregon listën e profilit aktiv */
 function txFix(o){o=o||S;if(!o||typeof o!=="object")return o;if(!o.txs||typeof o.txs!=="object")o.txs={};o.txs.fam=Array.isArray(o.txs.fam)?o.txs.fam:[];o.txs.biz=Array.isArray(o.txs.biz)?o.txs.biz:[];
   const d=Object.getOwnPropertyDescriptor(o,"tx");if(d&&d.get)return o;const old=d&&Array.isArray(d.value)?d.value:[];delete o.tx;
@@ -1956,13 +1969,13 @@ function vhFix(o){if(!o.vh||typeof o.vh!=="object")o.vh={};["fam","biz"].forEach
   VH_K.forEach(k=>{const d=Object.getOwnPropertyDescriptor(o,k);if(d&&d.get)return;if(d){const v=d.value;delete o[k];if(v!=null){const p=(o.prof==="biz"&&!(o.txs.fam||[]).length)?"biz":"fam";if(o.vh[p][k]==null)o.vh[p][k]=v}}
     Object.defineProperty(o,k,{configurable:true,enumerable:false,get(){return this.vh[(this.prof||"fam")==="biz"?"biz":"fam"][k]},set(v){const p=(this.prof||"fam")==="biz"?"biz":"fam";if(v===undefined)delete this.vh[p][k];else this.vh[p][k]=v}})})}
 txFix(S);
-function migrate(){txFix(S);if((S.v||1)>=3)return;if((S.v||1)>=2){if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}return}S.tx=(S.tx||[]).filter(t=>!t.sample);
+function migrate(){txFix(S);if((S.v||1)>=3)return;if((S.v||1)>=2){if(S.rem)delete S.rem.offers;S.v=3;try{bxPut(JSON.stringify(S))}catch(e){}return}S.tx=(S.tx||[]).filter(t=>!t.sample);
   if(S.plans&&Object.keys(OLDPL).every(k=>S.plans[k]===OLDPL[k]))S.plans=Object.assign({},DEF.plans);
   if(S.goal===2000)S.goal=0;if(S.loan&&S.loan.P===10000&&S.loan.R===6.5&&S.loan.N===60)S.loan={P:0,R:0,N:0,F:0,D:S.loan.D||""};
   if(S.car&&S.car.ins===180&&S.car.svc===250&&S.car.km===1200)Object.assign(S.car,{km:"",ins:"",reg:"",svc:"",tyre:"",park:"",wash:""});
-  if(S.rem)delete S.rem.offers;S.v=3;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+  if(S.rem)delete S.rem.offers;S.v=3;try{bxPut(JSON.stringify(S))}catch(e){}}
 migrate();
-function persist(){try{txFix(S)}catch(e){}try{if(typeof unTag==="function")unTag()}catch(e){}try{if(typeof bdRender==="function"&&tab==="K")setTimeout(bdRender,0)}catch(e){}try{if(typeof dzTag==="function")dzTag()}catch(e){}try{if(typeof phFuel==="function")phFuel()}catch(e){}try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}
+function persist(){try{txFix(S)}catch(e){}try{if(typeof unTag==="function")unTag()}catch(e){}try{if(typeof bdRender==="function"&&tab==="K")setTimeout(bdRender,0)}catch(e){}try{if(typeof dzTag==="function")dzTag()}catch(e){}try{if(typeof phFuel==="function")phFuel()}catch(e){}try{bxPut(JSON.stringify(S))}catch(e){}
   if(typeof gdAutoKick==="function")gdAutoKick();
   if(typeof dzKick==="function")dzKick();
   if(typeof ntSync==="function"){clearTimeout(window.__ntT);window.__ntT=setTimeout(()=>{ntSync()},800)}
@@ -2441,7 +2454,7 @@ function salCalc(){const v=num($("sAmt").value),sec=$("sEmp").value==="s";if(!(v
    r.rows.map(x=>`<div class="lrow"><span><small style="opacity:.8">Tatimi ${esc(x[0])}</small></span><b>−${esc(e2(x[2]))}</b></div>`).join("")+
    `<div class="lrow" style="border-top:1px solid #ffffff30;padding-top:6px"><span>Paga neto</span><b>${esc(e2(r.net))}</b></div><div class="lrow"><span><small style="opacity:.8">Trusti – pjesa e punëdhënësit 5%</small></span><b>${esc(e2(r.emp))}</b></div><div class="lrow"><span>Kostoja e punëdhënësit</span><b>${esc(e2(r.cost))}</b></div>`;
   return r}
-function salSave(){try{S.sal={m:salMode,a:$("sAmt").value,e:$("sEmp").value};localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}if(typeof trustSync==="function")trustSync()}
+function salSave(){try{S.sal={m:salMode,a:$("sAmt").value,e:$("sEmp").value};bxPut(JSON.stringify(S))}catch(e){}if(typeof trustSync==="function")trustSync()}
 $("sMode").addEventListener("click",e=>{const b=e.target.closest("[data-sm]");if(!b)return;salMode=b.dataset.sm;document.querySelectorAll("#sMode button").forEach(x=>x.classList.toggle("on",x===b));$("sAmtL").textContent=salMode==="g"?"Paga bruto (€ në muaj)":"Paga neto që do (€ në muaj)";salCalc();salSave()});
 $("sAmt").addEventListener("input",()=>{salCalc();salSave()});$("sEmp").addEventListener("change",()=>{salCalc();salSave()});
 $("sUse").onclick=()=>{const r=salCalc();if(!r){toast("Shkruaj pagën");return}const d=ds(today);const id=addRec("in","paga",Math.round(r.net*100)/100,"Paga neto",d);S.tx.push({id:id+"-"+ym(d),d,type:"in",cat:"paga",amt:Math.round(r.net*100)/100,note:"Paga neto",rid:id});persist();render();recRender();toast(`Paga ${e2(r.net)} u shtua – përsëritet çdo muaj`)};
@@ -2501,7 +2514,7 @@ fbRender();
 function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}const used=!!(S.welSeen||S.tx.length||Object.values(S.plans||{}).some(v=>v>0)||S.goal||(S.prof||"fam")==="biz"||(S.reg&&((S.reg.inv||[]).length||(S.reg.stk||[]).length||(S.reg.par||[]).length))||(S.bp&&S.bp.n)||(S.fills||[]).length);try{localStorage.setItem("bx_wel","1")}catch(e){}if(seen||used){if(!S.welSeen){S.welSeen=1;try{persist()}catch(e){}}return}S.welSeen=1;try{persist()}catch(e){}const u=uiGet();if(innerWidth<760){u.sm=1;uiSet(u);uiTabsApply(u)}setTimeout(()=>open("sh-wel"),600)}
 let wPf="fam";$("wProf").onclick=e=>{const b=e.target.closest("[data-wp]");if(!b)return;wPf=b.dataset.wp;$("wProf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("wIncL").textContent=TR(wPf==="biz"?"2. Sa janë të hyrat mujore (afërsisht)?":"2. Sa është paga jote mujore?")};
 function welDone(go){const a=num($("wInc").value);if(a>0){S.tx.push({id:Date.now().toString(36),d:ds(today),type:"in",cat:wPf==="biz"?"biz_shitje":"paga",amt:Math.round(a*100)/100,note:""})}const ch=(S.prof||"fam")!==wPf;S.prof=wPf;persist();closeAll();
-  if(ch){try{localStorage.setItem("bx_welgo",go?"1":"")}catch(e){}toast("Po përgatitet…");return setTimeout(()=>location.reload(),300)}render();if(go)setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},250);else setTimeout(()=>tipShow("B"),400)}
+  if(ch){try{localStorage.setItem("bx_welgo",go?"1":"")}catch(e){}toast("Po përgatitet…");return setTimeout(()=>bxReload(),300)}render();if(go)setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},250);else setTimeout(()=>tipShow("B"),400)}
 $("wGo").onclick=()=>welDone(1);$("wSkip").onclick=()=>welDone(0);
 try{if(localStorage.getItem("bx_welgo")){localStorage.removeItem("bx_welgo");setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},900)}}catch(e){}
 $("smExp").onclick=()=>{$("add").click();setTimeout(()=>$("tExp").click(),30)};$("smInc").onclick=()=>{$("add").click();setTimeout(()=>$("tInc").click(),30)};
@@ -2595,7 +2608,7 @@ function depCalc(){const P=Math.max(0,num($("pP").value)||0),M=Math.max(0,num($(
   $("pTot").textContent=e2(dep+net);$("pDep").textContent=e2(dep);$("pInt").textContent=e2(net);$("pGross").textContent=e2(gross);$("pTax").textContent=e2(tax);$("pPerM").textContent=e2(net/N);
   const tt=dep+net;$("pbA").style.width=(tt?dep/tt*100:0)+"%";$("pbI").style.width=(tt?net/tt*100:0)+"%";
   $("pTab").innerHTML=`<thead><tr><th>Viti</th><th>Paret e tua</th><th>Gjendja</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(e2(r[1]))}</td><td>${esc(e2(r[2]))}</td></tr>`).join("")+`</tbody>`;
-  S.dep={P:$("pP").value,M:$("pM").value,R:$("pR").value,N:$("pN").value,T:$("pT").value,C:comp};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+  S.dep={P:$("pP").value,M:$("pM").value,R:$("pR").value,N:$("pN").value,T:$("pT").value,C:comp};try{bxPut(JSON.stringify(S))}catch(e){}}
 ["pP","pM","pR","pN","pT"].forEach(k=>$(k).addEventListener("input",depCalc));$("pC").addEventListener("change",depCalc);
 $("pNc").addEventListener("click",e=>{const b=e.target.closest("[data-pn]");if(b){$("pN").value=b.dataset.pn;depCalc()}});
 function depInit(){const d=S.dep||{};$("pP").value=d.P||"";$("pM").value=d.M||"";$("pR").value=d.R||"";$("pN").value=d.N||"";$("pT").value=d.T||"";$("pC").checked=d.C!==false;depCalc()}
@@ -3200,7 +3213,7 @@ const GAR_K=["car","fills","veh","ev","vlog"];
 function garInit(){if(!S.garage||!S.garage.list||!S.garage.list.length){const id="vh"+Date.now().toString(36);S.garage={act:id,list:[{id,n:TR("Vetura 1"),pl:""}]}}return S.garage}
 function garCur(){const g=garInit();return g.list.find(v=>v.id===g.act)||g.list[0]}
 function garSnap(){const c=garCur();c.d={};GAR_K.forEach(k=>{if(S[k]!=null)c.d[k]=JSON.parse(JSON.stringify(S[k]))})}
-function garSwitch(id){const g=garInit();if(id===g.act)return;garSnap();const v=g.list.find(x=>x.id===id);if(!v)return;g.act=id;GAR_K.forEach(k=>{if(v.d&&v.d[k]!=null)S[k]=JSON.parse(JSON.stringify(v.d[k]));else S[k]=undefined});delete v.d;persist();try{sessionStorage.setItem("bx_tab","V")}catch(e){}location.reload()}
+function garSwitch(id){const g=garInit();if(id===g.act)return;garSnap();const v=g.list.find(x=>x.id===id);if(!v)return;g.act=id;GAR_K.forEach(k=>{if(v.d&&v.d[k]!=null)S[k]=JSON.parse(JSON.stringify(v.d[k]));else S[k]=undefined});delete v.d;persist();try{sessionStorage.setItem("bx_tab","V")}catch(e){}bxReload()}
 function garStats(v,cur){const F=(cur?S.fills:(v.d&&v.d.fills))||[],m=ds(today).slice(0,7),FM=F.filter(f=>String(f.d||"").startsWith(m));return{n:F.length,e:FM.reduce((q,f)=>q+(+f.e||0),0),l:FM.reduce((q,f)=>q+(+f.l||0),0),odo:(cur?S.veh:(v.d&&v.d.veh))?.odo||""}}
 function garRender(){const B=$("garBox");if(!B)return;const g=garInit(),many=g.list.length>1,q=(window.__garQ||"").toLowerCase();
   const L=g.list.filter(v=>!q||(v.n+" "+(v.pl||"")).toLowerCase().includes(q));
@@ -3422,7 +3435,7 @@ function scTag(){if(!scKnown||!scOg)return;SCL().forEach(([k,o,f])=>{(o&&o[f]||[
     const h=await pinHash(p),u={id:"us"+Date.now().toString(36),n,ro:$("umRo").value==="1"?1:0,ph:h};if(v.startsWith("o:")){u.o=v.slice(2);const nd=ogGet(u.o);u.r=nd&&nd.k==="p"?nd.r:"fin"}else u.r=v.slice(2);
     (S.reg.usr=S.reg.usr||[]).push(u);persist();umRender();orgRender();toast(TR("Përdoruesi u shtua"))},true);
   /* hyrja: të drejtat dhe shifrat sipas vendit */
-  const _ue=umEnter;umEnter=function(){scClear();if(umU&&umU.o&&ogGet(umU.o)){const R=ogRole(umU.o);UMR._og=R;umU=Object.assign({},umU,{r:"_og"});scSet=ogSet(umU.o);scOg=umU.o;if((S.prof||"fam")!=="biz"){S.prof="biz";persist();location.reload();return}scApply()}_ue();try{render();bzInit()}catch(_){}};
+  const _ue=umEnter;umEnter=function(){scClear();if(umU&&umU.o&&ogGet(umU.o)){const R=ogRole(umU.o);UMR._og=R;umU=Object.assign({},umU,{r:"_og"});scSet=ogSet(umU.o);scOg=umU.o;if((S.prof||"fam")!=="biz"){S.prof="biz";persist();bxReload();return}scApply()}_ue();try{render();bzInit()}catch(_){}};
   const _ul=umLogin;umLogin=function(){scClear();try{render()}catch(_){}_ul()};
   const _rd=render;render=function(){if(scSet&&!S.__sc)scApply();_rd()};
   const _ps=persist;persist=function(){try{if(typeof dzApplying!=="undefined"&&dzApplying){if(scKnown)SCL().forEach(([k,o,f])=>{(o&&o[f]||[]).forEach(x=>scKnown.add(x.id||x.no))})}else scTag()}catch(_){}_ps()};
@@ -4038,10 +4051,10 @@ const DEMO={prof:"biz",onb:1,msSeen:"2099-12",bp:{n:"Demo Rrjeti SH.P.K.",nui:"8
   loy:{per:1,val:5},loyM:[{id:"l1",n:"Driton Gashi",t:"049 111 222",cd:"BX-4821",pts:340,h:[]},{id:"l2",n:"Vlora Berisha",t:"044 333 444",cd:"BX-7310",pts:95,h:[]}],cash:{}}};
 function demoOn(){return!!localStorage.getItem("bx_demo")}
 async function demoStart(){if(demoOn())return;if(!(await uiConfirm(TR("Hapet një firmë shembull që ta provosh ose ta tregosh aplikacionin. Të dhënat e tua ruhen anash dhe kthehen kur del nga demo-ja. Vazhdo?"))))return;
-  const real=localStorage.getItem("kumbara")||"";try{localStorage.setItem("kumbara_demo_bak",real)}catch(e){toast(TR("S'ka vend në pajisje për demo"));return}
+  try{await bxIdbSet("kumbara_demo_bak",JSON.stringify(S));localStorage.setItem("bx_demo_idb","1");localStorage.removeItem("kumbara_demo_bak")}catch(e){const real=localStorage.getItem("kumbara")||"";try{localStorage.setItem("kumbara_demo_bak",real)}catch(x){toast(TR("S'ka vend në pajisje për demo"));return}}
   const y=String(today.getFullYear()),m=ds(today).slice(0,7),D=JSON.parse(JSON.stringify(DEMO).split("__M__").join(m).split("__Y__").join(y).split("__T__").join(ds(today)));
-  localStorage.setItem("bx_demo","1");localStorage.setItem("kumbara",JSON.stringify(D));location.reload()}
-function demoEnd(){const b=localStorage.getItem("kumbara_demo_bak");if(b!=null){if(b)localStorage.setItem("kumbara",b);else localStorage.removeItem("kumbara")}localStorage.removeItem("kumbara_demo_bak");localStorage.removeItem("bx_demo");location.reload()}
+  localStorage.setItem("bx_demo","1");bxPut(JSON.stringify(D));await bxFlush();bxReload()}
+async function demoEnd(){if(localStorage.getItem("bx_demo_idb")==="1"){try{const v=await bxIdbGet("kumbara_demo_bak");if(v){localStorage.removeItem("bx_big");bxPut(v);await bxFlush();await bxIdbDel("kumbara_demo_bak");localStorage.removeItem("bx_demo_idb");localStorage.removeItem("bx_demo");bxReload();return}}catch(e){}}const b=localStorage.getItem("kumbara_demo_bak");if(b!=null){if(b)bxPut(b);else localStorage.removeItem("kumbara")}localStorage.removeItem("kumbara_demo_bak");localStorage.removeItem("bx_demo");bxReload()}
 if(demoOn()){try{dzNow=async()=>false}catch(e){}try{bkRun=async()=>{}}catch(e){}try{lbkRun=async()=>{}}catch(e){}try{gdAutoKick=()=>{}}catch(e){}try{gdSave=async()=>{}}catch(e){}
   const bn=document.createElement("div");bn.id="demoBar";bn.innerHTML=`🎬 <b>${TR("DEMO")}</b> – ${TR("firmë shembull. Asgjë nuk sinkronizohet.")} <button id="demoEnd">${TR("Dil nga demo-ja")}</button>`;document.body.appendChild(bn)}
 /* Klikimet */
@@ -4324,7 +4337,7 @@ function frmPack(id){S.firmD=S.firmD||{};const o={};SY_BIZK.forEach(k=>{if(S[k]!
 function frmUnpack(id){const o=(S.firmD||{})[id]||{};SY_BIZK.forEach(k=>{if(o[k]!==undefined)S[k]=o[k];else delete S[k]});S.txs=S.txs||{fam:[],biz:[]};S.txs.biz=o.txb||[];S.vh=S.vh||{};S.vh.biz=o.vhb||{};delete S.firmD[id]}
 async function frmSwitch(id,ask){const cur=frmCur();if(id===cur)return;const L=frmList(),t=L.find(f=>f.id===id);if(ask!==false&&!(await uiConfirm(`${TR("Kalo te firma")} «${t&&t.n||id}»?`)))return;
   try{const c=dzCfg();if(c&&c.on){toast(TR("Po sinkronizohet firma aktuale…"));await Promise.race([dzNow(false),new Promise(r=>setTimeout(r,8000))])}}catch(e){}
-  window.__frmSw=1;S.firms=L;frmPack(cur);frmUnpack(id);S.firmA=id;S.prof="biz";try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){window.__frmSw=0;toast(TR("S'ka vend në pajisje"));return}location.reload()}
+  window.__frmSw=1;S.firms=L;frmPack(cur);frmUnpack(id);S.firmA=id;S.prof="biz";try{bxPut(JSON.stringify(S))}catch(e){window.__frmSw=0;toast(TR("S'ka vend në pajisje"));return}bxReload()}
 async function frmNew(){const n=((await uiPrompt(TR("Emri i firmës së re:")))||"").trim();if(!n)return;const id="f"+Date.now().toString(36);S.firms=frmList();S.firms.push({id,n});S.firmD=S.firmD||{};S.firmD[id]={reg:{lt0:(S.reg&&S.reg.lt0)||ds(today)},bp:{n,typ:(S.bp||{}).typ||"ps"}};persist();frmSwitch(id,false)}
 async function frmDel(){const L=frmList().filter(f=>f.id!==frmCur());if(!L.length)return;let t=L[0];if(L.length>1){const i=parseInt((await uiPrompt(TR("Cilën firmë ta fshij? Shkruaj numrin:")+"\n"+L.map((f,i)=>`${i+1}. ${f.n}`).join("\n")))||"",10);if(!(i>=1&&i<=L.length))return;t=L[i-1]}
   if(!(await uiConfirm(`${TR("Ta fshij firmën")} «${t.n}» ${TR("me të gjitha të dhënat e saj në këtë pajisje?")}`)))return;if(!(await uiConfirm(TR("A je i sigurt? Kjo nuk kthehet (përveç nga kopja rezervë ose cloud-i)."))))return;
@@ -4932,7 +4945,7 @@ function smMore(t0){const out=[],biz=isBiz(),d=today.getDate(),mon=smMon(0);
     if(c===last)return;last=c;const pre=document.getElementById("sbPre");if(pre)pre.remove();r.style.backgroundColor=c;tb.style.background=c;st2.textContent=":root{--sbTint:"+c+"}html body .stick>.tstrip.tstrip{background:"+c+"!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",c))}catch(e){}};
   /* Safari e merr ngjyrën e shiritit lart kur hapet faqja: pas ndërrimit të ngjyrës, faqja rihapet vetë te Pamja */
   const sig=()=>{let u={};try{u=JSON.parse(localStorage.getItem("bx_ui")||"{}")}catch(e){}return[u.c,u.cx||(typeof u.cc==="string"?u.cc:""),u.m,document.documentElement.classList.contains("glass")].join("|")};let sg0=sig();
-  const chk=()=>{if(sig()===sg0)return;sg0=sig();clearTimeout(window.__sbR);window.__sbR=setTimeout(()=>{scrollTo(0,0);setTimeout(()=>{upd();try{sessionStorage.setItem("bx_back","ui")}catch(e){}location.reload()},300)},500)};
+  const chk=()=>{if(sig()===sg0)return;sg0=sig();clearTimeout(window.__sbR);window.__sbR=setTimeout(()=>{scrollTo(0,0);setTimeout(()=>{upd();try{sessionStorage.setItem("bx_back","ui")}catch(e){}bxReload()},300)},500)};
   const unh=()=>{const h=document.getElementById("bxHide");if(h)h.remove()};setTimeout(unh,2500);try{if(sessionStorage.getItem("bx_back")==="ui"){sessionStorage.removeItem("bx_back");setTimeout(()=>{try{showTab("I");const b=document.querySelector('#ivSeg [data-iv="S"]');if(b)b.click();setTimeout(()=>{try{fhGo("uiCard")}catch(e){}const x=document.getElementById("uiCol");if(x)x.scrollIntoView({block:"center"});setTimeout(unh,80)},120)}catch(e){unh()}},250)}else unh()}catch(e){unh()}
   const later=()=>{chk();clearTimeout(window.__sbM);window.__sbM=setTimeout(upd,400)};new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:["class","style","data-theme","data-eff"]});window.addEventListener("scroll",later,{passive:true});setTimeout(upd,600)})();
 /* ===== Skanimi i kuponit (foto → shuma, data, dyqani) ===== */
@@ -5071,7 +5084,7 @@ function heatCalc(){const H=Object.assign({},HEAT0,S.heatP||{});const A=num($("h
   const rows=HT.map(([k,n,u,kwh,eff,unit])=>{const pk=k==="pompa"?H.rryma:H[k];const qty=k==="pompa"?need/kwh:need/(kwh*eff);const cost=qty*pk;return{k,n,qty,unit,cost}}).sort((a,b)=>a.cost-b.cost);
   const mx=Math.max(1,...rows.map(r=>r.cost));
   $("hList").innerHTML=need?rows.map((r,i)=>`<div class="cat"><span class="dot" style="background:${i===0?"var(--ok)":i===rows.length-1?"var(--red)":"var(--gold)"}"></span><span class="nm">${i===0?"🏆 ":""}${esc(r.n)}</span><span class="am">${esc(eur(Math.round(r.cost)))} <small>/ dimër</small></span><span class="tr"><i style="width:${r.cost/mx*100}%;background:${i===0?"var(--ok)":"var(--gold)"}"></i></span><span style="grid-column:2/4;font-size:13px;color:var(--mute)">≈ ${esc(nfmt(Math.round(r.qty*10)/10))} ${r.unit} · ${esc(eur(Math.round(r.cost/6)))} në muaj</span></div>`).join(""):"";
-  S.heat={A:$("hA").value,I:$("hI").value};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+  S.heat={A:$("hA").value,I:$("hI").value};try{bxPut(JSON.stringify(S))}catch(e){}}
 function heatInit(){const H=Object.assign({},HEAT0,S.heatP||{});$("hPrices").innerHTML=HT.filter(x=>x[0]!=="pompa").map(([k,n,u])=>`<label for="hp_${k}">${esc(n)} (${u})</label><input class="fld" id="hp_${k}" data-hp="${k}" inputmode="decimal" value="${String(H[k]).replace(".",",")}">`).join("");
   const h=S.heat||{};$("hA").value=h.A||"";$("hI").value=h.I||"100";heatCalc()}
 $("hA").addEventListener("input",heatCalc);$("hI").addEventListener("change",heatCalc);
@@ -5082,7 +5095,7 @@ function trustCalc(){const age=num($("tAge").value),ret=num($("tRet").value)||65
   const rate=(10+x)/100;let bal=b,contrib=0,pay=g;const months=Math.round((ret-age)*12);
   for(let m=1;m<=months;m++){const c=pay*rate;bal=bal*(1+r/12)+c;contrib+=c;if(m%12===0)pay*=1+gr}
   $("tTot").textContent=e2(Math.round(bal));$("tC").textContent=e2(Math.round(contrib+b));$("tI").textContent=e2(Math.round(bal-contrib-b));$("tM").textContent=e2(Math.round(bal/180))+" në muaj për 15 vjet";$("tCm").textContent=e2(g*rate);
-  S.trust={gm:!!(S.trust&&S.trust.gm),a:$("tAge").value,r:$("tRet").value,g:$("tG").value,b:$("tB").value,x:$("tX").value,rr:$("tR").value,gr:$("tGr").value};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+  S.trust={gm:!!(S.trust&&S.trust.gm),a:$("tAge").value,r:$("tRet").value,g:$("tG").value,b:$("tB").value,x:$("tX").value,rr:$("tR").value,gr:$("tGr").value};try{bxPut(JSON.stringify(S))}catch(e){}}
 function salPay(){const sl=S.sal||{};const v=num(sl.a);if(v>0){const sec=sl.e==="s";const r=sl.m==="n"?n2g(v,sec):g2n(v,sec);return{g:r.g,src:"kalkulatori i pagës më lart"}}
   const net=(S.rec||[]).filter(r=>r.type==="in"&&r.cat==="paga").reduce((a,r)=>a+(+r.amt||0),0);if(net>0)return{g:n2g(net,false).g,src:"paga neto "+e2(net)+" te «Çdo muaj»"};return null}
 function trustSync(force){const p=salPay(),t=S.trust||{};const g=p?String(Math.round(p.g*100)/100).replace(".",","):"";
@@ -5104,7 +5117,7 @@ function remRender(){const R=S.rem&&S.rem.offers?S.rem.offers:REM0;const c=$("rC
   $("rList").innerHTML=res.map((r,i)=>`<div class="cat" style="grid-template-columns:minmax(0,1fr) auto"><input class="fld" data-rn="${i}" value="${esc(r.o.n)}" style="margin:0;font-weight:800;min-height:38px;padding:6px 10px"><span class="am" style="color:${a>0&&r.got===best?"var(--ok)":"inherit"}">${a>0?(r.got===best?"🏆 ":"")+esc(e2(r.got)):"–"}</span>
     <span style="grid-column:1/3" class="uin"><span><small style="color:var(--mute)">Tarifa (${esc(c)} ose %)</small><input class="fld" data-rf="${i}" inputmode="decimal" placeholder="0" value="${esc(r.o.fee)}" style="margin:0;font-size:15px;min-height:38px"></span><span><small style="color:var(--mute)">Kursi: 1 ${esc(c)} = ? €</small><input class="fld" data-rr="${i}" inputmode="decimal" placeholder="${c==="EUR"?"–":esc(f4(r.auto))}" value="${esc(r.o.rate)}" ${c==="EUR"?"disabled":""} style="margin:0;font-size:15px;min-height:38px"></span></span>
     <span style="grid-column:1/3;font-size:13px;color:var(--mute)">${a>0?`Familja merr ${esc(e2(r.got))} · humbje ${esc(e2(r.lost))} (${r.pct.toLocaleString("de-DE",{maximumFractionDigits:1})}%)`:""}${!r.o.rate&&c!=="EUR"&&r.o.dmk!==undefined?` · kurs tipik (−${String(r.o.mk||0).replace(".",",")}%)`:""} <button data-rd="${i}" style="color:var(--mute);min-height:30px">fshi</button></span></div>`).join("")}
-function remSave(){const R=(S.rem&&S.rem.offers?S.rem.offers:REM0.map(o=>({...o})));S.rem={offers:R,c:$("rC").value,a:$("rA").value};try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+function remSave(){const R=(S.rem&&S.rem.offers?S.rem.offers:REM0.map(o=>({...o})));S.rem={offers:R,c:$("rC").value,a:$("rA").value};try{bxPut(JSON.stringify(S))}catch(e){}}
 function remInit(){$("rC").innerHTML=["EUR","CHF","USD","GBP","SEK","NOK","DKK","CAD","AUD"].map(k=>`<option value="${k}">${esc(FXN[k]||k)}</option>`).join("");const r=S.rem||{};$("rC").value=r.c||"CHF";$("rA").value=r.a||"";remRender()}
 $("rA").addEventListener("input",()=>{remSave();remRender()});$("rC").addEventListener("change",()=>{remSave();remRender()});
 $("rList").addEventListener("change",e=>{const t=e.target;remSave();const R=S.rem.offers;let k;if((k=t.dataset.rn)!==undefined)R[+k].n=t.value;if((k=t.dataset.rf)!==undefined)R[+k].fee=t.value;if((k=t.dataset.rr)!==undefined)R[+k].rate=t.value;persist();remRender()});
@@ -5134,7 +5147,7 @@ function calDebt(b){const left=dbtLeft(b);const title=b.dir==="out"?`${b.name} d
 var CALCF={K:["sAmt","tAge","tRet","tG","tB","tX","tR","tGr","pP","pM","pR","pN","pT","lP","lR","lN","lF"],F:["eA","eN","wM","hA"],V:["qKm","cTrip","cPpl"],N:["fxV","rA","mtW"]};
 function calcClear(t){const L=t==="I"?CALCF.N:CALCF[t];if(!L)return;L.forEach(id=>{const el=$(id);if(!el||el.value===el.defaultValue)return;el.value=el.defaultValue;el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))});
   if(t==="N"&&S.rem&&S.rem.offers){S.rem.offers.forEach(o=>{o.fee=o.df!==undefined?o.df:"";if(o.dmk!==undefined)o.mk=o.dmk;o.rate=""});remRender()}
-  if(t==="K")delete S.sal;try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}}
+  if(t==="K")delete S.sal;try{bxPut(JSON.stringify(S))}catch(e){}}
 const HC=[["sal","K","sNet","Paga"],["trust","K","tTot","Trusti"],["dep","K","pTot","Depozita"],["loan","K","lM","Kredia"],["el","F","eTot","Rryma"],["wat","F","wTot","Uji"],["heat","F","hList","Ngrohja"],["lit","V","qL","Litrat e karburantit"],["car","V","cTot","Kostoja e veturës"],["fx","N","fxR","Monedhat"],["rem","N","rList","Paratë nga diaspora"],["mt","N","mtV","Ari dhe metalet"]];
 function hSec(c){return $(c[2]).closest("section")}
 function hRes(c){const el=$(c[2]);if(c[0]==="heat"){const n=el.querySelector(".nm"),a=el.querySelector(".am");return n?"Më e lira: "+n.textContent.replace("🏆 ","")+" – "+a.textContent:""}
@@ -5214,7 +5227,7 @@ const WKO=[["wk_trusti","Trusti 5% (punëdhënësi)"],["wk_transport","Transport
 function profRender(){const p=S.prof||"fam";document.querySelectorAll("#profSeg button").forEach(b=>b.classList.toggle("on",b.dataset.pf===p));$("wkCard").hidden=true;
   $("profNote").textContent=p==="biz"?"Kategoritë e biznesit janë shtuar: shitjet, furnitorët, pagat dhe ushqimi i punëtorëve, qiraja e lokalit, tatimet, reklama.":"Kategoritë për familje. Ke biznes? Zgjidh «Biznes» dhe shtohen kategoritë për shitjet, furnitorët dhe punëtorët.";
   if(p==="biz")wkRender()}
-$("profSeg").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b||(S.prof||"fam")===b.dataset.pf)return;S.prof=b.dataset.pf;persist();toast("Po ndërrohet profili…");setTimeout(()=>location.reload(),400)});
+$("profSeg").addEventListener("click",e=>{const b=e.target.closest("[data-pf]");if(!b||(S.prof||"fam")===b.dataset.pf)return;S.prof=b.dataset.pf;persist();toast("Po ndërrohet profili…");setTimeout(()=>bxReload(),400)});
 function wkRender(){const W=S.workers||[];const on=W.filter(w=>w.on!==false);const tot=on.reduce((a,w)=>a+(w.food||0),0);
   $("wkSub").textContent=W.length?`${on.length} nga ${W.length} punojnë sot · ushqimi ${eur(tot)} në ditë (rreth ${eur(tot*22)} në muaj me 22 ditë pune)`:"Shto punëtorët dhe sa kushton ushqimi i tyre në ditë.";
   $("wkList").innerHTML=W.map(w=>`<div class="tx"><button data-wko="${esc(w.id)}" aria-label="Sot punon" style="width:40px;font-size:22px;padding:0">${w.on!==false?"☑":"☐"}</button><div><div class="t">${esc(w.name)}</div><div class="d">Ushqimi ${esc(eur(w.food||0))} në ditë</div></div><span></span><button class="x" data-wkd="${esc(w.id)}" aria-label="Fshi">×</button></div>`).join("")||`<p class="empty">Asnjë punëtor ende.</p>`;
@@ -5310,7 +5323,7 @@ $("pwNew").onclick=async ()=>{const n=(await uiPrompt("Emri (p.sh. Pica, Cigare,
 // ===== Gjuhët =====
 function TR(x){try{return window.__tr?window.__tr(String(x)):x}catch(e){return x}}
 var LANG="sq";try{LANG=localStorage.getItem("bx_lang")||"sq"}catch(e){}
-$("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}location.reload()};
+$("langSel").value=LANG;$("langSel").onchange=()=>{try{localStorage.setItem("bx_lang",$("langSel").value)}catch(e){}bxReload()};
 (function(){if(LANG==="sq")return;const LI={en:1,fr:2,de:3}[LANG];if(!LI)return;document.documentElement.lang=LANG;
   const sc=document.createElement("script");sc.src="i18n.js?v=178";sc.onload=()=>{const M=new Map();(window.I18N||[]).forEach(r=>{if(!M.has(r[0]))M.set(r[0],r[LI])});const P=(window.I18NP||[]).map(r=>{if(r&&!(r[0] instanceof RegExp)&&typeof r[0]==="string"){try{return[new RegExp(r[0]),Array.isArray(r[1])?r[1]:r.slice(1,4),Array.isArray(r[1])?r[2]:r[4]]}catch(e){return null}}return r}).filter(r=>r&&r[0] instanceof RegExp);
     const W=(window.I18NW||[]).map(r=>[new RegExp("(^|[^\\p{L}])"+r[0]+"(?=$|[^\\p{L}])","giu"),r[LI]]);
@@ -5387,7 +5400,7 @@ async function gdSave(interactive){if(localStorage.getItem("bx_demo"))return ;tr
   else{const b="bx"+Date.now();const meta={name:GD_FILE,mimeType:"application/json",description:"Kopja rezervë e Buxheti Im"};
     const body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${data}\r\n--${b}--`;
     const r=await gdApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":`multipart/related; boundary=${b}`},body});id=(await r.json()).id}
-  const c=Object.assign(gdCfg()||{},{id,last:new Date().toISOString()});gdSet(c);S.lastBk=ds(today);S.bkSnooze="";try{localStorage.setItem("kumbara",JSON.stringify(S))}catch(e){}bkInfo();bkRemind();gdRender();if(interactive)toast("U ruajt në Google Drive");return true}
+  const c=Object.assign(gdCfg()||{},{id,last:new Date().toISOString()});gdSet(c);S.lastBk=ds(today);S.bkSnooze="";try{bxPut(JSON.stringify(S))}catch(e){}bkInfo();bkRemind();gdRender();if(interactive)toast("U ruajt në Google Drive");return true}
   catch(e){if(interactive)toast(e.message==="noclient"?"Lidhja me Google Drive aktivizohet së shpejti":e.message==="lib"?"S'u lidh me Google – kontrollo internetin":/popup|access_denied|auth/.test(e.message)?"Lidhja u anulua":"Ruajtja në Drive dështoi");return false}}
 async function gdRestore(){try{await gdToken(true);const id=await gdFind();if(!id){toast("Në Drive s'ka ende kopje të Buxheti Im");return}
   const r=await gdApi(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);const txt=await r.text();
@@ -5607,7 +5620,7 @@ $("navOpt").addEventListener("click",e=>{const b=e.target.closest("[data-nvv]");
 $("uiMode").addEventListener("click",e=>{const b=e.target.closest("[data-um]");if(!b)return;const u=uiGet();u.m=b.dataset.um;uiSet(u)});
 $("uiFs").addEventListener("click",e=>{const b=e.target.closest("[data-uf]");if(!b)return;const u=uiGet();u.f=+b.dataset.uf;uiSet(u)});
 $("uiCards").addEventListener("change",e=>{const f=e.target.closest("[data-uk]");if(!f)return;const u=uiGet();u.h=(u.h||[]).filter(x=>x!==f.dataset.uk);if(!f.checked)u.h.push(f.dataset.uk);try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}uiApply();toast(f.checked?"Karta u shfaq":"Karta u fsheh – e kthen nga «Pamja dhe menytë»")});
-$("uiAll").onclick=()=>{const u=uiGet();u.h=[];u.o={};u.t=null;u.th=[];try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}location.reload()};
+$("uiAll").onclick=()=>{const u=uiGet();u.h=[];u.o={};u.t=null;u.th=[];try{localStorage.setItem("bx_ui",JSON.stringify(u))}catch(e){}bxReload()};
 
 /* Efekti i hapjes në telefonat që palosen (si iPhone Duo) */
 (function(){let w=innerWidth,tm=0;const wide=x=>x>=560;addEventListener("resize",()=>{const n=innerWidth;if(wide(n)!==wide(w)&&Math.abs(n-w)>120){document.body.classList.remove("bxUnf");void document.body.offsetWidth;document.body.classList.add("bxUnf");clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove("bxUnf"),650)}w=n})})();
@@ -6430,7 +6443,7 @@ async function lkTry(){const c=lkCfg();if(!c){lkOpen();return}if(Date.now()<lkUn
   if(await lkHash(p,c.s)===c.h){lkOpen();return}lkFail++;$("lkPin").value="";if(lkFail>=5){lkUntil=Date.now()+30000;lkFail=0;$("lkMsg").textContent=TR("Shumë tentime – prit 30 sekonda")}else $("lkMsg").textContent=TR("PIN i gabuar")+` (${5-lkFail})`}
 async function lkBioGo(){const c=lkCfg();if(!c||!c.cid)return;try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:dzU8(c.cid)}],userVerification:"required",timeout:60000}});lkOpen()}catch(e){$("lkMsg").textContent=TR("Shkruaj PIN-in")}}
 $("lkGo").onclick=lkTry;$("lkPin").addEventListener("keydown",e=>{if(e.key==="Enter")lkTry()});$("lkPin").addEventListener("input",()=>{const c=lkCfg();if(c&&$("lkPin").value.length===(c.n||4))lkTry()});$("lkBio").onclick=lkBioGo;
-$("lkForgot").onclick=async ()=>{if(!(await uiConfirm(TR("Pa PIN-in, kyçja hiqet vetëm duke FSHIRË të gjitha të dhënat në këtë pajisje. Nëse ke sinkronizim ose kopje, mund t'i rikthesh pastaj. Vazhdo?"))))return;if(!(await uiConfirm(TR("A je i sigurt? Të dhënat në këtë pajisje fshihen."))))return;try{localStorage.removeItem("kumbara");localStorage.removeItem("bx_sbase")}catch(e){}lkSave(null);location.reload()};
+$("lkForgot").onclick=async ()=>{if(!(await uiConfirm(TR("Pa PIN-in, kyçja hiqet vetëm duke FSHIRË të gjitha të dhënat në këtë pajisje. Nëse ke sinkronizim ose kopje, mund t'i rikthesh pastaj. Vazhdo?"))))return;if(!(await uiConfirm(TR("A je i sigurt? Të dhënat në këtë pajisje fshihen."))))return;try{localStorage.removeItem("kumbara");localStorage.removeItem("bx_sbase");localStorage.removeItem("bx_big");bxIdbDel("kumbara")}catch(e){}lkSave(null);bxReload()};
 document.addEventListener("visibilitychange",()=>{const c=lkCfg();if(!c)return;if(document.visibilityState==="hidden")lkHid=Date.now();else if(lkHid&&Date.now()-lkHid>=(+c.to||0)*1000)lkShow()});
 function lkRender(){const c=lkCfg();$("lkOff").hidden=!!c;$("lkOn").hidden=!c;if(c){$("lkTo").value=String(c.to||0);$("lkBioS").textContent=c.cid?" "+TR("dhe Face ID / gjurmë gishti"):"";$("lkBioAdd").hidden=!!c.cid||!window.PublicKeyCredential}}
 $("lkSet").onclick=async()=>{const a=$("lkP1").value,b=$("lkP2").value;if(!/^\d{4,6}$/.test(a)){toast(TR("PIN-i duhet të ketë 4–6 shifra"));return}if(/^(\d)\1+$/.test(a)||"0123456789".includes(a)||"9876543210".includes(a)){toast(TR("PIN-i është shumë i lehtë – zgjidh tjetër"));return}if(a!==b){toast(TR("PIN-at nuk përputhen"));return}
@@ -6785,7 +6798,7 @@ try{imcCalc()}catch(e){}
 /* ===== Një vend i vetëm për kalimin Personal ⇄ Biznes: ikona lart majtas ===== */
 function pfSwitch(to){const cur=(S.prof||"fam")==="biz"?"biz":"fam";if(!to)to=cur==="biz"?"fam":"biz";if(to===cur)return;
   try{const u=umMe();if(u&&u.r!=="own"&&cur==="biz"){toast(TR("Profilin e ndërron vetëm pronari"));return}}catch(e){}
-  S.prof=to;persist();toast(to==="biz"?"🏢 "+TR("Po kalon te Biznesi…"):"👤 "+TR("Po kalon te Personalja…"));setTimeout(()=>location.reload(),350)}
+  S.prof=to;persist();toast(to==="biz"?"🏢 "+TR("Po kalon te Biznesi…"):"👤 "+TR("Po kalon te Personalja…"));setTimeout(()=>bxReload(),350)}
 (function(){const _d=tbDeco;tbDeco=function(){_d.apply(this,arguments);const ti=$("tsIc");if(!ti)return;const bz=(S.prof||"fam")==="biz";ti.textContent=bz?"🏢":"👤";ti.hidden=false;ti.setAttribute("role","button");ti.setAttribute("tabindex","0");ti.removeAttribute("aria-hidden");
   const lb=bz?TR("Je te Biznesi – prek për të kaluar te Personalja"):TR("Je te Personalja – prek për të kaluar te Biznesi");ti.setAttribute("aria-label",lb);ti.title=lb};
   const css=document.createElement("style");css.textContent=`#tsIc{cursor:pointer;position:relative;transform:none}#tsIc::after{content:"⇄";position:absolute;right:-5px;bottom:-5px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1;background:var(--pink,#f2b233);color:#2a1b2e;box-shadow:0 1px 3px #0004}#tsIc:active{transform:scale(.94)}`;document.head.appendChild(css);
@@ -7050,8 +7063,12 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 }catch(e){}})();
 }
 
-</script>
-<script>const APP_VER="202612171149";
+</script><script>/* Ngarkuesi: kur të dhënat janë shumë të mëdha për localStorage, lexohen nga IndexedDB para se të nisë aplikacioni */
+(function(){var run=function(){var m=document.getElementById("bxMain"),s=document.createElement("script");s.text=m.text;m.after(s)};var big=false;try{big=localStorage.getItem("bx_big")==="1"}catch(e){}
+if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
+try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
+setTimeout(function(){go(null)},8000)})();</script>
+<script>const APP_VER="202612191637";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
