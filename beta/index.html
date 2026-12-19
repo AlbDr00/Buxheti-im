@@ -7512,6 +7512,91 @@ const _p=persist;persist=function(){const r=_p.apply(this,arguments);clearTimeou
 const _st=showTab;showTab=function(x){const r=_st.apply(this,arguments);try{if("KFB".includes(x))allR()}catch(e){}return r};
 setTimeout(()=>{allR();try{bdRender()}catch(e){}try{hmRender()}catch(e){}try{fhRender("pgK");fhRender("pgF")}catch(e){}},400);
 })();
+/* ===== Importi i ekstraktit bankar: bankat, formati i ruajtur, profili personal, kategoritë, PDF ===== */
+(function(){
+const BANKS=[["bkt","BKT"],["pcb","ProCredit Bank"],["rbko","Raiffeisen Bank"],["teb","TEB"],["nlb","NLB Banka"],["be","Banka Ekonomike"],["bpb","BpB – Banka për Biznes"],["ziraat","Ziraat Bank"],["isb","İşbank"],["tjeter","Tjetër bankë"]];
+const isB=()=>(S.prof||"fam")==="biz";
+const N=s=>actNorm(s);
+/* Rregullat: [fjalët, kategoria personale, kategoria e biznesit] */
+const RULES=[
+ [/\b(keds|kesco|rryme|energji elektrike|elektrike)\b/,"fatura","biz_rryma"],
+ [/(ujesjell|\bkru\b|hidroregjion|bifurkacion|hidrodrini|hidromorava|radoniqi|fatura e ujit|\buji\b)/,"uji","biz_uji"],
+ [/(termokos|ngrohj|termomit|pelet)/,"ngrohje","biz_ngrohje"],
+ [/(mbeturin|ekoregjion|pastrimi|eco higjiena|higjiena)/,"mbet","biz_mbet"],
+ [/(ipko|kujtesa|artmotion|telkos|internet|fibra|optik)/,"net","biz_net"],
+ [/(\bvala\b|telkom|z mobile|zmobile|\bmts\b|mbushje|prepaid|vala mobile)/,"tel","biz_tel"],
+ [/(petrol|kastrati|karburant|benzin|nafte|diesel|lukoil|eurolinea|parking|autostrad|taxi|taksi|tre ?kufij|\bomv\b|shell|bolt)/,"transport","biz_transport"],
+ [/(viva fresh|albi|\bmaxi\b|interex|meridian|\bspar\b|super ?viva|market|conad|bonita|\betc\b|ushqim|furra|buke)/,"ushqim",""],
+ [/(farmaci|barnator|spital|klinik|laborator|stomatolog|optik|apotek)/,"shendet",""],
+ [/(\batk\b|tatim|dogan|komuna|taksa)/,"tjera","biz_tatime"],
+ [/(trust|pension)/,"tjera","pun_trusti"],
+ [/(kredi|kest|loan|keste|anuitet)/,"kredi","biz_kredi"],
+ [/(qira|qiraja|\brent\b)/,"qira","biz_lokali"],
+ [/(netflix|spotify|youtube|kinema|cinema|restorant|kafe|kafiter|pizz|qebap|bar )/,"argetim",""],
+ [/(zara|waikiki|bershka|h ?m\b|deichmann|veshje|kepuce|boutique|butik)/,"veshje",""],
+ [/(shkoll|kopsht|cerdh|kurs|libra|libraria)/,"femijet",""],
+ [/(kursim|deposit|depozit|savings)/,"kursim",""]];
+const IRULES=[[/(\bpaga\b|\bpages\b|\bpagat\b|rrog|salary|payroll|\bpage\b|honorar|pagesa e pages)/,"paga",""],[/(western union|moneygram|\bria\b|remit|nga jashte|international transfer|swift)/,"jashte",""],[/(pagese|fatura|invoice|fat\.?\s*nr|shitje)/,"","biz_shitje"]];
+const has=(L,k)=>!!k&&L.some(c=>c[0]===k);
+const lkey=t=>(isB()?"b":"f")+"|"+N(t).replace(/\b\d[\d ]*\b/g," ").replace(/\b(pagese|transfer|blerje|pos|kartel|card|purchase|payment|nr|ref)\b/g," ").replace(/\s+/g," ").trim().split(" ").slice(0,3).join(" ");
+function autoCat(t,a){const L=a>0?INC:CATS,lr=(S.bnkLearn||{})[lkey(t)];if(has(L,lr))return{c:lr,r:1};const n=" "+N(t)+" ";const R=a>0?IRULES:RULES;for(const[rx,f,b]of R){const c=isB()?b:f;if(c&&rx.test(n)&&has(L,c))return{c,r:1}}return{c:a>0?(isB()&&has(INC,"biz_shitje")?"biz_shitje":"tjera_i"):"tjera",r:0}}
+/* Formati i ruajtur sipas bankës */
+const sig=r=>(r||[]).map(c=>N(c)).join("|");
+function fmtSave(){const b=($("bnkBank")&&$("bnkBank").value)||S.bnkLast||"";S.bnkLast=b;if(!b||!bnk.raw)return;S.bnkFmt=S.bnkFmt||{};S.bnkFmt[b]={n:bnk.raw[0].length,sig:bnk.h>=0?sig(bnk.raw[bnk.h]):"",h:bnk.h,m:JSON.parse(JSON.stringify(bnk.m)),md:bnk.md}}
+function fmtApply(){const b=($("bnkBank")&&$("bnkBank").value)||S.bnkLast,f=b&&(S.bnkFmt||{})[b];if(!f||!bnk.raw)return false;const R=bnk.raw;let h=-1;if(f.sig){for(let i=0;i<Math.min(20,R.length);i++)if(sig(R[i])===f.sig){h=i;break}if(h<0)return false}else if(R[0].length!==f.n)return false;bnk.h=h;bnk.m=JSON.parse(JSON.stringify(f.m));bnk.md=f.md;return true}
+/* Pamja: zgjedhja e bankës dhe titujt */
+function ui(){const P=document.querySelector("#sh-bnk .pane");if(!P||$("bnkBank"))return;const s=document.createElement("div");s.className="lf";s.innerHTML=`<label for="bnkBank">${TR("Banka")}</label><select class="fld" id="bnkBank">${BANKS.map(([k,n])=>`<option value="${k}">${esc(TR(n))}</option>`).join("")}</select><p class="note" id="bnkFmtN" style="margin:4px 0 0"></p>`;P.querySelector(".sub").after(s);
+ $("bnkBank").onchange=()=>{S.bnkLast=$("bnkBank").value;persist();fmtNote()}}
+function fmtNote(){const b=$("bnkBank").value,f=(S.bnkFmt||{})[b];$("bnkFmtN").textContent=f?"✔ "+TR("Formati i kësaj banke është i ruajtur – kolonat njihen vetë."):TR("Herën e parë kontrollo kolonat; pastaj aplikacioni e mban mend formatin e kësaj banke.")}
+function head(){ui();const b=isB();$("bnkH").textContent=b?"🏦 "+TR("Barazimi me bankën"):"🏦 "+TR("Importo nga banka");document.querySelector("#sh-bnk .sub").textContent=b?TR("Ngarko ekstraktin e bankës (Excel, CSV ose PDF nga e-banking). Programi gjen cila pagesë i përket cilës faturë dhe i kategorizon të tjerat – ti vetëm konfirmon."):TR("Ngarko ekstraktin e bankës (Excel, CSV ose PDF nga e-banking). Lëvizjet kategorizohen vetë – ti vetëm i kontrollon dhe i ruan. Ato që i ke tashmë nuk shtohen dy herë.");
+ $("bnkBank").value=S.bnkLast||"bkt";fmtNote();$("bnkFile").textContent="📂 "+TR("Zgjidh ekstraktin (Excel, CSV, PDF)")}
+function openBnk(){S.reg=S.reg||{};bnk.raw=null;$("bnkP").hidden=$("bnkPGo").hidden=true;$("bnkMap").innerHTML="";bnkDraw();head();open("sh-bnk")}
+window.bnkOpenX=openBnk;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#bnkOpen,[data-bnkopen]");if(!b)return;if(b.dataset.bnkopen!==undefined){e.preventDefault();openBnk();return}setTimeout(head,0)});
+/* Histori e veçantë për profilin personal */
+function swapH(fn){S.reg=S.reg||{};if(isB())return fn();const keep=S.reg.bnkH;S.reg.bnkH=S.reg.bnkHf||[];try{return fn()}finally{S.reg.bnkHf=S.reg.bnkH;if(keep===undefined)delete S.reg.bnkH;else S.reg.bnkH=keep}}
+const _ld=bnkLoad;bnkLoad=function(R){const r=_ld.apply(this,arguments);try{if(bnk.raw&&fmtApply()){bnkMapDraw();bnkBuild();toast("✔ "+TR("U përdor formati i ruajtur i bankës"))}}catch(e){}return r};
+const _bb=bnkBuild;bnkBuild=function(){const r=swapH(()=>_bb.apply(this,arguments));try{bnk.it.forEach(it=>{const g=autoCat(it.t,it.a);it.cat=g.c;if(!it.v&&!it.done&&!it.sim&&(g.r||!isB())){it.v="tx";it.on=true}});bnkDraw()}catch(e){}return r};
+const _bd=bnkDraw;bnkDraw=function(){const r=_bd.apply(this,arguments);try{const box=$("bnkBox");if(!box||!bnk.it)return r;box.querySelectorAll("select[data-bks]").forEach(sl=>{const i=+sl.dataset.bks,it=bnk.it[i];if(!it)return;if(!isB()){[...sl.options].forEach(o=>{if(o.value&&o.value!=="tx")o.remove();else if(o.value==="tx")o.textContent="✔ "+TR("Ruaje");else o.textContent="✖ "+TR("Mos e ruaj")})}
+  if(it.v==="tx"){const L=it.a>0?INC:CATS,c=document.createElement("select");c.className="fld";c.dataset.bkcat=i;c.style.cssText="min-height:38px;margin-top:4px";c.innerHTML=L.map(x=>`<option value="${x[0]}"${x[0]===it.cat?" selected":""}>${(typeof QEMO!=="undefined"&&QEMO[x[0]])||""} ${esc(TR(x[1]))}</option>`).join("");sl.after(c)}});
+  if(!isB()){const p=box.querySelector("p.note");if(p)p.textContent=`${bnk.it.length} ${TR("lëvizje")} · ${bnk.it.filter(i=>i.on&&i.v).length} ${TR("për t'u ruajtur")} · ${bnk.it.filter(i=>i.done||i.sim).length} ${TR("i ke tashmë")}`}}catch(e){}return r};
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||t.dataset.bkcat==null)return;const it=bnk.it[+t.dataset.bkcat];if(!it)return;it.cat=t.value;S.bnkLearn=S.bnkLearn||{};const k=lkey(it.t);if(k.length>3)S.bnkLearn[k]=t.value;
+ bnk.it.forEach(o=>{if(o!==it&&o.v==="tx"&&lkey(o.t)===k)o.cat=t.value});bnkDraw()});
+const _ba=bnkApply;bnkApply=function(){const L=bnk.it.filter(i=>i.on&&i.v==="tx");const n0=S.tx.length;fmtSave();swapH(()=>_ba.apply(this,arguments));try{const nw=S.tx.slice(n0).filter(x=>/^bk/.test(String(x.id)));nw.forEach((x,j)=>{const it=L[j];if(it&&it.cat)x.cat=it.cat});if(nw.length){persist();try{render()}catch(_){}}}catch(e){}};
+/* Skedari: Excel, CSV dhe PDF */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#bnkFile");if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+ const f=document.createElement("input");f.type="file";f.accept=".xlsx,.csv,.txt,.pdf,text/csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";f.hidden=true;document.body.appendChild(f);
+ f.onchange=async()=>{const x=f.files&&f.files[0];f.remove();if(!x)return;try{if(/\.pdf$/i.test(x.name)||x.type==="application/pdf"){toast("⏳ "+TR("Po lexoj PDF-në…"));const R=await bnkPdf(await x.arrayBuffer());if(!R||R.length<2){toast(TR("Në këtë PDF nuk u gjetën lëvizje. Provo Excel/CSV nga e-banking."));return}bnkLoad(R);return}
+  if(/\.xlsx$/i.test(x.name)){bnkLoad(await stiXlsx(await x.arrayBuffer()));return}if(/\.xls$/i.test(x.name)){toast(TR("Ky është format i vjetër Excel (.xls). Ruaje si .xlsx ose CSV dhe provo prapë."));return}
+  let t=await x.text();if(/\ufffd/.test(t)){try{t=new TextDecoder("windows-1250").decode(await x.arrayBuffer())}catch(_){}}bnkLoad(pluParse(t))}catch(err){console.warn(err);toast(TR("Skedari nuk u lexua. Provo ta ruash si CSV ose kopjo qelizat nga Excel."))}};f.click()},true);
+let pdfP=null;
+function pdfLib(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfP)return pdfP;const V="3.11.174",B="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/"+V+"/";pdfP=new Promise((ok,no)=>{const s=document.createElement("script");s.src=B+"pdf.min.js";s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=B+"pdf.worker.min.js";ok(window.pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{pdfP=null;no(new Error("pdfjs"))};document.head.appendChild(s)});return pdfP}
+async function bnkPdf(buf){let lib;try{lib=await pdfLib()}catch(e){toast(TR("Për PDF duhet internet herën e parë. Provo prapë kur je online."));return null}
+ const doc=await lib.getDocument({data:new Uint8Array(buf)}).promise,items=[];for(let p=1;p<=Math.min(doc.numPages,60);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent();tc.items.forEach(it=>{const s=String(it.str||"");if(s.trim())items.push({s,x:it.transform[4],y:it.transform[5],w:it.width||s.length*4,p})})}return pdfRows(items)}
+window.bnkPdfRows=pdfRows;
+function pdfRows(items){const lines=[];items.sort((a,b)=>a.p-b.p||b.y-a.y||a.x-b.x).forEach(it=>{let L=lines.length?lines[lines.length-1]:null;if(!L||L.p!==it.p||Math.abs(L.y-it.y)>2.5){L={p:it.p,y:it.y,it:[]};lines.push(L)}L.it.push(it)});
+ const isD=s=>!!bnkDate(s),isN=s=>!isNaN(bnkNum(s))&&/\d/.test(s)&&!isD(s);
+ lines.forEach(L=>{L.it.sort((a,b)=>a.x-b.x);const C=[];L.it.forEach(it=>{const c=C[C.length-1];if(c&&it.x-c.x1<5){c.s+=(it.x-c.x1>1.2?" ":"")+it.s;c.x1=Math.max(c.x1,it.x+it.w)}else C.push({s:it.s,x0:it.x,x1:it.x+it.w})});L.c=C.map(c=>({s:c.s.trim(),x0:c.x0,x1:c.x1}));L.d=L.c.some(c=>isD(c.s))});
+ const fi=lines.findIndex(L=>L.d&&L.c.some(c=>isN(c.s)));if(fi<0)return[];
+ const hb=[];for(let k=fi-1;k>=0&&hb.length<4;k--){const L=lines[k];if(L.p!==lines[fi].p||L.d)break;const prevY=hb.length?hb[hb.length-1].y:lines[fi].y;if(L.y-prevY>(hb.length?16:28))break;hb.push(L)}
+ const hItems=hb.reduce((a,L)=>a.concat(L.c.map(c=>Object.assign({y:L.y},c))),[]);const htxt=" "+N(hItems.map(c=>c.s).join(" "))+" ";
+ const okH=hItems.length>=3&&/(data|date|datum)/.test(htxt)&&/(shuma|debi|kredi|amount|vlera|saldo|debit|credit|hyrje|dalje|iznos)/.test(htxt);
+ const out=[];
+ if(okH){const cols=[];hItems.sort((a,b)=>a.x0-b.x0).forEach(c=>{const k=cols.find(q=>c.x0<=q.x1+4&&c.x1>=q.x0-4);if(k){k.x0=Math.min(k.x0,c.x0);k.x1=Math.max(k.x1,c.x1);k.w.push(c)}else cols.push({x0:c.x0,x1:c.x1,w:[c]})});cols.sort((a,b)=>a.x0-b.x0);
+  const H=cols.map(q=>q.w.sort((a,b)=>b.y-a.y||a.x0-b.x0).map(c=>c.s).join(" ")),hs=new Set(hb.map(L=>sig(L.c.map(c=>c.s)))),ctr=cols.map(q=>(q.x0+q.x1)/2);out.push(H);
+  const put=(row,c)=>{let k=-1;for(let i=0;i<cols.length;i++){if(c.x0<=cols[i].x1+3&&c.x1>=cols[i].x0-3){k=i;break}}if(k<0||isN(c.s)){let best=1e9;const m=(c.x0+c.x1)/2;if(isN(c.s)){cols.forEach((q,i)=>{const d=Math.abs(q.x1-c.x1);if(d<best){best=d;k=i}})}else ctr.forEach((x,i)=>{const d=Math.abs(x-m);if(d<best){best=d;k=i}})}row[k]=row[k]?row[k]+" "+c.s:c.s};
+  const D=[];lines.forEach((L,i)=>{if(i<fi||!L.d)return;const row=H.map(()=>"");L.c.forEach(c=>put(row,c));D.push({L,row,ex:[]})});
+  lines.forEach((L,i)=>{if(i<fi-hb.length||L.d||hs.has(sig(L.c.map(c=>c.s))))return;if(L.c.some(c=>isN(c.s))&&L.c.length>1)return;let b=null,bd=1e9;D.forEach(o=>{if(o.L.p!==L.p)return;const d=Math.abs(o.L.y-L.y);if(d<bd){bd=d;b=o}});if(b&&bd<=17)b.ex.push(L)});
+  D.forEach(o=>{o.ex.sort((a,b)=>b.y-a.y);const above=o.ex.filter(L=>L.y>o.L.y),below=o.ex.filter(L=>L.y<o.L.y);const tx=r=>r.c.map(c=>c.s).join(" ");let k=0,ml=-1;o.row.forEach((v,i)=>{if(!isD(v)&&!isN(v)&&v.length>ml){ml=v.length;k=i}});if(ml<0){k=o.row.findIndex(v=>!v)}if(k<0)k=0;
+   o.row[k]=[above.map(tx).join(" "),o.row[k],below.map(tx).join(" ")].filter(Boolean).join(" ").replace(/\s+/g," ").trim();out.push(o.row)})}
+ else{lines.forEach(L=>{const r=L.c.map(c=>c.s);if(L.d&&r.some(isN))out.push(r)})}
+ return out}
+/* Hapja te profili personal: Lëvizjet dhe pamja e thjeshtë */
+function addBtn(){const s=$("k_levizjet");if(s&&!s.querySelector("[data-bnkopen]")){const q=$("txQ");const b=document.createElement("button");b.type="button";b.className="btn g";b.dataset.bnkopen="";b.style.cssText="width:100%;margin:0 0 8px;min-height:44px";b.textContent="🏦 "+TR("Importo nga banka (Excel, CSV, PDF)");(q||s.querySelector(".sub")).after(b)}
+ const sv=document.querySelector('#sv [data-svx="plan"]');if(sv&&!document.querySelector('#sv [data-bnkopen]')){const b=document.createElement("button");b.className="svR";b.dataset.bnkopen="";b.innerHTML=`<span class="svTx"><div>${TR("Importo nga banka")}</div><small>${TR("Excel, CSV ose PDF nga e-banking")}</small></span><span class="svV">›</span>`;sv.before(b)}}
+const _ps=persist;persist=function(){const r=_ps.apply(this,arguments);setTimeout(addBtn,50);return r};
+document.addEventListener("click",()=>setTimeout(addBtn,80));setTimeout(addBtn,500);
+})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -7569,7 +7654,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612192132";
+<script>const APP_VER="202612192141";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
