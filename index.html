@@ -2511,7 +2511,7 @@ $("fbSend").onclick=async()=>{const t=$("fbText").value.trim();if(!t&&!fbStar){t
   catch(e){$("fbNote").textContent="Nuk u dërgua – kontrollo internetin dhe provo përsëri.";toast("Nuk u dërgua")}
   btn.disabled=false;btn.textContent="Dërgo mendimin"};
 fbRender();
-function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}const used=!!(S.welSeen||S.tx.length||Object.values(S.plans||{}).some(v=>v>0)||S.goal||(S.prof||"fam")==="biz"||(S.reg&&((S.reg.inv||[]).length||(S.reg.stk||[]).length||(S.reg.par||[]).length))||(S.bp&&S.bp.n)||(S.fills||[]).length);try{localStorage.setItem("bx_wel","1")}catch(e){}if(seen||used){if(!S.welSeen){S.welSeen=1;try{persist()}catch(e){}}return}S.welSeen=1;try{persist()}catch(e){}const u=uiGet();if(innerWidth<760){u.sm=1;uiSet(u);uiTabsApply(u)}setTimeout(()=>open("sh-wel"),600)}
+function welcome(){let seen=false;try{seen=!!localStorage.getItem("bx_wel")}catch(e){}const used=!!(S.welSeen||S.tx.length||Object.values(S.plans||{}).some(v=>v>0)||S.goal||(S.prof||"fam")==="biz"||(S.reg&&((S.reg.inv||[]).length||(S.reg.stk||[]).length||(S.reg.par||[]).length))||(S.bp&&S.bp.n)||(S.fills||[]).length);try{localStorage.setItem("bx_wel","1")}catch(e){}if(seen||used){if(!S.welSeen){S.welSeen=1;try{persist()}catch(e){}}return}S.welSeen=1;try{persist()}catch(e){}const u=uiGet();if(innerWidth<760){u.sm=1;uiSet(u);uiTabsApply(u)}setTimeout(()=>(window.vwAsk||(f=>f()))(()=>open("sh-wel")),600)}
 let wPf="fam";$("wProf").onclick=e=>{const b=e.target.closest("[data-wp]");if(!b)return;wPf=b.dataset.wp;$("wProf").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("wIncL").textContent=TR(wPf==="biz"?"2. Sa janë të hyrat mujore (afërsisht)?":"2. Sa është paga jote mujore?")};
 function welDone(go){const a=num($("wInc").value);if(a>0){S.tx.push({id:Date.now().toString(36),d:ds(today),type:"in",cat:wPf==="biz"?"biz_shitje":"paga",amt:Math.round(a*100)/100,note:""})}const ch=(S.prof||"fam")!==wPf;S.prof=wPf;persist();closeAll();
   if(ch){try{localStorage.setItem("bx_welgo",go?"1":"")}catch(e){}toast("Po përgatitet…");return setTimeout(()=>bxReload(),300)}render();if(go)setTimeout(()=>{$("add").click();setTimeout(()=>$("tExp").click(),50)},250);else setTimeout(()=>tipShow("B"),400)}
@@ -7011,6 +7011,222 @@ setTimeout(()=>{try{lfApply();if((S.prof||"fam")==="biz")atkRender()}catch(e){}}
    <p class="sub" style="margin:12px 0 4px;font-weight:800;color:var(--ink)">💶 ${TR("Paga")}</p><div class="lvS"><div><small>${TR("Bruto")} · ${TR(MONTHS[today.getMonth()])}</small><b style="font-size:17px">${eur(P.tot)}</b></div><div><small>${TR("Neto")} · ${TR(MONTHS[today.getMonth()])}</small><b style="font-size:17px">${eur(P.net)}</b></div><div><small>${TR("Neto")} · ${TR(MONTHS[(today.getMonth()+11)%12])}</small><b style="font-size:17px">${eur(Pp.net)}</b></div></div>
    <p class="sub" style="margin:12px 0 4px;font-weight:800;color:var(--ink)">⏱ ${TR("Orët e punës")} – ${TR(MONTHS[today.getMonth()])}</p><div class="lvS"><div><small>${TR("Ditë pune")}</small><b>${days}</b></div><div><small>${TR("Orë")}</small><b>${nfmt(hrs)}</b></div><div><small>${TR("Orë shtesë")}</small><b>${nfmt(otT)}</b></div></div>${otT?`<p class="note" style="margin:-4px 0 6px">${OTR.filter(r=>+O[r[0]]>0).map(r=>`${TR(r[1])}: ${nfmt(+O[r[0]])} ${TR("orë")} (+${r[2]}%)`).join(" · ")}</p>`:""}`;
   first.after(d)}catch(x){}}})();
+/* ===== Pamja e thjeshtë (B) ===== */
+(function(){
+const VK="bx_view";
+const vwGet=()=>{try{return localStorage.getItem(VK)||""}catch(e){return ""}};
+const vwSet=v=>{try{localStorage.setItem(VK,v)}catch(e){}};
+const P=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={
+ cart:'<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+ home:'<path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/>',
+ bank:'<path d="M3 9l9-5 9 5"/><path d="M5 10v7M10 10v7M14 10v7M19 10v7M3 20h18"/>',
+ bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+ drop:'<path d="M12 3c3.5 4.5 6 7.6 6 10.5A6 6 0 0 1 6 13.5C6 10.6 8.5 7.5 12 3z"/>',
+ flame:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.4-3.8 2.5-5 .3 1.8 1 2.7 2 3 .3-3-.3-5.5.5-8z"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ wifi:'<path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/>',
+ phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+ car:'<path d="M5 16h14v-4l-2-5H7l-2 5z"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/><path d="M5 12h14"/>',
+ truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',
+ cup:'<path d="M5 8h11v5a5 5 0 0 1-10 0V8zM16 9h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+ kid:'<circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>',
+ health:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ shirt:'<path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+ star:'<path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.5L12 16.6 7.1 19.2l.9-5.5-4-3.9 5.6-.8z"/>',
+ coin:'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+ box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+ wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/>',
+ plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 20v-1a6 6 0 0 0-2-4.5"/>',
+ mega:'<path d="M4 10v4h3l7 4V6L7 10zM18 9a4 4 0 0 1 0 6"/>',
+ shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+ gov:'<path d="M3 9l9-5 9 5M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/>',
+ shop:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-5h4v5"/>'
+};
+const CI={ushqim:"cart",qira:"home",kredi:"bank",fatura:"bolt",uji:"drop",ngrohje:"flame",mbet:"trash",net:"wifi",tel:"phone",transport:"car",pune:"cup",femijet:"kid",shendet:"health",veshje:"shirt",argetim:"star",kursim:"coin",tjera:"box",
+ paga:"wallet",shtese:"plus",jashte:"globe",tjera_i:"box",biz_shitje:"shop",biz_sherbime:"star",
+ biz_lokali:"shop",biz_kredi:"bank",biz_rryma:"bolt",biz_uji:"drop",biz_ngrohje:"flame",biz_mbet:"trash",biz_net:"wifi",biz_tel:"phone",biz_transport:"truck",biz_tatime:"gov",pun_paga:"people",biz_reklama:"mega",pun_sigurim:"shield",pun_trusti:"coin",pun_ushqim:"cup",biz_mall:"box",pun_tjera:"people"};
+const ico=c=>P(IC[CI[c]||"box"]);
+const NI={h:'<path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/>',l:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',p:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',s:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'};
+const A="#1D9E75",AL="#9FE1CB";
+const st=document.createElement("style");st.id="svCss";st.textContent=`
+html.vwS body{padding-bottom:0}
+html.vwS nav.tabs,html.vwS #tipB,html.vwS #fmPill{display:none!important}
+#sv{display:none}
+html.vwS #sv{display:block;position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-size:14px;line-height:1.45}
+#sv *{box-sizing:border-box}
+.svIn{max-width:520px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom))}
+#sv [data-sp]{animation:svF .25s ease}
+@keyframes svF{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#sv h3{font-size:15px;font-weight:600;margin:20px 0 8px}
+.svHi{font-size:13px;color:var(--mute);margin:0}
+.svBal{font-size:32px;font-weight:600;letter-spacing:-.5px;margin:2px 0}
+.svBal.neg{color:var(--red)}
+.svIO{font-size:13px;color:var(--mute)}.svIO b{font-weight:500}.svIO .i{color:#1D9E75}.svIO .o{color:var(--red)}
+.svWk{display:flex;align-items:flex-end;gap:8px;height:86px;margin:14px 0 4px}
+.svWk div{flex:1;border-radius:6px;background:${AL};min-height:3px;transition:height .4s ease;position:relative}
+.svWk div.t{background:${A}}
+.svWd{display:flex;gap:8px;font-size:11px;color:var(--mute)}.svWd span{flex:1;text-align:center}.svWd span.t{color:var(--ink);font-weight:600}
+.svWt{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:13px;color:var(--mute)}.svWt b{color:var(--ink);font-weight:600;font-size:14px}
+.svCh{display:flex;gap:8px;overflow-x:auto;margin:14px -18px 0;padding:0 18px 4px;scrollbar-width:none}.svCh::-webkit-scrollbar{display:none}
+.svCh button{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:20px;padding:7px 12px 7px 9px;font-size:13px;cursor:pointer;white-space:nowrap}
+.svCh svg,.svR .svIc svg,.svCat svg{width:17px;height:17px}
+.svBig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;background:${A};color:#fff;font-size:15px;font-weight:600;padding:14px;margin-top:16px;cursor:pointer}
+.svBig svg{width:20px;height:20px}
+.svBig:active,.svCh button:active,.svR:active{transform:scale(.98)}
+.svR{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font-size:14px}
+.svR .svIc{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.svR .svTx{flex:1;min-width:0}.svR .svTx div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.svR .svTx small{display:block;color:var(--mute);font-size:12px}
+.svR .svV{font-weight:500;white-space:nowrap}.svR .svV.in{color:#1D9E75}
+.svE{color:var(--mute);font-size:13px;text-align:center;padding:24px 0}
+.svLk{border:0;background:none;color:${A};font-size:13px;font-weight:500;cursor:pointer;padding:8px 0}
+.svNav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:8}
+.svNav div{display:flex;width:100%;max-width:520px}
+.svNav button{flex:1;border:0;background:none;color:var(--mute);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}
+.svNav button svg{width:22px;height:22px}.svNav button.on{color:${A};font-weight:600}
+.svMo{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}.svMo b{font-size:16px;font-weight:600}
+.svMo button{border:1px solid var(--line);background:var(--card);border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer;color:var(--ink)}
+.svSeg{display:flex;background:var(--line);border-radius:10px;padding:3px;gap:3px}
+.svSeg button{flex:1;border:0;background:none;border-radius:8px;padding:7px 4px;font-size:13px;cursor:pointer;color:var(--ink)}
+.svSeg button.on{background:var(--card);font-weight:600;box-shadow:0 1px 2px #0002}
+.svDay{font-size:12px;color:var(--mute);margin:14px 0 2px;display:flex;justify-content:space-between}
+.svSet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-top:10px}
+.svSet .rw{padding:12px 0;border-bottom:1px solid var(--line)}.svSet .rw:last-child{border-bottom:0}
+.svSet .rw>div:first-child{font-weight:500;margin-bottom:8px}.svSet .rw small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.svSet button.svR{border-bottom:1px solid var(--line)}.svSet button.svR:last-child{border-bottom:0}
+@media(min-width:900px){.svIn{max-width:980px;padding-top:32px}.svIn>[data-sp]:not([data-sp=h]){max-width:640px;margin:0 auto}.svHm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px}.svSot{margin-top:0!important}.svBal{font-size:40px}.svWk{height:140px}.svCh{margin:14px 0 0;padding:0 0 4px;flex-wrap:wrap}}
+#sh-sx .pane,#sh-vw .pane{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+#sh-sx .svAmt{width:100%;border:0;border-bottom:2px solid ${A};background:none;font-size:34px;font-weight:600;text-align:center;padding:8px 0;margin:12px 0 4px;color:var(--ink);outline:none}
+.svCats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.svCat{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--ink);line-height:1.2;text-align:center}
+.svCat .svIc{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.svCat.on{border:2px solid ${A};padding:7px 1px}
+.svOpt{display:flex;align-items:center;gap:10px;min-height:42px;font-size:14px}
+.svOpt input[type=checkbox]{width:20px;height:20px;accent-color:${A}}
+.svVw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.svVw button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 8px;cursor:pointer;color:var(--ink);text-align:center;font-size:13px}
+.svVw button b{display:block;font-size:15px;font-weight:600;margin-top:8px}
+.svVw .pv{height:96px;border-radius:10px;background:var(--bg);padding:8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+`;document.head.appendChild(st);
+const tint=c=>c+"22";
+const svE=document.createElement("div");svE.id="sv";svE.innerHTML=`<div class="svIn" id="svIn"></div><nav class="svNav" aria-label="${TR("Seksionet")}"><div>
+<button data-sv="h" class="on">${P(NI.h)}${TR("Kreu")}</button><button data-sv="l">${P(NI.l)}${TR("Lëvizjet")}</button><button data-sv="p">${P(NI.p)}${TR("Pagesat")}</button><button data-sv="s">${P(NI.s)}${TR("Cilësimet")}</button></div></nav>`;
+document.body.appendChild(svE);
+let pg="h",lm=null,lf="",lc="";
+const md=()=>{const n=new Date();return [new Date(n.getFullYear(),n.getMonth(),1),new Date(n.getFullYear(),n.getMonth()+1,1)]};
+const e2=n=>eur(Math.round(n*100)/100);
+const DN=["D","H","M","M","E","P","Sh"],WD=["E diel","E hënë","E martë","E mërkurë","E enjte","E premte","E shtunë"];
+function row(t){const c=catOf(t.type,t.cat);const[,mm,dd]=t.d.split("-");return `<button class="svR" data-svt="${esc(t.id)}"><span class="svIc" style="background:${tint(c[2])};color:${c[2]}">${ico(t.cat)}</span><span class="svTx"><div>${esc(t.note||TR(c[1]))}</div><small>${esc(TR(c[1]))} · ${dd}.${mm}</small></span><span class="svV ${t.type==="in"?"in":""}">${t.type==="in"?"+":"−"}${esc(e2(t.amt))}</span></button>`}
+function home(){const[a,b]=md();const tx=txIn(a,b);const{i,o,s}=sums(tx),bal=i-o-s;const h=new Date().getHours();
+ const hi=h<11?"Mirëmëngjes":h<18?"Mirëdita":"Mirëmbrëma";
+ const n=new Date();const dow=(n.getDay()+6)%7;const mon=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dow);
+ const W=[];for(let k=0;k<7;k++){const d0=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+k),d1=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1);W.push(txIn(d0,d1).filter(t=>t.type!=="in"&&t.cat!=="kursim").reduce((q,t)=>q+t.amt,0))}
+ const mx=Math.max(1,...W),wk=W.reduce((q,v)=>q+v,0);
+ const C={};tx.filter(t=>t.type!=="in").forEach(t=>C[t.cat]=(C[t.cat]||0)+t.amt);const top=Object.entries(C).sort((x,y)=>y[1]-x[1]).slice(0,6);
+ const td=ds(n);const T=S.tx.filter(t=>t.d===td).sort((x,y)=>String(y.id).localeCompare(String(x.id)));
+ return `<div class="svHm"><div><p class="svHi">${TR(hi)} · ${MONTHS[n.getMonth()]} ${n.getFullYear()}</p>
+ <div class="svBal ${bal<0?"neg":""}">${bal<0?"−":""}${esc(e2(Math.abs(bal)))}</div>
+ <div class="svIO"><b class="i">+${esc(e2(i))}</b> ${TR("hyrje")} · <b class="o">−${esc(e2(o+s))}</b> ${TR("dalje")}</div>
+ <div class="svWt"><span>${TR("Shpenzimet këtë javë")}</span><b>${esc(e2(wk))}</b></div>
+ <div class="svWk">${W.map((v,k)=>`<div class="${k===dow?"t":""}" style="height:${Math.max(4,Math.round(v/mx*100))}%" title="${esc(e2(v))}"></div>`).join("")}</div>
+ <div class="svWd">${[1,2,3,4,5,6,0].map((d,k)=>`<span class="${k===dow?"t":""}">${DN[d]}</span>`).join("")}</div>
+ ${top.length?`<div class="svCh">${top.map(([c,v])=>{const k=catOf("out",c);return `<button data-svc="${esc(c)}" style="background:${tint(k[2])};color:var(--ink)"><span style="color:${k[2]};display:flex">${ico(c)}</span>${esc(TR(k[1]))} ${esc(e2(v))}</button>`}).join("")}</div>`:""}
+ <button class="svBig" data-svadd>${P('<path d="M12 5v14M5 12h14"/>')}${TR("Shto hyrje ose shpenzim")}</button>
+ </div><div><h3 class="svSot">${TR("Sot")}</h3>${T.length?T.slice(0,6).map(row).join(""):`<div class="svE">${TR("Asgjë sot. Prek butonin sipër për të shtuar.")}</div>`}
+ ${T.length>6?`<button class="svLk" data-sv="l">${TR("Shih të gjitha")} →</button>`:""}</div></div>`}
+function list(){if(!lm){const n=new Date();lm=new Date(n.getFullYear(),n.getMonth(),1)}const b=new Date(lm.getFullYear(),lm.getMonth()+1,1);
+ let L=txIn(lm,b);if(lf)L=L.filter(t=>t.type===lf);if(lc)L=L.filter(t=>t.cat===lc);L.sort((x,y)=>y.d.localeCompare(x.d)||String(y.id).localeCompare(String(x.id)));
+ const{i,o,s}=sums(L);const G={};L.forEach(t=>(G[t.d]=G[t.d]||[]).push(t));
+ return `<div class="svMo"><button data-svm="-1" aria-label="${TR("Muaji i kaluar")}">‹</button><b>${MONTHS[lm.getMonth()]} ${lm.getFullYear()}</b><button data-svm="1" aria-label="${TR("Muaji tjetër")}">›</button></div>
+ <div class="svSeg"><button data-svf="" class="${lf===""?"on":""}">${TR("Të gjitha")}</button><button data-svf="in" class="${lf==="in"?"on":""}">${TR("Hyrje")}</button><button data-svf="out" class="${lf==="out"?"on":""}">${TR("Dalje")}</button></div>
+ ${lc?`<div class="svDay"><span>${TR("Kategoria")}: ${esc(TR(catOf("out",lc)[1]))}</span><button class="svLk" data-svcx style="padding:0">${TR("Hiqe")} ×</button></div>`:""}
+ <div class="svIO" style="margin-top:10px"><b class="i">+${esc(e2(i))}</b> · <b class="o">−${esc(e2(o+s))}</b></div>
+ ${Object.keys(G).length?Object.entries(G).map(([d,R])=>{const[y,m,dd]=d.split("-");const dt=new Date(+y,+m-1,+dd);return `<div class="svDay"><span>${TR(WD[dt.getDay()])}, ${+dd} ${MONTHS[+m-1].toLowerCase()}</span></div>${R.map(row).join("")}`}).join(""):`<div class="svE">${TR("Asnjë lëvizje këtë muaj.")}</div>`}`}
+function pays(){const R=(S.rec||[]).slice().sort((x,y)=>(x.day||0)-(y.day||0));const n=new Date();const cur=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0");
+ const out=R.filter(r=>r.type!=="in"),inc=R.filter(r=>r.type==="in");const tot=out.reduce((q,r)=>q+(+r.amt||0),0);
+ const one=r=>{const c=catOf(r.type,r.cat);const paid=(r.done||[]).includes(cur);const late=!paid&&r.day<n.getDate();return `<button class="svR" data-svr="${esc(r.id)}"><span class="svIc" style="background:${tint(c[2])};color:${c[2]}">${ico(r.cat)}</span><span class="svTx"><div>${esc(r.note||TR(c[1]))}</div><small>${TR("Çdo muaj më")} ${r.day} · ${paid?`<span style="color:#1D9E75">${TR("kryer këtë muaj")}</span>`:late?`<span style="color:var(--red)">${TR("pa u kryer")}</span>`:TR("në pritje")}</small></span><span class="svV ${r.type==="in"?"in":""}">${r.type==="in"?"+":"−"}${esc(e2(+r.amt||0))}</span></button>`};
+ return `<p class="svHi">${TR("Pagesat mujore")}</p><div class="svBal" style="font-size:26px">${esc(e2(tot))}</div><div class="svIO">${TR("në muaj")} · ${out.length} ${TR("pagesa")}</div>
+ <button class="svBig" data-svadd="rep">${P('<path d="M12 5v14M5 12h14"/>')}${TR("Shto pagesë mujore")}</button>
+ ${out.length?`<h3>${TR("Pagesat")}</h3>`+out.map(one).join(""):`<div class="svE">${TR("Asnjë pagesë mujore. Shto qiranë, rrymën, internetin… e shfaqen këtu çdo muaj.")}</div>`}
+ ${inc.length?`<h3>${TR("Të hyrat mujore")}</h3>`+inc.map(one).join(""):""}`}
+function sets(){const pf=(S.prof||"fam")==="biz"?"biz":"fam";let cl="";try{const c=dzCfg()||{};cl=c.on?TR("I lidhur"):TR("Jo i lidhur")}catch(e){}
+ return `<p class="svHi">${TR("Cilësimet")}</p>
+ <div class="svSet"><div class="rw"><div>${TR("Pamja")}</div><div class="svSeg"><button class="on">${TR("E thjeshtë")}</button><button data-svv="d">${TR("Me dizajn")}</button></div><small>${TR("Pamja me dizajn ka të gjitha veçoritë: veturat, planet, kursimet, biznesin…")}</small></div>
+ <div class="rw"><div>${TR("Profili")}</div><div class="svSeg"><button data-svpf="fam" class="${pf==="fam"?"on":""}">${TR("Personal")}</button><button data-svpf="biz" class="${pf==="biz"?"on":""}">${TR("Biznes")}</button></div></div></div>
+ <div class="svSet"><button class="svR" data-svx="sync"><span class="svTx"><div>${TR("Sinkronizo tani")}</div><small>${TR("Cloud")}: ${esc(cl)}</small></span><span class="svV">›</span></button>
+ <button class="svR" data-svx="plan"><span class="svTx"><div>${TR("Plani mujor")}</div><small>${TR("Sa mendon të shpenzosh për çdo kategori")}</small></span><span class="svV">›</span></button>
+ <button class="svR" data-svx="full"><span class="svTx"><div>${TR("Të gjitha cilësimet")}</div><small>${TR("Hapen në pamjen me dizajn")}</small></span><span class="svV">›</span></button></div>`}
+function svRender(){if(!document.documentElement.classList.contains("vwS"))return;const box=document.getElementById("svIn");if(!box)return;const y=svE.scrollTop;
+ box.innerHTML=`<div data-sp="${pg}">${pg==="h"?home():pg==="l"?list():pg==="p"?pays():sets()}</div>`;svE.scrollTop=y;
+ svE.querySelectorAll(".svNav [data-sv]").forEach(b=>b.classList.toggle("on",b.dataset.sv===pg))}
+window.svRender=svRender;
+function go(p){pg=p;svRender();svE.scrollTop=0;const a=box1();if(a)a.style.animation="none",a.offsetHeight,a.style.animation=""}
+const box1=()=>svE.querySelector("[data-sp]");
+function vwApply(){const on=vwGet()==="s";document.documentElement.classList.toggle("vwS",on);if(on)svRender()}
+window.vwApply=vwApply;
+function vwTo(v){vwSet(v);vwApply();try{if(v==="d"){render();window.scrollTo(0,0)}}catch(e){}}
+window.vwTo=vwTo;
+svE.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const D=t.dataset;
+ if(D.sv){lc="";go(D.sv);return}
+ if(D.svadd!==undefined){sxOpen(D.svadd==="rep");return}
+ if(D.svt){try{teOpen(D.svt)}catch(x){}return}
+ if(D.svc){lc=D.svc;lf="out";lm=null;go("l");return}
+ if(D.svcx!==undefined){lc="";svRender();return}
+ if(D.svm){lm=new Date(lm.getFullYear(),lm.getMonth()+ +D.svm,1);svRender();return}
+ if(D.svf!==undefined){lf=D.svf;svRender();return}
+ if(D.svr){try{rcOpen(D.svr)}catch(x){}return}
+ if(D.svv){vwTo(D.svv);toast(TR("Pamja me dizajn. Kthehu te Cilësimet → Pamja."));return}
+ if(D.svpf){try{if(typeof pfSwitch==="function")pfSwitch(D.svpf);else{const b=document.querySelector('[data-pf="'+D.svpf+'"]');if(b)b.click()}}catch(x){}return}
+ if(D.svx==="sync"){try{syAll()}catch(x){}return}
+ if(D.svx==="plan"){try{$("openPlan").click()}catch(x){}return}
+ if(D.svx==="full"){vwTo("d");setTimeout(()=>{try{const b=document.querySelector('[data-tab="I"]');if(b)b.click();setTimeout(()=>{try{ivShow("S")}catch(x){}},60)}catch(x){}},100);return}});
+/* Shto */
+const SX=document.createElement("div");SX.className="sheet";SX.id="sh-sx";SX.setAttribute("role","dialog");SX.setAttribute("aria-modal","true");SX.setAttribute("aria-labelledby","sxh");
+SX.innerHTML=`<div class="pane"><h2 id="sxh" style="font-family:inherit;font-size:18px;font-weight:600">${TR("Shto")}</h2>
+<div class="svSeg" id="sxT"><button data-sxt="out" class="on">${TR("Shpenzim")}</button><button data-sxt="in">${TR("Të hyra")}</button></div>
+<input class="svAmt" id="sxA" inputmode="decimal" placeholder="0,00 €" aria-label="${TR("Shuma")}">
+<div class="svCats" id="sxC"></div>
+<div class="svOpt"><span style="flex:1;color:var(--mute)" id="sxDl"></span><button type="button" class="svLk" id="sxDb">${TR("Ndrysho datën")}</button></div>
+<input class="fld" type="date" id="sxD" hidden aria-label="${TR("Data")}">
+<input class="fld" id="sxN" maxlength="60" placeholder="${TR("Shënim (opsional)")}" aria-label="${TR("Shënim")}">
+<label class="svOpt"><input type="checkbox" id="sxR"> ${TR("Përsërite çdo muaj")}</label>
+<p id="sxErr" style="color:var(--red);font-size:13px;margin:4px 0 0" hidden></p>
+<div class="row" style="margin-top:10px"><button class="btn g" data-close>${TR("Anulo")}</button><button class="btn p" id="sxGo" style="background:${A};border-color:${A};color:#fff">${TR("Ruaj")}</button></div></div>`;
+document.body.appendChild(SX);
+let sxT="out",sxC="";
+function sxCats(){const L=sxT==="in"?INC:catsUse();if(!L.some(c=>c[0]===sxC))sxC="";
+ $("sxC").innerHTML=L.map(c=>`<button type="button" class="svCat ${c[0]===sxC?"on":""}" data-sxc="${esc(c[0])}"><span class="svIc" style="background:${tint(c[2])};color:${c[2]}">${ico(c[0])}</span>${esc(TR(c[1]))}</button>`).join("")}
+function sxDate(){const v=$("sxD").value,td=ds(new Date());const[y,m,d]=v.split("-");$("sxDl").textContent=v===td?TR("Sot"):`${d}.${m}.${y}`}
+function sxOpen(rep){sxT="out";sxC="";$("sxA").value="";$("sxN").value="";$("sxR").checked=!!rep;$("sxD").value=ds(new Date());$("sxD").hidden=true;$("sxErr").hidden=true;
+ $("sxT").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.sxt==="out"));$("sxh").textContent=TR(rep?"Shto pagesë mujore":"Shto");sxCats();sxDate();open("sh-sx");setTimeout(()=>{try{$("sxA").focus()}catch(e){}},250)}
+window.sxOpen=sxOpen;
+$("sxT").onclick=e=>{const b=e.target.closest("[data-sxt]");if(!b)return;sxT=b.dataset.sxt;$("sxT").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));sxCats()};
+$("sxC").onclick=e=>{const b=e.target.closest("[data-sxc]");if(!b)return;sxC=b.dataset.sxc;$("sxC").querySelectorAll(".svCat").forEach(x=>x.classList.toggle("on",x===b));$("sxErr").hidden=true};
+$("sxDb").onclick=()=>{$("sxD").hidden=!$("sxD").hidden;if(!$("sxD").hidden)try{$("sxD").showPicker()}catch(e){}};
+$("sxD").onchange=sxDate;$("sxA").oninput=()=>{$("sxErr").hidden=true};
+$("sxGo").onclick=()=>{const a=Math.round(num($("sxA").value)*100)/100;const er=m=>{$("sxErr").textContent=TR(m);$("sxErr").hidden=false};
+ if(!(a>0))return er("Shkruaj shumën.");if(!sxC)return er("Zgjidh kategorinë.");const d=$("sxD").value||ds(new Date()),nt=$("sxN").value.trim();
+ if($("sxR").checked){const rid=addRec(sxT,sxC,a,nt,d);S.tx.push({id:rid+"-"+ym(d),d,type:sxT,cat:sxC,amt:a,note:nt,rid});try{recRender()}catch(e){}}
+ else S.tx.push({id:Date.now().toString(36)+"s",d,type:sxT,cat:sxC,amt:a,note:nt});
+ persist();closeAll();try{render()}catch(e){}svRender();toast((sxT==="in"?"+":"−")+e2(a)+" · "+TR(catOf(sxT,sxC)[1]))};
+/* Pyetja e pamjes për përdoruesit e rinj */
+const VW=document.createElement("div");VW.className="sheet";VW.id="sh-vw";VW.setAttribute("role","dialog");VW.setAttribute("aria-modal","true");VW.setAttribute("aria-labelledby","vwh");
+const bar=(w,c)=>`<i style="display:block;height:7px;width:${w}%;border-radius:4px;background:${c}"></i>`;
+VW.innerHTML=`<div class="pane"><h2 id="vwh" style="font-family:inherit;font-size:19px;font-weight:600">${TR("Si do ta shohësh aplikacionin?")}</h2><p class="sub">${TR("Mund ta ndërrosh kurdo te Cilësimet.")}</p>
+<div class="svVw"><button data-vw="s"><div class="pv">${bar(55,"var(--ink)")}<div style="display:flex;align-items:flex-end;gap:3px;height:30px">${[40,70,30,90,50,25,60].map((h,k)=>`<i style="flex:1;height:${h}%;border-radius:3px;background:${k===3?A:AL}"></i>`).join("")}</div>${bar(100,A)}</div><b>${TR("E thjeshtë")}</b>${TR("Vetëm të hyrat, shpenzimet dhe pagesat")}</button>
+<button data-vw="d"><div class="pv" style="background:#1f2429">${bar(60,"#f2b134")}${bar(80,"#9aa5b1")}<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px">${"<i style='height:18px;border-radius:4px;background:#3a4047'></i>".repeat(6)}</div></div><b>${TR("Me dizajn")}</b>${TR("Të gjitha veçoritë: veturat, planet, kursimet, biznesi")}</button></div></div>`;
+document.body.appendChild(VW);
+let vwNext=null;
+VW.addEventListener("click",e=>{const b=e.target.closest("[data-vw]");if(!b)return;vwTo(b.dataset.vw);VW.classList.remove("on");const f=vwNext;vwNext=null;if(f)setTimeout(f,250)});
+window.vwAsk=function(next){if(vwGet()){if(next)next();return}vwNext=next||null;open("sh-vw")};
+document.addEventListener("click",e=>{if(!document.documentElement.classList.contains("vwS"))return;const t=e.target.closest&&e.target.closest("#add");if(!t)return;e.preventDefault();e.stopImmediatePropagation();sxOpen(false)},true);
+/* Rifresko kur ndryshojnë të dhënat */
+const _p=persist;persist=function(){const r=_p.apply(this,arguments);try{clearTimeout(window.__svT);window.__svT=setTimeout(svRender,30)}catch(e){}return r};
+const _c=closeAll;closeAll=function(){const r=_c.apply(this,arguments);try{setTimeout(svRender,30)}catch(e){}return r};
+vwApply();
+})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -7068,7 +7284,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612191637";
+<script>const APP_VER="202612191721";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
