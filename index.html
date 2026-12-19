@@ -7192,7 +7192,6 @@ function sets(){const pf=(S.prof||"fam")==="biz"?"biz":"fam";let cl="";try{const
 function svRender(){if(!document.documentElement.classList.contains("vwS"))return;const box=document.getElementById("svIn");if(!box)return;const y=svE.scrollTop;
  box.innerHTML=`<div data-sp="${pg}">${pg==="h"?home():pg==="l"?list():pg==="p"?pays():sets()}</div>`;svE.scrollTop=y;
  svE.querySelectorAll(".svNav [data-sv]").forEach(b=>b.classList.toggle("on",b.dataset.sv===pg))}
-window.svRender=svRender;
 function go(p){pg=p;svRender();svE.scrollTop=0;const a=box1();if(a)a.style.animation="none",a.offsetHeight,a.style.animation=""}
 const box1=()=>svE.querySelector("[data-sp]");
 function vwApply(){const on=vwGet()==="s";document.documentElement.classList.toggle("vwS",on);if(on)svRender()}
@@ -7570,7 +7569,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612192110";
+<script>const APP_VER="202612192132";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
