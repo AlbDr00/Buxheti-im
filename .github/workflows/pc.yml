@@ -56,12 +56,16 @@ jobs:
       - name: Rezultatet e provës (dega pc-test)
         if: always()
         run: |
-          mkdir -p smoke && cd smoke
-          ls -la pc/dist 2>/dev/null; (ls -la ../pc/dist; du -h ../pc/dist/*.exe) > build.txt 2>&1 || true
+          set +e
+          mkdir -p smoke
+          { echo "## Rezultatet e provës"; for f in smoke/*.json; do echo "### $f"; echo '```json'; cat "$f"; echo '```'; done; echo "### Instaluesi"; ls -la pc/dist; } >> "$GITHUB_STEP_SUMMARY" 2>&1
+          ls -la pc/dist > smoke/build.txt 2>&1
+          cd smoke
           git init -q && git checkout -q -b pc-test
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A && git commit -q -m "Rezultatet e provës $GITHUB_SHA" || true
+          git add -A && git commit -q -m "Rezultatet e provës $GITHUB_SHA"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pc-test
+          exit 0
 
       - name: Publikimi (lidhje publike për shkarkim)
         env:
