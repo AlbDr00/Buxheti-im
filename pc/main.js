@@ -15,7 +15,7 @@ const OFFLINE = process.env.BX_OFFLINE === "1";
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".pdf": "application/pdf", ".txt": "text/plain; charset=utf-8" };
 
 // Pa «Electron» në identifikim – disa shërbime (p.sh. Google) refuzojnë programet e panjohura.
-app.userAgentFallback = app.userAgentFallback.replace(/\s?(Electron|buxheti-im|Buxheti Im)\/\S+/gi, "");
+app.userAgentFallback = app.userAgentFallback.replace(/\s?(Electron|BuxhetiIm|buxheti-im|Buxheti Im)\/\S+/gi, "");
 if (SMOKE) app.disableHardwareAcceleration();
 if (!SMOKE && !app.requestSingleInstanceLock()) app.quit();
 
@@ -81,7 +81,7 @@ async function smoke() {
   const r = { offline: OFFLINE, ua: "", checks: {} };
   try {
     r.checks = await win.webContents.executeJavaScript(`(async()=>{const c={};
-      c.title=document.title;c.url=location.href;c.ua=navigator.userAgent;
+      c.title=document.title;c.uaClean=!/Electron|BuxhetiIm/i.test(navigator.userAgent);c.url=location.href;c.ua=navigator.userAgent;
       c.appLoaded=!!(document.querySelector('nav.tabs')||document.getElementById('sv'));
       c.vwSheet=!!document.querySelector('#sh-vw.on');
       try{localStorage.setItem('bx_smoke','1');c.storage=localStorage.getItem('bx_smoke')==='1'}catch(e){c.storage='ERR '+e}
