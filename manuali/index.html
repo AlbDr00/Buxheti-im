@@ -48,18 +48,20 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 
 <h2>1. Para se të fillosh</h2>
 <p><b>Buxheti Im</b> të ndihmon të mbash në rregull paratë e shtëpisë dhe të biznesit: të hyrat, shpenzimet, planet, kursimet, veturat, faturat, stokun, punëtorët dhe shërbimet. I njëjti program punon në PC, në telefon dhe në shfletues (web), dhe të dhënat mund t'i kesh njësoj kudo.</p>
-<div class="box"><b>Kërkesat për PC:</b> Windows 10 ose 11 (rekomandohet). Punon edhe në Windows 7 dhe 8.1. Duhet <b>Microsoft Edge</b> ose <b>Google Chrome</b> (instalimi e gjen vetë). Hapësirë rreth 50 MB. Internet duhet vetëm për hapjen e parë, për përditësime dhe për sinkronizim.</div>
-<div class="box warn"><b>Windows XP:</b> Chrome dhe Edge nuk punojnë më në XP, prandaj aty programi hapet me shfletuesin falas <b>Supermium</b> (Chrome i ri për XP) – instalimi të tregon ku ta gjesh. Kujdes: XP nuk merr më përditësime sigurie nga Microsoft (që nga 2014); nëse mundesh, përdor Windows 10/11.</div>
+<div class="box"><b>Kërkesat për PC:</b> Windows 10 ose 11 (64-bit). Programi instalohet <b>si program më vete</b> – nuk i duhet as Chrome, as Edge, as ndonjë shfletues tjetër. Hapësirë rreth 300 MB. Punon edhe pa internet; interneti duhet vetëm për përditësime dhe për sinkronizim.</div>
+<div class="box warn"><b>Windows 7, 8.1 dhe XP:</b> programi më vete nuk punon në këto versione të vjetra (as Microsoft nuk i mbështet më). Aty përdor versionin web në shfletues ose versionin e vjetër me instalim nga <b>BuxhetiIm-Setup.zip</b>. Nëse mundesh, kalo në Windows 10/11.</div>
 <div class="box ok"><b>Përdoruesit e rinj fillojnë nga zero</b> – nuk ka të dhëna shembull. Gjithçka që sheh është e jotja.</div>
 
 <h2>2. Instalimi në PC</h2>
 <ol>
-<li>Shpaketo skedarin <b>BuxhetiIm-Setup.zip</b> (klik i djathtë → <i>Extract All / Shpaketo të gjitha</i>). <b>Mos e hap setup-in brenda zip-it</b> – nuk punon pa u shpaketuar.</li>
-<li>Hape dosjen e shpaketuar dhe kliko dy herë <b>Setup Buxheti Im</b>. Del për pak sekonda një dritare e zezë, pastaj mesazhi «Buxheti Im u instalua».</li>
-<li>Nëse Windows shfaq paralajmërimin <i>“Windows protected your PC”</i>: kliko <b>More info → Run anyway</b>. Programi nuk ka nevojë për të drejta administratori.</li>
+<li>Shkarko instaluesin <b>BuxhetiIm-Setup.exe</b> (rreth 80 MB): <b>github.com/AlbDr00/Buxheti-im/releases/latest</b>.</li>
+<li>Kliko dy herë <b>BuxhetiIm-Setup.exe</b>. Nëse Windows shfaq paralajmërimin <i>“Windows protected your PC”</i>, kliko <b>More info → Run anyway</b>. Paralajmërimi del sepse programi ende nuk ka nënshkrim digjital – programi është i sigurt.</li>
+<li>Ndiq hapat e instalimit: zgjedh dosjen (ose lëre si është) dhe kliko <b>Install</b>, pastaj <b>Finish</b>. Nuk ka nevojë për të drejta administratori.</li>
 <li>Në Desktop dhe në menynë Start krijohet ikona <b>Buxheti Im</b>. Kliko atë për ta hapur.</li>
 </ol>
-<p>Programi hapet në dritaren e vet (pa shiritin e shfletuesit). Të dhënat ruhen në kompjuterin tënd, në dosjen <b>%APPDATA%\BuxhetiIm\profili</b>.</p>
+<p>Programi hapet në dritaren e vet, si çdo program tjetër, pa asnjë shfletues. Aplikacioni ndodhet brenda programit, prandaj hapet edhe <b>pa internet</b>. Kur ka internet, programi merr vetë versionin më të ri. Të dhënat ruhen në kompjuterin tënd, në dosjen <b>%APPDATA%\Buxheti Im</b>.</p>
+<div class="box"><b>Kyçja me Google ose Dropbox</b> për sinkronizim bëhet brenda programit. Nëse Google ndonjëherë kërkon një dritare shfletuesi për kyçje, kjo ndodh vetëm atë herë – programi pastaj punon vetë.</div>
+<div class="box warn"><b>Ke përdorur më parë versionin e vjetër (zip) ose web-in?</b> Programi i ri i ka të dhënat e veta. Për t'i sjellë të dhënat: në versionin e vjetër bëj <b>Sinkronizo</b> (ose <b>⬇ Ruaj kopjen</b>), pastaj në programin e ri kyçu me të njëjtën llogari (ose <b>⬆ Rikthe nga kopja</b>).</div>
 
 <h2>3. Hapja e parë dhe profili</h2>
 <p>Në hapjen e parë zgjedh si do ta përdorësh:</p>
@@ -314,15 +316,15 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 <h2>20. Përditësimet dhe çinstalimi</h2>
 <ul>
 <li><b>Përditësimet</b> vijnë vetë: kur ka version të ri, programi rifreskohet automatikisht sapo të ketë internet. Nuk ke nevojë ta instalosh sërish.</li>
-<li><b>Çinstalimi</b>: Start → <b>Buxheti Im</b> → <b>Çinstalo Buxheti Im</b>. Ikonat hiqen; programi të pyet nëse do t'i fshish edhe të dhënat. Nëse thua “Jo”, të dhënat mbeten në kompjuter. Nëse nuk je i sigurt, bëj më parë një kopje rezervë.</li>
+<li><b>Çinstalimi</b>: Windows <b>Settings → Apps → Buxheti Im → Uninstall</b> (ose te Control Panel → Programs). Ikonat dhe programi hiqen; <b>të dhënat mbeten</b> në kompjuter, që t'i kesh nëse e instalon sërish. Nëse nuk je i sigurt, bëj më parë një kopje rezervë.</li>
 </ul>
 
 <h2>21. Problemet e shpeshta</h2>
 <table>
 <tr><th>Problemi</th><th>Zgjidhja</th></tr>
-<tr><td>Kliko «Setup Buxheti Im» dhe nuk ndodh asgjë</td><td>Sigurohu që e ke <b>shpaketuar</b> zip-in dhe po e hap nga dosja e shpaketuar. Prit 5–10 sekonda.</td></tr>
-<tr><td>Windows nuk e lë të hapet setup-i</td><td>Kliko <b>More info → Run anyway</b>. Nëse antivirusi e bllokon, lejoje dosjen e instalimit.</td></tr>
-<tr><td>“Nuk u gjet Microsoft Edge, Google Chrome …”</td><td>Instalo Google Chrome (google.com/chrome) ose Edge dhe nise sërish instalimin.</td></tr>
+<tr><td>Kliko <b>BuxhetiIm-Setup.exe</b> dhe nuk ndodh asgjë</td><td>Prit 5–10 sekonda. Nëse antivirusi e ka bllokuar, lejoje skedarin dhe provo sërish.</td></tr>
+<tr><td>Windows nuk e lë të hapet instaluesi</td><td>Kliko <b>More info → Run anyway</b>. Nëse antivirusi e bllokon, lejoje skedarin.</td></tr>
+
 <tr><td>Nuk po shfaqen të dhënat në pajisjen tjetër</td><td>Kontrollo që je kyçur me <b>të njëjtën llogari</b> dhe në <b>të njëjtin profil</b> (personal ose biznes).</td></tr>
 <tr><td>Lëvizjet duken bosh</td><td>Shiko periudhën lart (Ditore/Javore/Mujore) – ndoshta je te “Sot”.</td></tr>
 <tr><td>Pjesa e biznesit u bllokua</td><td>Prova 30-ditore ka mbaruar – fut kodin e licencës. Të dhënat janë të ruajtura.</td></tr>
