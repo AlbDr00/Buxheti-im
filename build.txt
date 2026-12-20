@@ -1,0 +1,8 @@
+total 81972
+drwxr-xr-x 1 runneradmin 197121        0 Dec 20 06:38 .
+drwxr-xr-x 1 runneradmin 197121        0 Dec 20 06:38 ..
+drwxr-xr-x 1 runneradmin 197121        0 Dec 20 06:38 .icon-ico
+-rwxr-xr-x 1 runneradmin 197121 83832830 Dec 20 06:38 BuxhetiIm-Setup.exe
+-rw-r--r-- 1 runneradmin 197121    87912 Dec 20 06:38 BuxhetiIm-Setup.exe.blockmap
+-rw-r--r-- 1 runneradmin 197121     7190 Dec 20 06:38 builder-debug.yml
+drwxr-xr-x 1 runneradmin 197121        0 Dec 20 06:38 win-unpacked

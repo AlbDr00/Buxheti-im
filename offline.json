@@ -1,0 +1,14 @@
+{
+  "offline": true,
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.191 Safari/537.36",
+  "checks": {
+    "title": "Buxheti Im",
+    "uaClean": true,
+    "url": "https://albdr00.github.io/Buxheti-im/",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.191 Safari/537.36",
+    "appLoaded": true,
+    "vwSheet": false,
+    "storage": true,
+    "version": "202612192141"
+  }
+}
