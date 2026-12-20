@@ -17,6 +17,7 @@ p{margin:4px 0 8px}ul,ol{margin:4px 0 8px;padding-left:20px}li{margin:2px 0}
 .warn{background:#fff6e8;border-left-color:#e3a23a}
 .ok{background:#eefaf1;border-left-color:#3aa35b}
 .toc{columns:2;column-gap:28px}.toc li{break-inside:avoid}
+.toc{padding-left:2.2em}
 .shots{display:flex;gap:12px;justify-content:center;margin:10px 0;page-break-inside:avoid}
 .shots figure{margin:0;text-align:center;font-size:9pt;color:#6a5a7a}
 .shots img{width:52mm;border-radius:10px;border:1px solid #e5dced;box-shadow:0 3px 10px #0001}
@@ -33,13 +34,13 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 <img src="../icon-512.png" alt="">
 <h1 style="margin-top:22px">Buxheti Im</h1>
 <div class="sub">Manuali i përdorimit – lexoje para instalimit</div>
-<div class="sub" style="font-size:11.5pt">Buxheti i familjes dhe i biznesit, në telefon, në web dhe në PC</div>
+<div class="sub" style="font-size:11.5pt">Buxheti i familjes dhe i biznesit – programi për Windows</div>
 <div class="ver">Versioni për Windows · Dhjetor 2026</div>
 </div>
 
 <h2>Përmbajtja</h2>
 <ol class="toc">
-<li>Para se të fillosh</li><li>Instalimi në PC</li><li>Hapja e parë dhe profili</li><li>Pjesa personale (familja)</li>
+<li>Para se të fillosh</li><li>Instalimi në PC</li><li>Hapja e parë – çfarë bën në fillim</li><li>Menytë – si funksionon secila</li><li>Pjesa personale (familja)</li>
 <li>Veturat dhe karburanti</li><li>Familja – anëtarët dhe qasja</li><li>Pjesa e biznesit</li><li>Faturat dhe ofertat</li>
 <li>Stoku, arka dhe arkëtarët</li><li>Shërbimet</li><li>Punëtorët, strukturat dhe rolet</li><li>Veturat e kompanisë dhe shoferët</li>
 <li>Licenca dhe periudha provuese</li><li>Auditimi</li><li>Sinkronizimi në cloud</li><li>Kopjet rezervë (backup) në PC</li>
@@ -47,50 +48,71 @@ th,td{border:1px solid #e5dced;padding:5px 7px;text-align:left;vertical-align:to
 </ol>
 
 <h2>1. Para se të fillosh</h2>
-<p><b>Buxheti Im</b> të ndihmon të mbash në rregull paratë e shtëpisë dhe të biznesit: të hyrat, shpenzimet, planet, kursimet, veturat, faturat, stokun, punëtorët dhe shërbimet. I njëjti program punon në PC, në telefon dhe në shfletues (web), dhe të dhënat mund t'i kesh njësoj kudo.</p>
-<div class="box"><b>Kërkesat për PC:</b> Windows 10 ose 11 (64-bit). Programi instalohet <b>si program më vete</b> – nuk i duhet as Chrome, as Edge, as ndonjë shfletues tjetër. Hapësirë rreth 300 MB. Punon edhe pa internet; interneti duhet vetëm për përditësime dhe për sinkronizim.</div>
-<div class="box warn"><b>Windows 7, 8.1 dhe XP:</b> programi më vete nuk punon në këto versione të vjetra (as Microsoft nuk i mbështet më). Aty përdor versionin web në shfletues ose versionin e vjetër me instalim nga <b>BuxhetiIm-Setup.zip</b>. Nëse mundesh, kalo në Windows 10/11.</div>
+<p><b>Buxheti Im</b> të ndihmon të mbash në rregull paratë e shtëpisë dhe të biznesit: të hyrat, shpenzimet, planet, kursimet, veturat, faturat, stokun, punëtorët dhe shërbimet. Instalohet në kompjuter si çdo program tjetër dhe punon edhe pa internet.</p>
+<div class="box"><b>Çfarë të duhet:</b> një kompjuter me <b>Windows 10 ose Windows 11</b> (64-bit) dhe rreth 300 MB hapësirë të lirë. Asgjë tjetër – programi nuk ka nevojë për shfletues interneti. Interneti duhet vetëm për sinkronizim në cloud dhe për përditësime; pa internet programi punon plotësisht.</div>
 <div class="box ok"><b>Përdoruesit e rinj fillojnë nga zero</b> – nuk ka të dhëna shembull. Gjithçka që sheh është e jotja.</div>
 
 <h2>2. Instalimi në PC</h2>
+<p>Programi vjen si një skedar i vetëm: <b>BuxhetiIm-Setup.exe</b> (rreth 80 MB). E ke marrë në USB ose me email. Instalimi zgjat rreth një minutë.</p>
 <ol>
-<li>Shkarko instaluesin <b>BuxhetiIm-Setup.exe</b> (rreth 80 MB): <b>github.com/AlbDr00/Buxheti-im/releases/latest</b>.</li>
-<li>Kliko dy herë <b>BuxhetiIm-Setup.exe</b>. Nëse Windows shfaq paralajmërimin <i>“Windows protected your PC”</i>, kliko <b>More info → Run anyway</b>. Paralajmërimi del sepse programi ende nuk ka nënshkrim digjital – programi është i sigurt.</li>
-<li>Ndiq hapat e instalimit: zgjedh dosjen (ose lëre si është) dhe kliko <b>Install</b>, pastaj <b>Finish</b>. Nuk ka nevojë për të drejta administratori.</li>
-<li>Në Desktop dhe në menynë Start krijohet ikona <b>Buxheti Im</b>. Kliko atë për ta hapur.</li>
+<li><b>Kopjoje skedarin në kompjuter</b> – p.sh. në Desktop. (Nëse e ke në USB, mund ta hapësh edhe drejt nga USB-ja; nëse e ke me email, ruaje bashkëngjitjen në kompjuter.)</li>
+<li><b>Kliko dy herë</b> mbi <b>BuxhetiIm-Setup.exe</b>.</li>
+<li>Windows mund të shfaqë një dritare blu: <i>“Windows protected your PC”</i>. Kliko <b>More info</b> (Më shumë informacion), pastaj butonin <b>Run anyway</b> (Ekzekuto gjithsesi). Kjo dritare del për çdo program të ri që Windows ende nuk e njeh – nuk do të thotë që ka problem.</li>
+<li>Hapet dritarja e instalimit <b>Buxheti Im Setup</b>. Nëse të pyet për kë ta instalojë, zgjidh <b>Only for me</b> (Vetëm për mua) dhe kliko <b>Next</b>.</li>
+<li>Të tregohet dosja ku instalohet. Lëre si është dhe kliko <b>Install</b>.</li>
+<li>Kur mbaron, kliko <b>Finish</b>. Programi hapet vetë.</li>
 </ol>
-<p>Programi hapet në dritaren e vet, si çdo program tjetër, pa asnjë shfletues. Aplikacioni ndodhet brenda programit, prandaj hapet edhe <b>pa internet</b>. Kur ka internet, programi merr vetë versionin më të ri. Të dhënat ruhen në kompjuterin tënd, në dosjen <b>%APPDATA%\Buxheti Im</b>.</p>
-<div class="box"><b>Kyçja me Google ose Dropbox</b> për sinkronizim bëhet brenda programit. Nëse Google ndonjëherë kërkon një dritare shfletuesi për kyçje, kjo ndodh vetëm atë herë – programi pastaj punon vetë.</div>
-<div class="box warn"><b>Ke përdorur më parë versionin e vjetër (zip) ose web-in?</b> Programi i ri i ka të dhënat e veta. Për t'i sjellë të dhënat: në versionin e vjetër bëj <b>Sinkronizo</b> (ose <b>⬇ Ruaj kopjen</b>), pastaj në programin e ri kyçu me të njëjtën llogari (ose <b>⬆ Rikthe nga kopja</b>).</div>
+<p>Pas instalimit, ikona <b>Buxheti Im</b> gjendet në <b>Desktop</b> dhe në menynë <b>Start</b>. Herët e tjera programin e hap duke klikuar dy herë këtë ikonë. Skedarin <b>BuxhetiIm-Setup.exe</b> mund ta fshish – nuk të duhet më.</p>
+<div class="box ok">Programi hapet në dritaren e vet, si çdo program tjetër në kompjuter. Punon edhe pa internet. Kur ka internet, përditësohet vetë – nuk ke nevojë ta instalosh sërish. Të dhënat ruhen në kompjuterin tënd.</div>
 
-<h2>3. Hapja e parë dhe profili</h2>
-<p>Në hapjen e parë zgjedh si do ta përdorësh:</p>
-<table><tr><th>Profili</th><th>Për kë është</th></tr>
-<tr><td><b>Personal / Familja</b></td><td>Buxheti i shtëpisë: paga, qiraja/kredia, ushqimi, faturat, veturat, kursimet, anëtarët e familjes.</td></tr>
-<tr><td><b>Biznes</b></td><td>Firmë, dyqan ose zejtar: fatura, oferta, stok, arkë, punëtorë, shërbime, abonentë, termine, veturat e kompanisë.</td></tr></table>
-<p>Mund të kalosh nga njëri te tjetri kur të duash. Të dhënat e familjes dhe të biznesit mbahen <b>krejtësisht të ndara</b> – edhe kur sinkronizohen.</p>
-<div class="box ok"><b>Pamja: e thjeshtë apo me dizajn?</b> Në hapjen e parë programi të pyet si do ta shohësh:
-<ul><li><b>E thjeshtë</b> – faqe e pastër me katër skeda: <i>Kreu, Lëvizjet, Pagesat, Cilësimet</i>. Vetëm të hyrat, shpenzimet, pagesat mujore dhe grafiku i javës.</li>
-<li><b>Me dizajn</b> – pamja e plotë, me të gjitha veçoritë (veturat, planet, kursimet, biznesi…).</li></ul>
-E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjeshtë: <b>Cilësimet → Pamja</b>). Të dhënat janë të njëjta në të dyja pamjet.</div>
-<h3>Si lëviz nëpër aplikacion</h3>
-<ul>
-<li><b>Menyja poshtë</b> ka 5 butona. Biznesi: <i>Biznesi, Buxheti, Faturat, Vetura, Më shumë</i>. Familja: <i>Buxheti, Plane, Faturat, Vetura, Më shumë</i>. Faqet e tjera (p.sh. Analiza) i gjen lart te <b>Më shumë → Faqet e tjera</b>. Menynë mund ta rregullosh vetë te Cilësimet → Pamja.</li>
-<li>Çdo faqe ka një <b>ballinë me butona të mëdhenj</b>. Prek një buton dhe hapet vetëm ajo pjesë; lart del <b>← Kthehu</b> për t'u kthyer.</li>
-<li>Te listat (p.sh. faturat) dalin vetëm veprimet kryesore; të tjerat janë te butoni <b>⋯</b>.</li>
-<li>Pjesët me shumë hollësi janë të mbyllura (p.sh. «📋 Hollësitë») – prek titullin për t'i hapur.</li>
-</ul>
+<h2>3. Hapja e parë – çfarë bën në fillim</h2>
+<p>Kur e hap programin herën e parë, ai është bosh (nuk ka të dhëna shembull). Bëj këto hapa me radhë:</p>
+<ol>
+<li><b>Zgjidh pamjen.</b> Programi pyet <i>«Si do ta shohësh aplikacionin?»</i>:
+<ul><li><b>E thjeshtë</b> – vetëm të hyrat, shpenzimet dhe pagesat mujore, në katër skeda. Për kë do diçka të shpejtë e të lehtë.</li>
+<li><b>Me dizajn</b> – programi i plotë, me të gjitha pjesët (planet, faturat, veturat, biznesi…). Për biznes zgjidh këtë.</li></ul>
+Pamjen e ndërron kurdo te <b>Më shumë → Cilësimet → Pamja e aplikacionit</b>.</li>
+<li><b>Zgjidh për kë e përdor:</b> <b>«Për veten / familjen»</b> ose <b>«Për biznesin»</b>. Mund të kalosh nga njëri te tjetri kurdo me butonin <b>👤⇄</b> lart – të dhënat e familjes dhe të biznesit mbahen krejtësisht të ndara.</li>
+<li><b>Shkruaj të ardhurat mujore</b> (p.sh. pagën), ose lëre bosh dhe shtoji më vonë.</li>
+<li>Prek <b>«Shto shpenzimin e parë»</b> për të shënuar diçka që e pagove sot, ose <b>«Vetëm hape aplikacionin»</b>.</li>
+<li><b>Vetëm për biznes:</b> hape <b>Më shumë → Profili</b> dhe plotëso të dhënat e biznesit (emri, NUI, adresa, telefoni, e-maili, llogaria bankare), <b>formën juridike</b> (B.I., SH.P.K. …) dhe <b>veprimtarinë</b> (p.sh. «Market», «Rrjete kompjuterike») – programi përshtatet vetë sipas saj (shih kapitullin 8).</li>
+<li><b>Ruaji të dhënat që të mos humbin</b> (shumë e rëndësishme): te butoni <b>🔄</b> lart kyçu me <b>Google</b> ose <b>Dropbox</b>. Kështu të dhënat ruhen edhe në llogarinë tënde dhe nuk humbin nëse prishet kompjuteri. Në kompjuter mund të zgjedhësh edhe një dosje ose USB për kopjet (kapitulli 17).</li>
+<li><b>Sipas dëshirës:</b> vendos një <b>PIN</b> që askush tjetër të mos e hapë programin – <b>Më shumë → Cilësimet → Kyçja e aplikacionit</b>.</li>
+</ol>
+<div class="box ok">Kaq. Nga tani, sa herë paguan ose merr para, prek <b>+ Shto</b> dhe shëno shumën. Programi llogarit vetë sa të ka mbetur.</div>
 
-<h2 class="pb">4. Pjesa personale (familja)</h2>
-<div class="shots"><figure><img src="1_buxheti.jpg"><figcaption>Faqja kryesore – Buxheti</figcaption></figure><figure><img src="2_vetura.jpg"><figcaption>Vetura – përmbledhja dhe «Shto mbushje»</figcaption></figure></div>
+<h2>4. Menytë – si funksionon secila</h2>
+<h3>Shiriti lart</h3>
+<table><tr><th>Butoni</th><th>Çfarë bën</th></tr>
+<tr><td><b>👤⇄</b></td><td>Kalon nga profili <i>Personal</i> te <i>Biznesi</i> dhe anasjelltas.</td></tr>
+<tr><td><b>🔍 Kërko</b></td><td>Kërkon në gjithë programin: lëvizje, fatura, klientë, artikuj, punëtorë.</td></tr>
+<tr><td><b>🔄 Cloud dhe sinkronizimi</b></td><td>Kyçja me Google/Dropbox dhe sinkronizimi me një prekje.</td></tr>
+<tr><td><b>🌡 Moti</b></td><td>Moti për qytetin tënd.</td></tr>
+<tr><td><b>+ Shto</b> (poshtë djathtas)</td><td>Shton shpenzim ose të hyrë nga çdo faqe.</td></tr></table>
+<h3>Menyja poshtë – profili Personal</h3>
+<table><tr><th>Menyja</th><th>Çfarë gjen aty</th></tr>
+<tr><td><b>Buxheti</b></td><td>Faqja kryesore: sa të ka mbetur këtë muaj, të ardhurat, shpenzimet, kursimi, «Ku shkojnë paret», lëvizjet e sotme dhe <b>⚠️ Kujdes</b> (pagesat dhe afatet që afrohen). Poshtë, te <b>🧰 Më shumë</b>: Shpenzimi i sotëm, Sa shpenzoj në punë, Pagesa që skadojnë, Ku shkojnë paret, Ritmi i shpenzimeve, 6 muajt e fundit, Lëvizjet, Çdo muaj, Lista e pazarit, Kartat e mia. Lart zgjedh periudhën: Ditore, Javore, Mujore, Vjetore.</td></tr>
+<tr><td><b>Plane</b></td><td>Synimet e kursimit, Borxhet dhe huatë; te «Më shumë plane»: dasma/fejesa, sfidat e kursimit, ndarja e shpenzimeve, buxheti i semestrit, arritjet, pushimet.</td></tr>
+<tr><td><b>Faturat</b></td><td>Shpenzimet e rregullta (sa paguan në muaj e në vit) dhe: Afatet e pagesave, Afatet dhe dokumentet, Abonimet, Kurset e fëmijëve, Fatura e rrymës, Fatura e ujit, Mbeturinat, Tatimi në pronë, Kalkulatori i ngrohjes.</td></tr>
+<tr><td><b>Vetura</b></td><td>Veturat, mbushjet me karburant, çmimet e karburantit, servisi, sigurimi, regjistrimi dhe sa kushton vetura.</td></tr>
+<tr><td><b>Më shumë</b></td><td>Katër pjesë: <b>👤 Profili</b> (familja, profili yt), <b>⚙️ Cilësimet</b> (pamja dhe menytë, kyçja me PIN, njoftimet, kopja rezervë, auditimi, privatësia, «Na thuaj mendimin»), <b>🏛 Institucionet</b> (procedurat, emergjencat, komunat…) dhe <b>💱 Monedhat</b> (konvertuesi, ari dhe argjendi). Këtu janë edhe <b>Faqet e tjera</b>: Analiza dhe Paga.</td></tr></table>
+<h3>Menyja poshtë – profili Biznes</h3>
+<table><tr><th>Menyja</th><th>Çfarë gjen aty</th></tr>
+<tr><td><b>Biznesi</b></td><td>Paneli: shitjet, shpenzimet dhe fitimi i muajit; butonat e mëdhenj <b>Shitje, Shpenzim, Faturë, Arka dhe stoku, Punëtorët, Raportet</b>; mjetet e veprimtarisë tënde; Përmbledhja e ditës, Detyrat, Kërkesat dhe ankesat. Te <b>🧰 Të gjitha mjetet e biznesit</b>: Fitimi dhe humbja, Tatimet dhe afatet në ATK, Pasuritë, Kartela e besnikërisë, Punëtorët dhe pagat, Arka dhe stoku, Shërbimet, Njësitë, Struktura, Përdoruesit dhe të drejtat, Kalkulimet.</td></tr>
+<tr><td><b>Buxheti</b></td><td>Hyrjet dhe daljet e biznesit, lëvizjet, pagesat që skadojnë, «Ku shkojnë paret».</td></tr>
+<tr><td><b>Faturat</b></td><td>Faturat e biznesit (dërguar/marrë), borxhet, partnerët, afatet e pagesave dhe afatet e dokumenteve (kapitulli 9).</td></tr>
+<tr><td><b>Vetura</b></td><td>Veturat e kompanisë dhe karburanti.</td></tr>
+<tr><td><b>Më shumë</b></td><td>Profili i biznesit, cilësimet, institucionet, monedhat dhe faqet e tjera (Analiza, Plane).</td></tr></table>
+<p>Çdo faqe ka butona të mëdhenj: prek njërin dhe hapet vetëm ajo pjesë; lart del <b>← Kthehu</b>. Menynë poshtë mund ta rregullosh vetë (cilat butona dalin) te <b>Më shumë → Cilësimet → Pamja dhe menytë</b>.</p>
 <h3>Pamja e thjeshtë</h3>
-<ul>
-<li><b>Kreu</b>: sa të ka mbetur këtë muaj, të hyrat dhe daljet, grafiku i shpenzimeve të kësaj jave (dita e sotme me ngjyrë më të fortë) dhe kategoritë ku shkojnë më shumë para. Prek një kategori dhe hapen lëvizjet e saj. Poshtë janë lëvizjet e sotme.</li>
-<li><b>+ Shto hyrje ose shpenzim</b>: zgjedh <i>Shpenzim</i> ose <i>Të hyra</i>, shkruan shumën, prek kategorinë dhe <b>Ruaj</b>. Data është «Sot» – e ndryshon me «Ndrysho datën». Me «Përsërite çdo muaj» bëhet pagesë mujore.</li>
-<li><b>Lëvizjet</b>: muaji me shigjeta, filtri <i>Të gjitha / Hyrje / Dalje</i>, lista sipas ditëve. Prek një lëvizje për ta ndryshuar ose fshirë.</li>
-<li><b>Pagesat</b>: pagesat mujore (qiraja, rryma, interneti…) me ditën dhe a janë kryer këtë muaj.</li>
-<li><b>Cilësimet</b>: pamja, profili (Personal / Biznes), sinkronizimi, plani mujor dhe <b>🏦 Importo nga banka</b>.</li>
-</ul>
+<table><tr><th>Skeda</th><th>Çfarë bën</th></tr>
+<tr><td><b>Kreu</b></td><td>Sa të ka mbetur këtë muaj, të hyrat dhe daljet, grafiku i shpenzimeve të kësaj jave, kategoritë ku shkojnë më shumë para, butoni i madh <b>+ Shto hyrje ose shpenzim</b> dhe lëvizjet e sotme.</td></tr>
+<tr><td><b>Lëvizjet</b></td><td>Të gjitha lëvizjet e muajit (me shigjeta kalon te muaji tjetër), me filtrin <i>Të gjitha / Hyrje / Dalje</i>. Prek një lëvizje për ta ndryshuar ose fshirë.</td></tr>
+<tr><td><b>Pagesat</b></td><td>Pagesat mujore (qiraja, rryma, interneti…), dita kur paguhen dhe a janë kryer këtë muaj; <b>+ Shto pagesë mujore</b>.</td></tr>
+<tr><td><b>Cilësimet</b></td><td>Pamja (kalimi te pamja me dizajn), profili, sinkronizimi, plani mujor, importi nga banka dhe të gjitha cilësimet.</td></tr></table>
+
+<h2 class="pb">5. Pjesa personale (familja)</h2>
+<div class="shots"><figure><img src="1_buxheti.jpg"><figcaption>Faqja kryesore – Buxheti</figcaption></figure><figure><img src="2_vetura.jpg"><figcaption>Vetura – përmbledhja dhe «Shto mbushje»</figcaption></figure></div>
 <h3>Buxheti (faqja kryesore)</h3>
 <p>Sheh sa të ka mbetur këtë muaj, sa ke kursyer, të hyrat dhe shpenzimet. Lart zgjedh periudhën: <b>Ditore, Javore, Mujore, Vjetore</b>, dhe me shigjetat kalon te muaji i kaluar ose i ardhshëm.</p>
 <h3>Shtimi i një lëvizjeje</h3>
@@ -128,7 +150,7 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 <h3>Analiza dhe raportet</h3>
 <p>Grafikë sipas kategorive dhe muajve, krahasime me muajin e kaluar, dhe raporte që i printon ose i ruan si PDF.</p>
 
-<h2>5. Veturat dhe karburanti</h2>
+<h2>6. Veturat dhe karburanti</h2>
 <p>Hape faqen <b>Vetura</b>. Lart zgjedh veturën (ose «+ Shto veturë»), poshtë sheh përmbledhjen e saj dhe butonin e madh <b>⛽ Shto mbushje</b>.</p>
 <ul>
 <li><b>Përmbledhja</b>: afati i radhës (servisi, sigurimi ose regjistrimi), harxhimi l/100 km, sa ke shpenzuar këtë muaj dhe mbushja e fundit. Te «💶 Sa të kushton vetura · një udhëtim» sheh koston mujore dhe sa kushton një udhëtim. Këtu është edhe <b>📄 Raporti i veturës</b> (javor, mujor, vjetor).</li>
@@ -140,15 +162,15 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 <li><b>Harxhimi llogaritet vetë</b>: nga mbushjet e tua; nëse ende s'ke mbushje, sipas modelit. Nëse e di vetë, shkruaje te «⚙️ Të dhënat».</li>
 <li><b>Vetura elektrike</b>: zgjidh karburantin «Elektrike». Në vend të mbushjeve dalin karikimet (kWh, ku, sa pagove) dhe kostoja llogaritet me kWh dhe çmimin e rrymës.</li>
 </ul>
-<h2>6. Familja – anëtarët dhe qasja</h2>
+<h2>7. Familja – anëtarët dhe qasja</h2>
 <p>Te <b>Familja</b> shton anëtarët: <b>kryefamiljari</b>, <b>bashkëshorti/ja</b>, <b>fëmijët</b> dhe të tjerët. Secili e hap programin në pajisjen e vet dhe kontribuon me të dhëna.</p>
 <table><tr><th>Roli</th><th>Çfarë sheh</th></tr>
 <tr><td>Kryefamiljari, bashkëshorti/ja</td><td>Gjithçka: shpenzimet e të gjithëve, veturat, kursimet, synimet.</td></tr>
 <tr><td>Fëmijët, të tjerët</td><td>Vetëm lëvizjet e veta dhe synimet e familjes.</td></tr></table>
 <p>Për ta ndarë, familja përdor <b>një llogari të përbashkët</b> (p.sh. Google e familjes) për sinkronizim, dhe secili anëtar zgjedh veten në pajisjen e tij. Mund të vendosësh edhe PIN.</p>
 
-<h2 class="pb">7. Pjesa e biznesit</h2>
-<p>Te <b>Cilësimet e biznesit</b> shkruan: emrin, NUI/Nr. fiskal, adresën, telefonin, logon dhe llogarinë bankare.</p>
+<h2 class="pb">8. Pjesa e biznesit</h2>
+<p>Te <b>Më shumë → Profili</b> (në profilin Biznes) shkruan: emrin, NUI/Nr. fiskal, adresën, telefonin, e-mailin, logon dhe llogarinë bankare.</p>
 <h3>Forma juridike</h3>
 <p>Zgjedh formën e biznesit: <b>Biznes individual (B.I.)</b>, <b>Ortakëri (O.P. / SH.K.)</b>, <b>SH.P.K.</b>, <b>SH.A.</b> ose <b>OJQ</b>. Programi i përshtat menytë dhe afatet e ATK-së sipas saj (p.sh. biznesi individual nuk sheh njësitë dhe strukturën e firmës). Forma ndryshohet kurdo.</p>
 <h3>🧭 Veprimtaria – programi përshtatet vetë</h3>
@@ -175,7 +197,7 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 <div class="box"><b>🎬 Demo:</b> te <b>Më shumë → Profili</b> prek «Provo demo-n». Hapet një firmë shembull me fatura, stok, punë dhe klientë, që ta provosh ose t'ia tregosh dikujt programin. Të dhënat e tua ruhen anash dhe kthehen kur prek «Dil nga demo-ja». Në demo asgjë nuk sinkronizohet.</div>
 <div class="box"><b>🏢 Disa firma:</b> te <b>Më shumë → Profili → Biznesi</b>, «+ Firmë e re». Çdo firmë ka të dhënat, licencën, sinkronizimin (me e-mailin e vet) dhe kopjet e veta; kalon nga njëra te tjetra te lista «Firma». Pjesa personale mbetet e përbashkët.</div>
 
-<h2>8. Faturat dhe ofertat</h2>
+<h2>9. Faturat dhe ofertat</h2>
 <div class="shots"><figure><img src="3_fatura.jpg"><figcaption>Fatura / oferta</figcaption></figure></div>
 <p>Faqja <b>Faturat</b> ka butonin e madh <b>🧾 Faturë e re</b> dhe 3 pjesë: <b>Faturat</b> (📤 Dërguar / 📥 Marrë), <b>Borxhet</b> dhe <b>Partnerët</b>. TVSH-ja e muajit, librat e shitjeve dhe blerjeve dhe raportet janë te lidhjet poshtë listës.</p>
 <ul>
@@ -207,7 +229,7 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 <li><b>📊 Raporti i shitjeve</b>: për këtë muaj, muajin e kaluar ose vitin – sipas artikujve (sasia, shitja, fitimi), sipas klientëve (sa kanë blerë, sa kanë borxh) dhe sipas punëtorëve (shitjet dhe orët e punës). Shkarkohet në Excel.</li>
 </ul>
 
-<h2>9. Stoku, arka dhe arkëtarët</h2>
+<h2>10. Stoku, arka dhe arkëtarët</h2>
 <ul>
 <li><b>Stoku</b>: artikujt me çmim blerjeje, shitjeje dhe shumice, sasi, <b>njësi matëse</b> (copë, m, kg, l, pako…), <b>grup</b> dhe kufi minimal. Kur shitet, stoku zbritet vetë. Lista ka kërkim, filtër «Për porosi» dhe filtër sipas grupit.</li>
 <li><b>Importo artikuj (Excel)</b>: shton shumë artikuj njëherësh – zgjedh skedarin Excel (.xlsx) ose CSV, ose kopjon qelizat në Excel dhe i ngjit. Programi i njeh kolonat vetë (emri, barkodi, sasia, kostoja, çmimi i shitjes, minimumi).</li>
@@ -226,7 +248,7 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 <h3>Kartela e besnikërisë</h3>
 <p>Karta <b>🎁 Kartela e besnikërisë</b>: cakton sa pikë merr klienti për çdo € dhe sa vlejnë 100 pikë. Shton anëtarët (emri, telefoni), u printon kartelën me kod QR, shton pikët në çdo blerje (ose vetë, kur i bën faturë anëtarit) dhe, kur ka 100 pikë e më shumë, ia jep zbritjen me 🎁.</p>
 
-<h2>10. Shërbimet</h2>
+<h2>11. Shërbimet</h2>
 <table><tr><th>Pjesa</th><th>Çfarë bën</th></tr>
 <tr><td><b>Katalogu</b></td><td>Shërbimet me çmim për orë, copë ose muaj (p.sh. Instalim rrjeti 25 €/orë).</td></tr>
 <tr><td><b>Punët</b></td><td>Çdo punë te një klient: orët e kujt, materialet e harxhuara, statusi. Mund të shënosh <b>avansin</b> që e merr para punës dhe të printosh <b>📝 fletëpunën</b> që e nënshkruan klienti. Në fund kthehet në faturë, me avansin të zbritur vetë. Me <b>💰</b> sheh <b>fitimin e punës</b>: çfarë u faturua, kostoja e materialeve, orëve dhe karburantit, dhe marzha.</td></tr>
@@ -235,7 +257,7 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 <tr><td><b>🧰 Servisi</b></td><td>Pajisjet që klientët i sjellin për riparim: numri SRV-…, nr. serik (programi gjen kujt i është shitur dhe a është në garanci), problemi, aksesorët. Statusi: Pranuar → Në punë → Te furnitori → Gati → Dorëzuar. Printon <b>fletëpranimin</b> dhe <b>fletëdorëzimin</b> (me nënshkrim në ekran), e njofton klientin me WhatsApp/SMS dhe e kthen në faturë.</td></tr>
 <tr><td><b>📑 Kontratat</b></td><td>Kontratat e mirëmbajtjes: afati, vlera mujore/vjetore dhe vizitat e rregullta. Programi të kujton para rinovimit dhe vizitës, e rinovon me një klik dhe krijon faturën.</td></tr></table>
 
-<h2>11. Punëtorët, strukturat dhe rolet</h2>
+<h2>12. Punëtorët, strukturat dhe rolet</h2>
 <p>Te <b>Punëtorët</b> mban pagat, <b>avanset</b> (zbriten vetë nga paga e muajit), orët shtesë, pushimet dhe kalkulatorët e HR-së. Te <b>Komisionet</b> vendos përqindjen për shitësin (nga shitjet ose nga fitimi); komisioni llogaritet nga faturat e tij dhe shtohet te paga e muajit.</p>
 <p><b>📄 Dokumentet e punës</b> (Punëtorët → Lista): kontrata e punës, vërtetimi i punësimit dhe i pagës, vendimi për pushimin vjetor (regjistrohet edhe te pushimet) dhe vërejtja me shkrim – të mbushura me të dhënat e punëtorit, me numër protokolli. Janë shabllone: kontrollojini me juristin ose kontabilistin para nënshkrimit.</p>
 <p><b>🕘 Prezenca</b>: printo <b>kartelat e punëtorëve</b> (me QR dhe barkod). Te <b>Terminali i prezencës</b> punëtori e skanon kartelën me kamerë ose me lexuesin e barkodit të arkës – herën e parë shënohet hyrja, herën e dytë dalja. Mund të shënohet edhe me dorë. Nëse punëtorit i caktohet një punë, orët shtohen vetë te ajo punë. Në fund të muajit sheh ditët, orët, orët mbi 8 në ditë, fundjavën dhe festat, dhe me <b>⏱→💶</b> i kalon te orët shtesë të pagës. <b>Libri i prezencës</b> printohet ose ruhet në Excel. Te <b>Struktura</b> ndërton kompaninë në dy nivele (p.sh. Divizion → Departament) dhe shton përdoruesit.</p>
@@ -255,25 +277,25 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 </ul>
 <div class="box warn">Pa server, punëtorët i shohin të dhënat e njëjta vetëm kur përdorin <b>pajisjen e firmës</b> ose të gjithë janë të kyçur me <b>të njëjtën llogari cloud</b> të kompanisë.</div>
 
-<h2>12. Veturat e kompanisë dhe shoferët</h2>
+<h2>13. Veturat e kompanisë dhe shoferët</h2>
 <p>Veturat e kompanisë regjistrohen te profili i biznesit dhe janë të ndara nga veturat private. Kur kompania ia jep veturën një punëtori, ai si <b>Shofer</b> e hap programin në telefon dhe shënon mbushjet me naftë. Pronari sheh shpenzimet dhe harxhimin për çdo veturë dhe çdo shofer.</p>
 
 <h3>Paketa për kontabilistin</h3>
 <p>Te <b>Faturat</b>, poshtë listës, prek <b>📦 Paketa për kontabilistin</b>. Merr një skedar ZIP për muajin e zgjedhur, me librin e shitjeve dhe të blerjeve, TVSH-në, pagat, hyrjet e daljet, stokun, faturat e papaguara dhe regjistrin e pasurive, të gjitha në Excel. Ia dërgon kontabilistit me një email.</p>
 
-<h2 class="pb">13. Licenca dhe periudha provuese</h2>
+<h2 class="pb">14. Licenca dhe periudha provuese</h2>
 <ul>
 <li>Pjesa <b>personale</b> është gjithmonë e lirë.</li>
 <li>Pjesa e <b>biznesit</b> ka <b>30 ditë provë</b> falas, me të gjitha mundësitë.</li>
 <li>Pas provës, për ta vazhduar pjesën e biznesit duhet një <b>kod licence</b>. Kodi lidhet me <b>emrin dhe NUI-n e biznesit</b> – prandaj shkruaji saktësisht si në licencë.</li>
-<li>Kodin e fut te <b>🔑 Fut kodin e licencës</b> (Cilësimet e biznesit). Licenca është e përhershme.</li>
+<li>Kodin e fut te <b>🔑 Fut kodin e licencës</b> (Më shumë → Profili). Licenca është e përhershme.</li>
 </ul>
 <div class="box ok">Të dhënat nuk humbin kurrë: edhe nëse prova mbaron pa licencë, të dhënat e biznesit mbeten të ruajtura dhe hapen sapo të futet kodi.</div>
 
-<h2>14. Auditimi</h2>
+<h2>15. Auditimi</h2>
 <p>Programi ruan <b>kush, kur dhe çfarë ka ndryshuar</b>: shtim, ndryshim ose fshirje e lëvizjeve, faturave, stokut, veturave etj. Pronari (ose kryefamiljari) e hap te <b>Më shumë → Cilësimet → 🕵️ Auditimi</b>: zgjedh periudhën (sot, 7 ditë, ky muaj, muaji i kaluar, ky vit ose nga–deri) dhe sipas dëshirës personin, veprimin ose një fjalë, pastaj prek <b>🔍 Shfaq lëvizjet</b>. Lista mund të shkarkohet në <b>PDF</b> ose <b>Excel</b>.</p>
 
-<h2>15. Sinkronizimi në cloud</h2>
+<h2>16. Sinkronizimi në cloud</h2>
 <p>Që të mos humbësh asgjë kur ndërron telefonin ose PC-në, dhe që t'i kesh të dhënat njësoj kudo, kyçu te <b>Cilësimet → Ruaj të dhënat në cloud</b> me:</p>
 <ul><li><b>Google</b> (Gmail / Google Drive) ose <b>Dropbox</b>.</li></ul>
 <div class="box"><b>E rëndësishme:</b> profili personal kyçet me <b>e-mailin privat</b>, ndërsa biznesi me <b>e-mailin e kompanisë</b>. Kështu të dhënat e kompanisë shihen vetëm me llogarinë e kompanisë, dhe ato private vetëm me llogarinë private.</div>
@@ -284,7 +306,7 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 <li><b>Sinkronizimi me një prekje</b>: butoni 🔄 lart i dërgon dhe i merr ndryshimet menjëherë.</li>
 </ul>
 
-<h2>16. Kopjet rezervë (backup) në PC</h2>
+<h2>17. Kopjet rezervë (backup) në PC</h2>
 <ul>
 <li>Te <b>Kopja rezervë → Ruaj kopjen në kompjuter</b> kliko <b>📁 Zgjidh dosjen për kopjet</b>: disku i kompjuterit, një disk tjetër, USB ose dosje në server/rrjet.</li>
 <li>Programi ruan vetë kopjet sipas orarit dhe <b>mban kopjet e ditëve të fundit</b>.</li>
@@ -295,31 +317,31 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 </ul>
 <div class="box warn">Rekomandim: përdor <b>edhe cloud-in edhe backup-in në PC</b>. Nëse prishet kompjuteri, kopja në cloud ose në USB t'i shpëton të dhënat.</div>
 
-<div class="box">Kur të dhënat bëhen shumë (dhjetëra mijëra lëvizje), programi i kalon vetë në hapësirën e madhe të ruajtjes së shfletuesit – nuk ke nevojë të bësh asgjë dhe asgjë nuk humbet.</div>
-<h2>17. Puna pa internet</h2>
+<div class="box">Kur të dhënat bëhen shumë (dhjetëra mijëra lëvizje), programi i ruan vetë në një mënyrë që mban shumë më tepër të dhëna – nuk ke nevojë të bësh asgjë dhe asgjë nuk humbet.</div>
+<h2>18. Puna pa internet</h2>
 <p>Pas hapjes së parë, programi punon <b>plotësisht pa internet</b> për sa kohë të duash: shton, ndryshon, printon fatura dhe ruan backup në PC. Kur kthehet interneti, sinkronizimi i dërgon ndryshimet vetë.</p>
 
-<h2>18. Cilësimet dhe pamja</h2>
+<h2>19. Cilësimet dhe pamja</h2>
 <ul>
 <li><b>Gjuha</b>: shqip, anglisht, frëngjisht, gjermanisht.</li>
 <li><b>Pamja</b>: e ndritshme ose e errët, dhe sfondi (wallpaper).</li>
 <li><b>Menyja poshtë</b>: Klasik, Rreth xhami, Rreth me ngjyrë, Dritë nga lart – zgjedh atë që të pëlqen.</li>
 <li><b>Pamja e aplikacionit</b>: <i>E thjeshtë</i> ose <i>Me dizajn</i> (shih kapitullin 3).</li>
 <li><b>Monedha</b> dhe kursi i këmbimit.</li>
-<li><b>🧪 Versioni i provës (beta)</b>: te Më shumë → Profili mund të kalosh te versioni i provës, që i merr të rejat para të tjerëve, me të njëjtat të dhëna. Kthehesh me «↩ Kthehu te versioni i rregullt».</li>
+
 <li><b>🔒 Kyçja me PIN</b> (dhe Face ID / gjurmë gishti): kyçet kur del nga aplikacioni dhe, nëse do, edhe <b>kur s'e prek</b> për 2–15 minuta – p.sh. kur e lë kompjuterin e arkës pa mbikëqyrje.</li>
 </ul>
 
-<h2>19. Privatësia</h2>
+<h2>20. Privatësia</h2>
 <p>Të dhënat e tua dhe të klientëve të tu ruhen vetëm në pajisjet tua dhe në llogarinë tënde të cloud-it. Nuk shiten, nuk ndahen dhe nuk dërgohen te ne. Detajet janë te <b>Politika e privatësisë</b> dhe <b>Kushtet e përdorimit</b> (në Cilësimet e programit).</p>
 
-<h2>20. Përditësimet dhe çinstalimi</h2>
+<h2>21. Përditësimet dhe çinstalimi</h2>
 <ul>
 <li><b>Përditësimet</b> vijnë vetë: kur ka version të ri, programi rifreskohet automatikisht sapo të ketë internet. Nuk ke nevojë ta instalosh sërish.</li>
 <li><b>Çinstalimi</b>: Windows <b>Settings → Apps → Buxheti Im → Uninstall</b> (ose te Control Panel → Programs). Ikonat dhe programi hiqen; <b>të dhënat mbeten</b> në kompjuter, që t'i kesh nëse e instalon sërish. Nëse nuk je i sigurt, bëj më parë një kopje rezervë.</li>
 </ul>
 
-<h2>21. Problemet e shpeshta</h2>
+<h2>22. Problemet e shpeshta</h2>
 <table>
 <tr><th>Problemi</th><th>Zgjidhja</th></tr>
 <tr><td>Kliko <b>BuxhetiIm-Setup.exe</b> dhe nuk ndodh asgjë</td><td>Prit 5–10 sekonda. Nëse antivirusi e ka bllokuar, lejoje skedarin dhe provo sërish.</td></tr>
@@ -333,7 +355,7 @@ E ndërron kurdo te <b>Cilësimet → Pamja e aplikacionit</b> (te pamja e thjes
 </table>
 <div class="box"><b>🐞 Raporto një problem:</b> te Më shumë → Cilësimet → «Na thuaj mendimin» zgjidh <b>🐞 Gabim</b>, shkruaj çfarë bëre, çfarë prisje dhe çfarë ndodhi. Mund të shtosh <b>të dhënat teknike</b> (versioni, pajisja, gabimet e fundit) – pa asnjë të dhënë të buxhetit apo klientëve – dhe email-in tënd nëse do përgjigje.</div>
 
-<h2>22. Kontakti</h2>
-<p>Për pyetje, licenca ose probleme: <b>buxhetiim.app@gmail.com</b><br>Versioni web: <b>albdr00.github.io/Buxheti-im</b></p>
+<h2>23. Kontakti</h2>
+<p>Për pyetje, licenca ose probleme: <b>buxhetiim.app@gmail.com</b></p>
 <p style="margin-top:20px;color:#8a7a9a;font-size:9.5pt">© 2026 Buxheti Im. Ky manual përshkruan versionin e dhjetorit 2026; disa ekrane mund të ndryshojnë pak me përditësimet.</p>
 </body></html>
