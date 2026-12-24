@@ -8014,6 +8014,57 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-eg
 try{orgRender();umRender()}catch(e){}
 })();
 
+/* ===== 🔑 Kodi i rikthimit të PIN-it të pronarit ===== */
+(function(){
+const AL="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const gen=()=>{const a=new Uint32Array(12);crypto.getRandomValues(a);const s=[...a].map(x=>AL[x%AL.length]).join("");return s.slice(0,4)+"-"+s.slice(4,8)+"-"+s.slice(8)};
+const norm=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const R=()=>S.reg=S.reg||{};
+async function setOwnPin(p){const h=await pinHash("own|"+p);const c=umCfg()||{};localStorage.setItem("bx_um",JSON.stringify(Object.assign(c,{on:1,ph:h})));if(R().umOwn)R().umOwn=h;persist()}
+function dlg(html){const d=document.createElement("div");d.className="uiDlg";d.innerHTML=`<div class="pane" style="background:var(--card);border-radius:18px;padding:16px;max-width:420px;width:100%;max-height:90vh;overflow:auto">${html}</div>`;document.body.appendChild(d);return d}
+async function rcShow(){const code=gen();R().umRc=await pinHash("rc|"+norm(code));R().umRcD=ds(today);persist();
+  const em=R().umRcE||(S.bp&&(S.bp.em||S.bp.e))||"";const firm=(S.bp||{}).n||"Buxheti Im";
+  const d=dlg(`<h2 style="font-size:20px;margin-bottom:6px">🔑 ${TR("Kodi i rikthimit të PIN-it")}</h2>
+   <p class="note" style="margin:0 0 10px">${TR("Nëse e harron PIN-in e pronarit, me këtë kod vendos PIN të ri. Kodi tregohet vetëm tani – ruaje: dërgoje në email-in tënd ose printoje.")}</p>
+   <div id="pkRcC" style="font:800 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;text-align:center;padding:14px;border:2px dashed var(--line);border-radius:14px;user-select:all">${code}</div>
+   <div class="lf" style="margin-top:10px"><label for="pkRcE">${TR("Email-i yt")}</label><input class="fld" id="pkRcE" type="email" inputmode="email" autocomplete="email" value="${esc(em)}" placeholder="emri@shembull.com"></div>
+   <button class="btn p" id="pkRcM" type="button" style="width:100%;min-height:50px;margin-top:6px;font-weight:800">📧 ${TR("Dërgoje në email-in tim")}</button>
+   <div class="row" style="margin-top:6px"><button class="btn g" id="pkRcP" type="button">🖨 ${TR("Printo")}</button><button class="btn g" id="pkRcK" type="button">📋 ${TR("Kopjo")}</button></div>
+   <label class="ck" style="margin-top:12px"><input type="checkbox" id="pkRcOk"> ${TR("E kam ruajtur kodin")}</label>
+   <button class="btn p" id="pkRcX" type="button" style="width:100%;margin-top:8px" disabled>${TR("Mbyll")}</button>`);
+  const q=s=>d.querySelector(s);q("#pkRcOk").onchange=()=>{q("#pkRcX").disabled=!q("#pkRcOk").checked};
+  q("#pkRcM").onclick=()=>{const e=q("#pkRcE").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){q("#pkRcE").focus();toast(TR("Shkruaj email-in"));return}R().umRcE=e;persist();
+    const sub=TR("Kodi i rikthimit të PIN-it")+" – "+firm,body=TR("Kodi i rikthimit të PIN-it të pronarit")+" ("+firm+"):\n\n"+code+"\n\n"+TR("Nëse e harron PIN-in: te ekrani «Kush je?» shtyp «Kam harruar PIN-in» dhe shkruaj këtë kod.")+"\n"+TR("Mos ia jep askujt.")+"\n"+TR("Krijuar më")+" "+ds(today).split("-").reverse().join(".");
+    location.href="mailto:"+encodeURIComponent(e)+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)};
+  q("#pkRcP").onclick=()=>prtDoc(`<h1>🔑 ${esc(TR("Kodi i rikthimit të PIN-it"))}</h1><p>${esc(firm)}</p><p style="font:800 30px monospace;letter-spacing:3px;border:2px dashed #999;padding:16px;text-align:center">${code}</p><p>${esc(TR("Nëse e harron PIN-in: te ekrani «Kush je?» shtyp «Kam harruar PIN-in» dhe shkruaj këtë kod. Mos ia jep askujt."))}</p><p>${esc(TR("Krijuar më"))} ${ds(today).split("-").reverse().join(".")}</p>`);
+  q("#pkRcK").onclick=async()=>{try{await navigator.clipboard.writeText(code);toast(TR("U kopjua"))}catch(e){toast(TR("Mbaje shtypur kodin për ta kopjuar"))}};
+  q("#pkRcX").onclick=()=>{d.remove();toast("✔ "+TR("Kodi i rikthimit u ruajt"))}}
+window.rcShow=rcShow;
+/* aktivizimi i PIN-it: krijo kodin menjëherë */
+$("umBox").addEventListener("click",e=>{if(!e.target.closest("#umOn"))return;setTimeout(()=>{const c=umCfg();if(c&&c.on)rcShow()},400)},true);
+/* pronarët ekzistues: kodi krijohet herën e parë që hyjnë */
+const _ue=umEnter;umEnter=function(){_ue();setTimeout(()=>{try{if(umU&&umU.id==="own"&&!R().umRc&&!$("pkRcC"))rcShow()}catch(e){}},600)};
+/* butoni në kartelën e përdoruesve */
+const _ur=umRender;umRender=function(){_ur();const c=umCfg(),box=$("umBox");if(!box||!c||!c.on||(umU&&umU.id!=="own"))return;if($("umRcB"))return;
+  box.insertAdjacentHTML("beforeend",`<button class="btn g" id="umRcB" type="button" style="width:100%;margin-top:10px">🔑 ${TR(R().umRc?"Krijo kod të ri rikthimi (i vjetri nuk vlen më)":"Krijo kodin e rikthimit të PIN-it")}</button>${R().umRcD?`<p class="note" style="margin:4px 0 0">${TR("Kodi aktual u krijua më")} ${R().umRcD.split("-").reverse().join(".")}</p>`:""}`);
+  $("umRcB").onclick=async()=>{if(R().umRc&&!(await uiConfirm(TR("Krijohet kod i ri dhe i vjetri nuk vlen më. Vazhdo?"))))return;rcShow();umRender()}};
+/* ekrani «Kush je?»: Kam harruar PIN-in */
+const _ul=umLogin;umLogin=function(){try{const r=R(),c=umCfg();if(r.umAll&&r.umOwn&&c&&c.on&&c.ph!==r.umOwn)localStorage.setItem("bx_um",JSON.stringify(Object.assign(c,{ph:r.umOwn})))}catch(e){}
+  _ul();const L=$("umLog");if(!L||$("umFg"))return;L.insertAdjacentHTML("beforeend",`<button class="btn g" id="umFg" type="button" style="width:100%;margin-top:18px;min-height:44px">🔑 ${TR("Kam harruar PIN-in (pronari)")}</button>`);$("umFg").onclick=forgot};
+async function forgot(){const r=R();if(!r.umRc){await uiAlert(TR("Për këtë pajisje nuk është krijuar kod rikthimi. PIN-i i pronarit nuk mund të rivendoset pa kodin. Pyet personin që e ka aktivizuar kyçjen me PIN."));return}
+  const T=JSON.parse(localStorage.getItem("bx_rcT")||"{}");if(T.u&&Date.now()<T.u){toast(TR("Shumë provime. Provo pas")+" "+Math.ceil((T.u-Date.now())/60000)+" min");return}
+  const d=dlg(`<h2 style="font-size:20px;margin-bottom:6px">🔑 ${TR("Rivendos PIN-in e pronarit")}</h2><p class="note" style="margin:0 0 8px">${TR("Shkruaj kodin e rikthimit që e ke në email ose në letër.")}</p>
+   <div class="lf"><label for="pkFgC">${TR("Kodi i rikthimit")}</label><input class="fld" id="pkFgC" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" style="font-family:ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase"></div>
+   <div class="uin"><div><label for="pkFgP">${TR("PIN-i i ri")}</label><input class="fld" id="pkFgP" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="4–8"></div><div><label for="pkFgP2">${TR("Përsërite")}</label><input class="fld" id="pkFgP2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div></div>
+   <div class="row" style="margin-top:10px"><button class="btn g" id="pkFgX" type="button">${TR("Anulo")}</button><button class="btn p" id="pkFgOk" type="button">${TR("Rivendos")}</button></div>`);
+  const q=s=>d.querySelector(s);q("#pkFgX").onclick=()=>d.remove();setTimeout(()=>q("#pkFgC").focus(),50);
+  q("#pkFgOk").onclick=async()=>{const c=norm(q("#pkFgC").value),p=q("#pkFgP").value.trim();
+    if(c.length!==12){q("#pkFgC").focus();toast(TR("Kodi ka 12 shkronja/shifra"));return}
+    if(!/^\d{4,8}$/.test(p)){q("#pkFgP").focus();toast(TR("PIN-i duhet 4–8 shifra"));return}
+    if(p!==q("#pkFgP2").value.trim()){q("#pkFgP2").focus();toast(TR("PIN-et nuk përputhen"));return}
+    if(await pinHash("rc|"+c)!==R().umRc){const t=JSON.parse(localStorage.getItem("bx_rcT")||"{}");t.n=(t.n||0)+1;if(t.n>=5){t.u=Date.now()+5*60000;t.n=0}localStorage.setItem("bx_rcT",JSON.stringify(t));toast(TR("Kodi i gabuar"));return}
+    localStorage.removeItem("bx_rcT");await setOwnPin(p);d.remove();umU={id:"own",n:TR("Pronari"),r:"own"};umEnter();toast("✔ "+TR("PIN-i i ri u vendos"));delete R().umRc;persist()}}
+})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8071,7 +8122,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612241556";
+<script>const APP_VER="202612241612";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
