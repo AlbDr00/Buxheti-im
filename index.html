@@ -8184,6 +8184,28 @@ function kruF(){const m=$("pgF"),cols=m&&m.querySelector(":scope>.cols");if(!col
 const _st=showTab;showTab=function(x){const r=_st.apply(this,arguments);if(x==="F"){try{kruF();fhRender("pgF")}catch(e){}}return r};
 setTimeout(()=>{try{kruF()}catch(e){}},400);
 })();
+/* ===== 💧 Tarifat ARRU – UTSH 2027 për KRU «Bifurkacioni» (Urdhëresa Nr. 19/06/2027, 20.10.2026) ===== */
+(function(){
+const UT={y:2027,no:"19/06/2027",dt:"20.10.2026",
+ tc:{sh:{u:0.5732,k:0.1604,f:0},ko:{u:0.6878,k:0.3529,f:0},in:{u:0.6878,k:0.3529,f:0}},
+ dn:[["dn0","15–20 mm",1.3830,80],["dn25","25 mm",2.2127,100],["dn1","32 mm",2.2127,140],["dn2","40 mm",8.9615,180],["dn3","50 mm",8.9615,370],["dn4","65–75 mm",22.1272,490],["dn5","80 mm",22.1272,625],["dn6","100 mm",27.2165,780],["dn125","125 mm",27.2165,0],["dn7","150 mm",42.9268,0],["dn200","200 mm",42.9268,0],["dn250","250 mm",59.7435,0],["dnK","Vetëm lidhje në kanalizim",0.6915,0]],
+ old:{dn0:"13–25 mm",dn1:"32 mm",dn2:"40 mm",dn3:"50 mm",dn4:"65 mm",dn5:"80 mm",dn6:"100 mm",dn7:"150 mm"},
+ sv:[["ks1","Ndërprerja e përkohshme e lidhjes (shkyçja)",10],["ks_ndp","Ndërprerja e përhershme e lidhjes (shkyçje e përhershme)",20],["ks2","Rilidhja në shërbime (rikyçja)",10],["ks_insp","Inspektimi i lokacionit dhe pranimi teknik i lidhjes së re",10],
+  ["ks4","Lidhja në kanalizim Ø160 mm (pa pusetë)",26],["ks_k200","Lidhja në kanalizim Ø200 mm (pa pusetë)",36],["ks_k250","Lidhja në kanalizim Ø250 mm (pa pusetë)",46],["ks_k315","Lidhja në kanalizim Ø315 mm (pa pusetë)",76],
+  ["ks_mb15","Tarifa e mbingarkesës – konsumator i ri Ø15–25 mm (ujë 37,71 + kanal. 7,31)",45.02],["ks_mb32","Tarifa e mbingarkesës – konsumator i ri Ø32 mm (ujë 39,86 + kanal. 7,73)",47.58],["ks_mb40","Tarifa e mbingarkesës – konsumator i ri Ø40 mm (ujë 62,28 + kanal. 12,07)",74.35],["ks_mb50","Tarifa e mbingarkesës – konsumator i ri Ø50 mm (ujë 97,31 + kanal. 18,86)",116.17],["ks_mb65","Tarifa e mbingarkesës – konsumator i ri Ø65 mm (ujë 164,45 + kanal. 31,88)",196.33],["ks_mb80","Tarifa e mbingarkesës – konsumator i ri Ø80 mm (ujë 249,11 + kanal. 48,29)",297.40],["ks_mb100","Tarifa e mbingarkesës – konsumator i ri Ø100 mm (ujë 389,23 + kanal. 75,45)",464.69],["ks_mb125","Tarifa e mbingarkesës – konsumator i ri Ø125 mm (ujë 608,18 + kanal. 117,90)",726.07],["ks_mb150","Tarifa e mbingarkesës – konsumator i ri Ø150 mm (ujë 875,78 + kanal. 169,77)",1045.55],["ks_mb200","Tarifa e mbingarkesës – konsumator i ri Ø200 mm (ujë 1138,51 + kanal. 220,70)",1359.21],["ks_mb250","Tarifa e mbingarkesës – konsumator i ri Ø250 mm (ujë 1480,06 + kanal. 286,91)",1766.97]]};
+const isBif=()=>{try{const a=actGet();if(!a||a.k!=="kru")return false;const t=String(((S.bp||{}).n||"")+" "+((S.bp||{}).actT||"")).toLowerCase();return/bifurkacion/.test(t)}catch(e){return false}};
+function apply(){const K=kruX.kru();K.tc={sh:Object.assign({},UT.tc.sh),ko:Object.assign({},UT.tc.ko),in:Object.assign({},UT.tc.in)};
+  const D=K.dn;const out=[];UT.dn.forEach(([id,d,f,ky])=>{let x=D.find(z=>z.id===id&&(!UT.old[id]||z.d===UT.old[id]||z.d===d));if(!x)x=D.find(z=>z.d===d);if(!x)x={id:D.some(z=>z.id===id)?id+"_27":id};x.d=d;x.f=f;x.ky=ky;out.push(x)});
+  D.filter(z=>!out.includes(z)).forEach(z=>out.push(z));K.dn=out;
+  UT.sv.forEach(([id,n,a])=>{let x=K.sv.find(z=>z.id===id);if(!x){x={id};K.sv.push(x)}x.n=n;x.a=a});
+  if(!(+K.t.v))K.t.v=8;let nd=0;K.c.forEach(c=>{if(!c.dn||!K.dn.some(z=>z.id===c.dn)){c.dn="dn0";nd++}});
+  K.ut={y:UT.y,no:UT.no,dt:UT.dt,at:ds(today)};persist();try{kruX.kruRender()}catch(e){}try{render()}catch(e){}return nd}
+function btn(){const d=$("kTd");if(!d||$("kUtsh")||!isBif())return;const K=kruX.kru();const done=K.ut&&K.ut.y===UT.y;const p=d.querySelector("p.note");if(!p)return;
+  p.insertAdjacentHTML("afterend",done?`<div id="kUtsh" class="note" style="margin:4px 0 8px;color:var(--grn,#2f8f5b);font-weight:700">✔ ${TR("Tarifat sipas UTSH")} ${UT.y} (ARRU Nr. ${UT.no}, ${UT.dt}) ${TR("janë vendosur")}</div>`:`<button class="btn p" id="kUtsh" type="button" style="width:100%;margin:4px 0 8px;font-weight:800">📥 ${TR("Vendos tarifat e ARRU-së për")} ${UT.y} (UTSH Nr. ${UT.no})</button>`);
+  if(!done)$("kUtsh").onclick=async()=>{if(!(await uiConfirm(TR("Vendosen tarifat e vitit 2027 sipas Urdhëresës Tarifore të ARRU-së: uji dhe kanalizimi sipas kategorisë, tarifa fikse sipas diametrit, lidhjet, ndërprerja/rilidhja dhe mbingarkesa. Tarifat e tanishme zëvendësohen. Vazhdo?"))))return;const nd=apply();toast("✔ "+TR("Tarifat 2027 u vendosën")+(nd?" · "+nd+" "+TR("konsumatorë pa diametër u vendosën 15–20 mm"):""))}}
+let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(btn,200)}).observe(document.body,{childList:true,subtree:true});
+window.kruUtsh2027=apply;
+})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8241,7 +8263,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612252053";
+<script>const APP_VER="202612252146";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
