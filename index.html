@@ -8155,6 +8155,35 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-wuk]");i
   const U=(S.reg.usr||[]).filter(u=>u.r!=="own"&&u.r!=="aud");if(!U.length){toast(TR("Së pari regjistro punëtorët me qasje"));return}
   window.bxForm(TR("Punëtori përgjegjës"),[["w","Kush e kryen?",[["",TR("– askush (e sheh çdokush) –")]].concat(U.map(u=>{const n=u.o&&ogGet(u.o);return[u.id,u.n+(n?" · "+n.n:"")]}))]],{w:r.wu||""},v=>{if(v.w)r.wu=v.w;else delete r.wu;persist();render();deco();toast(v.w?"👤 "+uN(v.w):TR("U hoq përgjegjësi"))})},true);
 })();
+/* ===== 🗂 Organizimi: kryesoret lart, të tjerat në grupe ===== */
+(function(){
+const isB=()=>(S.prof||"fam")==="biz";
+const RARE=["bzAst","bzLoy","bzCalc","loanCard","wasteCard"];
+const GRP={
+ pgK:()=>{if(!isB())return null;let a=null;try{a=actGet()}catch(e){}const tl=(a&&a.tools||[]).filter(t=>!/^tab:/.test(t)&&!RARE.includes(t)&&t!=="bzEmp");
+  const main=[...new Set(["clHome"].concat(tl,["bzReg","svcCard","bzEmp","plCard","dsCard"]))];
+  return[["⭐ "+TR("Kryesoret"),main,0,6],["👥 "+TR("Firma dhe ekipi"),["clOrg","orgCard","umCard","bzEmp","unCard","tskCard","crqCard"],0],["💶 "+TR("Financat dhe tatimet"),["plCard","bzAtk","bzAst","loanCard","bzCalc"],0],["🧩 "+TR("Të tjera"),null,1]]},
+ pgI:()=>[["🏢 "+TR("Firma dhe qasja"),["profCard","lkCard","audCard"],0],["📱 "+TR("Pajisja"),["uiCard","ntCard","syncCard","k_kopja_rezerve","privCard"],0],["💬 "+TR("Ndihma"),["fbCard"],0],["🧩 "+TR("Të tjera"),null,0]]};
+document.head.insertAdjacentHTML("beforeend",`<style>.fhxH{margin:14px 2px 8px;font-size:15px;font-weight:800;color:var(--mute)}.fhxH:first-child{margin-top:4px}details.fhxD>summary{list-style:none;cursor:pointer;margin:14px 2px 8px;font-size:15px;font-weight:800;color:var(--mute)}details.fhxD>summary::-webkit-details-marker{display:none}details.fhxD>summary::after{content:" ▸"}details.fhxD[open]>summary::after{content:" ▾"}</style>`);
+const _fr=fhRender;fhRender=function(pid){_fr(pid);try{const g=$("fh_"+pid);if(!g||!GRP[pid])return;const old=$("fhx_"+pid);if(old)old.remove();const grid=g.querySelector(".fhGrid");if(!grid)return;grid.hidden=false;
+  const S0=GRP[pid]();if(!S0)return;const T=[...grid.querySelectorAll(".fhT[data-fh]")];if(T.length<=6)return;const by={};T.forEach(t=>by[t.dataset.fh]=t);const used=new Set();
+  const box=document.createElement("div");box.id="fhx_"+pid;
+  S0.forEach(([tt,ids,col,max])=>{let L=(ids?ids.filter(i=>by[i]&&!used.has(i)):T.map(t=>t.dataset.fh).filter(i=>!used.has(i)));if(max)L=L.slice(0,max);if(!L.length)return;L.forEach(i=>used.add(i));
+    const gr=document.createElement("div");gr.className="fhGrid";L.forEach(i=>gr.appendChild(by[i]));
+    if(col){const d=document.createElement("details");d.className="fhxD";d.innerHTML=`<summary>${esc(tt)} (${L.length})</summary>`;d.appendChild(gr);box.appendChild(d)}else{const h=document.createElement("div");h.className="fhxH";h.textContent=tt;box.appendChild(h);box.appendChild(gr)}});
+  grid.hidden=true;grid.after(box);
+  if(!g.dataset.fhx){g.dataset.fhx=1;g.addEventListener("click",e=>{const t=e.target.closest("#fhx_"+pid+" [data-fh]");if(t)fhGo(t.dataset.fh)})}}catch(e){}};
+/* KRU: faturimi i ujit veç nga faturat e tjera */
+try{FH.pgF.keep.push("kruFcard")}catch(e){}
+["fatz","arkp","lla"].forEach(k=>{if(UMR[k]&&UMR[k].cd&&!UMR[k].cd.includes("kruFcard"))UMR[k].cd.push("kruFcard")});
+function kruF(){const m=$("pgF"),cols=m&&m.querySelector(":scope>.cols");if(!cols)return;let c=$("kruFcard");let kr=false;try{const a=actGet();kr=isB()&&a&&a.k==="kru"}catch(e){}
+  if(!kr){if(c)c.remove();return}if(c)return;c=document.createElement("section");c.className="card fhKeep";c.id="kruFcard";c.style.gridColumn="1/-1";
+  c.innerHTML=`<h2>💧 ${TR("Faturimi i ujit")}</h2><p class="sub">${TR("Leximet, faturat e ujit, pagesat dhe borxhet e konsumatorëve. Më poshtë janë faturat e tjera: shërbime, materiale dhe furnitorë.")}</p><div class="row"><button class="btn p" type="button" data-kf="r">📝 ${TR("Leximet dhe faturimi")}</button><button class="btn g" type="button" data-kf="c">👥 ${TR("Konsumatorët")}</button></div>`;
+  cols.insertBefore(c,cols.querySelector(":scope>section.card")||cols.firstChild);
+  c.addEventListener("click",e=>{const b=e.target.closest("[data-kf]");if(!b)return;if(b.dataset.kf==="c"){const n=document.querySelector('nav.tabs [data-tab="C"]');if(n)n.click();return}showTab("K");setTimeout(()=>{try{fhGo("kruCard")}catch(x){}},50)})}
+const _st=showTab;showTab=function(x){const r=_st.apply(this,arguments);if(x==="F"){try{kruF();fhRender("pgF")}catch(e){}}return r};
+setTimeout(()=>{try{kruF()}catch(e){}},400);
+})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8212,7 +8241,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612252051";
+<script>const APP_VER="202612252053";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
