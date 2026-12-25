@@ -7888,11 +7888,66 @@ Object.assign(UMR,{
 ["shit","mag","hr"].forEach(k=>{const r=UMR[k];if(r&&r.cd)B0.forEach(c=>{if(!r.cd.includes(c))r.cd.push(c)})});
 if(UMR.shit&&!UMR.shit.cd.includes("clHome"))UMR.shit.cd.push("clHome");
 if(UMR.shit&&!UMR.shit.pg.includes("C"))UMR.shit.pg.unshift("C");
-const RK=()=>isKr()?["lex","arkp","fatz","lla","verf","inst","ank","drv","fin","mag","hr","it","aud"]:["shit","mag","fin","hr","drv","it","aud"];
+function RK(){if(isKr())return["lex","arkp","fatz","lla","verf","inst","ank","drv","fin","mag","hr","it","aud"];const a=actKey();if(a){const o=[];AP[a].forEach((u,i)=>u[1].forEach((x,j)=>o.push("a_"+a+"_"+i+"_"+j)));return o.concat(["fin","hr","it","aud"])}return["shit","mag","fin","hr","drv","it","aud"]}
 const RD={lex:"vetëm konsumatorët e zonave të veta: leximet, pagesat në terren",arkp:"pagesat në arkë, konsumatorët, borxhet",fatz:"leximet, faturimi, tarifat, faturat",lla:"borxhet, njoftimet, marrëveshjet, shkyçjet, përmbarimi",verf:"shërbimet e caktuara, shkyçjet/rikyçjet, materialet",inst:"shërbimet e caktuara dhe materialet",ank:"kërkesat dhe ankesat e konsumatorëve",drv:"vetëm vetura e vet",fin:"gjithë kontabiliteti",mag:"stoku/materialet, faturat hyrëse, furnitorët",hr:"punëtorët, pagat, pushimet",it:"cilësimet, pajisjet, sinkronizimi, kopja rezervë, regjistri – pa financa",aud:"sheh gjithçka, nuk ndryshon asgjë",shit:"faturat dalëse, klientët, borxhet, stoku"};
+/* --- vendet e punës sipas aktivitetit --- */
+const TP={
+ ark:{pg:["K","C"],cd:["bzReg","bzLoy","clHome"],rg:["cash"],d:"arka, shitjet, klientët"},
+ mag:{pg:["K","F"],cd:["bzReg","bzInvCard"],rg:["stk"],iv:["in","par"],d:"stoku, furnizimet, faturat hyrëse"},
+ men:{pg:["K","C","F"],cd:null,hide:["umCard","orgCard"],d:"gjithë puna e njësisë (pa përdoruesit dhe strukturën)"},
+ kam:{pg:["K"],cd:["bzReg"],rg:["cash"],d:"porositë dhe arka"},
+ kuz:{pg:["K"],cd:["bzReg","wasteCard"],rg:["stk"],d:"stoku i kuzhinës dhe humbjet"},
+ svc:{pg:["C","K"],cd:["svcCard"],d:"porositë/shërbimet dhe klientët"},
+ tek:{pg:["C","K"],cd:["svcCard","bzReg"],rg:["stk"],d:"punët e caktuara dhe materialet"},
+ sale:{pg:["F","K","C"],cd:["svcCard","bzInvCard","clHome"],iv:["out","dbt","par"],d:"kontratat/abonimet, faturat, klientët"},
+ law:{pg:["K","C"],cd:["svcCard","ddlCard","clHome"],d:"lëndët, afatet, klientët"},
+ law2:{pg:["K","C"],cd:["svcCard","ddlCard"],d:"lëndët dhe afatet"},
+ sec:{pg:["K","C"],cd:["svcCard","ddlCard","clHome"],d:"takimet, klientët, dokumentet"},
+ spt:{pg:["K","C"],cd:["trfCard","bzReg"],rg:["cash"],d:"transfertat/pagesat dhe arka"},
+ psp:{pg:["K","C"],cd:["pstCard","bzReg"],rg:["cash"],d:"dërgesat në sportel dhe arka"},
+ kor:{pg:["K","V"],cd:["pstCard","drvCard"],d:"dërgesat dhe vetura e vet"},
+ dep:{pg:["K"],cd:["pstCard","bzReg"],rg:["stk"],d:"depoja dhe dërgesat"},
+ ter:{pg:["K","C"],cd:["svcCard"],d:"punët e caktuara"},
+ pek:{pg:["K","C"],cd:["svcCard","bzReg","bzAst","clHome"],rg:["stk"],d:"punët e ekipit, materialet, pajisjet"},
+ prj:{pg:["K","C"],cd:["svcCard","bzAst","plCard"],d:"projektet, pajisjet, planet"},
+ far:{pg:["K","C"],cd:["bzReg","wasteCard","clHome"],rg:["cash","stk"],d:"arka, barnat në stok, skadimet"},
+ doc:{pg:["K","C"],cd:["svcCard","clHome"],d:"pacientët dhe vizitat"},
+ nur:{pg:["K","C"],cd:["svcCard"],d:"vizitat dhe terminet"},
+ edu:{pg:["K","C"],cd:["svcCard"],d:"kurset, grupet, vijimi"},
+ agt:{pg:["F","K","C"],cd:["svcCard","bzInvCard","clHome"],iv:["out","dbt"],d:"rezervimet, faturat, klientët"},
+ frm:{pg:["K"],cd:["bzAst","bzReg"],rg:["stk"],d:"kafshët/tokat, pajisjet, stoku"},
+ dis:{pg:["K","V","C"],cd:["svcCard","drvCard"],d:"porositë/dërgesat dhe veturat"},
+ drv:{pg:["V"],cd:["drvCard","k_cmimet_e_karburantit"],hide:["vgSeg"],d:"vetura e vet"}};
+const AP={
+ tep:[["Larja e tepihave",[["svc","Punëtor në larje","🧺"],["ark","Pranim-dorëzim dhe arka","💶"],["drv","Shofer (marrja dhe dorëzimi)","🚚"],["pek","Përgjegjës turni","🦺"]]]],
+ lav:[["Autolarja",[["svc","Larës / pastrues","🧽"],["ark","Arkëtar","💶"],["pek","Përgjegjës turni","🦺"]]]],
+ tur:[["Shitja e udhëtimeve",[["agt","Agjent udhëtimesh","🧳"],["ark","Arkëtar","💶"]]]],
+ ark:[["Projektimi",[["prj","Arkitekt / projektues","📐"],["prj","Inxhinier","📏"]]],["Mbikëqyrja",[["ter","Mbikëqyrës punimesh","👷"]]]],
+ gjeo:[["Matjet në terren",[["prj","Gjeodet","📐"],["ter","Figurant / ndihmës në terren","👷"],["drv","Shofer","🚙"]]],["Zyra",[["prj","Përpunim i të dhënave / kadastër","🗺"]]]],
+ market:[["Dyqani",[["ark","Arkëtar","💶"],["mag","Magazinier","📦"],["men","Menaxher i dyqanit","🧑‍💼"]]],["Furnizimi",[["drv","Shofer / shpërndarës","🚚"]]]],
+ pem:[["Shitorja",[["ark","Shitës-arkëtar","💶"],["mag","Magazinier","📦"],["men","Përgjegjës i shitores","🧑‍💼"]]],["Furnizimi",[["drv","Shofer","🚚"]]]],
+ rest:[["Salla dhe bari",[["kam","Kamarier","🍽"],["kam","Banakier","🍹"],["ark","Arkëtar","💶"]]],["Kuzhina",[["kuz","Kuzhinier","👨‍🍳"],["kuz","Ndihmës kuzhinier","🥗"]]],["Menaxhimi",[["men","Menaxher i lokalit","🧑‍💼"]]]],
+ salon:[["Salloni",[["svc","Berber / stilist / estetiste","💇"],["ark","Recepsion dhe arka","💶"],["men","Përgjegjës i sallonit","🧑‍💼"]]]],
+ avok:[["Zyra ligjore",[["law","Avokat / noter","⚖️"],["law2","Bashkëpunëtor ligjor","📚"],["sec","Sekretare / recepsion","🗂"]]]],
+ trf:[["Pika e pagesave",[["spt","Operator sporteli","🏧"],["men","Përgjegjës i pikës","🧑‍💼"]]]],
+ post:[["Dërgesat",[["kor","Korrier","📦"],["psp","Sportelist","🏤"],["dep","Përgjegjës depoje","🏬"]]]],
+ tr:[["Transporti",[["drv","Shofer","🚕"],["dis","Dispeçer","📞"]]]],
+ rroba:[["Dyqani",[["ark","Shitës-arkëtar","💶"],["mag","Magazinier","📦"],["men","Menaxher i dyqanit","🧑‍💼"]]]],
+ farm:[["Farmacia",[["far","Farmacist","💊"],["ark","Teknik farmacie / arkëtar","💶"],["mag","Magazinier","📦"],["men","Përgjegjës i farmacisë","🧑‍💼"]]]],
+ shend:[["Klinika",[["doc","Mjek / stomatolog","🩺"],["nur","Infermier / asistent","💉"],["sec","Recepsion","🗂"]]]],
+ zyre:[["Zyra",[["svc","Konsulent","💼"],["sec","Sekretare / recepsion","🗂"]]]],
+ edu:[["Mësimi",[["edu","Mësimdhënës / edukator","🧑‍🏫"],["sec","Administratë / regjistrime","🗂"]]]],
+ bujq:[["Ferma",[["frm","Punëtor në fermë","🐄"],["drv","Shofer / traktorist","🚜"],["mag","Magazinier","📦"]]]],
+ isp:[["Instalimet dhe mirëmbajtja",[["tek","Teknik instalimi","🔧"],["tek","Mirëmbajtje e rrjetit","📡"],["pek","Përgjegjës i ekipit","🦺"]]],["Shitja dhe klientët",[["sale","Shitje dhe abonime","📝"],["ark","Arkëtar","💶"]]],["Depoja",[["mag","Magazinier","📦"]]]],
+ ndt:[["Punimet",[["ter","Punëtor në terren","👷"],["pek","Përgjegjës ekipi","🦺"]]],["Depoja dhe transporti",[["mag","Magazinier","📦"],["drv","Shofer","🚚"]]]]};
+const APN={isp:"Rrjete / internet",ndt:"Ndërtim / prodhim"};
+Object.keys(AP).forEach(a=>AP[a].forEach((u,i)=>u[1].forEach((x,j)=>{const t=TP[x[0]],k="a_"+a+"_"+i+"_"+j;UMR[k]=Object.assign({},t,{n:x[1],i:x[2],cd:t.cd?t.cd.concat(B0):null});RD[k]=t.d})));
+const actKey=()=>{if(!isBz()||isKr())return null;let a=null;try{a=actGet()}catch(e){}if(a&&AP[a.k])return a.k;const t=" "+String((S.bp||{}).actT||(S.bp||{}).n||"")+" ";const q=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(/(rrjet|internet|\bisp\b|telekom|fiber|fibr|kabllor|kabllovik|wifi|wi-fi|telekomunikim)/.test(q))return"isp";if(/(ndertim|ndertues|konstruk|fasad|zdrukth|prodhim|fabrik|punetori|metal|saldim|izolim)/.test(q))return"ndt";return null};
+const actName=k=>{try{const a=ACTS.find(x=>x.k===k);return a?TR(a.n):TR(APN[k]||"")}catch(e){return""}};
 /* --- struktura me nivele --- */
 const LV={ke:["🏢","Ekzekutivi (KE)"],dep:["🏛","Departament"],div:["🗂","Divizion"],sek:["📂","Seksion / zyrë"],nj:["👥","Njësi"]};
-const lvOf=n=>LV[n.lv]||(n.p?LV.sek:LV.div);
+const lvOf=n=>n.lv==="ke"&&!isKr()?["🏢","Drejtoria"]:(LV[n.lv]||(n.p?LV.sek:LV.div));
 const kids=id=>ogList().filter(x=>(x.p||"")===(id||""));
 function desc(id){const o=[],st=[id];let g=0;while(st.length&&g++<5000){const c=st.pop();kids(c).forEach(x=>{o.push(x);st.push(x.id)})}return o}
 ogSet=function(id){const n=ogGet(id);if(!n)return null;const s=new Set([id]);if(n.k==="d")desc(id).forEach(x=>s.add(x.id));return s};
@@ -7908,12 +7963,13 @@ umNodeOpts=function(sel){const o=[];tree((x,d)=>{const pad="&nbsp;&nbsp;".repeat
 const usersIn=id=>{const s=ogSet(id)||new Set();return(S.reg.usr||[]).filter(u=>u.o&&s.has(u.o))};
 orgRender=function(){const B=$("orgBox");if(!B)return;const L=ogList();let h="";
   if(isKr()&&!L.length)h+=`<button class="btn p" data-og2="tip" type="button" style="width:100%;min-height:54px;font-weight:800">🏗 ${TR("Krijo strukturën tipike të KRU-së")}</button><p class="note">${TR("Krijohen KE, departamentet, divizionet, seksionet, njësitë dhe vendet e punës sipas rregullores tipike të sistemimit – pa emra njerëzish. Pastaj i ndryshon, i shton (p.sh. impiantet dhe njësitë operative të tua) ose i fshin.")}</p>`;
+  else if(actKey()&&!L.length)h+=`<button class="btn p" data-og2="tip" type="button" style="width:100%;min-height:54px;font-weight:800">🏗 ${TR("Krijo strukturën tipike")} – ${esc(actName(actKey()))}</button><p class="note">${TR("Krijohen njësitë dhe vendet e punës tipike për këtë veprimtari, secili me qasjen e vet – pa emra njerëzish. Pastaj i ndryshon, i shton ose i fshin.")}</p>`;
   const row=(x,d)=>{const pad=`margin-left:${Math.min(d,5)*12}px`;const nu=x.k==="d"?usersIn(x.id).length:(S.reg.usr||[]).filter(u=>u.o===x.id).length;
-    if(x.k==="d")return`<div class="orgH" style="${pad};display:flex;align-items:center;gap:6px;margin-top:8px"><span style="flex:1;min-width:0"><b>${lvOf(x)[0]} ${esc(x.n)}</b> <small class="note">· ${TR(lvOf(x)[1])}${nu?" · "+nu+" "+TR("me qasje"):""}</small></span><button class="btn g" data-og2="add" data-id="${x.id}" type="button" style="flex:none;min-height:30px;padding:0 10px" aria-label="${TR("Shto brenda")}">＋</button><button class="btn g" data-og2="ed" data-id="${x.id}" type="button" style="flex:none;min-height:30px;padding:0 8px" aria-label="${TR("Ndrysho")}">✏️</button><button class="orgX" data-og2="del" data-id="${x.id}" type="button" aria-label="${TR("Fshij")}">✕</button></div>`;
+    if(x.k==="d")return`<div class="orgH" style="${pad};display:flex;align-items:center;gap:6px;margin-top:8px"><span style="flex:1;min-width:0"><b>${lvOf(x)[0]} ${esc(x.n)}</b> <small class="note">${TR(lvOf(x)[1])===x.n?"":"· "+TR(lvOf(x)[1])}${nu?" · "+nu+" "+TR("me qasje"):""}</small></span><button class="btn g" data-og2="add" data-id="${x.id}" type="button" style="flex:none;min-height:30px;padding:0 10px" aria-label="${TR("Shto brenda")}">＋</button><button class="btn g" data-og2="ed" data-id="${x.id}" type="button" style="flex:none;min-height:30px;padding:0 8px" aria-label="${TR("Ndrysho")}">✏️</button><button class="orgX" data-og2="del" data-id="${x.id}" type="button" aria-label="${TR("Fshij")}">✕</button></div>`;
     return`<div class="orgP" style="${pad}"><span>📁 <b>${esc(x.n)}</b> <small>· ${esc(TR((UMR[x.r]||{}).n||x.r))}${nu?" · "+nu+" "+TR("përdorues"):""}</small></span><span style="display:flex;gap:4px"><button class="btn g" data-og2="ed" data-id="${x.id}" type="button" style="min-height:28px;padding:0 8px" aria-label="${TR("Ndrysho")}">✏️</button><button class="orgX" data-og2="del" data-id="${x.id}" type="button" aria-label="${TR("Fshij")}">✕</button></span></div>`};
   const rec=(pid,d)=>kids(pid).sort((a,b)=>(a.k===b.k?0:a.k==="d"?1:-1)).map(x=>{if(x.k!=="d")return row(x,d);const inner=rec(x.id,d+1);return inner?`<details class="ogT"${d<1?" open":""}><summary style="list-style:none;cursor:pointer">${row(x,d).replace('<span style="flex:1;min-width:0">','<span style="flex:1;min-width:0">▸ ')}</summary>${inner}</details>`:row(x,d)}).join("");
   const t=rec("",0);
-  h+=t?`<div class="orgD">${t}</div>`:(isKr()?"":`<p class="note">${TR("Ende pa strukturë. P.sh. divizioni «Rrjetet» me vendet e punës «Instalimet» dhe «Shitja».")}</p>`);
+  h+=t?`<div class="orgD">${t}</div>`:((isKr()||actKey())?"":`<p class="note">${TR("Ende pa strukturë. P.sh. divizioni «Rrjetet» me vendet e punës «Instalimet» dhe «Shitja».")}</p>`);
   h+=`<button class="btn g" data-og2="add" data-id="" type="button" style="width:100%;margin-top:10px">+ ${TR("Shto në nivelin e parë")}</button><p class="note">${TR("Me ＋ shton brenda një njësie: një nën-njësi (departament, divizion, seksion, njësi) ose një vend pune me qasjen e vet. Udhëheqësi i një njësie sheh gjithçka që bëhet brenda saj.")}</p>`;
   B.innerHTML=h;try{const sb=$("orgCard").querySelector("p.sub");if(sb)sb.textContent=TR("Njësitë e firmës (KE, departamente, divizione, seksione, njësi) dhe vendet e punës. Kliko një njësi për ta hapur. Çdo punëtor lidhet me vendin e vet të punës dhe sheh vetëm punën e tij; udhëheqësi sheh gjithë njësinë e vet.")}catch(e){}};
 function addTip(){const L=ogList();let i=0;const id=()=>"og"+Date.now().toString(36)+(i++).toString(36);
@@ -7941,10 +7997,11 @@ function addTip(){const L=ogList();let i=0;const id=()=>"og"+Date.now().toString
     ["d","div","Divizioni i Impianteve të Ujit",[["p","Operator në impiant","inst"]]]]],
    ["d","div","Divizioni për Financa dhe Kontabilitet",[["d","sek","Seksioni i Kontabilitetit Financiar",[["p","Kontabilist","fin"]]],["d","sek","Seksioni i Kontabilitetit Material",[["p","Depoist","mag"]]]]],
    ["d","div","Divizioni për Administratë dhe Burime Njerëzore",[["p","Zyrtar për burime njerëzore dhe paga","hr"],["p","Zyrtar i arkivit","hr"]]]]]];
+  const ak=actKey();if(!isKr()&&ak){const U=AP[ak].map((u,i)=>["d","div",u[0],u[1].map((x,j)=>["p",x[1],"a_"+ak+"_"+i+"_"+j])]);U.push(["d","div","Administrata dhe financat",[["p","Financa / kontabiliteti","fin"],["p","Burimet njerëzore dhe pagat","hr"],["p","IT / programer","it"]]]);T.length=0;T.push(["d","ke","Drejtoria",U])}
   const put=(a,p)=>a.forEach(x=>{const n={id:id(),k:x[0],n:TR(x[0]==="d"?x[2]:x[1]),p:p||""};if(x[0]==="d"){n.lv=x[1];L.push(n);put(x[3]||[],n.id)}else{n.r=x[2];L.push(n)}});put(T,"");return L.length}
 function nodeForm(x,par){const isP=x?x.k==="p":false;const ro=RK().filter(k=>UMR[k]).map(k=>[k,UMR[k].i+" "+TR(UMR[k].n)]);const lv=Object.keys(LV).map(k=>[k,LV[k][0]+" "+TR(LV[k][1])]);
   if(x){uiForm(TR("Ndrysho"),isP?[["n","Emri i vendit të punës"],["r","Qasja",ro]]:[["n","Emri"],["lv","Niveli",lv]],{n:x.n,r:x.r,lv:x.lv||(x.p?"sek":"div")},v=>{if(!v.n){toast(TR("Shkruaj emrin"));return false}x.n=v.n;if(isP){x.r=v.r;(S.reg.usr||[]).filter(u=>u.o===x.id).forEach(u=>u.r=v.r)}else x.lv=v.lv;persist();orgRender();umRender()});return}
-  const pn=par?ogGet(par):null,nx=pn?({ke:"dep",dep:"div",div:"sek",sek:"nj",nj:"nj"}[pn.lv]||"nj"):(isKr()?"ke":"div");
+  const pn=par?ogGet(par):null,nx=pn?({ke:"dep",dep:"div",div:"sek",sek:"nj",nj:"nj"}[pn.lv]||"nj"):((isKr()||actKey())&&!ogList().length?"ke":"div");
   uiForm(pn?TR("Shto brenda")+": "+pn.n:TR("Shto në nivelin e parë"),[["t","Çka shton?",[["d",TR("Njësi organizative (departament, divizion, seksion, njësi)")],["p",TR("Vend pune (pozitë me qasjen e vet)")]]],["n","Emri"],["lv","Niveli (për njësi organizative)",lv],["r","Qasja (për vend pune)",ro]],{t:"d",lv:nx,r:RK()[0]},v=>{if(!v.n){toast(TR("Shkruaj emrin"));return false}
     const n={id:"og"+Date.now().toString(36),k:v.t==="p"?"p":"d",n:v.n,p:par||""};if(n.k==="d")n.lv=v.lv;else n.r=v.r;ogList().push(n);persist();orgRender();umRender();toast(TR("U shtua"))})}
 $("orgBox").addEventListener("click",async e=>{const b=e.target.closest("[data-og2]");if(!b)return;e.stopPropagation();e.preventDefault();const a=b.dataset.og2,id=b.dataset.id||"";
@@ -8122,7 +8179,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612241826";
+<script>const APP_VER="202612252038";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
