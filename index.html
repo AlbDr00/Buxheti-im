@@ -8162,7 +8162,7 @@ const RARE=["bzAst","bzLoy","bzCalc","loanCard","wasteCard"];
 const GRP={
  pgK:()=>{if(!isB())return null;let a=null;try{a=actGet()}catch(e){}const tl=(a&&a.tools||[]).filter(t=>!/^tab:/.test(t)&&!RARE.includes(t)&&t!=="bzEmp");
   const main=[...new Set(["clHome"].concat(tl,["bzReg","svcCard","bzEmp","plCard","dsCard"]))];
-  return[["⭐ "+TR("Kryesoret"),main,0,6],["👥 "+TR("Firma dhe ekipi"),["clOrg","orgCard","umCard","bzEmp","unCard","tskCard","crqCard"],0],["💶 "+TR("Financat dhe tatimet"),["plCard","bzAtk","bzAst","loanCard","bzCalc"],0],["🧩 "+TR("Të tjera"),null,1]]},
+  return[["⭐ "+TR("Kryesoret"),main,0,6],["👥 "+TR("Firma dhe ekipi"),["clOrg","orgCard","umCard","bzEmp","unCard","tskCard","crqCard","privLaw"],0],["💶 "+TR("Financat dhe tatimet"),["plCard","bzAtk","bzAst","loanCard","bzCalc"],0],["🧩 "+TR("Të tjera"),null,1]]},
  pgI:()=>[["🏢 "+TR("Firma dhe qasja"),["profCard","lkCard","audCard"],0],["📱 "+TR("Pajisja"),["uiCard","ntCard","syncCard","k_kopja_rezerve","privCard"],0],["💬 "+TR("Ndihma"),["fbCard"],0],["🧩 "+TR("Të tjera"),null,0]]};
 document.head.insertAdjacentHTML("beforeend",`<style>.fhxH{margin:14px 2px 8px;font-size:15px;font-weight:800;color:var(--mute)}.fhxH:first-child{margin-top:4px}details.fhxD>summary{list-style:none;cursor:pointer;margin:14px 2px 8px;font-size:15px;font-weight:800;color:var(--mute)}details.fhxD>summary::-webkit-details-marker{display:none}details.fhxD>summary::after{content:" ▸"}details.fhxD[open]>summary::after{content:" ▾"}</style>`);
 const _fr=fhRender;fhRender=function(pid){_fr(pid);try{const g=$("fh_"+pid);if(!g||!GRP[pid])return;const old=$("fhx_"+pid);if(old)old.remove();const grid=g.querySelector(".fhGrid");if(!grid)return;grid.hidden=false;
@@ -8208,6 +8208,67 @@ window.kruUtsh2027=apply;
 })();
 /* ===== emrat e shërbimeve të ujëmatësit ===== */
 (function(){try{const K=S.reg&&S.reg.kru;if(!K||!K.sv)return;let ch=0;K.sv.forEach(x=>{if(x.id==="ks6"&&x.n==="Kontrolli / verifikimi i ujëmatësit"){x.n="Testimi / verifikimi i ujëmatësit";ch=1}if(x.id==="ks8"&&x.n==="Ndërrimi i ujëmatësit"){x.n="Zëvendësimi i ujëmatësit";ch=1}});if(ch)persist()}catch(e){}})();
+/* ===== ⚖️ Përputhja ligjore: paga minimale, pagesat cash mbi 2 000 €, njoftimet për të dhënat personale ===== */
+(function(){
+const isB=()=>(S.prof||"fam")==="biz";
+const n2=v=>(Math.round(v*100)/100).toFixed(2).replace(".",",");
+/* --- paga minimale (Vendimi i Qeverisë për pagën minimale 2026) --- */
+const MW=[["2026-07-01",500,3.00,"1.7.2026"],["2026-01-01",425,2.50,"1.1.2026"]];
+const mwNow=d=>{d=d||ds(today);const x=MW.find(r=>d>=r[0]);return x?{m:x[1],h:x[2],f:x[3]}:{m:350,h:null,f:""}};
+const mwFor=hw=>{const w=mwNow();return w.m*(Math.min(40,+hw||40))/40};
+window.mwNow=mwNow;
+(function(){const g=$("ef_g");if(!g)return;const w=g.closest(".lf")||g.parentElement;w.insertAdjacentHTML("afterend",`<div class="lf" id="ef_hwW"><label for="ef_hw">${TR("Orë pune në javë")}</label><input class="fld" id="ef_hw" inputmode="numeric" placeholder="40"></div><p class="note" id="ef_mw" style="margin:2px 0 8px"></p>`);
+  const up=()=>{const gv=num($("ef_g").value)||0,hw=num($("ef_hw").value)||40,mn=mwFor(hw),w0=mwNow(),el=$("ef_mw");if(!el)return;
+    if(gv&&gv<mn-0.004){el.style.color="var(--red)";el.innerHTML=`⚠️ ${TR("Nën pagën minimale")}: ${n2(mn)} € ${TR("bruto në muaj për")} ${hw} ${TR("orë/javë")}. ${TR("Paga minimale nga")} ${w0.f}: ${w0.m} € ${TR("për orar të plotë")}${w0.h?" ("+n2(w0.h)+" €/"+TR("orë")+")":""}.`}else{el.style.color="";el.textContent=`${TR("Paga minimale nga")} ${w0.f}: ${w0.m} € ${TR("bruto për orar të plotë")}${w0.h?" · "+n2(w0.h)+" €/"+TR("orë"):""}.`}};
+  $("ef_g").addEventListener("input",up);$("ef_hw").addEventListener("input",up);
+  const _ef=emForm;emForm=function(e){_ef(e);try{$("ef_hw").value=e&&e.hw?e.hw:"";up()}catch(x){}};
+  $("sh-emp").addEventListener("click",ev=>{if(!ev.target.closest("#efSave"))return;const eid=emEdit,n0=emL().length,hw=num($("ef_hw").value)||0,gv=num($("ef_g").value)||0;
+    setTimeout(()=>{if($("sh-emp").classList.contains("on"))return;const e=eid?emL().find(x=>x.id===eid):(emL().length>n0?emL()[emL().length-1]:null);if(!e)return;if(hw&&hw<40)e.hw=hw;else delete e.hw;persist();emRender();if(gv&&gv<mwFor(hw)-0.004)setTimeout(()=>toast("⚠️ "+TR("Paga e")+" "+e.n+" "+TR("është nën pagën minimale")),900)},0)},true)})();
+const _er=emRender;emRender=function(){_er();try{document.querySelectorAll("#emBox [data-eme]").forEach(b=>{const e=emL().find(x=>x.id===b.dataset.eme);if(!e||b.parentElement.querySelector("[data-mwb]"))return;const mn=mwFor(e.hw);if(+e.g&&+e.g<mn-0.004)b.insertAdjacentHTML("beforebegin",`<span class="note" data-mwb style="color:var(--red);font-weight:800;margin-right:6px">⚠️ ${TR("nën pagën minimale")}</span>`)})}catch(x){}};
+(function(){const a=$("sAmt"),net=$("sNet");if(!a||!net)return;net.insertAdjacentHTML("afterend",`<p class="note" id="sMw" style="margin:6px 0 0"></p>`);
+  const up=()=>{const m=document.querySelector("#sMode .on"),br=!m||m.dataset.sm==="g",v=num(a.value)||0,w=mwNow(),el=$("sMw");if(!br||!v){el.textContent="";return}el.style.color=v<w.m-0.004?"var(--red)":"";el.textContent=v<w.m-0.004?`⚠️ ${TR("Nën pagën minimale")} (${w.m} € ${TR("bruto për orar të plotë nga")} ${w.f}).`:""};a.addEventListener("input",up);$("sMode").addEventListener("click",()=>setTimeout(up,50))})();
+/* --- pagesat me para në dorë mbi 2 000 € (Vendimi Nr. 19/2026, nga 1.6.2026) --- */
+const LIM=2000,LTXT=()=>`${TR("Sipas Vendimit Nr. 19/2026 (në fuqi nga 1 qershori 2026), transaksionet me vlerë mbi 2 000 € mes bizneseve dhe individëve paguhen vetëm përmes llogarisë bankare ose pagesës elektronike – edhe kur paguhen me këste, asnjë pjesë nuk lejohet me para në dorë. Gjoba: 150 deri 2 000 €.")}`;
+function choose(title,body,btns){return new Promise(res=>{const d=document.createElement("div");d.className="uiDlg";d.innerHTML=`<div class="pane" style="background:var(--card);border-radius:18px;padding:16px;max-width:420px;width:100%"><h2 style="font-size:19px;margin-bottom:6px">${title}</h2><p class="note" style="margin:0 0 12px;line-height:1.4">${body}</p>${btns.map(([k,t,p])=>`<button class="btn ${p?"p":"g"}" type="button" data-c="${k}" style="width:100%;margin-top:6px;min-height:48px">${t}</button>`).join("")}</div>`;document.body.appendChild(d);d.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;d.remove();res(b.dataset.c)})})}
+const _up=uiPrompt;uiPrompt=async function(t,def){const v=await _up.apply(this,arguments);try{if(v==null||!isB()||ds(today)<"2026-06-01"||!String(t||"").startsWith(TR("Pagesa nga")))return v;const a=num(v)||0,d=num(def)||0;if(Math.max(a,d)<=LIM)return v;
+  const c=await choose("💶 "+TR("Si paguhet?"),`${TR("Shuma e transaksionit kalon 2 000 €")} (${n2(Math.max(a,d))} €). ${LTXT()}`,[["b","🏦 "+TR("Me bankë / pagesë elektronike"),1],["c","💵 "+TR("Me para në dorë"),0],["x",TR("Anulo"),0]]);
+  if(c==="b")return v;if(c==="c"){await choose("⚠️ "+TR("Nuk lejohet me para në dorë"),LTXT()+" "+TR("Kërko që konsumatori ta paguajë në bankë ose me kartelë, pastaj regjistroje si pagesë me bankë."),[["ok",TR("E kuptova"),1]])}return null}catch(e){return v}};
+const seen=new Set();try{(S.tx||[]).forEach(x=>seen.add(x.id))}catch(e){}let busy=false;
+const _ps=persist;persist=function(){const r=_ps.apply(this,arguments);try{if(!isB()||busy||ds(today)<"2026-06-01")return r;const N=(S.tx||[]).filter(x=>x&&x.id&&!seen.has(x.id));N.forEach(x=>seen.add(x.id));
+  const big=N.filter(x=>x.type==="in"&&+x.amt>LIM&&!/^kru_/.test(x.cat||"")&&!x.cw);if(big.length){big.forEach(x=>x.cw=1);busy=true;_ps();busy=false;setTimeout(()=>choose("⚠️ "+TR("Pagesë mbi 2 000 €"),`${n2(+big[0].amt)} € – ${LTXT()} ${TR("Nëse blerësi është biznes ose pagesa u bë me bankë, nuk ka problem.")}`,[["ok",TR("E kuptova"),1]]),300)}}catch(e){}return r};
+/* --- njoftimet për të dhënat personale (Ligji Nr. 06/L-082) --- */
+function firm(){const B=S.bp||{};return{n:B.n||TR("[Emri i firmës]"),nui:B.nui||"",ad:B.ad||[B.a,B.k].filter(Boolean).join(", "),t:B.t||"",em:B.em||B.e||""}}
+function isKr(){try{const a=actGet();return a&&a.k==="kru"}catch(e){return false}}
+function txtC(){const F=firm(),kr=isKr(),W=kr?TR("konsumatorëve"):TR("klientëve");return[
+ [TR("Njoftim për mbrojtjen e të dhënave personale të")+" "+W],
+ ["1. "+TR("Kush i përpunon të dhënat"),`${F.n}${F.nui?", NUI "+F.nui:""}${F.ad?", "+F.ad:""}${F.t?", tel. "+F.t:""}${F.em?", "+F.em:""} – ${TR("kontrollues i të dhënave sipas Ligjit Nr. 06/L-082 për Mbrojtjen e të Dhënave Personale.")}`],
+ ["2. "+TR("Cilat të dhëna"),kr?TR("Emri dhe mbiemri, adresa dhe lokacioni i kyçjes, numri personal ose NUI, telefoni dhe email-i, numri dhe leximet e ujëmatësit, faturat, pagesat dhe borxhet, kërkesat dhe ankesat, procesverbalet."):TR("Emri dhe mbiemri ose emri i biznesit, adresa, numri personal ose NUI, telefoni dhe email-i, porositë, faturat, pagesat dhe borxhet, kërkesat dhe ankesat.")],
+ ["3. "+TR("Për çfarë qëllimi"),kr?TR("Për ofrimin e shërbimit të furnizimit me ujë dhe kanalizimit, leximin, faturimin dhe arkëtimin, njoftimet, kyçjet dhe shkyçjet, trajtimin e kërkesave dhe ankesave, si dhe për përmbushjen e detyrimeve ligjore (tatimet, kontabiliteti, rregullatori)."):TR("Për kryerjen e shërbimit ose shitjes, faturimin dhe arkëtimin, njoftimet, trajtimin e kërkesave dhe ankesave, si dhe për përmbushjen e detyrimeve ligjore (tatimet, kontabiliteti).")],
+ ["4. "+TR("Baza ligjore"),TR("Kontrata ose kërkesa juaj për shërbim, detyrimet ligjore të firmës dhe interesi i ligjshëm për arkëtimin e borxheve.")],
+ ["5. "+TR("Kujt i jepen"),TR("Vetëm institucioneve kur e kërkon ligji (p.sh. Administrata Tatimore, gjykata, përmbaruesi privat për borxhet e papaguara, rregullatori) dhe bankave për pagesat. Nuk shiten dhe nuk u jepen të tjerëve për reklama.")],
+ ["6. "+TR("Sa kohë ruhen"),TR("Gjatë kohës së kontratës dhe pas saj aq sa e kërkojnë ligjet për kontabilitetin dhe tatimet; pastaj fshihen ose anonimizohen.")],
+ ["7. "+TR("Si mbrohen"),TR("Ruhen në pajisjet dhe në cloud-in e firmës. Qasje kanë vetëm punëtorët që i duhen për punë, me përdorues dhe PIN, dhe veprimet regjistrohen.")],
+ ["8. "+TR("Të drejtat tuaja"),TR("Të kërkoni qasje në të dhënat tuaja, korrigjimin e tyre, fshirjen ose kufizimin kur e lejon ligji, dhe të kundërshtoni përpunimin. Kërkesën e dorëzoni te firma në adresën më lart. Keni të drejtë të ankoheni në Agjencinë për Informim dhe Privatësi (AIP).")]]}
+function txtW(){const F=firm();return[
+ [TR("Njoftim për mbrojtjen e të dhënave personale të punëtorëve")],
+ ["1. "+TR("Kush i përpunon të dhënat"),`${F.n}${F.nui?", NUI "+F.nui:""}${F.ad?", "+F.ad:""} – ${TR("punëdhënësi, si kontrollues i të dhënave sipas Ligjit Nr. 06/L-082.")}`],
+ ["2. "+TR("Cilat të dhëna"),TR("Emri dhe mbiemri, numri personal, adresa dhe kontakti, banka dhe IBAN-i, kontrata, pozita dhe vendi i punës, paga, kontributet dhe tatimi, pushimet dhe mungesat, përdoruesi dhe veprimet në sistem.")],
+ ["3. "+TR("Për çfarë qëllimi"),TR("Për marrëdhënien e punës, llogaritjen dhe pagesën e pagës, deklarimin në Administratën Tatimore dhe në Trust, evidencën e pushimeve dhe qasjen në sistemin e punës.")],
+ ["4. "+TR("Baza ligjore"),TR("Kontrata e punës dhe detyrimet ligjore të punëdhënësit (ligji i punës, tatimet, kontributet pensionale).")],
+ ["5. "+TR("Kujt i jepen"),TR("Administratës Tatimore, Trustit, bankës për pagën dhe institucioneve të tjera vetëm kur e kërkon ligji.")],
+ ["6. "+TR("Sa kohë ruhen"),TR("Gjatë punësimit dhe pas tij aq sa e kërkojnë ligjet për punën, tatimet dhe kontabilitetin.")],
+ ["7. "+TR("Si mbrohen"),TR("Qasje kanë vetëm pronari, udhëheqësit dhe personat e burimeve njerëzore/financave; çdo punëtor sheh vetëm të dhënat e veta.")],
+ ["8. "+TR("Të drejtat tuaja"),TR("Qasja, korrigjimi, fshirja ose kufizimi kur e lejon ligji, kundërshtimi dhe ankesa në Agjencinë për Informim dhe Privatësi (AIP).")]]}
+const plain=T=>T.map(r=>r.length>1?r[0]+"\n"+r[1]:r[0].toUpperCase()).join("\n\n");
+function showN(k){const T=k==="w"?txtW():txtC();const d=document.createElement("div");d.className="uiDlg";d.innerHTML=`<div class="pane" style="background:var(--card);border-radius:18px;padding:16px;max-width:520px;width:100%;max-height:90vh;overflow:auto"><h2 style="font-size:19px;margin-bottom:8px">${esc(T[0][0])}</h2>${T.slice(1).map(r=>`<p style="margin:8px 0 2px;font-weight:800">${esc(r[0])}</p><p class="note" style="margin:0;line-height:1.4">${esc(r[1])}</p>`).join("")}<div class="row" style="margin-top:12px"><button class="btn g" type="button" data-n="k">📋 ${TR("Kopjo")}</button><button class="btn g" type="button" data-n="p">🖨 ${TR("Printo")}</button></div><button class="btn p" type="button" data-n="x" style="width:100%;margin-top:8px">${TR("Mbyll")}</button></div>`;document.body.appendChild(d);
+  d.addEventListener("click",async e=>{const b=e.target.closest("[data-n]");if(!b)return;const a=b.dataset.n;if(a==="x")d.remove();if(a==="k"){try{await navigator.clipboard.writeText(plain(T));toast(TR("U kopjua"))}catch(x){toast(TR("Nuk u kopjua"))}}
+    if(a==="p")prtDoc(prtHead({nui:"NUI"},T[0][0],ds(today).split("-").reverse().join("."))+T.slice(1).map(r=>`<h3 style="margin:12px 0 4px;font-size:14px">${esc(r[0])}</h3><p style="margin:0;font-size:13px;line-height:1.45">${esc(r[1])}</p>`).join("")+`<p style="margin-top:28px;font-size:13px">${esc(TR("E kam marrë dhe lexuar këtë njoftim."))}</p><table style="width:100%;margin-top:28px;font-size:13px"><tr><td>${esc(TR("Emri dhe mbiemri"))}: ____________________</td><td>${esc(TR("Nënshkrimi"))}: ____________________</td><td>${esc(TR("Data"))}: __________</td></tr></table>`)})}
+function card(){const cols=$("pgK")&&$("pgK").querySelector(":scope>.cols");let c=$("privLaw");if(!isB()){if(c)c.remove();return}if(c||!cols)return;c=document.createElement("section");c.className="card";c.id="privLaw";
+  c.innerHTML=`<h2>🔒 ${TR("Të dhënat personale")}</h2><p class="sub">${TR("Njoftimet që firma ua jep konsumatorëve/klientëve dhe punëtorëve sipas Ligjit Nr. 06/L-082 për Mbrojtjen e të Dhënave Personale. Plotësohen vetë me të dhënat e firmës; i printon dhe i jep për nënshkrim, ose i kopjon.")}</p><div class="row"><button class="btn p" type="button" data-pl="c">📄 ${TR("Për konsumatorët / klientët")}</button><button class="btn g" type="button" data-pl="w">📄 ${TR("Për punëtorët")}</button></div><p class="note" style="margin-top:8px">${TR("Tekst model – para përdorimit zyrtar le ta shohë juristi i firmës.")}</p>`;
+  cols.appendChild(c);c.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(b)showN(b.dataset.pl)});try{fhRender("pgK")}catch(e){}}
+const _bd=bdRender;bdRender=function(){const r=_bd.apply(this,arguments);try{card()}catch(e){}return r};setTimeout(()=>{try{card()}catch(e){}},600);
+window.privShow=showN;
+})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8265,7 +8326,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612261110";
+<script>const APP_VER="202612261247";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
