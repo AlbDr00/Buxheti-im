@@ -4986,7 +4986,7 @@ function smMore(t0){const out=[],biz=isBiz(),d=today.getDate(),mon=smMon(0);
     if(c===last)return;last=c;const pre=document.getElementById("sbPre");if(pre)pre.remove();r.style.backgroundColor=c;tb.style.background=c;st2.textContent=":root{--sbTint:"+c+"}html body .stick>.tstrip.tstrip{background:"+c+"!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}";document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",c))}catch(e){}};
   /* Safari e merr ngjyrën e shiritit lart kur hapet faqja: pas ndërrimit të ngjyrës, faqja rihapet vetë te Pamja */
   const sig=()=>{let u={};try{u=JSON.parse(localStorage.getItem("bx_ui")||"{}")}catch(e){}return[u.c,u.cx||(typeof u.cc==="string"?u.cc:""),u.m,document.documentElement.classList.contains("glass")].join("|")};let sg0=sig();
-  const chk=()=>{if(sig()===sg0)return;sg0=sig();clearTimeout(window.__sbR);window.__sbR=setTimeout(()=>{scrollTo(0,0);setTimeout(()=>{upd();try{sessionStorage.setItem("bx_back","ui")}catch(e){}bxReload()},300)},500)};
+  const chk=()=>{if(sig()===sg0)return;sg0=sig();window.__sbPend=1;clearTimeout(window.__sbR);window.__sbR=setTimeout(()=>{upd()},250)};document.addEventListener("visibilitychange",()=>{if(document.hidden&&window.__sbPend){window.__sbPend=0;try{bxReload()}catch(e){location.reload()}}});
   const unh=()=>{const h=document.getElementById("bxHide");if(h)h.remove();setTimeout(()=>document.documentElement.classList.remove("noTr"),400)};setTimeout(unh,2500);try{if(sessionStorage.getItem("bx_back")==="pf"){sessionStorage.removeItem("bx_back");setTimeout(unh,450)}else if(sessionStorage.getItem("bx_back")==="ui"){sessionStorage.removeItem("bx_back");setTimeout(()=>{try{showTab("I");const b=document.querySelector('#ivSeg [data-iv="S"]');if(b)b.click();setTimeout(()=>{try{fhGo("uiCard")}catch(e){}const x=document.getElementById("uiCol");if(x)x.scrollIntoView({block:"center"});setTimeout(unh,80)},120)}catch(e){unh()}},250)}else unh()}catch(e){unh()}
   const later=()=>{chk();clearTimeout(window.__sbM);window.__sbM=setTimeout(upd,400)};new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:["class","style","data-theme","data-eff"]});window.addEventListener("scroll",later,{passive:true});setTimeout(upd,600)})();
 /* ===== Skanimi i kuponit (foto → shuma, data, dyqani) ===== */
@@ -8280,6 +8280,30 @@ window.privShow=showN;
 try{const a=JSON.parse(sessionStorage.getItem("bx_umAuto")||"null");sessionStorage.removeItem("bx_umAuto");if(a&&Date.now()-a.t<60000){setTimeout(()=>{try{const u=umList().find(x=>x.id===a.id);if(u&&umCfg()&&umCfg().on){umU=u;umEnter();showTab("V")}}catch(e){}},900)}}catch(e){}
 const _ue=umEnter;umEnter=function(){_ue();try{if(umU&&umU.vh&&(S.prof||"fam")==="biz"){const g=garInit();if(g.act!==umU.vh&&g.list.some(v=>v.id===umU.vh)){sessionStorage.setItem("bx_umAuto",JSON.stringify({id:umU.id,t:Date.now()}));garSwitch(umU.vh)}}}catch(e){}};
 })();
+/* ===== 🎨 Pamja dhe menytë – e thjeshtë dhe profesionale ===== */
+(function(){
+const MAIN=["blu","gjelber","tirkiz","vjollce","bordo","kuqe","portokalli","gri"];
+document.head.insertAdjacentHTML("beforeend",`<style>#uiCol{display:grid!important;grid-template-columns:repeat(4,1fr);gap:10px!important}#uiCol .uiDot.pro{width:100%;height:46px;border-radius:14px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}#uiCol .uiDot.pro.on{border-color:var(--ink,#222);box-shadow:0 0 0 2px var(--card,#fff) inset}#uiCol .uiDot.pro.on::after{content:"✓";font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.35)}#uiCol .uiOwnB{grid-column:1/-1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:12px;border:1px dashed var(--line,#ccc);font-weight:700;font-size:14px;color:var(--ink)}#uiCol .uiOwnB.on{border-style:solid;border-color:var(--ink)}#uiCol .uiOwnB i{width:18px;height:18px;border-radius:50%;display:inline-block}#uiCol .uiOwnB input{position:absolute;inset:0;width:100%;height:100%;opacity:.011;-webkit-appearance:none;appearance:none;border:0;padding:0;cursor:pointer}</style>`);
+let done=false;
+function tidy(){const c=$("uiCard");if(!c)return;
+  const hide=el=>{if(el)el.hidden=true};
+  hide(($("glassOn")||{}).closest?$("glassOn").closest("label"):null);
+  const np=$("navPick");if(np){hide(np);const h=np.previousElementSibling;if(h&&/Menyja poshtë/.test(h.textContent))hide(h)}
+  ["nz","nb","nf"].forEach(k=>{const sg=c.querySelector(`[data-nk="${k}"]`);if(sg)hide(sg.parentElement)});
+  hide($("navTabsGo"));
+  const nl=c.querySelector('[data-nk="nl"]');if(nl){const t=nl.querySelector('[data-nvv="t"]');hide(t);const a=nl.querySelector('[data-nvv=""]'),i=nl.querySelector('[data-nvv="i"]');if(a)a.textContent=TR("Me emra");if(i)i.textContent=TR("Vetëm ikona");const lb=nl.parentElement.querySelector("small");if(lb)lb.textContent="📱 "+TR("Menyja poshtë");}
+  [$("wlPick"),$("glA")].forEach(x=>{if(x)hide(x.closest(".lf"))});
+  const fs=$("uiFs");if(fs){const B=fs.querySelectorAll("[data-uf]");if(B[0])B[0].textContent=TR("Normale");if(B[1]){B[1].textContent=TR("E madhe");B[1].style.fontSize=""}if(B[2]){B[2].textContent=TR("Shumë e madhe");B[2].style.fontSize="";B[2].hidden=!B[2].classList.contains("on")}const lb=fs.closest(".lf")&&fs.closest(".lf").querySelector("label");if(lb)lb.textContent=TR("Madhësia e tekstit")}
+  const sub=c.querySelector("p.sub");if(sub)sub.textContent=TR("Ngjyra, ndriçimi, madhësia e tekstit dhe menyja poshtë.");
+  const um=$("uiMode");if(um){const L=um.querySelector('[data-um="light"]'),D=um.querySelector('[data-um="dark"]');if(L)L.textContent="☀️ "+TR("I çelët");if(D)D.textContent="🌙 "+TR("I errët")}
+  if(!done){done=true;const lf=x=>x&&x.closest(".lf");const col=lf($("uiCol")),mode=lf($("uiMode")),fsz=lf($("uiFs")),nav=$("navOpt"),font=lf($("uiFont")),lang=lf($("langSel")),anchor=c.querySelector("p.sub");
+    let ref=anchor;[col,mode,fsz,nav,font,lang].forEach(n=>{if(n&&ref){ref.after(n);ref=n}});if(nav)nav.style.marginTop="4px"}}
+const _ur=uiRender;uiRender=function(){_ur.apply(this,arguments);try{const u=uiGet(),cur=u.c||"gri",box=$("uiCol");if(!box)return;const ks=MAIN.slice();if(cur!=="own"&&UIP[cur]&&!ks.includes(cur))ks.push(cur);
+  const own=u.cx||(typeof u.cc==="string"&&u.cc)||"";
+  box.innerHTML=ks.map(k=>`<button type="button" class="uiDot pro${cur===k?" on":""}" data-uc="${k}" title="${esc(UIP[k][0])}" aria-label="${esc(UIP[k][0])}" style="background:${UIP[k][2]}"></button>`).join("")+`<span class="uiOwnB${cur==="own"?" on":""}"><i style="background:${own||"conic-gradient(#f44,#fa0,#ee2,#4c4,#2cd,#46f,#c4c,#f44)"}"></i>${TR("Ngjyrë tjetër…")}<input type="color" id="uiOwnC" value="${own||"#3a9ad9"}" aria-label="${TR("Ngjyrë tjetër")}"></span>`;
+  const n=box.parentElement&&box.parentElement.querySelector("p.note");if(n)n.hidden=true;tidy()}catch(e){}};
+try{uiRender()}catch(e){}
+})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8337,7 +8361,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612261613";
+<script>const APP_VER="202612261958";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
