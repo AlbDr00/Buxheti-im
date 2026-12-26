@@ -7299,7 +7299,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* ===== KRU: konsumatorët, leximet, faturimi, pagesat ===== */
 const KCAT={sh:"Shtëpiak (familjar)",ko:"Komercial",in:"Institucional"};
 const KDN0=["13–25 mm","32 mm","40 mm","50 mm","65 mm","80 mm","100 mm","150 mm"];
-const KSV0=["Njoftimi për shkyçje","Shkyçja e shërbimit të ujit","Rikyçja e shërbimit të ujit","Punimet e kyçjes (puna dhe materiali)","Kyçja në kanalizim","Riparimi i rrjedhjes brenda pronës","Kontrolli / verifikimi i ujëmatësit","Riparimi i ujëmatësit","Ndërrimi i ujëmatësit","Ujë me autocisternë (deri 5 km, për 5 m³)","Pastrimi i kanalizimit / gropës septike","Gjoba për kyçje ilegale","Gjoba për mosriparimin e rrjedhjes"];
+const KSV0=["Njoftimi për shkyçje","Shkyçja e shërbimit të ujit","Rikyçja e shërbimit të ujit","Punimet e kyçjes (puna dhe materiali)","Kyçja në kanalizim","Riparimi i rrjedhjes brenda pronës","Testimi / verifikimi i ujëmatësit","Riparimi i ujëmatësit","Zëvendësimi i ujëmatësit","Ujë me autocisternë (deri 5 km, për 5 m³)","Pastrimi i kanalizimit / gropës septike","Gjoba për kyçje ilegale","Gjoba për mosriparimin e rrjedhjes"];
 const kru=()=>{S.reg=S.reg||{};const K=S.reg.kru=S.reg.kru||{};K.t=K.t||{u:0,k:0,f:0,v:0};K.c=K.c||[];K.rd=K.rd||{};K.pay=K.pay||[];
  if(!K.tc){const b={u:+K.t.u||0,k:+K.t.k||0,f:+K.t.f||0};K.tc={sh:Object.assign({},b),ko:Object.assign({},b),in:Object.assign({},b)}}
  if(!K.dn)K.dn=KDN0.map((d,i)=>({id:"dn"+i,d,f:0,ky:0}));if(!K.sv)K.sv=KSV0.map((x,i)=>({id:"ks"+i,n:x,a:0}));K.ch=K.ch||[];return K};
@@ -7363,7 +7363,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.ksvx){K.sv=K.sv.filter(x=>x.id!==t.dataset.ksvx);return re()}
  if(t.dataset.kchx){const L=K.ch.filter(x=>x.c===t.dataset.kchx&&x.m===kM);const last=L[L.length-1];if(!last)return;uiConfirm(TR("Ta heq?")+" "+last.n+" "+e2a(last.a)).then(ok=>{if(!ok)return;K.ch=K.ch.filter(x=>x!==last);re()});return}
  if(t.dataset.ksrv){const c=K.c.find(x=>x.id===t.dataset.ksrv);if(!c)return;const dn=K.dn.find(d=>d.id===c.dn);const op=[];if(dn&&+dn.ky>0)op.push(["ky",TR("Kyçja e re")+" "+dn.d+" – "+e2a(dn.ky)]);K.sv.filter(x=>x.n).forEach(x=>op.push([x.id,x.n+(+x.a?" – "+e2a(x.a):" – "+TR("pa çmim"))]));if(!op.length){toast(TR("Shto shërbimet te «Tarifat, taksat dhe shërbimet»"));return}
-  uiForm(TR("Shërbim / taksë për")+" "+c.n,[["sv","Shërbimi",op],["a","Shuma € (nëse ndryshon)"],["nt","Shënim (opsional)"]],{},v=>{let nm,a;if(v.sv==="ky"){nm=TR("Kyçja e re")+" "+dn.d;a=+dn.ky}else{const x=K.sv.find(y=>y.id===v.sv);if(!x)return false;nm=x.n;a=+x.a||0}if(v.a)a=num(v.a)||0;if(!(a>0)){toast(TR("Shkruaj shumën"));return false}K.ch.push({id:"kc"+Date.now().toString(36),c:c.id,m:kM,n:nm+(v.nt?" – "+v.nt:""),a:Math.round(a*100)/100});try{if(/rikyç/i.test(nm))clEvAdd(c.id,"rik",nm);else if(/shkyç/i.test(nm)&&!/njoftim/i.test(nm))clEvAdd(c.id,"shk",nm)}catch(_){}re();toast("✔ "+nm)});return}});
+  uiForm(TR("Shërbim / taksë për")+" "+c.n,[["sv","Shërbimi",op],["dm","Diametri i ujëmatësit (për testim, riparim ose zëvendësim)",[["","– "+TR("pa diametër")+" –"]].concat(K.dn.filter(d=>d.d&&!/kanaliz/i.test(d.d)).map(d=>[d.id,d.d]))],["a","Shuma €"],["nt","Shënim (opsional)"]],{dm:c.dn||""},v=>{let nm,a;if(v.sv==="ky"){nm=TR("Kyçja e re")+" "+dn.d;a=+dn.ky}else{const x=K.sv.find(y=>y.id===v.sv);if(!x)return false;nm=x.n;a=+x.a||0;const dd=v.dm&&K.dn.find(d=>d.id===v.dm);if(dd&&/ujëmatës/i.test(nm))nm+=" – Ø "+dd.d}if(v.a)a=num(v.a)||0;if(!(a>0)){toast(TR("Shkruaj shumën"));return false}K.ch.push({id:"kc"+Date.now().toString(36),c:c.id,m:kM,n:nm+(v.nt?" – "+v.nt:""),a:Math.round(a*100)/100});try{if(/rikyç/i.test(nm))clEvAdd(c.id,"rik",nm);else if(/shkyç/i.test(nm)&&!/njoftim/i.test(nm))clEvAdd(c.id,"shk",nm)}catch(_){}re();toast("✔ "+nm)});return}});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-km],[data-kpay],[data-ked]");if(!t||!t.closest("#kruBox"))return;const K=kru();
  if(t.dataset.km){const[y,m]=kM.split("-").map(Number);const d=new Date(y,m-1+ +t.dataset.km,1);kM=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");kruRender();return}
  if(t.dataset.ked){kEdit(t.dataset.ked);return}
@@ -8206,6 +8206,8 @@ function btn(){const d=$("kTd");if(!d||$("kUtsh")||!isBif())return;const K=kruX.
 let tm=0;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(btn,200)}).observe(document.body,{childList:true,subtree:true});
 window.kruUtsh2027=apply;
 })();
+/* ===== emrat e shërbimeve të ujëmatësit ===== */
+(function(){try{const K=S.reg&&S.reg.kru;if(!K||!K.sv)return;let ch=0;K.sv.forEach(x=>{if(x.id==="ks6"&&x.n==="Kontrolli / verifikimi i ujëmatësit"){x.n="Testimi / verifikimi i ujëmatësit";ch=1}if(x.id==="ks8"&&x.n==="Ndërrimi i ujëmatësit"){x.n="Zëvendësimi i ujëmatësit";ch=1}});if(ch)persist()}catch(e){}})();
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8263,7 +8265,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612252146";
+<script>const APP_VER="202612261110";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
