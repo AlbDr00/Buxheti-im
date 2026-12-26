@@ -7945,6 +7945,9 @@ const AP={
  isp:[["Instalimet dhe mirëmbajtja",[["tek","Teknik instalimi","🔧"],["tek","Mirëmbajtje e rrjetit","📡"],["pek","Përgjegjës i ekipit","🦺"]]],["Shitja dhe klientët",[["sale","Shitje dhe abonime","📝"],["ark","Arkëtar","💶"]]],["Depoja",[["mag","Magazinier","📦"]]]],
  ndt:[["Punimet",[["ter","Punëtor në terren","👷"],["pek","Përgjegjës ekipi","🦺"]]],["Depoja dhe transporti",[["mag","Magazinier","📦"],["drv","Shofer","🚚"]]]]};
 const APN={isp:"Rrjete / internet",ndt:"Ndërtim / prodhim"};
+AP.it=AP.isp;AP.nd=AP.ndt;
+AP.auto=[["Punishtja",[["tek","Mekanik / auto-elektricist","🔧"],["tek","Vullkanizer","🛞"],["pek","Shef i punishtes","🦺"]]],["Pranimi dhe pjesët",[["sale","Pranimi i veturave dhe faturimi","📝"],["ark","Arkëtar","💶"],["mag","Magazinier i pjesëve","📦"]]]];
+AP.tjeter=[["Puna",[["svc","Punëtor","🧰"],["ark","Arkëtar / shitës","💶"],["mag","Magazinier","📦"],["men","Përgjegjës","🧑‍💼"]]]];
 Object.keys(AP).forEach(a=>AP[a].forEach((u,i)=>u[1].forEach((x,j)=>{const t=TP[x[0]],k="a_"+a+"_"+i+"_"+j;UMR[k]=Object.assign({},t,{n:x[1],i:x[2],cd:t.cd?t.cd.concat(B0):null});RD[k]=t.d})));
 const actKey=()=>{if(!isBz()||isKr())return null;let a=null;try{a=actGet()}catch(e){}if(a&&AP[a.k])return a.k;const t=" "+String((S.bp||{}).actT||(S.bp||{}).n||"")+" ";const q=t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   if(/(rrjet|internet|\bisp\b|telekom|fiber|fibr|kabllor|kabllovik|wifi|wi-fi|telekomunikim)/.test(q))return"isp";if(/(ndertim|ndertues|konstruk|fasad|zdrukth|prodhim|fabrik|punetori|metal|saldim|izolim)/.test(q))return"ndt";return null};
@@ -8326,7 +8329,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612261247";
+<script>const APP_VER="202612261306";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
