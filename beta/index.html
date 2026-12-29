@@ -8608,6 +8608,60 @@ function rcpOpen(id){const R=S.reg;R.rcp=R.rcp||[];const r0=id?R.rcp.find(x=>x.i
    if(b.dataset.rx==="ok"){if(!r.n){D.querySelector("#rcpN").focus();return}const i=R.rcp.findIndex(x=>x.id===r.id);if(i>=0)R.rcp[i]=r;else R.rcp.push(r);persist();D.remove();rgRender();toast("✔ "+TR("Receta u ruajt"))}})}
 (function(){const _r=rgRender;rgRender=function(){_r.apply(this,arguments);try{if(rgTab!=="stk"||!(pk()&&pk().rc))return;const B=$("rgBox"),nw=$("stNew");if(!B||!nw||$("rcpBox"))return;const L=(S.reg.rcp||[]);nw.insertAdjacentHTML("beforebegin",`<div id="rcpBox" class="svF" style="margin:8px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>🍽 ${TR("Recetat dhe kostoja e porcionit")}</b><button class="btn g" type="button" data-rcp="" style="min-height:34px;padding:0 10px">+ ${TR("Recetë")}</button></div>${L.length?`<div class="phL" style="margin-top:6px">${L.map(r=>{const c=rcpCost(r),fc=r.p>0?Math.round(c/r.p*1000)/10:0;return`<div class="phR"><div class="phN"><b>${esc(r.n)}</b><small class="note">${TR("kosto")} ${e2(c)} · ${TR("shitja")} ${e2(r.p||0)}${r.p>0?` · <span style="color:${fc>35?"var(--red)":"var(--ok)"};font-weight:800">${fc}%</span>`:""}</small></div><button class="btn g" type="button" data-rcp="${r.id}" style="min-height:34px;padding:0 10px">✏️</button></div>`}).join("")}</div>`:`<p class="note" style="margin:6px 0 0">${TR("Shkruaj përbërësit e çdo pjate nga stoku dhe sheh sa kushton një porcion, sa % e çmimit është kostoja dhe çmimin e propozuar.")}</p>`}</div>`)}catch(e){console.warn(e)}};
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rcp]");if(!b||!b.closest("#rcpBox"))return;rcpOpen(b.dataset.rcp||null)},true)})();
+/* ===== 🗂 Shërbimet: vetëm skedat që i duhen veprimtarisë, me emrat e saj ===== */
+const SVTABS={
+ shend:[["cat","🩺 Shërbimet"],["apt","📅 Terminet"]],
+ salon:[["cat","💇 Shërbimet"],["apt","📅 Terminet"],["sub","🎟 Paketat"]],
+ lav:[["cat","🧽 Larjet"],["apt","📅 Terminet"],["sub","🔁 Abonimet"]],
+ tep:[["calc","🧮 Llogarit"],["cat","🧺 Shërbimet"],["job","📦 Porositë"],["apt","📅 Marrjet"]],
+ tur:[["calc","🧮 Paketa"],["cat","✈️ Shërbimet"],["job","🧳 Rezervimet"],["ctr","📑 Kontratat"]],
+ ark:[["calc","🧮 Honorari"],["cat","📐 Shërbimet"],["job","🏠 Projektet"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
+ gjeo:[["cat","🧭 Shërbimet"],["job","📍 Matjet"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
+ it:[["calc","🧮 Llogarit"],["cat","🛠 Katalogu"],["job","🔧 Punët"],["sub","🔁 Abonentët"],["apt","📅 Terminet"],["rma","🧰 Servisi"],["ctr","📑 Kontratat"]],
+ auto:[["cat","🔧 Shërbimet"],["job","🚗 Riparimet"],["apt","📅 Terminet"]],
+ nd:[["calc","🧮 Materialet"],["cat","🏗 Shërbimet"],["job","🧱 Punimet"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
+ llam:[["calc","🧮 Llogarit"],["cat","🔩 Shërbimet"],["job","🪜 Punët"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
+ avok:[["cat","⚖️ Shërbimet"],["job","📂 Lëndët"],["apt","📅 Takimet"],["sub","🔁 Klientët mujorë"],["ctr","📑 Kontratat"]],
+ tr:[["calc","🧮 Udhëtimi"],["cat","🚕 Tarifat"],["job","🧭 Udhëtimet"],["apt","📅 Rezervimet"],["ctr","📑 Kontratat"]],
+ zyre:[["cat","💼 Shërbimet"],["sub","🔁 Klientët mujorë"],["job","📂 Punët"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
+ edu:[["cat","🎓 Kurset"],["sub","🔁 Nxënësit (pagesa mujore)"],["apt","📅 Orari"]],
+ bujq:[["calc","🧮 Rendimenti"],["cat","🚜 Shërbimet"],["job","🌾 Punët"]]
+};
+function svTabsFix(){const T=$("svT");if(!T)return;let k=null;try{const a=actGet();k=a&&a.k}catch(e){}const L=SVTABS[k];const B=[...T.querySelectorAll("[data-sv]")];
+  if(!L){B.forEach(b=>{b.hidden=false;if(b.dataset.lbl0)b.textContent=b.dataset.lbl0});return}
+  const keys=L.map(x=>x[0]);B.forEach(b=>{if(!b.dataset.lbl0)b.dataset.lbl0=b.textContent;const i=keys.indexOf(b.dataset.sv);b.hidden=i<0;if(i>=0){b.textContent=TR(L[i][1].replace(/^\S+\s/,""))?L[i][1].split(" ")[0]+" "+TR(L[i][1].replace(/^\S+\s/,"")):L[i][1];b.style.order=String(i)}});
+  T.style.display="flex";T.style.flexWrap="wrap";
+  if(!keys.includes(svTab)){svTab=keys.find(x=>T.querySelector(`[data-sv="${x}"]`))||"cat";return true}}
+setTimeout(()=>{try{const _r=svRender;svRender=function(){_r.apply(this,arguments);try{if(svTabsFix())_r.apply(this,arguments),svTabsFix()}catch(e){console.warn(e)}};svRender()}catch(e){}},0);
+/* shembujt dhe fjalët e formularëve sipas veprimtarisë (jo shembuj IT te të gjithë) */
+const SVEX={
+ shend:{s:["Kontroll i përgjithshëm – 20 € / vizitë","Mbushje dhëmbi – 30 € / dhëmb"],n:"Kontroll i përgjithshëm",cl:"Pacienti",v0:1},
+ salon:{s:["Prerje flokësh – 8 € / seancë","Ngjyrosje – 35 € / seancë"],n:"Prerje flokësh",sb:"Paketa, p.sh. 4 prerje në muaj",sbn:"P.sh. paketë mujore me 4 prerje për 25 €."},
+ lav:{s:["Larje e jashtme – 5 € / veturë","Pastrim i brendshëm – 15 € / veturë"],n:"Larje komplet",sb:"Abonimi, p.sh. 4 larje në muaj",sbn:"P.sh. abonim për firmë: 10 larje në muaj për 60 €."},
+ tep:{s:["Larje tepihu – 2 € / m²","Larje batanije – 5 € / copë"],n:"Larje tepihu",jb:"P.sh. 3 tepihë – fam. Krasniqi"},
+ tur:{s:["Bileta Prishtinë–Stamboll – 180 € / person","Paketë Durrës 7 netë – 320 € / person"],n:"Bileta avioni",jb:"P.sh. Antalya 7 netë – 2 persona",ct:"p.sh. Udhëtim grupor me shkollën",ctn:"P.sh. marrëveshje për udhëtim grupor – me afatin, vlerën dhe pagesat."},
+ ark:{s:["Projekt ideor – 4 € / m²","Leje ndërtimi – 300 € / projekt"],n:"Projekt ideor",jb:"P.sh. Shtëpi P+1 – Sojevë",ct:"p.sh. Projektimi i shtëpisë P+1",ctn:"P.sh. projektim dhe mbikëqyrje për një shtëpi – me afatin, vlerën dhe fazat."},
+ gjeo:{s:["Matje parcele – 80 € / parcelë","Ndarje parcele – 150 € / parcelë"],n:"Matje parcele",jb:"P.sh. Matje parcele – Ferizaj",ct:"p.sh. Matjet për komunën",ctn:"P.sh. marrëveshje për matje për një firmë ndërtimi – me afatin dhe vlerën."},
+ auto:{s:["Ndërrim vaji – 15 € / shërbim","Balancim gomash – 3 € / gomë"],n:"Ndërrim vaji",jb:"P.sh. Golf 7 – ndërrim frenash"},
+ nd:{s:["Suvatim – 6 € / m²","Shtrim pllakash – 9 € / m²"],n:"Suvatim",jb:"P.sh. Banjo – fam. Gashi",ct:"p.sh. Renovimi i banesës",ctn:"P.sh. renovim banese – me afatin, vlerën dhe pagesat sipas fazave."},
+ llam:{s:["Montim oluku – 6 € / m","Mbulim kulme – 8 € / m²"],n:"Montim oluku",jb:"P.sh. Kulm 120 m² – fam. Berisha",ct:"p.sh. Mbulimi i halles",ctn:"P.sh. mbulim kulmi për një firmë – me afatin, vlerën dhe pagesat."},
+ avok:{s:["Konsultë juridike – 30 € / orë","Hartim kontrate – 100 € / kontratë"],n:"Konsultë juridike",jb:"P.sh. Lënda – kontest pronësor",sb:"Shërbimi, p.sh. përfaqësim i firmës",sbn:"P.sh. përfaqësim juridik i një firme për 150 € në muaj.",ct:"p.sh. Përfaqësimi juridik i firmës",ctn:"P.sh. marrëveshje përfaqësimi – me afatin dhe vlerën."},
+ tr:{s:["Taksi në qytet – 2,5 € / udhëtim","Transport mallrash – 0,8 € / km"],n:"Udhëtim në qytet",jb:"P.sh. Ferizaj–Aeroporti",ct:"p.sh. Transporti i punëtorëve",ctn:"P.sh. transport ditor i punëtorëve për një firmë – me afatin dhe vlerën."},
+ zyre:{s:["Kontabilitet mujor – 80 € / muaj","Deklarim TVSH – 20 € / deklaratë"],n:"Kontabilitet mujor",jb:"P.sh. Bilanci vjetor – firma X",sb:"Shërbimi, p.sh. kontabilitet mujor",sbn:"P.sh. kontabilitet mujor 80 €, paga 30 € në muaj.",ct:"p.sh. Kontabiliteti i firmës",ctn:"P.sh. shërbime kontabiliteti për një firmë – me afatin dhe vlerën."},
+ edu:{s:["Kurs anglishteje – 40 € / muaj","Orë private – 10 € / orë"],n:"Kurs anglishteje",cl:"Nxënësi",sb:"Kursi, p.sh. anglisht B1",sbn:"P.sh. kurs anglishteje 40 € në muaj, çerdhe 120 € në muaj."},
+ bujq:{s:["Lërim – 50 € / ha","Korrje – 80 € / ha"],n:"Lërim",jb:"P.sh. Lërim 2 ha – Sojevë"},
+ tjeter:{s:["Shërbim – 20 € / orë","Shërbim tjetër – 10 € / copë"],n:"Emri i shërbimit",jb:"P.sh. Puna te klienti",sb:"Paketa / shërbimi mujor",sbn:"P.sh. mirëmbajtje 50 € në muaj.",ct:"p.sh. Mirëmbajtja mujore",ctn:"P.sh. marrëveshje me një firmë – me afatin, vlerën dhe vizitat e planifikuara.",rm:"p.sh. pajisja që solli klienti"}
+};
+function svExFix(){const c=$("svcCard");if(!c)return;let k=null;try{k=actGet().k}catch(e){}if(!k||k==="it")return;const x=Object.assign({},SVEX.tjeter,SVEX[k]||{});
+  const ph=(id,v)=>{const e=$(id);if(e&&v)e.placeholder=TR(v)};
+  ph("svN",TR("Emri, p.sh.")+" "+x.n);ph("jbT",x.jb);ph("sbK",x.sb);ph("ctT",x.ct);ph("rmD",x.rm);
+  if(x.cl){["apC","jbC","sbC"].forEach(i=>ph(i,x.cl))}
+  c.querySelectorAll(".note").forEach(n=>{const t=n.textContent;
+    if(/^Ende pa shërbime\. P\.sh\./.test(t))n.textContent=TR("Ende pa shërbime.")+" "+TR("P.sh.")+" «"+x.s[0]+"», «"+x.s[1]+"».";
+    else if(/^Ende pa abonentë\. P\.sh\./.test(t))n.textContent=TR("Ende pa abonentë.")+" "+x.sbn;
+    else if(/^Ende pa kontrata\. P\.sh\./.test(t))n.textContent=TR("Ende pa kontrata.")+" "+x.ctn});
+  if(x.v0){["svV","sbV"].forEach(i=>{const e=$(i),nm=$(i==="svV"?"svN":"sbK");if(e&&nm&&!nm.value&&[...e.options].some(o=>o.value==="0"))e.value="0"})}}
+setTimeout(()=>{try{const _r=svRender;svRender=function(){_r.apply(this,arguments);try{svExFix()}catch(e){console.warn(e)}};svRender()}catch(e){}},0);
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8665,7 +8719,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612291119";
+<script>const APP_VER="202612291545";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
