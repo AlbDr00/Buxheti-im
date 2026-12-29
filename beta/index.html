@@ -8662,6 +8662,86 @@ function svExFix(){const c=$("svcCard");if(!c)return;let k=null;try{k=actGet().k
     else if(/^Ende pa kontrata\. P\.sh\./.test(t))n.textContent=TR("Ende pa kontrata.")+" "+x.ctn});
   if(x.v0){["svV","sbV"].forEach(i=>{const e=$(i),nm=$(i==="svV"?"svN":"sbK");if(e&&nm&&!nm.value&&[...e.options].some(o=>o.value==="0"))e.value="0"})}}
 setTimeout(()=>{try{const _r=svRender;svRender=function(){_r.apply(this,arguments);try{svExFix()}catch(e){console.warn(e)}};svRender()}catch(e){}},0);
+/* ===== 📍 Paneli «Sot» sipas veprimtarisë (në krye të Panelit të biznesit) ===== */
+const HUB={
+ shend:{t:"Sot në ordinancë",cl:"Pacientët",k:["apt","nxt","que","unp"],b:["nap","cli","inv"]},
+ salon:{t:"Sot në sallon",k:["apt","nxt","sal","sub"],b:["nap","cli","sale"]},
+ lav:{t:"Sot në autolarje",k:["apt","nxt","sal","sub"],b:["nap","sale","cli"]},
+ tep:{t:"Sot te larja",k:["job","apt","sal","unp"],b:["njob","calc","inv"]},
+ tur:{t:"Sot në agjenci",k:["job","ctr","sal","unp"],b:["calc","njob","inv"]},
+ ark:{t:"Sot në studio",k:["job","apt","ctr","unp"],b:["njob","calc","inv"]},
+ gjeo:{t:"Sot",k:["job","apt","ctr","unp"],b:["njob","nap","inv"]},
+ it:{t:"Sot",k:["job","rma","sub","unp"],b:["njob","inv","stk"]},
+ auto:{t:"Sot në servis",k:["apt","job","low","unp"],b:["njob","nap","inv"]},
+ nd:{t:"Sot në punë",k:["job","apt","ctr","unp"],b:["calc","njob","inv"]},
+ llam:{t:"Sot në punë",k:["job","apt","ctr","unp"],b:["calc","njob","inv"]},
+ avok:{t:"Sot në zyrë",k:["apt","nxt","job","unp"],b:["nap","njob","inv"]},
+ tr:{t:"Sot",k:["job","apt","sal","unp"],b:["calc","sale","inv"]},
+ zyre:{t:"Sot në zyrë",k:["sub","apt","job","unp"],b:["nap","cli","inv"]},
+ edu:{t:"Sot",cl:"Nxënësit",k:["apt","sub","unp","sal"],b:["nap","cli","inv"]},
+ bujq:{t:"Sot në fermë",k:["job","sal","low","unp"],b:["calc","sale","stk"]},
+ market:{t:"Sot në market",k:["sal","low","exp","unp"],b:["sale","stk","inv"]},
+ pem:{t:"Sot",k:["sal","low","exp","unp"],b:["sale","stk","inv"]},
+ rroba:{t:"Sot në dyqan",k:["sal","low","unp"],b:["sale","stk","inv"]},
+ farm:{t:"Sot në farmaci",k:["sal","exp","low","unp"],b:["sale","stk","inv"]},
+ rest:{t:"Sot në lokal",k:["sal","low","exp","unp"],b:["sale","stk","inv"]},
+ trf:{t:"Sot",k:["sal","unp"],b:["sale","inv"]},
+ post:{t:"Sot",k:["sal","unp"],b:["sale","inv"]},
+ kru:{t:"Sot",k:["sal","unp"],b:["inv"]},
+ tjeter:{t:"Sot",k:["sal","apt","job","unp"],b:["sale","nap","inv"]}
+};
+const NEW1={"Terminet":"Termin i ri","Takimet":"Takim i ri","Orari":"Orë e re","Rezervimet":"Rezervim i ri","Marrjet":"Marrje e re","Punët":"Punë e re","Porositë":"Porosi e re","Projektet":"Projekt i ri","Matjet":"Matje e re","Riparimet":"Riparim i ri","Punimet":"Punim i ri","Lëndët":"Lëndë e re","Udhëtimet":"Udhëtim i ri"};
+function hubData(){const R=S.reg||{},d0=ds(today),now=new Date(),hm=pad(now.getHours())+":"+pad(now.getMinutes()),svOk=!!$("svcCard")&&!$("svcCard").hidden;
+  const A=(R.apt||[]).filter(a=>a.d===d0&&a.s!=="x"),Ap=A.filter(a=>a.s==="pl").sort((a,b)=>(a.t||"").localeCompare(b.t||"")),nx=Ap.find(a=>!a.t||a.t>=hm)||null;
+  const J=(R.job||[]).filter(j=>j.s==="wk"),Jo=(R.job||[]).filter(j=>j.s==="of");
+  const U=(R.inv||[]).filter(x=>!x.p&&!x.cr&&ivOwe(x)>0.004),Uo=U.filter(x=>x.due&&x.due<d0);
+  const sal=(S.tx||[]).filter(t=>t.d===d0&&t.type==="in").reduce((q,t)=>q+(+t.amt||0),0);
+  const low=(R.stk||[]).filter(x=>+x.m>0&&+x.q<=+x.m),exp=(R.stk||[]).filter(x=>x.ex&&+x.q>0&&(new Date(x.ex+"T00:00")-new Date(d0+"T00:00"))/864e5<=30);
+  let sd=[];try{sd=subDue()}catch(e){}const rm=(R.rma||[]).filter(r=>r.s!=="out");
+  const ct=(R.ctr||[]).filter(c=>{if(!c.d1)return false;const n=(new Date(c.d1+"T00:00")-new Date(d0+"T00:00"))/864e5;return n>=0&&n<=30});
+  const que=A.filter(a=>a.q==="w");return{A,Ap,nx,J,Jo,U,Uo,sal,low,exp,sd,rm,ct,que,svOk}}
+function hubHtml(){const a=actGet();if(!a)return"";const H=HUB[a.k]||HUB.tjeter,D=hubData(),qo=(()=>{try{return qOn()}catch(e){return false}})();
+  const hasSv=a.tools.includes("svcCard")&&!!$("svcCard"),L=SVTABS[a.k];
+  const svT=k=>hasSv&&(L?L.some(x=>x[0]===k):!!document.querySelector(`#svT [data-sv="${k}"]`));
+  const lbl=k=>{const x=L&&L.find(y=>y[0]===k);if(x)return x[1].replace(/^\S+\s/,"");const b=document.querySelector(`#svT [data-sv="${k}"]`);return b?(b.dataset.lbl0||b.textContent).replace(/^\S+\s/,""):""};
+  const cl=TR(H.cl||"Klientët"),T=[];
+  const tile=(go,ic,n,l,s,warn)=>T.push(`<button type="button" class="hubK${warn?" w":""}" data-hub="${go}"><span class="hubI">${ic}</span><b>${n}</b><small>${esc(l)}</small>${s?`<em>${esc(s)}</em>`:""}</button>`);
+  H.k.forEach(k=>{
+   if(k==="apt"&&svT("apt")){const ok=D.A.filter(x=>x.s==="ok").length;tile("sv:apt","📅",D.A.length,TR(({"Orari":"Orët"})[lbl("apt")]||lbl("apt")||"Terminet")+" "+TR("sot"),D.A.length?ok+" "+TR("kryer")+" · "+D.Ap.length+" "+TR("mbetur"):TR("Asnjë sot"))}
+   else if(k==="nxt"&&svT("apt")){tile("sv:apt","⏭",D.nx?(D.nx.t||"—"):"—",TR("I radhës"),D.nx?D.nx.c:TR("Asnjë termin tjetër sot"))}
+   else if(k==="que"&&qo&&svT("apt")){tile("sv:apt","⏳",D.que.length,TR("Në pritje"),D.que.length?D.que.slice(0,2).map(x=>x.c).join(", "):TR("Askush s'pret"),D.que.length>0)}
+   else if(k==="job"&&svT("job")){tile("sv:job","🔧",D.J.length,TR(lbl("job")||"Punët")+" "+TR("në proces"),D.Jo.length?D.Jo.length+" "+TR("oferta në pritje"):"")}
+   else if(k==="sub"&&svT("sub")){tile("sv:sub","🔁",D.sd.length,TR("Faturat mujore gati"),D.sd.length?TR("Prek për t'i krijuar"):TR("Asnjë në pritje"),D.sd.length>0)}
+   else if(k==="rma"&&svT("rma")){tile("sv:rma","🧰",D.rm.length,TR("Pajisje në servis"),D.rm.filter(r=>r.s==="rdy").length+" "+TR("gati për dorëzim"))}
+   else if(k==="ctr"&&svT("ctr")){tile("sv:ctr","📑",D.ct.length,TR("Kontrata skadojnë"),TR("brenda 30 ditëve"),D.ct.length>0)}
+   else if(k==="unp"){tile("tab:I","🧾",D.U.length,TR("Fatura të papaguara"),D.U.length?e2(D.U.reduce((q,x)=>q+ivOwe(x),0))+(D.Uo.length?" · "+D.Uo.length+" "+TR("me vonesë"):""):TR("Asnjë"),D.Uo.length>0)}
+   else if(k==="sal"){tile("sale","💰",e2(D.sal),TR("Shitjet sot"),TR("Prek për shitje të re"))}
+   else if(k==="low"){tile("stk","📦",D.low.length,TR("Stok i ulët"),D.low.length?D.low.slice(0,2).map(x=>x.n).join(", "):TR("Gjithçka në rregull"),D.low.length>0)}
+   else if(k==="exp"){tile("stk","⌛",D.exp.length,TR("Skadojnë së shpejti"),TR("brenda 30 ditëve"),D.exp.length>0)}
+   else if(k==="cli"){tile("tab:C","👥",((S.reg||{}).cl||[]).length||"",cl,"")}});
+  const BL={nap:["sv:apt+","➕",TR(NEW1[lbl("apt")]||"Termin i ri")],cli:["tab:C","👥",cl],inv:["inv","🧾",TR("Faturë")],sale:["sale","💰",TR("Shitje")],njob:["sv:job+","➕",TR(NEW1[lbl("job")]||"Punë e re")],calc:["sv:calc","🧮",TR(lbl("calc")||"Llogarit")],stk:["stk","📦",TR("Stoku")]};
+  const B=H.b.filter(k=>{const g=BL[k][0];if(g.startsWith("sv:"))return svT(g.slice(3).replace("+",""));return true}).map(k=>`<button type="button" class="btn ${k===H.b[0]?"p":"g"}" data-hub="${BL[k][0]}">${BL[k][1]} ${esc(BL[k][2])}</button>`);
+  if(!T.length&&!B.length)return"";
+  const dt=["e diel","e hënë","e martë","e mërkurë","e enjte","e premte","e shtunë"][today.getDay()]+", "+today.getDate()+" "+(MONTHS[today.getMonth()]||"").toLowerCase();
+  return`<div class="hubBox"><div class="hubH"><b>📍 ${esc(TR(H.t))}</b><small>${esc(dt)}</small></div><div class="hubG">${T.join("")}</div>${B.length?`<div class="hubA">${B.join("")}</div>`:""}</div>`}
+function hubRender(){try{const w=$("bdActW");if(!w||!isBz())return;let h=$("bdHub");if(!h){h=document.createElement("div");h.id="bdHub"}const r=w.firstElementChild;if(r&&h.previousElementSibling!==r)r.after(h);h.innerHTML=hubHtml();h.hidden=!h.innerHTML}catch(e){console.warn(e)}}
+function isBz(){return(S.prof||"fam")==="biz"&&!!actGet()}
+(function(){const st=document.createElement("style");st.textContent=`.hubBox{border:1px solid var(--line);border-radius:18px;padding:12px;margin:0 0 12px;background:color-mix(in srgb,var(--pink) 6%,var(--card))}
+.hubH{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.hubH b{font-size:16px}.hubH small{color:var(--mute);font-size:13px}
+.hubG{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hubK{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;text-align:left;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:76px}
+.hubK .hubI{grid-row:1/3;font-size:22px}.hubK b{font-size:20px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hubK small{font-size:12px;font-weight:700;color:var(--ink);line-height:1.2}
+.hubK em{grid-column:1/-1;font-style:normal;font-size:12px;color:var(--mute);margin-top:4px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hubK:last-child:nth-child(odd){grid-column:1/-1}.hubK.w{border-color:var(--red)}.hubK.w b{color:var(--red)}
+.hubA{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.hubA .btn{min-height:44px;padding:6px 8px;font-size:15px;white-space:normal;line-height:1.2}.hubA .btn:first-child:nth-last-child(odd){grid-column:1/-1}`;document.head.appendChild(st)})();
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hub]");if(!b)return;const g=b.dataset.hub;
+  if(g.startsWith("tab:")){showTab(g.slice(4));return}
+  if(g==="sale"){const x=$("bdSale");if(x)x.click();return}
+  if(g==="inv"){const x=$("bdInv");if(x)x.click();return}
+  if(g==="stk"){const c=$("bzReg");if(!c)return;if($("pgK").classList.contains("fhOn"))fhGo("bzReg");else{c.classList.remove("cc");c.scrollIntoView({behavior:"smooth"})}return}
+  if(g.startsWith("sv:")){const add=g.endsWith("+"),t=g.slice(3).replace("+","");svTab=t;svEd=null;if(t==="apt")aptDay=ds(today);const c=$("svcCard");c.hidden=false;try{if($("pgK").classList.contains("fhOn"))fhGo("svcCard");else c.scrollIntoView({behavior:"smooth"})}catch(_){}svRender();
+    if(add)setTimeout(()=>{const f=$(t==="apt"?"apC":"jbT");if(f){f.scrollIntoView({block:"center"});try{f.focus()}catch(_){}}},120)}});
+setTimeout(()=>{try{const _b=bdRender;bdRender=function(){const r=_b.apply(this,arguments);hubRender();return r};const _s=svRender;svRender=function(){const r=_s.apply(this,arguments);try{if(!$("pgK").hidden)hubRender()}catch(e){}return r};const _t=showTab;showTab=function(x){const r=_t.apply(this,arguments);if(x==="K")setTimeout(hubRender,0);return r};hubRender()}catch(e){console.warn(e)}},0);
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8719,7 +8799,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612291545";
+<script>const APP_VER="202612291618";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
