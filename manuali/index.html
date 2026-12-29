@@ -157,7 +157,7 @@ Pamjen e ndërron kurdo te <b>Më shumë → Cilësimet → Pamja e aplikacionit
 <ul>
 <li><b>Përmbledhja</b>: afati i radhës (servisi, sigurimi ose regjistrimi), harxhimi l/100 km, sa ke shpenzuar këtë muaj dhe mbushja e fundit. Te «💶 Sa të kushton vetura · një udhëtim» sheh koston mujore dhe sa kushton një udhëtim. Këtu është edhe <b>📄 Raporti i veturës</b> (javor, mujor, vjetor).</li>
 <li>Poshtë është vetëm një meny me 4 pjesë:
-<ul><li><b>⛽ Mbushjet</b> – çmimet e karburantit sot dhe mbushjet: litrat, km nga mbushja e kaluar (ose km totale), data dhe sa pagove (shtohet te shpenzimet).</li>
+<ul><li><b>⛽ Mbushjet</b> – çmimet e karburantit sot dhe mbushjet: litrat, km nga mbushja e kaluar (ose km totale), data dhe sa pagove (shtohet te shpenzimet). Te <b>«Mbushjet e mia»</b> lart zgjedh muajin me <b>‹ Dhjetor 2026 ›</b> dhe sheh të gjitha mbushjet e tij, e fundit në krye, me numrin, totalin dhe litrat; nëse muaji ka pak mbushje, poshtë dalin edhe <b>mbushjet e fundit</b>. Çdo mbushje ruhet te vetura ku e shton. Me <b>⇄</b> e kalon te vetura tjetër (p.sh. kur e ke shtuar gabim), me <b>✕</b> e fshin bashkë me shpenzimin.</li>
 <li><b>🔧 Afatet</b> – kilometrazhi, servisi, sigurimi dhe regjistrimi; programi të kujton kur afrohen.</li>
 <li><b>📒 Historia</b> – çdo servis, goma, riparim, me datë, km dhe kosto; shkarkohet në Excel.</li>
 <li><b>⚙️ Të dhënat</b> – marka dhe modeli, karburanti, ku vozit më shumë, sa km bën dhe shpenzimet e tjera (sigurimi, parkingu, larja…).</li></ul></li>
@@ -260,10 +260,23 @@ Pamjen e ndërron kurdo te <b>Më shumë → Cilësimet → Pamja e aplikacionit
 <tr><td><b>Katalogu</b></td><td>Shërbimet me çmim për orë, copë ose muaj (p.sh. Instalim rrjeti 25 €/orë).</td></tr>
 <tr><td><b>Punët</b></td><td>Çdo punë te një klient: orët e kujt, materialet e harxhuara, statusi. Mund të shënosh <b>avansin</b> që e merr para punës dhe të printosh <b>📝 fletëpunën</b> që e nënshkruan klienti. Në fund kthehet në faturë, me avansin të zbritur vetë. Me <b>💰</b> sheh <b>fitimin e punës</b>: çfarë u faturua, kostoja e materialeve, orëve dhe karburantit, dhe marzha.</td></tr>
 <tr><td><b>Abonentët</b></td><td>Klientët me pagesë mujore (internet, mirëmbajtje). Çdo muaj programi i përgatit faturat që t'i shqyrtosh dhe t'i lëshosh.</td></tr>
-<tr><td><b>Terminet</b></td><td>Kalendari i takimeve dhe vizitave te klientët.</td></tr>
+<tr><td><b>Terminet</b></td><td>Kalendari i takimeve dhe vizitave sipas javës dhe ditës: klienti, shërbimi, kush e kryen, kohëzgjatja, telefoni. Lart filtron sipas punëtorit/mjekut. Me <b>💬</b> i dërgon klientit <b>kujtesën e terminit</b> me WhatsApp ose SMS; me ✅ ❌ 🚫 shënon u krye / anuloi / s'erdhi, dhe me 🧾 e kthen në faturë. <b>📊 Raporti sipas punëtorit/mjekut</b> tregon për çdo muaj terminet, të kryerat, mungesat, anulimet dhe të ardhurat (sipas çmimit në katalog), me printim/PDF.</td></tr>
 <tr><td><b>🧰 Servisi</b></td><td>Pajisjet që klientët i sjellin për riparim: numri SRV-…, nr. serik (programi gjen kujt i është shitur dhe a është në garanci), problemi, aksesorët. Statusi: Pranuar → Në punë → Te furnitori → Gati → Dorëzuar. Printon <b>fletëpranimin</b> dhe <b>fletëdorëzimin</b> (me nënshkrim në ekran), e njofton klientin me WhatsApp/SMS dhe e kthen në faturë.</td></tr>
 <tr><td><b>📑 Kontratat</b></td><td>Kontratat e mirëmbajtjes: afati, vlera mujore/vjetore dhe vizitat e rregullta. Programi të kujton para rinovimit dhe vizitës, e rinovon me një klik dhe krijon faturën.</td></tr></table>
 
+<h3>🩺 Ordinancat, klinikat dhe stomatologët</h3>
+<p>Kur veprimtaria e biznesit është <b>«Klinikë / ordinancë / stomatolog»</b>, programi shton:</p>
+<ul>
+<li><b>Shërbimet tipike</b>: te Katalogu butoni «+ Shto shërbimet» shton 18 shërbime (vizitë, kontrollë, EKG, eho, analiza, kontrollë dentare, mbushje, nxjerrje, kanal…) pa çmim dhe me TVSH 0% (shërbimet shëndetësore janë të liruara – konfirmoje me kontabilistin). Çmimin e vendos me ✏️.</li>
+<li><b>Kategoritë</b>: të ardhurat «Vizitat dhe kontrollat», «Trajtimet dhe intervenimet», «Analizat dhe testet»; shpenzimet «Materialet mjekësore», «Laboratori / teknika dentare», «Licencat dhe oda e mjekëve».</li>
+<li><b>Radha e ditës</b> (Terminet, dita e sotme): sipër numrat <i>Në pritje · Te mjeku · Përfunduan · Pa ardhur</i>. Recepsioni prek <b>🪑</b> kur pacienti vjen (shënohet ora), mjeku prek <b>👨‍⚕️</b> kur e fut, dhe ✅ kur përfundon.</li>
+<li><b>Kartela mjekësore</b> (Klientët → pacienti → 🩺 Kartela mjekësore): <b>🧬 të dhënat bazë</b> (datëlindja dhe mosha, grupi i gjakut, alergjitë, sëmundjet kronike – alergjitë dalin me të kuqe sipër kartelës dhe në recetë) dhe shënimet me datë, lloj (vizitë, kontrollë, trajtim, analizë, recetë, referim), mjekun dhe tekstin. Nëse shkruan «kontrollë pas 7 ditësh» (ose javësh/muajsh), termini i kontrollës caktohet vetë në 09:00 te i njëjti mjek. Kartela printohet ose ruhet PDF.</li>
+<li><b>Receta</b>: zgjidh llojin «Recetë», shkruaj një bar për rresht dhe prek «🖨 Printo recetën» – me emrin e ordinancës, pacientin, datën, Rp/, alergjitë dhe vendin për nënshkrim e vulë.</li>
+<li><b>Dokumentet e pacientit</b> (📎 Dokumentet): Rezultat analize, Raport mjekësor / fletëlëshim, Rëntgen / imazh, Referim, Recetë, Pëlqim i nënshkruar, Dokument identifikimi, Tjetër – PDF ose foto. Me <b>📝 Printo fletën e pëlqimit</b> merr pëlqimin për trajtim dhe për të dhënat (Ligji 06/L-082) gati për nënshkrim; pasi nënshkruhet, e fotografon dhe e ruan te «Pëlqim i nënshkruar».</li>
+<li><b>Kush sheh çfarë</b>: kartelën, të dhënat bazë dhe dokumentet mjekësore i sheh vetëm <b>pronari, mjeku dhe infermieri</b>. Recepsioni sheh terminet, faturat, pëlqimet dhe dokumentet e identifikimit, por jo të dhënat shëndetësore. Kur <b>hyrja me PIN</b> është e ndezur, këto ruhen <b>të shifruara</b>: telefonat e punëtorëve pa qasje i marrin me sinkronizim vetëm si tekst të palexueshëm. Mjeku ose infermieri në pajisje të re hyn me PIN-in e vet dhe kartelat hapen. Përdorni PIN 6 shifror.</li>
+<li><b>🛡 Sigurimi shëndetësor privat</b>: te të dhënat e pacientit shëno kompaninë, nr. e polisës dhe sa % mbulon. Kur i bën faturë, del «Ndaje me sigurimin»: pacienti paguan vetëm pjesën e vet dhe programi krijon vetë faturën e veçantë për kompaninë e sigurimit. Sa të ka borxh secila kompani e sheh te «Kush më ka borxh».</li>
+<li><b>Materialet</b> (Regjistrat → Stoku): «🩺 Shto materialet tipike» shton dorezat, maskat, shiringat, gazën, anestetikun etj. me sasinë minimale; kur bien nën minimum dalin te «Për porosi», dhe afati i skadimit të paralajmëron.</li>
+</ul>
 <h2>12. Punëtorët, strukturat dhe rolet</h2>
 <p>Te <b>Punëtorët</b> mban pagat, <b>avanset</b> (zbriten vetë nga paga e muajit), orët shtesë, pushimet dhe kalkulatorët e HR-së. Te <b>Komisionet</b> vendos përqindjen për shitësin (nga shitjet ose nga fitimi); komisioni llogaritet nga faturat e tij dhe shtohet te paga e muajit.</p>
 <p><b>📄 Dokumentet e punës</b> (Punëtorët → Lista): kontrata e punës, vërtetimi i punësimit dhe i pagës, vendimi për pushimin vjetor (regjistrohet edhe te pushimet) dhe vërejtja me shkrim – të mbushura me të dhënat e punëtorit, me numër protokolli. Janë shabllone: kontrollojini me juristin ose kontabilistin para nënshkrimit.</p>
@@ -362,8 +375,9 @@ Pamjen e ndërron kurdo te <b>Më shumë → Cilësimet → Pamja e aplikacionit
 <h2>19. Cilësimet dhe pamja</h2>
 <ul>
 <li><b>Gjuha</b>: shqip, anglisht, frëngjisht, gjermanisht.</li>
-<li><b>Pamja</b>: e ndritshme ose e errët, dhe sfondi (wallpaper).</li>
-<li><b>Menyja poshtë</b>: Klasik, Rreth xhami, Rreth me ngjyrë, Dritë nga lart – zgjedh atë që të pëlqen.</li>
+<li><b>Ngjyra</b>: 8 ngjyra (me ✓ te ajo që përdor) ose «Ngjyrë tjetër…»; ndërron menjëherë në gjithë ekranin, pa rifreskim.</li>
+<li><b>Ndriçimi</b>: Automatik (sipas telefonit), I çelët ose I errët. <b>Madhësia e tekstit</b>: Normale ose E madhe.</li>
+<li><b>Menyja poshtë</b>: «Me emra» ose «Vetëm ikona».</li>
 <li><b>Pamja e aplikacionit</b>: <i>E thjeshtë</i> ose <i>Me dizajn</i> (shih kapitullin 3).</li>
 <li><b>Monedha</b> dhe kursi i këmbimit.</li>
 
