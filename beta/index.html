@@ -8618,7 +8618,7 @@ const SVTABS={
  ark:[["calc","🧮 Honorari"],["cat","📐 Shërbimet"],["job","🏠 Projektet"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
  gjeo:[["cat","🧭 Shërbimet"],["job","📍 Matjet"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
  it:[["calc","🧮 Llogarit"],["cat","🛠 Katalogu"],["job","🔧 Punët"],["sub","🔁 Abonentët"],["apt","📅 Terminet"],["rma","🧰 Servisi"],["ctr","📑 Kontratat"]],
- auto:[["cat","🔧 Shërbimet"],["job","🚗 Riparimet"],["apt","📅 Terminet"]],
+ auto:[["cat","🔧 Shërbimet"],["job","🚗 Riparimet"],["car","🚙 Veturat"],["tyr","🛞 Gomat"],["apt","📅 Terminet"]],
  nd:[["calc","🧮 Materialet"],["cat","🏗 Shërbimet"],["job","🧱 Punimet"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
  llam:[["calc","🧮 Llogarit"],["cat","🔩 Shërbimet"],["job","🪜 Punët"],["apt","📅 Takimet"],["ctr","📑 Kontratat"]],
  avok:[["cat","⚖️ Shërbimet"],["job","📂 Lëndët"],["apt","📅 Takimet"],["sub","🔁 Klientët mujorë"],["ctr","📑 Kontratat"]],
@@ -8672,7 +8672,7 @@ const HUB={
  ark:{t:"Sot në studio",k:["job","apt","ctr","unp"],b:["njob","calc","inv"]},
  gjeo:{t:"Sot",k:["job","apt","ctr","unp"],b:["njob","nap","inv"]},
  it:{t:"Sot",k:["job","rma","sub","unp"],b:["njob","inv","stk"]},
- auto:{t:"Sot në servis",k:["apt","job","low","unp"],b:["njob","nap","inv"]},
+ auto:{t:"Sot në servis",k:["apt","job","wpt","nsv","low","unp"],b:["njob","nap","inv"]},
  nd:{t:"Sot në punë",k:["job","apt","ctr","unp"],b:["calc","njob","inv"]},
  llam:{t:"Sot në punë",k:["job","apt","ctr","unp"],b:["calc","njob","inv"]},
  avok:{t:"Sot në zyrë",k:["apt","nxt","job","unp"],b:["nap","njob","inv"]},
@@ -8714,6 +8714,8 @@ function hubHtml(){const a=actGet();if(!a)return"";const H=HUB[a.k]||HUB.tjeter,
    else if(k==="sub"&&svT("sub")){tile("sv:sub","🔁",D.sd.length,TR("Faturat mujore gati"),D.sd.length?TR("Prek për t'i krijuar"):TR("Asnjë në pritje"),D.sd.length>0)}
    else if(k==="rma"&&svT("rma")){tile("sv:rma","🧰",D.rm.length,TR("Pajisje në servis"),D.rm.filter(r=>r.s==="rdy").length+" "+TR("gati për dorëzim"))}
    else if(k==="ctr"&&svT("ctr")){tile("sv:ctr","📑",D.ct.length,TR("Kontrata skadojnë"),TR("brenda 30 ditëve"),D.ct.length>0)}
+   else if(k==="wpt"&&svT("job")){const P=poOpenL(),late=P.filter(p=>p.ex&&p.ex<ds(today));tile("sv:job","⏳",P.length,TR("Pjesë në pritje"),P.length?(late.length?late.length+" "+TR("me vonesë")+" · ":"")+P.slice(0,2).map(p=>p.n).join(", "):TR("Asnjë"),late.length>0)}
+   else if(k==="nsv"&&svT("car")){const N=nsvDue(),od=N.filter(v=>dDiff(v.nx.d)<0);tile("sv:car","🔔",N.length,TR("Servise që afrohen"),N.length?N.slice(0,2).map(v=>v.pl).join(", "):TR("brenda 30 ditëve"),N.some(v=>!v.nx.rm))}
    else if(k==="unp"){tile("tab:I","🧾",D.U.length,TR("Fatura të papaguara"),D.U.length?e2(D.U.reduce((q,x)=>q+ivOwe(x),0))+(D.Uo.length?" · "+D.Uo.length+" "+TR("me vonesë"):""):TR("Asnjë"),D.Uo.length>0)}
    else if(k==="sal"){tile("sale","💰",e2(D.sal),TR("Shitjet sot"),TR("Prek për shitje të re"))}
    else if(k==="low"){tile("stk","📦",D.low.length,TR("Stok i ulët"),D.low.length?D.low.slice(0,2).map(x=>x.n).join(", "):TR("Gjithçka në rregull"),D.low.length>0)}
@@ -8813,6 +8815,175 @@ function meApRender(){const B=$("meEmpBox");if(!B)return;const old=$("meApW");if
    ${has("job")?`<small style="color:var(--mute)">${esc(TR(jn))} ${TR("në proces")}</small>${J.map(j=>`<div class="meAp"><div><b>${esc(j.t)}</b><small>${esc(j.c||"")}${j.ad?" · 📍 "+esc(j.ad):""}</small></div></div>`).join("")||`<p class="note" style="margin:4px 0">${TR("Asnjë punë e hapur për ty.")}</p>`}`:""}</div>`;
   const first=B.querySelector("p");if(first)first.insertAdjacentHTML("afterend",h);else B.insertAdjacentHTML("afterbegin",h)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-meok]");if(!b)return;const a=((S.reg||{}).apt||[]).find(x=>x.id===b.dataset.meok);if(!a)return;a.s="ok";persist();meEmpRender();toast(TR("U shënua: u krye"))});
+/* ===== 🚗 Auto-servisi: veturat e klientëve, pranimi, diagnoza, servisi i radhës, gomat në ruajtje, pjesët me porosi ===== */
+function auOn(){const a=actGet();return !!(a&&a.k==="auto")}
+function vehL(){S.reg=S.reg||{};return S.reg.veh=S.reg.veh||[]}
+function poL(){S.reg=S.reg||{};return S.reg.po=S.reg.po||[]}
+function tyL(){S.reg=S.reg||{};return S.reg.tyr=S.reg.tyr||[]}
+const plN=p=>String(p||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const kId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function vehFind(p){const k=plN(p);return k?vehL().find(v=>plN(v.pl)===k)||null:null}
+function vehBy(id){return vehL().find(v=>v.id===id)||null}
+function vehNm(v){return[v.mk,v.md,v.y].filter(Boolean).join(" ")}
+function kmF(n){return +n>0?nfmt(Math.round(+n))+" km":""}
+function vehJobs(v){return svR().job.filter(j=>j.vid===v.id).sort((a,b)=>(b.d||"").localeCompare(a.d||""))}
+function vehPh(v){const p=cliPar(v.c);return String(v.ph||(p&&p.t)||"")}
+function waN(ph){ph=String(ph||"").replace(/[^\d+]/g,"");return ph.startsWith("+")?ph.slice(1):ph.startsWith("00")?ph.slice(2):ph.startsWith("0")?"383"+ph.slice(1):ph}
+function waGo(ph,t){window.open("https://wa.me/"+waN(ph)+"?text="+encodeURIComponent(t),"_blank")}
+function dDiff(d){return Math.round((new Date(d+"T00:00")-new Date(ds(today)+"T00:00"))/864e5)}
+function nsvDue(){return vehL().filter(v=>v.nx&&v.nx.d&&dDiff(v.nx.d)<=30).sort((a,b)=>a.nx.d.localeCompare(b.nx.d))}
+function poOpenL(){return poL().filter(p=>p.s==="ord")}
+function kDlg(inner,id){if(id&&$(id))$(id).remove();const D=document.createElement("div");D.className="uiDlg";if(id)D.id=id;D.innerHTML=`<div class="pane kPane">${inner}</div>`;document.body.appendChild(D);D.addEventListener("click",e=>{if(e.target===D||(e.target.closest&&e.target.closest("[data-kclose]")))D.remove()});return D}
+const kV=(D,id)=>{const e=D.querySelector("#"+id);return e?String(e.value||"").trim():""};
+const FUEL=["Benzinë","Naftë","Gas (LPG)","Hibrid","Elektrike"],TANK=["Bosh","1/4","1/2","3/4","Plot"],DMG=["Gërvishtje","Goditje / gropë","Xham i krisur","Fener i thyer","Felgë të dëmtuara","Pasqyrë e dëmtuar","Brendësia e dëmtuar","Drita paralajmëruese në tabelë"],NSV=["Ndërrim vaji dhe filtrash","Servis i madh (rrip dhëmbëzor)","Kontroll teknik","Ndërrim pllakash frenash","Mbushje klime","Ndërrim gomash sezonal"];
+(function(){const st=document.createElement("style");st.textContent=`.kPane{background:var(--card);border-radius:18px;padding:16px;max-width:460px;width:100%;max-height:88vh;overflow:auto}.kPane h2{font-size:20px;margin:0 0 4px}.kL{display:block;font-size:13px;font-weight:700;margin-top:8px;color:var(--ink)}.kL .fld{margin-top:4px;width:100%}.kG{display:grid;grid-template-columns:1fr 1fr;gap:6px}.kB{display:grid;gap:8px;margin-top:12px}
+.kCk{display:flex;align-items:center;gap:8px;font-size:14px;padding:6px 0}.kCk input{width:20px;height:20px}
+.vhR{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card)}.vhR small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}.vhP{display:inline-block;font-weight:900;letter-spacing:.5px;border:2px solid var(--ink);border-radius:6px;padding:1px 6px;font-size:14px;margin-right:6px}
+.auX{margin:6px 0;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--line) 30%,transparent);font-size:13.5px;line-height:1.45}.auX .w{color:var(--red);font-weight:800}
+#tyPl::placeholder,#jbV::placeholder,#vhPl::placeholder,#vhVin::placeholder{text-transform:none}.kBd{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:4px}.kBd.r{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}.kBd.o{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.kBd.g{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink)}`;document.head.appendChild(st)})();
+/* --- Vetura: formulari --- */
+function vehEdit(v,pre,cb){const n=!v;v=v||Object.assign({},pre||{});const D=kDlg(`<h2>🚙 ${TR(n?"Veturë e re":"Ndrysho veturën")}</h2>
+ <label class="kL">${TR("Targat")} *<input class="fld" id="vhPl" maxlength="14" value="${esc(v.pl||"")}" placeholder="01-123-AB" style="text-transform:uppercase"></label>
+ <div class="kG"><label class="kL">${TR("Marka")}<input class="fld" id="vhMk" maxlength="20" value="${esc(v.mk||"")}" placeholder="VW"></label><label class="kL">${TR("Modeli")}<input class="fld" id="vhMd" maxlength="24" value="${esc(v.md||"")}" placeholder="Golf 7"></label></div>
+ <div class="kG"><label class="kL">${TR("Viti")}<input class="fld" id="vhY" inputmode="numeric" maxlength="4" value="${esc(v.y||"")}" placeholder="2015"></label><label class="kL">${TR("Karburanti")}<select class="fld" id="vhFu"><option value=""></option>${FUEL.map(f=>`<option${v.fu===f?" selected":""}>${TR(f)}</option>`).join("")}</select></label></div>
+ <label class="kL">${TR("Numri i shasisë (VIN)")}<input class="fld" id="vhVin" maxlength="17" value="${esc(v.vin||"")}" style="text-transform:uppercase"></label>
+ <div class="kG"><label class="kL">${TR("Motori")}<input class="fld" id="vhEn" maxlength="20" value="${esc(v.en||"")}" placeholder="1.6 TDI"></label><label class="kL">${TR("Km tani")}<input class="fld" id="vhKm" inputmode="numeric" value="${v.km?Math.round(v.km):""}"></label></div>
+ <label class="kL">${TR("Pronari / klienti")}<input class="fld" id="vhC" list="vhCl" maxlength="70" value="${esc(v.c||"")}"></label><datalist id="vhCl">${parOpts()}</datalist>
+ <label class="kL">${TR("Telefoni")}<input class="fld" id="vhPh" inputmode="tel" maxlength="20" value="${esc(v.ph||"")}"></label>
+ <div class="kB"><button class="btn p" type="button" id="vhSv">✔ ${TR("Ruaje")}</button><button class="btn g" type="button" data-kclose="1">${TR("Anulo")}</button></div>`,"vhDlg");
+ D.querySelector("#vhSv").onclick=()=>{const pl=kV(D,"vhPl").toUpperCase();if(!plN(pl)){D.querySelector("#vhPl").focus();toast(TR("Shkruaj targat"));return}const o=vehFind(pl);if(o&&o.id!==v.id){toast(TR("Kjo targë ekziston tashmë"));return}
+  Object.assign(v,{pl,mk:kV(D,"vhMk"),md:kV(D,"vhMd"),y:kV(D,"vhY"),fu:kV(D,"vhFu"),vin:kV(D,"vhVin").toUpperCase(),en:kV(D,"vhEn"),km:num(kV(D,"vhKm"))||v.km||0,c:kV(D,"vhC"),ph:kV(D,"vhPh")});if(n){v.id=kId("vh");vehL().push(v)}persist();D.remove();toast(TR(n?"Vetura u shtua":"Vetura u ruajt"));if(cb)cb(v);else svRender()}}
+/* --- Skeda 🚙 Veturat --- */
+window.__vhQ="";window.__vhOp=null;
+function vhRow(v){const J=vehJobs(v),l=J[0],nx=v.nx&&v.nx.d?dDiff(v.nx.d):null,ty=tyL().filter(t=>t.vid===v.id&&!t.out).length;
+ return`<div class="vhR"><div style="min-width:0"><div><span class="vhP">${esc(v.pl)}</span><b>${esc(vehNm(v)||TR("Veturë"))}</b></div><small>👤 ${esc(v.c||"–")}${v.km?" · "+kmF(v.km):""}${l?" · "+TR("servisi i fundit")+" "+llD(l.d):""}${ty?" · 🛞 "+TR("gomat këtu"):""}</small>${nx!==null?`<span class="kBd ${nx<0?"r":nx<=30?"g":"o"}">🔔 ${esc(TR(v.nx.t||"Servisi"))} ${nx<0?TR("ka kaluar"):nx===0?TR("sot"):TR("më")+" "+llD(v.nx.d)}</span>`:""}</div><button class="btn g" type="button" data-vho="${v.id}" style="min-height:38px;padding:0 12px">›</button></div>`}
+function vhList(){const q=plN(window.__vhQ),qq=String(window.__vhQ||"").toLowerCase().trim();const L=vehL().filter(v=>!qq||plN(v.pl).includes(q)&&q||String(v.c||"").toLowerCase().includes(qq)||vehNm(v).toLowerCase().includes(qq)||String(v.vin||"").toLowerCase().includes(qq)).sort((a,b)=>{const x=(vehJobs(a)[0]||{}).d||"",y=(vehJobs(b)[0]||{}).d||"";return y.localeCompare(x)||a.pl.localeCompare(b.pl)});
+ return L.length?L.slice(0,60).map(vhRow).join(""):`<p class="note">${vehL().length?TR("Asnjë veturë me këtë kërkim."):TR("Ende pa vetura. Vetura shtohet vetë kur shkruan targat te riparimi i ri, ose me «+ Veturë e re».")}</p>`}
+function carHtml(){if(window.__vhOp){const v=vehBy(window.__vhOp);if(v)return vhDetail(v);window.__vhOp=null}
+ const due=nsvDue();
+ return`${due.length?`<div class="svJ" style="border-color:var(--gold)"><h4>🔔 ${TR("Servise që afrohen")} (${due.length})</h4>${due.map(v=>{const n=dDiff(v.nx.d);return`<div class="vhR"><div><span class="vhP">${esc(v.pl)}</span><b>${esc(v.c||"")}</b><small>${esc(TR(v.nx.t||""))} · ${n<0?TR("afati kaloi më"):TR("më")} ${llD(v.nx.d)}${v.nx.km?" "+TR("ose në")+" "+kmF(v.nx.km):""}${v.nx.rm?" · ✔ "+TR("u njoftua")+" "+llD(v.nx.rm):""}</small></div><button class="btn ${v.nx.rm?"g":"p"}" type="button" data-vnw="${v.id}" style="min-height:38px;padding:0 10px">💬</button></div>`}).join("")}</div>`:""}
+ <div class="row" style="gap:6px;margin-bottom:6px"><input class="fld" id="vhQ" type="search" placeholder="🔍 ${TR("Kërko: targat, klienti, modeli, VIN")}" value="${esc(window.__vhQ)}" style="flex:1"><button class="btn p" type="button" id="vhNew" style="white-space:nowrap">+ ${TR("Veturë")}</button></div>
+ <div id="vhList">${vhList()}</div>`}
+function vhDetail(v){const J=vehJobs(v),T=tyL().filter(t=>t.vid===v.id),tot=J.reduce((q,j)=>q+jobSum(j).t,0),P=poL().filter(p=>p.vid===v.id&&p.s==="ord");
+ return`<button class="btn g" type="button" id="vhBack" style="margin-bottom:8px">← ${TR("Të gjitha veturat")}</button>
+ <div class="svJ"><h4><span class="vhP">${esc(v.pl)}</span>${esc(vehNm(v)||TR("Veturë"))}</h4><div class="note" style="line-height:1.6">👤 ${esc(v.c||"–")}${vehPh(v)?" · 📞 "+esc(vehPh(v)):""}<br>${[v.fu&&"⛽ "+TR(v.fu),v.en&&"⚙️ "+v.en,v.km&&"🛣 "+kmF(v.km),v.vin&&"VIN "+v.vin].filter(Boolean).map(esc).join(" · ")||TR("Plotëso të dhënat e veturës me ✏️")}</div>
+ ${v.nx&&v.nx.d?`<div class="auX">🔔 <b>${esc(TR(v.nx.t||"Servisi i radhës"))}</b>: ${TR("më")} ${llD(v.nx.d)}${v.nx.km?" "+TR("ose në")+" "+kmF(v.nx.km):""} – ${TR("cilado vjen e para")}</div>`:""}
+ <div class="svA" style="flex-wrap:wrap"><button class="btn p" type="button" data-vhj="${v.id}">➕ ${TR("Riparim i ri")}</button><button class="btn g" type="button" data-vhn="${v.id}">🔔 ${TR("Servisi i radhës")}</button><button class="btn g" type="button" data-vhe="${v.id}">✏️ ${TR("Ndrysho")}</button>${vehPh(v)?`<button class="btn g" type="button" data-vwa="${v.id}">💬</button>`:""}<button class="orgX" type="button" data-vhx="${v.id}">✕</button></div></div>
+ <div class="svJ"><h4>📒 ${TR("Historia e servisimeve")} <small class="note">(${J.length} · ${e2(tot)})</small></h4>${J.length?`<table>${J.map(j=>`<tr><td>${llD(j.d)}${j.km?"<br><small class='note'>"+kmF(j.km)+"</small>":""}</td><td>${esc(j.t)}${j.dg?"<br><small class='note'>🩺 "+esc(j.dg)+"</small>":""}</td><td class="r">${e2(jobSum(j).t)}<br><small class="note">${TR(JST[j.s]||"")}</small></td></tr>`).join("")}</table>`:`<p class="note">${TR("Ende pa servisime për këtë veturë.")}</p>`}</div>
+ ${P.length?`<div class="svJ"><h4>⏳ ${TR("Pjesë në pritje")}</h4>${P.map(p=>`<div class="note">🔩 ${esc(p.q>1?p.q+" × ":"")}${esc(p.n)}${p.sup?" · "+esc(p.sup):""}${p.ex?" · "+TR("pritet")+" "+llD(p.ex):""}</div>`).join("")}</div>`:""}
+ ${T.length?`<div class="svJ"><h4>🛞 ${TR("Gomat")}</h4>${T.map(t=>`<div class="note">${t.out?"📤":"📦"} ${esc(TR(t.ss==="d"?"Dimërore":"Verore"))} ${esc(t.sz||"")} ${esc(t.br||"")} × ${t.n||4}${t.loc?" · "+TR("vendi")+" "+esc(t.loc):""} · ${t.out?TR("u dorëzuan")+" "+llD(t.out):TR("në ruajtje që")+" "+llD(t.din)}</div>`).join("")}</div>`:""}`}
+/* --- Skeda 🛞 Gomat në ruajtje --- */
+window.__tyF="in";
+function tySeason(){const m=today.getMonth()+1;return m>=9&&m<=12||m===1?"d":m>=3&&m<=5?"v":""}
+function tyHtml(){const L=tyL(),ss=tySeason(),IN=L.filter(t=>!t.out),call=ss?IN.filter(t=>t.ss===ss):[],F=window.__tyF==="out"?L.filter(t=>t.out):IN;
+ const pls=vehL().map(v=>`<option value="${esc(v.pl)}">${esc([v.c,vehNm(v)].filter(Boolean).join(" · "))}</option>`).join("");
+ return`${call.length?`<div class="svJ" style="border-color:var(--gold)"><h4>📣 ${TR(ss==="d"?"Koha për gomat dimërore":"Koha për gomat verore")} (${call.length})</h4><p class="note" style="margin:0 0 4px">${TR(ss==="d"?"Këta klientë i kanë gomat dimërore këtu – thirri për ndërrim.":"Këta klientë i kanë gomat verore këtu – thirri për ndërrim.")}</p>${call.map(t=>`<div class="vhR"><div><span class="vhP">${esc(t.pl||"–")}</span><b>${esc(t.c||"")}</b><small>${esc(t.sz||"")} ${esc(t.br||"")} × ${t.n||4}${t.loc?" · "+TR("vendi")+" "+esc(t.loc):""}${t.rm?" · ✔ "+TR("u njoftua")+" "+llD(t.rm):""}</small></div><button class="btn ${t.rm?"g":"p"}" type="button" data-tyw="${t.id}" style="min-height:38px;padding:0 10px">💬</button></div>`).join("")}</div>`:""}
+ <div class="svW"><button type="button" data-tyf="in" class="${window.__tyF!=="out"?"on":""}">${TR("Në ruajtje")}<b>${IN.length}</b></button><button type="button" data-tyf="out" class="${window.__tyF==="out"?"on":""}">${TR("Të dorëzuara")}<b>${L.length-IN.length}</b></button></div>
+ ${F.length?F.slice().sort((a,b)=>(b.din||"").localeCompare(a.din||"")).slice(0,80).map(t=>`<div class="vhR"><div style="min-width:0"><div><span class="vhP">${esc(t.pl||"–")}</span><b>${esc(t.c||"")}</b> <span class="kBd ${t.ss==="d"?"g":"o"}">${t.ss==="d"?"❄️ "+TR("Dimërore"):"☀️ "+TR("Verore")}</span></div><small>${esc(t.sz||"")} ${esc(t.br||"")} × ${t.n||4}${t.rim?" · "+TR("me felga"):""}${t.loc?" · 📍 "+TR("vendi")+" "+esc(t.loc):""} · ${TR("që")} ${llD(t.din)}${t.fee>0?" · "+e2(t.fee):""}${t.out?" · 📤 "+llD(t.out):""}</small></div><div style="display:flex;gap:6px;align-items:center;flex-shrink:0">${t.out?"":`<button class="btn g" type="button" data-tyo="${t.id}" style="min-height:38px;padding:0 10px;white-space:nowrap;flex-shrink:0">📤 ${TR("Dorëzo")}</button>`}<button class="orgX" type="button" data-tyx="${t.id}">✕</button></div></div>`).join(""):`<p class="note">${TR(window.__tyF==="out"?"Ende pa goma të dorëzuara.":"Ende pa goma në ruajtje.")}</p>`}
+ <div class="svF"><b>+ ${TR("Ruaj gomat e klientit")}</b>
+ <div class="uin" style="margin-top:6px"><input class="fld" id="tyPl" list="tyPlL" maxlength="14" placeholder="${TR("Targat")}" style="text-transform:uppercase"><input class="fld" id="tyC" list="vhCl2" maxlength="70" placeholder="${TR("Klienti")}"></div><datalist id="tyPlL">${pls}</datalist><datalist id="vhCl2">${parOpts()}</datalist>
+ <input class="fld" id="tySz" maxlength="20" placeholder="${TR("Dimensioni (p.sh. 205/55 R16)")}" style="margin-top:6px">
+ <div class="uin" style="margin-top:6px"><input class="fld" id="tyBr" maxlength="20" placeholder="${TR("Marka")}"><select class="fld" id="tyN">${[4,2,1,5,6].map(n=>`<option value="${n}">${n} ${TR("copë")}</option>`).join("")}</select></div>
+ <div class="uin" style="margin-top:6px"><select class="fld" id="tySs"><option value="d"${tySeason()!=="d"?" selected":""}>❄️ ${TR("Dimërore")}</option><option value="v"${tySeason()==="d"?" selected":""}>☀️ ${TR("Verore")}</option></select><input class="fld" id="tyLoc" maxlength="16" placeholder="${TR("Vendi (A-12)")}"></div>
+ <div class="uin" style="margin-top:6px"><input class="fld" id="tyFee" inputmode="decimal" placeholder="${TR("Çmimi €")}"><label class="kCk" style="padding:0 4px"><input type="checkbox" id="tyRim"> ${TR("Me felga")}</label></div>
+ <button class="btn p" type="button" id="tyAdd" style="width:100%;margin-top:4px">✔ ${TR("Ruaj gomat")}</button></div>`}
+/* --- Te riparimet: vetura, pranimi, diagnoza, pjesët, servisi i radhës --- */
+function auJobExtra(){if(!auOn()||svTab!=="job")return;const B=$("svBox");if(!B)return;
+ const P=poOpenL();if(P.length&&!B.querySelector(".auWp"))B.insertAdjacentHTML("afterbegin",`<div class="auX auWp">⏳ <b>${P.length} ${TR(P.length===1?"pjesë në pritje":"pjesë në pritje")}</b>: ${P.slice(0,4).map(p=>esc(p.n)).join(", ")}${P.length>4?"…":""}</div>`);
+ B.querySelectorAll(".svJ").forEach(el=>{if(el.querySelector(".auJx"))return;const b=el.querySelector("[data-jpf]");if(!b)return;const j=svR().job.find(x=>x.id===b.dataset.jpf);if(!j)return;const v=j.vid?vehBy(j.vid):null,wp=poL().filter(p=>p.jid===j.id),open=j.s!=="iv";
+  const info=`<div class="auX auJx">${v?`<span class="vhP">${esc(v.pl)}</span><b>${esc(vehNm(v))}</b>${j.km?" · 🛣 "+kmF(j.km):""}`:`<span class="note">🚗 ${TR("Pa veturë")}</span>`}${j.pr?`<br>📋 ${TR("Pranuar")} ${llD(String(j.pr.dt||"").slice(0,10))}${j.pr.fu?" · ⛽ "+esc(TR(j.pr.fu)):""}${(j.pr.dm||[]).length?" · "+esc((j.pr.dm||[]).map(TR).join(", ")):""}${j.pr.sg?" · ✍️":""}`:""}${j.pr&&j.pr.ak?`<br>🗣 ${esc(j.pr.ak)}`:""}${j.dg?`<br>🩺 ${esc(j.dg)}`:""}${wp.map(p=>`<br>${p.s==="ord"?`<span class="w">⏳ ${TR("Pritet")}</span>`:"✅"} 🔩 ${esc((p.q>1?p.q+" × ":"")+p.n)}${p.sup?" · "+esc(p.sup):""}${p.s==="ord"&&p.ex?" · "+llD(p.ex):""}${p.s==="ord"?` <button class="btn g" type="button" data-poa="${p.id}" style="min-height:30px;padding:0 8px;margin-left:4px">✅ ${TR("Arriti")}</button>`:""}`).join("")}</div>`;
+  const btn=open?`<div class="svA auJx2" style="flex-wrap:wrap"><button class="btn g" type="button" data-aupr="${j.id}">📋 ${TR(j.pr?"Pranimi ✔":"Pranimi")}</button><button class="btn g" type="button" data-audg="${j.id}">🩺 ${TR("Diagnoza")}</button><button class="btn g" type="button" data-aupo="${j.id}">🔩 ${TR("Porosit pjesë")}</button>${v?`<button class="btn g" type="button" data-vhn="${v.id}">🔔 ${TR("Servisi i radhës")}</button>`:`<button class="btn g" type="button" data-auv="${j.id}">🚗 ${TR("Lidh veturën")}</button>`}</div>`:(v?`<div class="svA auJx2"><button class="btn g" type="button" data-vhn="${v.id}">🔔 ${TR("Servisi i radhës")}</button>${j.pr?`<button class="btn g" type="button" data-auprp="${j.id}">🖨 ${TR("Fletëpranimi")}</button>`:""}</div>`:"");
+  const n=el.querySelector(".note");if(n)n.insertAdjacentHTML("afterend",info);const A=el.querySelector(".svA");if(A)A.insertAdjacentHTML("beforebegin",btn)})
+ const F=$("jbC");if(F&&!$("jbV")){F.insertAdjacentHTML("afterend",`<div class="uin" style="margin-top:6px"><input class="fld" id="jbV" list="jbVL" maxlength="14" placeholder="${TR("Targat, p.sh. 01-123-AB")}" style="text-transform:uppercase"><input class="fld" id="jbK" inputmode="numeric" placeholder="${TR("Km")}"></div><datalist id="jbVL">${vehL().map(v=>`<option value="${esc(v.pl)}">${esc([v.c,vehNm(v)].filter(Boolean).join(" · "))}</option>`).join("")}</datalist>`);if(window.__auPre){const p=window.__auPre;window.__auPre=null;$("jbV").value=p.pl||"";$("jbC").value=p.c||"";if(p.km)$("jbK").value=Math.round(p.km);setTimeout(()=>{const t=$("jbT");if(t){t.scrollIntoView({block:"center"});try{t.focus()}catch(_){}}},60)}}}
+/* lidhja e veturës kur shtohet riparimi */
+document.addEventListener("input",e=>{if(e.target.id!=="jbV"||!auOn())return;const v=vehFind(e.target.value);if(v){const c=$("jbC");if(c&&!c.value.trim())c.value=v.c||"";const k=$("jbK");if(k&&!k.value&&v.km)k.placeholder=TR("Km")+" ("+TR("herën e kaluar")+" "+nfmt(Math.round(v.km))+")"}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#jbAdd");if(!b||!auOn())return;const pl=($("jbV")&&$("jbV").value||"").trim().toUpperCase(),km=num($("jbK")&&$("jbK").value||"")||0;if(!plN(pl))return;const v0=vehFind(pl),c=$("jbC");if(v0&&c&&!c.value.trim())c.value=v0.c||"";const before=svR().job.length;
+ setTimeout(()=>{const L=svR().job;if(L.length!==before+1)return;const j=L[L.length-1];let v=vehFind(pl);if(!v){v={id:kId("vh"),pl,c:j.c,km:km||0};vehL().push(v)}j.vid=v.id;if(km>0){j.km=km;if(!(v.km>km))v.km=km}if(!v.c)v.c=j.c;persist();svRender();hubRender()},0)},true);
+/* --- Pranimi i veturës (fletëpranimi) --- */
+function prOpen(j){const v=j.vid?vehBy(j.vid):null,p=j.pr||{};const D=kDlg(`<h2>📋 ${TR("Pranimi i veturës")}</h2><p class="sub" style="margin:0 0 6px">${v?`<span class="vhP">${esc(v.pl)}</span>${esc(vehNm(v))} · `:""}${esc(j.c||"")}</p>
+ <div class="kG"><label class="kL">${TR("Km në pranim")}<input class="fld" id="prKm" inputmode="numeric" value="${p.km||j.km||(v&&v.km)||""}"></label><label class="kL">${TR("Karburanti në rezervuar")}<select class="fld" id="prFu">${TANK.map(t=>`<option${p.fu===t?" selected":""}>${TR(t)}</option>`).join("")}</select></label></div>
+ <label class="kL">${TR("Ankesa e klientit")}<textarea class="fld" id="prAk" rows="2" maxlength="300" placeholder="${TR("P.sh. zhurmë te frenat, del drita e motorit")}">${esc(p.ak||"")}</textarea></label>
+ <b style="display:block;margin-top:10px;font-size:13px">${TR("Dëmtimet ekzistuese")}</b>${DMG.map((d,i)=>`<label class="kCk"><input type="checkbox" data-prd="${i}"${(p.dm||[]).includes(d)?" checked":""}> ${TR(d)}</label>`).join("")}
+ <label class="kL">${TR("Shënim për dëmtimet / sendet në veturë")}<input class="fld" id="prNt" maxlength="200" value="${esc(p.nt||"")}" placeholder="${TR("P.sh. gërvishtje dera e majtë, rrota rezervë, dokumentet")}"></label>
+ <div class="kB"><button class="btn p" type="button" id="prSg">✍️ ${TR("Ruaj dhe nënshkruan klienti")}</button><button class="btn g" type="button" id="prSv">✔ ${TR("Ruaj pa nënshkrim")}</button>${j.pr?`<button class="btn g" type="button" id="prPr">🖨 ${TR("Printo fletëpranimin")}</button>`:""}<button class="btn g" type="button" data-kclose="1">${TR("Mbyll")}</button></div>`,"prDlg");
+ const save=()=>{const km=num(kV(D,"prKm"))||0;j.pr=Object.assign(j.pr||{},{km,fu:kV(D,"prFu"),ak:kV(D,"prAk"),nt:kV(D,"prNt"),dm:[...D.querySelectorAll("[data-prd]")].filter(x=>x.checked).map(x=>DMG[+x.dataset.prd]),dt:j.pr&&j.pr.dt||new Date().toISOString()});if(km>0){j.km=km;if(v&&!(v.km>km))v.km=km}persist()};
+ D.querySelector("#prSv").onclick=()=>{save();D.remove();svRender();toast(TR("Pranimi u ruajt"))};
+ D.querySelector("#prSg").onclick=()=>{save();D.remove();esgOpen(TR("Klienti konfirmon gjendjen e veturës në pranim"),j.c||"",sg=>{j.pr.sg=sg;persist();svRender();toast(TR("Pranimi u nënshkrua"));prPrint(j)})};
+ const pp=D.querySelector("#prPr");if(pp)pp.onclick=()=>{save();D.remove();svRender();prPrint(j)}}
+function prPrint(j){const lg=(S.reg&&S.reg.invLg)||"sq",T=IVL[lg]||IVL.sq,E=v=>esc(String(v==null?"":v)),v=j.vid?vehBy(j.vid):null,p=j.pr||{},no="PR-"+String(j.id).slice(-6).toUpperCase(),PB=S.bp||{};
+ const h=`<!DOCTYPE html><html lang="${lg}"><head><meta charset="utf-8"><title>${E(TR("Fletëpranimi")+" "+no)}</title><style>${PRT_CSS}</style></head><body>${prtHead(T,TR("FLETËPRANIMI I VETURËS"),`<div><b>${T.no}:</b> ${E(no)}</div><div><b>${T.d}:</b> ${llD(String(p.dt||ds(today)).slice(0,10))}</div>`)}
+ <div class="two"><div class="box"><small>${T.cl}</small><b>${E(j.c||"–")}</b>${v&&vehPh(v)?E(vehPh(v)):""}</div><div class="box"><small>${TR("Vetura")}</small><b>${E(v?v.pl:"–")}</b>${E(v?vehNm(v):"")}${v&&v.vin?"<br>VIN: "+E(v.vin):""}</div></div>
+ <table><tr><th>${TR("Km në pranim")}</th><th>${TR("Karburanti")}</th><th>${TR("Puna e kërkuar")}</th></tr><tr><td>${E(kmF(p.km)||"–")}</td><td>${E(TR(p.fu||"–"))}</td><td>${E(j.t||"")}</td></tr></table>
+ <h3>${TR("Ankesa e klientit")}</h3><p>${E(p.ak||"–")}</p>
+ <h3>${TR("Gjendja e veturës në pranim")}</h3><p>${(p.dm||[]).length?E((p.dm||[]).map(TR).join(", ")):TR("Pa dëmtime të shënuara")}${p.nt?"<br>"+E(p.nt):""}</p>
+ <p style="font-size:11px;color:#666">${TR("Klienti konfirmon gjendjen e mësipërme të veturës në momentin e pranimit dhe autorizon kontrollin e saj. Puna dhe pjesët shtesë kryhen pas marrëveshjes me klientin.")}</p>
+ <div class="sig"><div><b>${TR("Pranoi")}</b><div>${E(PB.n||"")}</div><div class="ln"></div><small>${T.sgS}</small></div><div><b>${TR("Klienti")}</b><div>${T.sgN}: ${p.sg?E(p.sg.n||j.c||""):E(j.c||"")}</div>${p.sg?`<div class="ln" style="height:auto;min-height:48px"><img src="${p.sg.img}" style="height:56px;display:block"></div>`:`<div class="ln"></div>`}<small>${T.sgS}</small></div></div></body></html>`;prtDoc(h)}
+/* --- Fletëpuna: vetura, km, ankesa dhe diagnoza --- */
+(function(){const _w=wsPrint;wsPrint=function(j){const v=j&&j.vid?vehBy(j.vid):null;if(!j||!(v||j.dg||j.pr))return _w.apply(this,arguments);const E=x=>esc(String(x==null?"":x)),_p=prtDoc;
+ const box=`<table><tr><th>${TR("Vetura")}</th><th>${TR("Km")}</th><th>VIN</th></tr><tr><td><b>${E(v?v.pl:"–")}</b> ${E(v?vehNm(v):"")}</td><td>${E(kmF(j.km||(j.pr||{}).km)||"–")}</td><td>${E(v&&v.vin||"–")}</td></tr></table>${j.pr&&j.pr.ak?`<h3>${TR("Ankesa e klientit")}</h3><p>${E(j.pr.ak)}</p>`:""}${j.dg?`<h3>${TR("Diagnoza")}</h3><p>${E(j.dg)}</p>`:""}`;
+ prtDoc=function(h){prtDoc=_p;const i=h.indexOf("<h3>");return _p(i>0?h.slice(0,i)+box+h.slice(i):h)};try{return _w.apply(this,arguments)}finally{prtDoc=_p}}})();
+/* --- Diagnoza --- */
+function dgOpen(j){const D=kDlg(`<h2>🩺 ${TR("Diagnoza")}</h2><p class="sub" style="margin:0 0 6px">${esc(j.t)}</p><textarea class="fld" id="dgT" rows="4" maxlength="500" placeholder="${TR("P.sh. pllakat e frenave përpara 2 mm, disqet të konsumuara; kodi P0420")}">${esc(j.dg||"")}</textarea><div class="kB"><button class="btn p" type="button" id="dgSv">✔ ${TR("Ruaje")}</button><button class="btn g" type="button" data-kclose="1">${TR("Anulo")}</button></div>`,"dgDlg");
+ D.querySelector("#dgSv").onclick=()=>{j.dg=kV(D,"dgT");persist();D.remove();svRender();toast(TR("Diagnoza u ruajt"))}}
+/* --- Pjesët me porosi --- */
+function poOpen(j){const v=j.vid?vehBy(j.vid):null,sup=((S.reg||{}).par||[]).filter(p=>p.k==="s"),stk=S.reg.stk||[];
+ const D=kDlg(`<h2>🔩 ${TR("Porosit pjesë")}</h2><p class="sub" style="margin:0 0 6px">${v?`<span class="vhP">${esc(v.pl)}</span>${esc(vehNm(v))}`:esc(j.t)}</p>
+ <label class="kL">${TR("Pjesa")} *<input class="fld" id="poN" list="poNL" maxlength="80" placeholder="${TR("P.sh. Pllaka frenash përpara")}"></label><datalist id="poNL">${stk.map(k=>`<option value="${esc(k.n)}">`).join("")}</datalist>
+ <div class="kG"><label class="kL">${TR("Sasia")}<input class="fld" id="poQ" inputmode="decimal" value="1"></label><label class="kL">${TR("Çmimi i blerjes (€)")}<input class="fld" id="poP" inputmode="decimal"></label></div>
+ <label class="kL">${TR("Furnitori")}<input class="fld" id="poS" list="poSL" maxlength="70"></label><datalist id="poSL">${sup.map(p=>`<option value="${esc(p.n)}">`).join("")}</datalist>
+ <label class="kL">${TR("Pritet më")}<input class="fld" id="poEx" type="date" value="${apNx(1)}"></label>
+ <div class="kB"><button class="btn p" type="button" id="poWa">💬 ${TR("Ruaj dhe dërgoja furnitorit")}</button><button class="btn g" type="button" id="poSv">✔ ${TR("Vetëm ruaje")}</button><button class="btn g" type="button" data-kclose="1">${TR("Anulo")}</button></div>`,"poDlg");
+ const save=()=>{const n=kV(D,"poN");if(!n){D.querySelector("#poN").focus();toast(TR("Shkruaj pjesën"));return null}const o={id:kId("po"),jid:j.id,vid:j.vid||"",n,q:num(kV(D,"poQ"))||1,p:num(kV(D,"poP"))||0,sup:kV(D,"poS"),d:ds(today),ex:kV(D,"poEx"),s:"ord"};poL().push(o);persist();return o};
+ D.querySelector("#poSv").onclick=()=>{if(save()){D.remove();svRender();hubRender();toast(TR("Porosia u ruajt – riparimi pret pjesën"))}};
+ D.querySelector("#poWa").onclick=()=>{const o=save();if(!o)return;const s=((S.reg||{}).par||[]).find(p=>p.n===o.sup);const t=TR("Përshëndetje, kërkojmë")+": "+(o.q>1?o.q+" × ":"")+o.n+(()=>{const x=v?[vehNm(v),v.en,v.vin&&"VIN "+v.vin].filter(Boolean).join(", "):"";return x?" – "+x:""})()+". "+TR("A e keni dhe kur mund ta sillni?")+((S.bp||{}).n?"\n"+S.bp.n:"");D.remove();svRender();hubRender();waGo(s&&s.t||"",t)}}
+function poArr(p){const j=svR().job.find(x=>x.id===p.jid),v=p.vid?vehBy(p.vid):null,k=stkFind(p.n);
+ const D=kDlg(`<h2>✅ ${TR("Pjesa arriti")}</h2><p class="sub" style="margin:0 0 6px">🔩 ${esc((p.q>1?p.q+" × ":"")+p.n)}${p.sup?" · "+esc(p.sup):""}</p>
+ ${j&&j.s!=="iv"?`<label class="kCk"><input type="checkbox" id="paM" checked> ${TR("Shtoje te materialet e riparimit")}</label><label class="kL">${TR("Çmimi për klientin (€ / copë)")}<input class="fld" id="paP" inputmode="decimal" value="${String(k&&k.p?k.p:p.p||"").replace(".",",")}"></label>`:""}
+ <div class="kB">${v&&vehPh(v)?`<button class="btn p" type="button" id="paWa">💬 ${TR("Ruaj dhe njofto klientin")}</button>`:""}<button class="btn ${v&&vehPh(v)?"g":"p"}" type="button" id="paSv">✔ ${TR("Ruaje")}</button><button class="btn g" type="button" data-kclose="1">${TR("Anulo")}</button></div>`,"paDlg");
+ const save=()=>{p.s="arr";p.ar=ds(today);const m=D.querySelector("#paM");if(j&&m&&m.checked){j.m=j.m||[];j.m.push({n:p.n,q:p.q,p:num(kV(D,"paP"))||0})}persist()};
+ D.querySelector("#paSv").onclick=()=>{save();D.remove();svRender();hubRender();toast(TR("Pjesa u shënua: arriti"))};
+ const w=D.querySelector("#paWa");if(w)w.onclick=()=>{save();D.remove();svRender();hubRender();waGo(vehPh(v),TR("I nderuar")+" "+(v.c||j&&j.c||"")+", "+TR("pjesa për veturën tuaj")+" "+v.pl+" ("+p.n+") "+TR("arriti. Riparimi vazhdon dhe ju njoftojmë kur vetura të jetë gati.")+((S.bp||{}).n?"\n"+S.bp.n:""))}}
+/* --- Servisi i radhës --- */
+function nsOpen(v){const nx=v.nx||{},km0=+v.km||0;const D=kDlg(`<h2>🔔 ${TR("Servisi i radhës")}</h2><p class="sub" style="margin:0 0 6px"><span class="vhP">${esc(v.pl)}</span>${esc(vehNm(v))}${km0?" · "+kmF(km0):""}</p>
+ <label class="kL">${TR("Çfarë")}<select class="fld" id="nsT">${NSV.map(t=>`<option${nx.t===t?" selected":""}>${TR(t)}</option>`).join("")}</select></label>
+ <div class="kG"><label class="kL">${TR("Pas sa km")}<select class="fld" id="nsK"><option value="0">${TR("pa km")}</option>${[5000,7500,10000,15000,20000,30000,60000].map(k=>`<option value="${k}"${k===10000?" selected":""}>+${nfmt(k)} km</option>`).join("")}</select></label><label class="kL">${TR("Ose pas")}<select class="fld" id="nsM">${[3,6,12,24].map(m=>`<option value="${m}"${m===12?" selected":""}>${m} ${TR("muaj")}</option>`).join("")}</select></label></div>
+ <p class="note" id="nsPv" style="margin:8px 0 0"></p>
+ <div class="kB"><button class="btn p" type="button" id="nsSv">✔ ${TR("Ruaje")}</button>${nx.d?`<button class="btn g" type="button" id="nsDel">${TR("Hiqe kujtesën")}</button>`:""}<button class="btn g" type="button" data-kclose="1">${TR("Anulo")}</button></div>`,"nsDlg");
+ const calc=()=>{const k=+kV(D,"nsK"),m=+kV(D,"nsM"),d=new Date(today);d.setMonth(d.getMonth()+m);return{t:kV(D,"nsT"),km:k&&km0?km0+k:0,d:ds(d)}};
+ const pv=()=>{const c=calc();D.querySelector("#nsPv").textContent=TR("Kujtesa")+": "+llD(c.d)+(c.km?" "+TR("ose në")+" "+kmF(c.km):(+kV(D,"nsK")&&!km0?" ("+TR("shkruaj km-të e veturës që të llogaritet edhe km")+")":""))+" – "+TR("cilado vjen e para");};pv();D.addEventListener("change",pv);
+ D.querySelector("#nsSv").onclick=()=>{const c=calc();v.nx=Object.assign(c,{set:ds(today)});persist();D.remove();svRender();hubRender();toast(TR("Servisi i radhës")+": "+llD(c.d))};
+ const x=D.querySelector("#nsDel");if(x)x.onclick=()=>{delete v.nx;persist();D.remove();svRender();hubRender()}}
+function nsTxt(v){const bp=S.bp||{};return TR("I nderuar")+" "+(v.c||"")+", "+TR("vetura juaj")+" "+v.pl+(vehNm(v)?" ("+vehNm(v)+")":"")+" "+TR("ka afatin për")+" "+TR(v.nx.t||"servis").toLowerCase()+" "+(dDiff(v.nx.d)<0?TR("që më"):TR("më"))+" "+llD(v.nx.d)+(v.nx.km?" "+TR("ose në")+" "+kmF(v.nx.km):"")+". "+TR("Na telefononi për termin.")+(bp.n?"\n"+bp.n:"")+(bp.t?" · 📞 "+bp.t:"")}
+function tyTxt(t){const bp=S.bp||{};return TR("I nderuar")+" "+(t.c||"")+", "+TR(t.ss==="d"?"erdhi koha për gomat dimërore.":"erdhi koha për gomat verore.")+" "+TR("Gomat tuaja janë te ne")+(t.pl?" ("+t.pl+")":"")+" – "+TR("na telefononi për termin për ndërrim.")+(bp.n?"\n"+bp.n:"")+(bp.t?" · 📞 "+bp.t:"")}
+/* --- Butonat --- */
+document.addEventListener("click",e=>{if(!e.target.closest)return;const b=e.target.closest("[data-vho],[data-vhj],[data-vhn],[data-vhe],[data-vhx],[data-vwa],[data-vnw],[data-aupr],[data-auprp],[data-audg],[data-aupo],[data-poa],[data-auv],[data-tyf],[data-tyo],[data-tyx],[data-tyw],#vhNew,#vhBack,#tyAdd");if(!b)return;const d=b.dataset,J=id=>svR().job.find(x=>x.id===id);
+ if(b.id==="vhNew"){vehEdit(null,{},v=>{window.__vhOp=v.id;svRender()});return}
+ if(b.id==="vhBack"){window.__vhOp=null;svRender();return}
+ if(d.vho){window.__vhOp=d.vho;svRender();$("svBox").scrollIntoView({block:"start"});return}
+ if(d.vhe){const v=vehBy(d.vhe);if(v)vehEdit(v,null,()=>svRender());return}
+ if(d.vhx){const v=vehBy(d.vhx);if(!v)return;uiConfirm(TR("Ta fshij veturën")+" "+v.pl+"? "+TR("Riparimet mbeten.")).then(ok=>{if(!ok)return;S.reg.veh=vehL().filter(x=>x.id!==v.id);svR().job.forEach(j=>{if(j.vid===v.id)delete j.vid});persist();window.__vhOp=null;svRender()});return}
+ if(d.vhn){const v=vehBy(d.vhn);if(v)nsOpen(v);return}
+ if(d.vwa){const v=vehBy(d.vwa);if(v)waGo(vehPh(v),TR("I nderuar")+" "+(v.c||"")+", ");return}
+ if(d.vnw){const v=vehBy(d.vnw);if(!v||!v.nx)return;waGo(vehPh(v),nsTxt(v));v.nx.rm=ds(today);persist();svRender();return}
+ if(d.vhj){const v=vehBy(d.vhj);if(!v)return;window.__auPre={pl:v.pl,c:v.c,km:v.km};window.__vhOp=null;svTab="job";svRender();return}
+ if(d.aupr){const j=J(d.aupr);if(j)prOpen(j);return}
+ if(d.auprp){const j=J(d.auprp);if(j)prPrint(j);return}
+ if(d.audg){const j=J(d.audg);if(j)dgOpen(j);return}
+ if(d.aupo){const j=J(d.aupo);if(j)poOpen(j);return}
+ if(d.poa){const p=poL().find(x=>x.id===d.poa);if(p)poArr(p);return}
+ if(d.auv){const j=J(d.auv);if(!j)return;vehEdit(null,{c:j.c},v=>{j.vid=v.id;if(v.km)j.km=v.km;persist();svRender()});return}
+ if(d.tyf){window.__tyF=d.tyf;svRender();return}
+ if(d.tyo){const t=tyL().find(x=>x.id===d.tyo);if(!t)return;t.out=ds(today);persist();svRender();toast(TR("Gomat u dorëzuan"));return}
+ if(d.tyx){const t=tyL().find(x=>x.id===d.tyx);if(!t)return;uiConfirm(TR("Ta fshij regjistrimin e gomave?")).then(ok=>{if(!ok)return;S.reg.tyr=tyL().filter(x=>x.id!==t.id);persist();svRender()});return}
+ if(d.tyw){const t=tyL().find(x=>x.id===d.tyw);if(!t)return;const v=t.vid?vehBy(t.vid):null;waGo(t.ph||(v&&vehPh(v))||"",tyTxt(t));t.rm=ds(today);persist();svRender();return}
+ if(b.id==="tyAdd"){const pl=($("tyPl").value||"").trim().toUpperCase(),c=$("tyC").value.trim(),v=vehFind(pl);if(!plN(pl)&&!c){$("tyPl").focus();toast(TR("Shkruaj targat ose klientin"));return}
+  const t={id:kId("ty"),pl,vid:v?v.id:"",c:c||(v&&v.c)||"",ph:v?vehPh(v):"",sz:$("tySz").value.trim(),br:$("tyBr").value.trim(),ss:$("tySs").value,n:+$("tyN").value||4,loc:$("tyLoc").value.trim(),fee:num($("tyFee").value)||0,rim:$("tyRim").checked?1:0,din:ds(today)};
+  if(plN(pl)&&!v){const nv={id:kId("vh"),pl,c:t.c,km:0};vehL().push(nv);t.vid=nv.id}tyL().push(t);persist();window.__tyF="in";svRender();toast(TR("Gomat u ruajtën")+(t.loc?" – "+TR("vendi")+" "+t.loc:""));return}});
+document.addEventListener("input",e=>{if(e.target.id==="vhQ"){window.__vhQ=e.target.value;const l=$("vhList");if(l)l.innerHTML=vhList();return}if(e.target.id==="tyPl"){const v=vehFind(e.target.value),c=$("tyC");if(v&&c&&!c.value.trim())c.value=v.c||""}});
+/* skedat Veturat dhe Gomat te Shërbimet */
+setTimeout(()=>{try{const _r=svRender;svRender=function(){_r.apply(this,arguments);try{const T=$("svT");if(!T)return;const on=auOn();[["car","🚙 "+TR("Veturat")],["tyr","🛞 "+TR("Gomat")]].forEach(([k,l])=>{let b=T.querySelector(`[data-sv="${k}"]`);if(on&&!b){T.insertAdjacentHTML("beforeend",`<button data-sv="${k}">${l}</button>`);b=T.querySelector(`[data-sv="${k}"]`)}if(!on&&b)b.remove()});
+  if(!on){if(svTab==="car"||svTab==="tyr"){svTab="cat";_r.apply(this,arguments)}return}svTabsFix();T.querySelectorAll("[data-sv]").forEach(x=>x.classList.toggle("on",x.dataset.sv===svTab));
+  if(svTab==="car")$("svBox").innerHTML=carHtml();else if(svTab==="tyr")$("svBox").innerHTML=tyHtml();else if(svTab==="job")auJobExtra()}catch(e){console.warn(e)}};svRender()}catch(e){console.warn(e)}},0);
 /* ===== 🔍 Kërko në gjithë aplikacionin ===== */
 function gsN(t){return String(t==null?"":t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ë/g,"e").replace(/ç/g,"c")}
 function gsTab(cid){const x=$(cid),m=x&&x.closest("main");return m?m.id.replace(/^pg/,""):""}
@@ -8870,7 +9041,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 if(!big){run();return}var done=false,go=function(v){if(done)return;done=true;if(v)window.__bxBigV=v;run()};
 try{var q=indexedDB.open("bx-data",1);q.onupgradeneeded=function(){q.result.createObjectStore("kv")};q.onsuccess=function(){try{var g=q.result.transaction("kv").objectStore("kv").get("kumbara");g.onsuccess=function(){go(g.result||null)};g.onerror=function(){go(null)}}catch(e){go(null)}};q.onerror=function(){go(null)}}catch(e){go(null)}
 setTimeout(function(){go(null)},8000)})();</script>
-<script>const APP_VER="202612292016";
+<script>const APP_VER="202612301916";
 if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update().catch(()=>{})}).catch(()=>{})})}
 async function checkVer(){if(location.protocol!=="https:")return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==APP_VER&&sessionStorage.getItem("bx_reload")!==v){sessionStorage.setItem("bx_reload",v);
